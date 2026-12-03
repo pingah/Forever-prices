@@ -245,12 +245,15 @@ details .fine { margin-top: 8px; }
           <a class="btn" id="latestLink" href="https://pingah.github.io/Forever-prices/" target="_blank" rel="noopener">Get latest prices ↗</a>
         </div>
         <p class="fine" id="pricesNote" style="margin-top:0">Live AH prices load here by themselves every 3 hours when you open the dashboard. For fresher ones, open the page, tap <b>Copy all prices</b>, paste below and tap Work it out. On PC you can also run <code>python forever_prices.py</code>, which copies them for you.</p>
-        <label for="csv">Paste prices (or Auctionator exports)</label>
-        <textarea id="csv" spellcheck="false" placeholder='"Price","Name","Item Level","Owned?","Available"'></textarea>
-        <div class="row">
-          <button class="primary" id="run" type="button">Work it out</button>
-          <button id="clear" type="button">Clear</button>
-        </div>
+        <details id="pasteBox" open>
+          <summary>Paste your own prices</summary>
+          <label for="csv">Paste prices (or Auctionator exports)</label>
+          <textarea id="csv" spellcheck="false" placeholder='"Price","Name","Item Level","Owned?","Available"'></textarea>
+          <div class="row">
+            <button class="primary" id="run" type="button">Work it out</button>
+            <button id="clear" type="button">Clear</button>
+          </div>
+        </details>
         <div class="status" id="status"></div>
         <details id="bagsBox">
           <summary>What's in your bags (optional)</summary>
@@ -1529,7 +1532,8 @@ async function initGitHub() {
   $("lede").textContent = "Live Horde auction house prices load by themselves, and it plans what to buy and craft: the most profitable recipes, sized to your time, the market and the herbs on the auction house.";
   $("steps").innerHTML = "<li>Open the dashboard</li><li>Check Today's plan</li><li>Buy, craft, post</li>";
   $("latestLink").href = GH; $("latestLink").textContent = "Open the price page ↗";
-  $("pricesNote").innerHTML = "Prices load from your GitHub project automatically each time you open the dashboard (new prices about every 3 hours). You can still paste your own here any time.";
+  $("pricesNote").innerHTML = "Live auction house prices load automatically each time you open the dashboard, with new prices about every 3 hours.";
+  $("pasteBox").open = false;
   try { const d = parseInt(load("ghDays") || "7", 10); if ([0, 7, 30, 90].includes(d)) { ghDays = d; $("ghDays").value = String(d); } } catch (e) {}
   try {
     const r = await fetch(GH + "history/index.json", { cache: "no-cache" });
