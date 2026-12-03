@@ -145,6 +145,22 @@ def main():
     open(a.out, "w", encoding="utf-8").write(text)
     print(f"Wrote {len(rows):,} prices to {a.out}" + (f" ({unnamed} items skipped: no name found)" if unnamed else ""))
 
+    # price history: one snapshot per run (every item), read by the dashboard
+    if want is None:
+        now = time.gmtime()
+        at = time.strftime("%Y-%m-%dT%H:%M:%SZ", now)
+        rel = time.strftime("%Y-%m-%d/%H%M.json", now)
+        hdir = os.path.join(HERE, "history")
+        os.makedirs(os.path.join(hdir, time.strftime("%Y-%m-%d", now)), exist_ok=True)
+        snap = {"at": at, "p": {n: [p, q] for p, n, q in rows}}
+        json.dump(snap, open(os.path.join(hdir, rel), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        idx_p = os.path.join(hdir, "index.json")
+        idx = json.load(open(idx_p, encoding="utf-8")) if os.path.exists(idx_p) else {"snaps": []}
+        idx["snaps"] = [s for s in idx["snaps"] if s["f"] != rel] + [{"at": at, "f": rel, "n": len(rows)}]
+        idx["snaps"].sort(key=lambda s: s["at"])
+        json.dump(idx, open(idx_p, "w", encoding="utf-8"), separators=(",", ":"))
+        print(f"Saved history snapshot history/{rel}")
+
     # copy to clipboard when run on a PC
     try:
         if sys.platform == "win32": subprocess.run("clip", input=text.encode("utf-16le"), check=True, shell=True)
@@ -161,6 +177,7 @@ def main():
 button{{font:inherit;font-weight:600;padding:14px 20px;border:0;border-radius:10px;background:#a98bff;color:#16121f;width:100%}}
 textarea{{width:100%;height:50vh;margin-top:12px;background:#1c1925;color:#ece9f3;border:1px solid #2f2b3b;border-radius:8px;font:12px monospace}}</style></head>
 <body><h1 style="font-size:20px">Horde AH prices</h1><p>Updated {stamp} · {len(rows):,} items</p>
+<p><a href="dashboard/" style="color:#a98bff;font-weight:600">Open the Ping Ah Dashboard →</a></p>
 <button id=b>Copy all prices</button><textarea id=t readonly>{text.replace("&", "&amp;").replace("<", "&lt;")}</textarea>
 <script>b.onclick=async()=>{{try{{await navigator.clipboard.writeText(t.value);b.textContent="Copied. Now paste it into the dashboard"}}catch(e){{t.select();document.execCommand("copy");b.textContent="Copied"}}}}</script></body></html>"""
     open(os.path.join(HERE, "index.html"), "w", encoding="utf-8").write(html)
