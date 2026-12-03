@@ -160,7 +160,12 @@ input[type=text]:focus-visible { outline: 2px solid var(--accent); outline-offse
 .chart .ln { stroke: var(--chart); stroke-width: 2; fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .chart .pt { fill: var(--chart); stroke: var(--surface); stroke-width: 2; }
 .chart .xh { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
-.chart .hit { fill: transparent; }
+.chart .hit { fill: transparent; cursor: crosshair; }
+.chart.zoomed .hit { cursor: grab; }
+.chart-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 8px; }
+.chart-tools button { font-size: 0.78rem; padding: 4px 10px; }
+.chart-tools button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.chart-tools .hint { margin-left: auto; }
 .tip { position: absolute; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 0.75rem; line-height: 1.35; padding: 6px 9px; border-radius: 7px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); }
 .tip b { font-family: var(--font-mono); }
 .hist-empty { border: 1px dashed var(--line); border-radius: 10px; padding: 22px 16px; text-align: center; color: var(--muted); font-size: 0.88rem; }
@@ -1245,26 +1250,118 @@ async function deleteScan(id) {
   else { history = history.filter(h => h.id !== id); saveLocal(); run(); }
 }
 
-function chartSVG(pts, W) {
+function chartSVG(pts, W, view) {
   const H = W < 500 ? 220 : 230, L = 52, Rm = 16, T = 14, B = 30;
-  const xs = pts.map(p => p.at.getTime()), ys = pts.map(p => p.price);
+  const xs = pts.map(p => p.at.getTime());
   let x0 = Math.min(...xs), x1 = Math.max(...xs);
-  if (x1 - x0 < DAY) { const mid = (x0 + x1) / 2; x0 = mid - DAY / 2; x1 = mid + DAY / 2; }
-  const raw = Math.max(...ys) / 4 || 1, pow = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / pow;
-  const step = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * pow, y1 = step * 4;
-  const X = t => L + (t - x0) / (x1 - x0) * (W - L - Rm), Y = v => T + (1 - v / y1) * (H - T - B);
+  if (view) { x0 = view.x0; x1 = view.x1; }
+  else if (x1 - x0 < DAY) { const mid = (x0 + x1) / 2; x0 = mid - DAY / 2; x1 = mid + DAY / 2; }
+  const inView = pts.filter(p => p.at.getTime() >= x0 && p.at.getTime() <= x1);
+  const ys = (inView.length ? inView : pts).map(p => p.price);
+  // Price scale: from zero for the full view; tight around the visible prices when zoomed in
+  const hiV = Math.max(...ys), loV = Math.min(...ys);
+  const niceStep = (raw) => { const pow = Math.pow(10, Math.floor(Math.log10(raw || 1))), f = raw / pow; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * pow; };
+  let step, y0 = 0;
+  if (view && hiV > loV) { step = niceStep((hiV - loV) / 3); y0 = Math.max(0, Math.floor(loV / step) * step); while (y0 + step * 4 < hiV) step = niceStep(step * 1.5); }
+  else step = niceStep(hiV / 4 || 1);
+  const y1 = y0 + step * 4;
+  const X = t => L + (t - x0) / (x1 - x0) * (W - L - Rm), Y = v => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
   let g = "";
-  for (let i = 0; i <= 4; i++) { const v = step * i, y = Y(v); g += `<line class="${i ? "gl" : "base"}" x1="${L}" x2="${W - Rm}" y1="${y}" y2="${y}"/><text class="ax" x="${L - 8}" y="${y + 4}" text-anchor="end">${shortMoney(v)}</text>`; }
+  for (let i = 0; i <= 4; i++) { const v = y0 + step * i, y = Y(v); g += `<line class="${i ? "gl" : "base"}" x1="${L}" x2="${W - Rm}" y1="${y}" y2="${y}"/><text class="ax" x="${L - 8}" y="${y + 4}" text-anchor="end">${shortMoney(v)}</text>`; }
   const days = [...new Set(pts.map(p => fmtDate(p.at)))];
-  const labelPts = []; const seen = new Set();
-  pts.forEach(p => { const d = fmtDate(p.at); if (!seen.has(d)) { seen.add(d); labelPts.push(p); } });
-  const every = Math.max(1, Math.ceil(labelPts.length / 6));
-  labelPts.forEach((p, i) => { if (i % every === 0 || i === labelPts.length - 1) { const x = X(p.at.getTime()); const anchor = x > W - Rm - 30 ? "end" : x < L + 30 ? "start" : "middle"; g += `<text class="ax" x="${x}" y="${H - 8}" text-anchor="${anchor}">${fmtDate(p.at)}</text>`; } });
+  const span = x1 - x0, narrow = W < 500, nT = narrow ? 2 : 5;
+  const hr = (d) => d.toLocaleTimeString(undefined, { hour: "numeric" });
+  const tLabel = narrow
+    ? (d) => span <= 1.5 * DAY ? hr(d) : fmtDate(d)
+    : (d) => span <= DAY / 2 ? hr(d) : span <= 6 * DAY ? `${fmtDate(d)} ${hr(d)}` : fmtDate(d);
+  for (let i = 0; i <= nT; i++) { const t = x0 + span * i / nT, x = X(t); const anchor = i === 0 ? "start" : i === nT ? "end" : "middle"; g += `<text class="ax" x="${x}" y="${H - 8}" text-anchor="${anchor}">${esc(tLabel(new Date(t)))}</text>`; }
   const line = pts.map((p, i) => `${i ? "L" : "M"}${X(p.at.getTime()).toFixed(1)},${Y(p.price).toFixed(1)}`).join("");
-  const area = pts.length > 1 ? `<path class="area" d="${line}L${X(xs[xs.length - 1]).toFixed(1)},${Y(0)}L${X(xs[0]).toFixed(1)},${Y(0)}Z"/>` : "";
+  const area = pts.length > 1 ? `<path class="area" d="${line}L${X(xs[xs.length - 1]).toFixed(1)},${Y(y0)}L${X(xs[0]).toFixed(1)},${Y(y0)}Z"/>` : "";
   const dots = pts.map((p, i) => `<circle class="pt" cx="${X(p.at.getTime()).toFixed(1)}" cy="${Y(p.price).toFixed(1)}" r="${i === pts.length - 1 ? 5.5 : 4}"/>`).join("");
   const coords = pts.map(p => [X(p.at.getTime()), Y(p.price)]);
-  return { svg: `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Price over ${days.length} days">${g}${area}<path class="ln" d="${line}"/>${dots}<line class="xh" id="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" visibility="hidden"/><rect class="hit" x="${L}" y="0" width="${W - L - Rm}" height="${H}"/></svg>`, coords, W };
+  return { L, Rm, x0, x1, svg: `<svg class="chart${view ? " zoomed" : ""}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Price over ${days.length} days"><defs><clipPath id="plotclip"><rect x="${L - 6}" y="0" width="${W - L - Rm + 12}" height="${H - B + 6}"/></clipPath></defs>${g}<g clip-path="url(#plotclip)">${area}<path class="ln" d="${line}"/>${dots}</g><line class="xh" id="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" visibility="hidden"/><rect class="hit" x="${L}" y="0" width="${W - L - Rm}" height="${H}"/></svg>`, coords, W };
+}
+
+// ---------- Zoomable price chart ----------
+let chartView = null, chartKey = "";
+const MIN_SPAN = 3 * 3600e3;
+function clampView(v, fx0, fx1) {
+  const full = Math.max(fx1 - fx0, MIN_SPAN);
+  let span = Math.min(Math.max(v.x1 - v.x0, MIN_SPAN), full);
+  let a = v.x0; if (a < fx0) a = fx0; if (a + span > fx1) a = Math.max(fx0, fx1 - span);
+  return span >= full - 1 ? null : { x0: a, x1: a + span };
+}
+function drawChart(allPts) {
+  const wrap = $("hChartWrap");
+  const fx0 = allPts[0].at.getTime(), fx1 = allPts[allPts.length - 1].at.getTime();
+  if (chartView) chartView = clampView(chartView, fx0, fx1);
+  const v = chartView;
+  let pts = allPts;
+  if (v) {
+    let i0 = allPts.findIndex(p => p.at.getTime() >= v.x0); if (i0 < 0) i0 = allPts.length - 1;
+    let i1 = allPts.length - 1; while (i1 > 0 && allPts[i1].at.getTime() > v.x1) i1--;
+    pts = allPts.slice(Math.max(0, i0 - 1), Math.min(allPts.length, i1 + 2));
+  }
+  const W = Math.max(300, Math.round(wrap.clientWidth || 640));
+  const c = chartSVG(pts, W, v);
+  const spanNow = v ? v.x1 - v.x0 : fx1 - fx0;
+  const quick = [["1 day", DAY], ["3 days", 3 * DAY], ["7 days", 7 * DAY], ["30 days", 30 * DAY]].filter(([, d]) => d < fx1 - fx0);
+  const btn = (label, d) => `<button type="button" class="mini" data-zoom="${d}" aria-pressed="${v && Math.abs(spanNow - d) < 60e3 && v.x1 >= fx1 - 60e3 ? "true" : "false"}">${label}</button>`;
+  wrap.innerHTML = `<div class="chart-tools">${quick.map(([l, d]) => btn(l, d)).join("")}<button type="button" class="mini" data-zoom="0" aria-pressed="${v ? "false" : "true"}">All</button>
+    ${v ? `<button type="button" class="mini" data-pan="-1" aria-label="Earlier">←</button><button type="button" class="mini" data-pan="1" aria-label="Later">→</button>` : ""}
+    <span class="hint">${matchMedia("(pointer: coarse)").matches ? "Pinch the chart to zoom" : "Scroll on the chart to zoom, drag to move"}</span></div>` + c.svg + `<div class="tip" id="tip" hidden></div>`;
+  const setView = (nv) => { chartView = clampView(nv, fx0, fx1); drawChart(allPts); };
+  const x0 = c.x0, x1 = c.x1, plotW = W - c.L - c.Rm;
+  wrap.querySelectorAll("[data-zoom]").forEach(b => b.addEventListener("click", () => { const d = +b.dataset.zoom; if (!d) { chartView = null; drawChart(allPts); } else setView({ x0: fx1 - d, x1: fx1 }); }));
+  wrap.querySelectorAll("[data-pan]").forEach(b => b.addEventListener("click", () => { const d = (x1 - x0) * 0.5 * +b.dataset.pan; setView({ x0: x0 + d, x1: x1 + d }); }));
+
+  chartCtx = { allPts, pts, c, W, fx0, fx1, x0, x1, plotW, setView };
+  if (!chartWired) { chartWired = true; wireChart(wrap); }
+}
+let chartCtx = null, chartWired = false;
+function wireChart(wrap) {
+  // Listeners live on the wrapper, so pinches and drags carry on across redraws
+  const svgOf = () => wrap.querySelector("svg.chart");
+  const svgX = (clientX) => { const svg = svgOf(); if (!svg) return 0; const r = svg.getBoundingClientRect(); return (clientX - r.left) * (chartCtx.W / r.width); };
+  const onPlot = (e) => !!(e.target.closest && e.target.closest("svg.chart"));
+  const viewOf = () => ({ x0: chartCtx.x0, x1: chartCtx.x1 });
+  const zoomFrom = (v0, sx, factor) => { const k = chartCtx, f = (sx - k.c.L) / k.plotW, t = v0.x0 + f * (v0.x1 - v0.x0), span = (v0.x1 - v0.x0) * factor; k.setView({ x0: t - f * span, x1: t - f * span + span }); };
+  const show = (e) => {
+    const k = chartCtx, svg = svgOf(), tip = $("tip"); if (!k || !svg || !tip) return;
+    const xh = svg.querySelector("#xh"), r = svg.getBoundingClientRect(), sx = svgX(e.clientX);
+    let bi = -1; k.c.coords.forEach((p, i) => { if (p[0] < k.c.L - 1 || p[0] > k.W - k.c.Rm + 1) return; if (bi < 0 || Math.abs(p[0] - sx) < Math.abs(k.c.coords[bi][0] - sx)) bi = i; });
+    if (bi < 0) return;
+    const [px, py] = k.c.coords[bi], pt = k.pts[bi];
+    xh.setAttribute("x1", px); xh.setAttribute("x2", px); xh.setAttribute("visibility", "visible");
+    const top = svg.offsetTop;
+    tip.hidden = false; tip.style.left = (px / k.W * r.width) + "px"; tip.style.top = (top + py * r.width / k.W) + "px";
+    tip.innerHTML = `${esc(fmtDateTime(pt.at))}<br><b>${esc(moneyText(pt.price))}</b> · ${pt.avail ?? "?"} listed`;
+  };
+  const hide = () => { const svg = svgOf(), tip = $("tip"); if (tip) tip.hidden = true; if (svg) { const xh = svg.querySelector("#xh"); if (xh) xh.setAttribute("visibility", "hidden"); } };
+
+  // scroll wheel zooms around the pointer (PC)
+  wrap.addEventListener("wheel", (e) => { if (!chartCtx || !onPlot(e)) return; e.preventDefault(); zoomFrom(viewOf(), svgX(e.clientX), e.deltaY < 0 ? 0.8 : 1.25); }, { passive: false });
+
+  // two fingers pinch to zoom (phone); mouse drag moves a zoomed chart; otherwise show the tooltip
+  const ptrs = new Map(); let pinch = null, drag = null;
+  wrap.addEventListener("pointerdown", (e) => {
+    if (!chartCtx || !onPlot(e)) return;
+    ptrs.set(e.pointerId, e.clientX);
+    if (ptrs.size === 2) { const a = [...ptrs.values()]; pinch = { d: Math.abs(a[0] - a[1]) || 1, mid: svgX((a[0] + a[1]) / 2), v0: viewOf() }; hide(); return; }
+    if (e.pointerType === "mouse" && chartView) { drag = { x: e.clientX, v0: viewOf() }; return; }
+    show(e);
+  });
+  wrap.addEventListener("pointermove", (e) => {
+    if (!chartCtx) return;
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, e.clientX);
+    if (pinch && ptrs.size === 2) { const a = [...ptrs.values()], d = Math.abs(a[0] - a[1]) || 1; zoomFrom(pinch.v0, pinch.mid, pinch.d / d); return; }
+    if (drag) { const svg = svgOf(); if (!svg) return; const r = svg.getBoundingClientRect(), dx = (e.clientX - drag.x) * (chartCtx.W / r.width); const dt = -dx / chartCtx.plotW * (drag.v0.x1 - drag.v0.x0); chartCtx.setView({ x0: drag.v0.x0 + dt, x1: drag.v0.x1 + dt }); return; }
+    if (onPlot(e)) show(e);
+  });
+  const up = (e) => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; if (!ptrs.size) drag = null; };
+  window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
+  wrap.addEventListener("pointerleave", () => { if (!drag && !pinch) hide(); });
+  wrap.addEventListener("dblclick", (e) => { if (chartCtx && onPlot(e)) { chartView = null; drawChart(chartCtx.allPts); } });
 }
 
 function renderHistory() {
@@ -1295,21 +1392,7 @@ function renderHistory() {
       <div class="stat"><span class="k">High</span><span class="v">${money(hi)}</span><span class="sub">average ${moneyText(avg)}</span></div>
     </div>`;
     if (pts.length < 2) wrap.innerHTML = `<div class="hist-empty">Only one scan has ${esc(NAME_OF[key] || sel)} so far. The chart starts after your next paste.</div>`;
-    else {
-      const c = chartSVG(pts, Math.max(300, Math.round(wrap.clientWidth || 640)));
-      wrap.innerHTML = c.svg + `<div class="tip" id="tip" hidden></div>`;
-      const svg = wrap.querySelector("svg"), tip = $("tip"), xh = svg.querySelector("#xh");
-      const show = (ev) => {
-        const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * (c.W / r.width);
-        let bi = 0; c.coords.forEach((p, i) => { if (Math.abs(p[0] - sx) < Math.abs(c.coords[bi][0] - sx)) bi = i; });
-        const [px, py] = c.coords[bi], p = pts[bi];
-        xh.setAttribute("x1", px); xh.setAttribute("x2", px); xh.setAttribute("visibility", "visible");
-        tip.hidden = false; tip.style.left = (px / c.W * r.width) + "px"; tip.style.top = (py * r.width / c.W) + "px";
-        tip.innerHTML = `${esc(fmtDateTime(p.at))}<br><b>${esc(moneyText(p.price))}</b> · ${p.avail ?? "?"} listed`;
-      };
-      const hide = () => { tip.hidden = true; xh.setAttribute("visibility", "hidden"); };
-      svg.addEventListener("pointermove", show); svg.addEventListener("pointerdown", show); svg.addEventListener("pointerleave", hide);
-    }
+    else { if (key !== chartKey) { chartKey = key; chartView = null; } drawChart(pts); }
   }
   $("hItemNote").textContent = key && pts.length ? `${pts.length} saved price${pts.length > 1 ? "s" : ""}` : "";
 
