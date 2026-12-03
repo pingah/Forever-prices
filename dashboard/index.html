@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ping Ah Dashboard</title><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><script>window.GH_DATA="../";</script></head><body>
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ping Ah Dashboard</title><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><script>window.GH_DATA="../";</script></head><body>
 <title>Ping Ah Dashboard</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -527,6 +527,7 @@ details .fine { margin-top: 8px; }
           <summary id="scanSum">Saved scans</summary>
           <ul class="list" id="scanList"></ul>
         </details>
+        <div class="row" id="histExportRow" hidden style="margin-top:10px"><button type="button" id="histExport">Download my history</button><span class="hint" id="histExportMsg"></span></div>
       </section>
 
       <section class="panel" aria-labelledby="all-h" data-tab="all">
@@ -1396,6 +1397,14 @@ $("prefsApply").addEventListener("click", () => {
   if (!p || !p.pingah) { $("prefsMsg").textContent = "That doesn't look like copied settings. Copy them again and paste the whole thing."; return; }
   applyPrefs(p); queuePrefs(); run(); $("prefsMsg").textContent = "Settings loaded.";
 });
+$("histExport").addEventListener("click", async () => {
+  const msg = (t) => { $("histExportMsg").textContent = t; };
+  let dl = null; try { dl = window.claude && window.claude.use ? await window.claude.use("downloads") : null; } catch (e) { dl = null; }
+  if (!dl) { msg("Downloads aren't available here."); return; }
+  const scans = history.filter(h => !h.gh && h.id !== "paste").map(h => ({ id: h.id, at: h.at, items: h.items, prices: h.prices }));
+  try { await dl.save({ filename: "ping-ah-history.json", data: JSON.stringify({ pingah: "history", exported: new Date().toISOString(), scans }) }); msg(`Saved ${scans.length} scans. Attach ping-ah-history.json in your Claude chat.`); }
+  catch (e) { msg("The download didn't go through. Try again."); }
+});
 $("ghDays").addEventListener("change", () => { ghDays = parseInt($("ghDays").value, 10) || 0; store("ghDays", String(ghDays)); ghLoadRange(); });
 
 // Live prices: a scheduled task publishes latest.json ({at, csv}) beside this page every 3 hours
@@ -1474,6 +1483,7 @@ async function initHistory() {
   if (db) { try { const u = await window.claude.use("user"); owner = u ? u.isOwner() : false; } catch (e) { owner = false; } }
   if (!db || !owner) { histMode = "local"; loadLocal(); setHistMsg(db ? "Your history and settings are saved in this browser." : "Your history is saved in this browser only here. Open the planner from Claude to keep it everywhere."); run(); checkAutoPrices(); return; }
   dbh = db; histMode = "db";
+  $("histExportRow").hidden = false;
   let gotScans = false;
   const slow = setTimeout(() => { if (!gotScans) setHistMsg("Your saved history can't be reached yet. It'll appear when the connection comes back."); }, 10000);
   db.collection("scans").orderBy("at").limit(1000).onSnapshot((snap) => {
