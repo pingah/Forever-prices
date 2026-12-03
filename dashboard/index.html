@@ -342,15 +342,15 @@ details .fine { margin-top: 8px; }
           <h2 id="lv-h">Cheapest leveling route</h2>
           <button id="lvCopy" type="button">Copy route</button>
         </div>
-        <p class="hint">Picks the cheapest recipe for every skill point at today's prices, allowing for yellow and green recipes not always giving a point.</p>
+        <p class="hint" id="lvHint">Picks the cheapest recipe for every skill point at today's prices, allowing for yellow and green recipes not always giving a point.</p>
         <div class="row" style="align-items:flex-end">
           <div class="lvform">
-            <div class="field" style="grid-column:1/-1"><label for="lvProf">Profession</label><select id="lvProf"><option value="A">Alchemy</option><option value="F">First Aid</option></select></div>
+            <div class="field" style="grid-column:1/-1"><label for="lvProf">Profession</label><select id="lvProf"><option value="A">Alchemy</option><option value="F">First Aid</option><option value="T">Tailoring</option><option value="C">Cooking</option><option value="E">Engineering</option></select></div>
             <div class="field"><label for="lvFrom">From skill</label><input id="lvFrom" type="number" min="1" max="299" value="225"></div>
             <div class="field"><label for="lvTo">To skill</label><input id="lvTo" type="number" min="2" max="300" value="300"></div>
           </div>
         </div>
-        <div class="filters">
+        <div class="filters" id="lvFilters">
           <label><input type="checkbox" id="lvBuffer" checked> Add 10% spare mats</label>
           <input type="checkbox" id="lvBuy" hidden>
           <label><input type="checkbox" id="lvResale"> Count what I can sell them for</label>
@@ -361,26 +361,10 @@ details .fine { margin-top: 8px; }
           <span class="eyebrow">Shopping list for the whole route</span>
           <ul class="list" id="lvShop"></ul>
         </div>
+        <details id="lvInfo" hidden><summary id="lvInfoSum">Trainers and ranks</summary><div id="lvInfoBody"></div></details>
+        <input type="hidden" id="tlSkill" value="0">
       </section>
 
-      <section class="panel" aria-labelledby="tl-h" data-tab="level">
-        <div class="panel-head">
-          <h2 id="tl-h">Tailoring 1–300</h2>
-          <div class="row"><label for="tlSkill" class="hint" style="font-weight:600">My Tailoring</label><input id="tlSkill" type="number" min="0" max="300" value="0" style="width:80px"></div>
-        </div>
-        <p class="hint" style="margin:0">A trainer-only route (no patterns to buy), built from Forever's game data. Bolts cost whichever is cheaper today: buying the bolt or weaving it from cloth. Set your skill and it shows what's left.</p>
-        <div id="tlSummary"></div>
-        <div class="plan" id="tlSteps"></div>
-        <div class="group">
-          <span class="eyebrow">Shopping list for what's left</span>
-          <ul class="list" id="tlShop"></ul>
-        </div>
-        <details>
-          <summary>Horde trainers</summary>
-          <p class="fine">Apprentice: Snang (Orgrimmar 62, 50), Kil'hala (Crossroads), Victor Ward (Undercity). Journeyman (skill 50, 5s): Magar (Orgrimmar 63, 51). Expert (skill 125, 50s): Josef Gregorian (Undercity 70, 30). Artisan (skill 200, 5g): Daryl Stack (Tarren Mill, Hillsbrad 63, 21). Train each rank before 75, 150 and 225.</p>
-          <p class="fine">Thread and dye come from any tailoring supplies vendor, not the AH. Many recipes go yellow and grey earlier than in Classic, so stop each step at its listed skill.</p>
-        </details>
-      </section>
 
       <section class="panel" aria-labelledby="plan-h" data-tab="today">
         <div class="panel-head">
@@ -1747,7 +1731,16 @@ function renderLevel(results) {
   const to = Math.min(300, Math.max(from + 1, Math.round(+$("lvTo").value || 300)));
   const resale = $("lvResale").checked, buyRecipes = $("lvBuy").checked, buffer = $("lvBuffer").checked;
   const usable = () => true;
-  const prof = $("lvProf").value === "F" ? "F" : "A";
+  const pv = $("lvProf").value;
+  const routeProf = ROUTES[pv] ? pv : null;
+  $("lvFilters").hidden = !!routeProf; $("lvInfo").hidden = !routeProf;
+  $("lvHint").textContent = routeProf ? "A tested 1–300 route from Forever's game data, priced at today's AH prices. Set From to your current skill and it shows only what's left." : "Picks the cheapest recipe for every skill point at today's prices, allowing for yellow and green recipes not always giving a point.";
+  if (routeProf) {
+    $("lv-h").textContent = `${ROUTES[routeProf].name} leveling route`;
+    $("lvInfoSum").textContent = `${ROUTES[routeProf].name} trainers and notes`; $("lvInfoBody").innerHTML = ROUTES[routeProf].info;
+    renderRoute(routeProf, from, to, results); return;
+  }
+  const prof = pv === "F" ? "F" : "A";
   TRAIN = TRAIN_BY[prof];
   $("lv-h").textContent = `Cheapest ${prof === "F" ? "First Aid" : "Alchemy"} leveling route`;
   const cands = results.filter(r => r.prof === prof && r.mats && r.matsKnown && !r.cooldown && !r.lab && r.name !== "Philosopher's Stone" && usable(r));
@@ -1955,48 +1948,128 @@ const TAILOR = [
 ];
 const BOLT_FROM = { "Bolt of Linen Cloth": ["Linen Cloth", 2], "Bolt of Woolen Cloth": ["Wool Cloth", 3], "Bolt of Silk Cloth": ["Silk Cloth", 4], "Bolt of Mageweave": ["Mageweave Cloth", 5], "Bolt of Runecloth": ["Runecloth", 5] };
 const TAILOR_VENDOR = new Set(["Coarse Thread", "Fine Thread", "Silken Thread", "Heavy Silken Thread", "Rune Thread", "Red Dye", "Orange Dye", "Blue Dye", "Bleach"]);
-function renderTailor(results) {
-  const sk = Math.max(0, +$("tlSkill").value || 0);
+// ---------- Fixed leveling routes: Tailoring, Cooking, Engineering ----------
+// [from, to, recipe, crafts, mats per craft, recipe item to buy (if not from a trainer)]
+const COOKING = [
+  [1, 76, "Roasted Boar Meat", 102, {"Chunk of Boar Meat": 1}],
+  [76, 90, "Longjaw Mud Snapper", 14, {"Raw Longjaw Mud Snapper": 1}, "Recipe: Longjaw Mud Snapper"],
+  [90, 170, "Dig Rat Stew", 212, {"Dig Rat": 1}, "Recipe: Dig Rat Stew"],
+  [170, 184, "Goblin Deviled Clams", 21, {"Tangy Clam Meat": 1, "Hot Spices": 1}],
+  [184, 185, "Rockscale Cod", 1, {"Raw Rockscale Cod": 1}, "Recipe: Rockscale Cod"],
+  [185, 215, "Plain Ol' Paletusk", 36, {"Chunk of Boar Meat": 2, "Mild Spices": 1}, "Recipe: Plain Ol' Paletusk"],
+  [215, 225, "Mithril Head Trout", 12, {"Raw Mithril Head Trout": 1}, "Recipe: Mithril Head Trout"],
+  [225, 290, "Spotted Yellowtail", 79, {"Raw Spotted Yellowtail": 1}, "Recipe: Spotted Yellowtail"],
+  [290, 294, "Poached Sunscale Salmon", 5, {"Raw Sunscale Salmon": 1}, "Recipe: Poached Sunscale Salmon"],
+  [294, 300, "Runn Tum Tuber Surprise", 6, {"Runn Tum Tuber": 1, "Soothing Spices": 1}, "Recipe: Runn Tum Tuber Surprise"]
+];
+const ENGINEERING = [
+  [1, 38, "Rough Blasting Powder", 61, {"Rough Stone": 1}],
+  [38, 45, "Crafted Light Shot", 12, {"Rough Blasting Powder": 1, "Copper Bar": 1}],
+  [45, 60, "Handful of Copper Bolts", 50, {"Copper Bar": 1}],
+  [60, 70, "Rough Copper Bomb", 12, {"Copper Bar": 1, "Handful of Copper Bolts": 1, "Rough Blasting Powder": 2, "Linen Cloth": 1}],
+  [70, 80, "Arclight Spanner", 14, {"Copper Bar": 6}],
+  [80, 85, "Copper Tube", 6, {"Copper Bar": 2, "Weak Flux": 1}],
+  [85, 93, "Coarse Blasting Powder", 15, {"Coarse Stone": 1}],
+  [93, 95, "Coarse Dynamite", 3, {"Coarse Blasting Powder": 3, "Linen Cloth": 1}],
+  [95, 108, "Copper Modulator", 17, {"Handful of Copper Bolts": 2, "Copper Bar": 1, "Linen Cloth": 2}],
+  [108, 110, "Large Copper Bomb", 3, {"Copper Bar": 3, "Coarse Blasting Powder": 4, "Silver Contact": 1}],
+  [110, 115, "Silver Contact", 6, {"Silver Bar": 1}],
+  [115, 120, "Practice Lock", 6, {"Bronze Bar": 1, "Handful of Copper Bolts": 2, "Weak Flux": 1}],
+  [120, 125, "Large Copper Bomb", 8, {"Copper Bar": 3, "Coarse Blasting Powder": 4, "Silver Contact": 1}],
+  [125, 139, "Heavy Blasting Powder", 23, {"Heavy Stone": 1}],
+  [139, 145, "Whirring Bronze Gizmo", 9, {"Bronze Bar": 2, "Wool Cloth": 1}],
+  [145, 150, "Bronze Framework", 6, {"Bronze Bar": 2, "Medium Leather": 1, "Wool Cloth": 1}],
+  [150, 160, "Aquadynamic Fish Attractor", 14, {"Bronze Bar": 2, "Nightcrawlers": 1, "Coarse Blasting Powder": 1}],
+  [160, 175, "Bronze Framework", 28, {"Bronze Bar": 2, "Medium Leather": 1, "Wool Cloth": 1}],
+  [175, 181, "Solid Blasting Powder", 7, {"Solid Stone": 2}],
+  [181, 206, "Gyromatic Micro-Adjustor", 52, {"Steel Bar": 4}],
+  [206, 210, "Unstable Trigger", 5, {"Mithril Bar": 1, "Mageweave Cloth": 1, "Solid Blasting Powder": 1}],
+  [210, 245, "Hi-Impact Mithril Slugs", 80, {"Mithril Bar": 1, "Solid Blasting Powder": 1}],
+  [245, 250, "Mithril Gyro-Shot", 6, {"Mithril Bar": 2, "Solid Blasting Powder": 2}],
+  [250, 258, "Dense Blasting Powder", 15, {"Dense Stone": 2}],
+  [258, 275, "Mithril Gyro-Shot", 39, {"Mithril Bar": 2, "Solid Blasting Powder": 2}],
+  [275, 282, "Large Blue Rocket Cluster", 11, {"Dense Blasting Powder": 1, "Rugged Leather": 1}, "Schematic: Large Blue Rocket Cluster"],
+  [282, 285, "Thorium Widget", 4, {"Thorium Bar": 3, "Runecloth": 1}, "Schematic: Thorium Widget"],
+  [285, 300, "Thorium Shells", 15, {"Thorium Bar": 2, "Dense Blasting Powder": 1}, "Schematic: Thorium Shells"]
+];
+// Intermediates you can make yourself: cheaper of buying or crafting
+const MAKE_FROM = {
+  "Bolt of Linen Cloth": {"Linen Cloth": 2}, "Bolt of Woolen Cloth": {"Wool Cloth": 3}, "Bolt of Silk Cloth": {"Silk Cloth": 4}, "Bolt of Mageweave": {"Mageweave Cloth": 5}, "Bolt of Runecloth": {"Runecloth": 5},
+  "Rough Blasting Powder": {"Rough Stone": 1}, "Coarse Blasting Powder": {"Coarse Stone": 1}, "Heavy Blasting Powder": {"Heavy Stone": 1}, "Solid Blasting Powder": {"Solid Stone": 2}, "Dense Blasting Powder": {"Dense Stone": 2},
+  "Handful of Copper Bolts": {"Copper Bar": 1}, "Silver Contact": {"Silver Bar": 1}
+};
+const ROUTE_VENDOR = new Set([...TAILOR_VENDOR, "Weak Flux", "Nightcrawlers", "Hot Spices", "Mild Spices", "Soothing Spices"]);
+const ROUTES = {
+  T: { name: "Tailoring", steps: TAILOR, ranks: [[75, "Train Journeyman Tailoring (from skill 50) to go past 75."], [150, "Train Expert Tailoring (from skill 125, Undercity) to go past 150."], [225, "Train Artisan Tailoring (from skill 200, Tarren Mill) to go past 225."]],
+    info: `<p class="fine">Apprentice: Snang (Orgrimmar 62, 50), Kil'hala (Crossroads), Victor Ward (Undercity). Journeyman (skill 50): Magar (Orgrimmar 63, 51). Expert (skill 125): Josef Gregorian (Undercity 70, 30). Artisan (skill 200): Daryl Stack (Tarren Mill, Hillsbrad 63, 21).</p><p class="fine">Thread and dye come from any tailoring supplies vendor. Many recipes go yellow and grey earlier than in Classic, so stop each step at its listed skill. Trainer-only route, built from Forever's game data.</p>` },
+  C: { name: "Cooking", steps: COOKING, ranks: [[75, "Train Journeyman Cooking (from skill 50) at a cooking trainer to go past 75."], [150, "Expert Cooking comes from the Expert Cookbook (from skill 125), sold by cooking supply vendors."], [225, "Artisan Cooking comes from the quest Clamlette Surprise (skill 225, level 35)."]],
+    info: `<p class="fine">Every dish here cooks on a normal campfire. Spices come from any cooking supplies vendor. Most of the later recipes are Recipe items: check the AH first, then cooking supply vendors.</p><p class="fine">Route and craft counts from Forever's game data (metabot.gg). Craft counts include failed skill-ups.</p>` },
+  E: { name: "Engineering", steps: ENGINEERING, ranks: [[75, "Train Journeyman Engineering to go past 75."], [150, "Train Expert Engineering to go past 150."], [225, "Train Artisan Engineering (Buzzek Bracketswing, Gadgetzan, or Kaylaena Springwhisper, Mount Hyjal) to go past 225."]],
+    info: `<p class="fine">Work near an anvil with a Blacksmith Hammer, and keep the Arclight Spanner you make at 70–80. Blasting powders, bolts and contacts you make early are used up by later steps, and the shopping list allows for that. Weak Flux and Nightcrawlers are vendor items.</p><p class="fine">Route and craft counts from Forever's game data (metabot.gg). The last three steps need schematics.</p>` }
+};
+function renderRoute(prof, from, to, results) {
+  const R = ROUTES[prof];
   const pr = (m) => lastP[m.toLowerCase()] ? lastP[m.toLowerCase()].price : null;
   const own = (m) => { const r = results.find(x => x.product === m && x.mats && x.matsKnown); return r ? r.cost / (r.yld || 1) : null; };
-  // unit cost and how: bolts cheaper of buying or weaving; potions cheaper of buying or crafting
-  const unit = (m) => {
-    if (TAILOR_VENDOR.has(m)) return { cost: null, how: "vendor" };
+  // cheapest way to get one of an item: { cost, how, from: {mat: qty} when making it }
+  const unit = (m, depth = 0) => {
+    if (ROUTE_VENDOR.has(m)) { const vp = vendorPrice(m); return { cost: vp, how: "vendor", vendor: true }; }
     const buy = pr(m);
-    if (BOLT_FROM[m]) { const [c, n] = BOLT_FROM[m], weave = pr(c) !== null ? pr(c) * n : null;
-      if (weave !== null && (buy === null || weave < buy)) return { cost: weave, how: `weave from ${n} ${c}`, weave: [c, n] };
-      return { cost: buy, how: buy !== null ? "buy bolts" : "no price" }; }
+    if (MAKE_FROM[m] && depth < 3) {
+      let c = 0, ok = true; for (const [x, q] of Object.entries(MAKE_FROM[m])) { const u = unit(x, depth + 1); if (u.cost === null && !u.vendor) ok = false; else c += (u.cost || 0) * q; }
+      if (ok && (buy === null || c < buy)) return { cost: c, how: "make it", from: MAKE_FROM[m] };
+    }
     const craft = own(m);
     if (craft !== null && (buy === null || craft < buy)) return { cost: craft, how: "craft it" };
-    return { cost: buy, how: buy !== null ? "buy it" : "no price" };
+    return { cost: buy, how: buy !== null ? "AH" : "no price" };
   };
-  const left = TAILOR.filter(([a, b]) => b > sk);
-  const shop = {}; let total = 0, missing = 0, crafts = 0;
-  const stepsHtml = TAILOR.map(([a, b, name, n, mats]) => {
-    const done = b <= sk, partial = !done && a < sk ? Math.ceil(n * (b - sk) / (b - a)) : n;
+  const shop = {}; const addShop = (m, q) => { const u = unit(m); if (u.from) { for (const [x, k] of Object.entries(u.from)) addShop(x, q * k); return; } const s = shop[m] || (shop[m] = { need: 0, price: u.vendor ? 0 : (u.cost || 0), vendor: !!u.vendor, noPrice: u.cost === null && !u.vendor }); s.need += q; };
+  const made = {}; // items made by earlier steps of this route, used up by later ones
+  const recipes = [];
+  let total = 0, crafts = 0, unpriced = 0;
+  const lines = [`${R.name} ${from} → ${to}`];
+  const steps = R.steps.filter(([a, b]) => b > from && a < to);
+  const html = steps.map(([a, b, name, n, mats, learn]) => {
+    const lo = Math.max(a, from), hi = Math.min(b, to);
+    const k = Math.ceil(n * (hi - lo) / (b - a));
     let cost = 0, priced = true;
     const parts = Object.entries(mats).map(([m, q]) => {
-      const u = unit(m), qty = q * (done ? n : partial);
-      if (!done) {
-        if (u.weave) { shop[u.weave[0]] = (shop[u.weave[0]] || 0) + qty * u.weave[1]; } else shop[m] = (shop[m] || 0) + qty;
-        if (u.cost !== null) cost += u.cost * qty; else if (u.how !== "vendor") priced = false;
-      }
-      return `${q} ${esc(m)}${u.how !== "vendor" && u.how !== "no price" ? ` <span class="tag">(${esc(u.how)})</span>` : ""}`;
+      let need = q * k;
+      const have = Math.min(made[m] || 0, need); if (have) { made[m] -= have; need -= have; }
+      if (need > 0) { const u = unit(m); addShop(m, need); if (u.cost !== null) cost += u.cost * need; else if (!u.vendor) priced = false; }
+      const u = unit(m);
+      return `${q} ${esc(m)}${have ? ` <span class="tag">(${have} from earlier steps)</span>` : u.how === "make it" ? ` <span class="tag">(make it)</span>` : u.how === "craft it" ? ` <span class="tag">(craft it)</span>` : ""}`;
     });
-    if (!done) { total += cost; if (!priced) missing++; crafts += partial; }
-    return `<div class="craft"${done ? ' style="opacity:.5"' : ""}><div class="craft-head"><h3>${a}–${b} <span class="count">${done ? "✓" : partial + "×"}</span> ${esc(name)}</h3>
-      <span class="craft-profit">${done ? '<span class="tag">done</span>' : `${money(Math.round(cost))}${priced ? "" : ' <span class="tag">+ unpriced</span>'}`}</span></div>
-      <div class="meta"><span>Each: ${parts.join(" + ")}</span></div></div>`;
+    made[name] = (made[name] || 0) + k;
+    if (learn) { const rp = pr(learn); recipes.push({ learn, rp }); }
+    total += cost; crafts += k; if (!priced) unpriced++;
+    const rank = R.ranks.filter(([lv]) => lv > lo && lv <= hi || (lv === lo && lo !== from)).map(([, t]) => `<div class="note">${esc(t)}</div>`).join("");
+    lines.push("", `${lo}–${hi}: ${name} ×${k} (${moneyText(Math.round(cost))})`, "  each: " + Object.entries(mats).map(([m, q]) => `${q} ${m}`).join(", ") + (learn ? `\n  needs ${learn}` : ""));
+    return `<article class="craft">
+      <div class="craft-head"><h3><span class="count">${lo}–${hi}</span> ${esc(name)}</h3><div class="craft-profit"><span class="label">cost</span>${money(Math.round(cost))}${priced ? "" : ' <span class="tag">+ unpriced</span>'}</div></div>
+      <div class="meta"><span>Craft <b>about ${k}</b></span><span>${fmtTime(k * (+$("secs").value || 6))}</span>${learn ? `<span class="tag">needs ${esc(learn)}</span>` : '<span class="tag">trainer</span>'}</div>
+      <div class="mats">Each: ${parts.join(" + ")}</div>${rank}
+    </article>`;
   }).join("");
-  $("tlSteps").innerHTML = stepsHtml;
-  $("tlSummary").innerHTML = `<div class="summary"><div class="stat"><span class="k">Skill</span><span class="v">${sk} / 300</span><span class="sub">${left.length} steps left</span></div>
-    <div class="stat"><span class="k">Crafts left</span><span class="v">${crafts}</span><span class="sub">about ${Math.round(crafts * (+$("secs").value || 6) / 60)} min crafting</span></div>
-    <div class="stat"><span class="k">AH cost left</span><span class="v">${money(Math.round(total))}</span><span class="sub">${missing ? `${missing} steps need prices` : "plus vendor thread and dye"}</span></div>
-    <div class="stat"><span class="k">Next trainer</span><span class="v">${sk < 75 ? "75" : sk < 150 ? "150" : sk < 225 ? "225" : "–"}</span><span class="sub">${sk < 75 ? "Journeyman" : sk < 150 ? "Expert" : sk < 225 ? "Artisan, Tarren Mill" : "all trained"}</span></div></div>`;
-  const rows = Object.entries(shop).map(([m, q]) => ({ m, q: Math.ceil(q), p: TAILOR_VENDOR.has(m) ? null : pr(m) }));
-  rows.sort((a, b) => (b.p !== null ? b.p * b.q : -1) - (a.p !== null ? a.p * a.q : -1));
-  $("tlShop").innerHTML = rows.length ? rows.map(r => `<li><span class="left"><span>${r.q} × ${esc(r.m)}</span><span class="tag">${TAILOR_VENDOR.has(r.m) ? "Tailoring supplies vendor" : r.p !== null ? `${moneyText(r.p)} each on the AH` : "not in your scan yet"}</span></span><span class="right">${r.p !== null ? money(Math.round(r.p * r.q)) : ""}</span></li>`).join("") : `<li><span class="left"><span class="empty">You're at 300. Nice.</span></span></li>`;
+  const startRank = R.ranks.filter(([lv]) => lv === from).map(([, t]) => `<div class="note">${esc(t)}</div>`).join("");
+  const recCost = recipes.reduce((a, r) => a + (r.rp || 0), 0);
+  $("lvSummary").innerHTML = steps.length ? `<div class="summary">
+      <div class="stat"><span class="k">Skill</span><span class="v">${from} → ${to}</span><span class="sub">${steps.length} step${steps.length > 1 ? "s" : ""}</span></div>
+      <div class="stat"><span class="k">Mats cost</span><span class="v">${money(Math.round(total))}</span><span class="sub">${unpriced ? `${unpriced} step${unpriced > 1 ? "s" : ""} missing prices` : "plus vendor items"}</span></div>
+      <div class="stat"><span class="k">Recipes</span><span class="v">${recipes.length ? money(recCost) : "–"}</span><span class="sub">${recipes.length ? `${recipes.length} to learn${recipes.some(r => r.rp === null) ? ", some not on the AH" : ""}` : "all from trainers"}</span></div>
+      <div class="stat"><span class="k">Crafting</span><span class="v">${fmtTime(crafts * (+$("secs").value || 6))}</span><span class="sub">${crafts} crafts</span></div>
+    </div>` : "";
+  $("lvSteps").innerHTML = startRank + (html || `<div class="empty">You're already at ${to}.</div>`);
+  const shopRows = Object.entries(shop).sort((a, b) => (a[1].vendor - b[1].vendor) || (b[1].need * b[1].price - a[1].need * a[1].price));
+  const lsl = shopListHtml(shopRows.map(([m, s]) => [m, s]), false);
+  const recHtml = recipes.map(r => `<li><span class="left"><span>${esc(r.learn)}</span><span class="tag">${r.rp !== null ? `Auction house, ${moneyText(r.rp)} now` : "Not on the AH right now: check vendors or drops"}</span></span><span class="right">${r.rp !== null ? money(r.rp) : ""}</span></li>`).join("");
+  $("lvShop").innerHTML = lsl.html + recHtml + (shopRows.length ? `<li><span class="left"><b>Total to buy</b><span class="tag">mats${recipes.length ? " and recipes" : ""} on the AH</span></span><span class="right">${money(Math.round(lsl.cash + recCost))}</span></li>` : "");
+  $("lvShopWrap").hidden = !shopRows.length && !recipes.length;
+  if (mode === "level") neededToday = new Set(Object.keys(shop));
+  lines.push("", `Total: ${moneyText(Math.round(lsl.cash + recCost))}`, "", "Shopping list:", ...lsl.text, ...recipes.map(r => `  ${r.learn}${r.rp !== null ? ` (${moneyText(r.rp)})` : " (not on the AH)"}`));
+  lastLevelText = lines.join("\n");
 }
+
 // Tier 0.5 (Sorcerer's Regalia)
 const T05_PIECES = [
   ["Wrist", "Magister's Bindings", "Sorcerer's Bindings", "Blackrock Spire and Stratholme trash (Classic)", 1],
@@ -2529,7 +2602,6 @@ function run() {
   renderSpots();
   renderGear();
   renderGuides();
-  renderTailor(results);
   renderT05(results);
   renderRaid(results);
   renderHistory();
@@ -2592,6 +2664,18 @@ $("rCopy").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(LISTS.find(l => l.name === "Alch 6 Recipes").text); btn.textContent = "Copied"; } catch (e) { btn.textContent = "Copy isn't allowed here"; }
   setTimeout(() => btn.textContent = "Copy Auctionator list", 2500);
 });
+// Each profession remembers its own From / To skill
+(() => {
+  let ranges = {}; try { ranges = JSON.parse(load("lvRanges") || "{}") || {}; } catch (e) {}
+  let cur = $("lvProf").value;
+  const save = () => { ranges[cur] = [$("lvFrom").value, $("lvTo").value]; store("lvRanges", JSON.stringify(ranges)); };
+  ["lvFrom", "lvTo"].forEach(k => $(k).addEventListener("change", save));
+  $("lvProf").addEventListener("input", () => {
+    save(); cur = $("lvProf").value;
+    const r = ranges[cur] || (cur === "T" && +$("tlSkill").value ? [$("tlSkill").value, "300"] : ROUTES[cur] ? ["1", "300"] : null);
+    if (r) { $("lvFrom").value = r[0]; $("lvTo").value = r[1]; store("lvFrom", r[0]); store("lvTo", r[1]); }
+  });
+})();
 $("lvCopy").addEventListener("click", async () => {
   const btn = $("lvCopy");
   try { await navigator.clipboard.writeText(lastLevelText); btn.textContent = "Copied"; } catch (e) { btn.textContent = "Copy isn't allowed here"; }
