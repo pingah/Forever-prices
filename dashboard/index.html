@@ -1523,7 +1523,7 @@ async function ghLoadRange() {
   for (const s of want) { const d = ghLoaded.get(s.f); if (d && !history.some(h => h.id === d.id)) history.push(d); }
   history.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   const lastAt = new Date(last);
-  setHistMsg(`Prices from ${fmtDateTime(lastAt)} · ${want.length} snapshot${want.length > 1 ? "s" : ""} loaded. New prices arrive about every 3 hours.`);
+  setHistMsg(`Prices from ${fmtDateTime(lastAt)} · ${want.length} snapshot${want.length > 1 ? "s" : ""} loaded. New prices arrive about every 2 hours.`);
   run();
 }
 async function initGitHub() {
@@ -1532,7 +1532,7 @@ async function initGitHub() {
   $("lede").textContent = "Live Horde auction house prices load by themselves, and it plans what to buy and craft: the most profitable recipes, sized to your time, the market and the herbs on the auction house.";
   $("steps").innerHTML = "<li>Open the dashboard</li><li>Check Today's plan</li><li>Buy, craft, post</li>";
   $("latestLink").href = GH; $("latestLink").textContent = "Open the price page ↗";
-  $("pricesNote").innerHTML = "Live auction house prices load automatically each time you open the dashboard, with new prices about every 3 hours.";
+  $("pricesNote").innerHTML = "Live auction house prices load automatically each time you open the dashboard, with new prices about every 2 hours.";
   $("pasteBox").open = false;
   try { const d = parseInt(load("ghDays") || "7", 10); if ([0, 7, 30, 90].includes(d)) { ghDays = d; $("ghDays").value = String(d); } } catch (e) {}
   try {
