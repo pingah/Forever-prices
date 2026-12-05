@@ -15,15 +15,15 @@ forever builds: [('wow_classic_beta', '1.60.1.71091'), ('wow_classic_beta', '1.6
 wowf builds: ['1.60.1.71309', '1.60.1.71139', '1.60.1.71091', '1.60.1.71037', '1.60.1.70959']
 wago SkillLineAbility 1.60.1.71309 7854 rows; columns: ['AbilityVerb_lang', 'AbilityAllVerb_lang', 'ID', 'SkillLine', 'Spell', 'MinSkillLineRank', 'ClassMask', 'SupercedesSpell', 'AcquireMethod', 'TrivialSkillLineRankHigh', 'TrivialSkillLineRankLow', 'Flags', 'NumSkillUps', 'UniqueBit', 'TradeSkillCategoryID', 'SkillupSkillLineID', 'Field_5_5_4_67090_014_0', 'Field_5_5_4_67090_014_1', 'RaceMasks_0', 'RaceMasks_1']
 SkillLineAbility sample for Bolt of Linen Cloth 2359 {'AbilityVerb_lang': '', 'AbilityAllVerb_lang': '', 'ID': '2359', 'SkillLine': '197', 'Spell': '2963', 'MinSkillLineRank': '1', 'ClassMask': '0', 'SupercedesSpell': '0', 'AcquireMethod': '1', 'TrivialSkillLineRankHigh': '50', 'TrivialSkillLineRankLow': '25', 'Flags': '0', 'NumSkillUps': '1', 'UniqueBit': '0', 'TradeSkillCategoryID': '2576', 'SkillupSkillLineID': '2948', 'Field_5_5_4_67090_014_0': '0', 'Field_5_5_4_67090_014_1': '0', 'RaceMasks_0': '0', 'RaceMasks_1': '0'}
-Tailoring skill from AllTheThings: 224 estimated: 189 of 413 trainer: 253
-Cooking skill from AllTheThings: 82 estimated: 37 of 120 trainer: 45
-Leatherworking skill from AllTheThings: 216 estimated: 294 of 510 trainer: 329
-Enchanting skill from AllTheThings: 114 estimated: 108 of 222 trainer: 167
-Mining skill from AllTheThings: 11 estimated: 3 of 14 trainer: 14
-Blacksmithing skill from AllTheThings: 231 estimated: 207 of 438 trainer: 283
-Engineering skill from AllTheThings: 151 estimated: 92 of 244 trainer: 171
-Alchemy skill from AllTheThings: 109 estimated: 69 of 178 trainer: 109
-First Aid skill from AllTheThings: 19 estimated: 10 of 29 trainer: 23
+Tailoring skill from AllTheThings: 224 estimated: 189 of 413 trainer: 88
+Cooking skill from AllTheThings: 82 estimated: 37 of 120 trainer: 9
+Leatherworking skill from AllTheThings: 216 estimated: 294 of 510 trainer: 85
+Enchanting skill from AllTheThings: 114 estimated: 108 of 222 trainer: 66
+Mining skill from AllTheThings: 11 estimated: 3 of 14 trainer: 10
+Blacksmithing skill from AllTheThings: 231 estimated: 207 of 438 trainer: 100
+Engineering skill from AllTheThings: 151 estimated: 92 of 244 trainer: 83
+Alchemy skill from AllTheThings: 109 estimated: 69 of 178 trainer: 41
+First Aid skill from AllTheThings: 19 estimated: 10 of 29 trainer: 13
 sample recipe keys: ['_links', 'crafted_item', 'crafted_quantity', 'id', 'media', 'name', 'reagents']
 sample recipe: {"_links": {"self": {"href": "https://us.api.blizzard.com/data/wow/recipe/2359?namespace=static-1.60.1_70399-forever-us"}}, "id": 2359, "name": "Bolt of Linen Cloth", "media": {"key": {"href": "https://us.api.blizzard.com/data/wow/media/recipe/2359?namespace=static-1.60.1_70399-forever-us"}, "id": 2359}, "crafted_item": {"key": {"href": "https://us.api.blizzard.com/data/wow/item/2996?namespace=static-1.60.1_70399-forever-us"}, "name": "Bolt of Linen Cloth", "id": 2996}, "reagents": [{"reagent": {"key": {"href": "https://us.api.blizzard.com/data/wow/item/2589?namespace=static-1.60.1_70399-forever-us"}, "name": "Linen Cloth", "id": 2589}, "quantity": 2}], "crafted_quantity": {"value": 1.0}}
 wrote 2168 recipes
