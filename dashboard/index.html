@@ -471,6 +471,15 @@ details .fine { margin-top: 8px; }
         <p class="fine">Orders and customers are from ConquestCapped, Warcraft Maps and wow.gg (19 Nov). For Alchemy orders the item cost is the cheaper of crafting it or buying it; for the rest it's the AH price. Press "Delivered" after you hand one in and it stays ticked until the daily reset (1am Brisbane time on US/Oceanic realms). Scan list 9 for writ prices.</p>
       </section>
 
+      <section class="panel" aria-labelledby="fpick-h" data-tab="farm">
+        <div class="panel-head">
+          <h2 id="fpick-h">What to farm today</h2>
+          <button type="button" id="fpickGo">Work it out</button>
+        </div>
+        <p class="hint" style="margin:0" id="fpickLede">Checks today's auction house prices against your 7-day history, your level and professions, and picks the best farm, the best herb run and what to sell or hold.</p>
+        <div id="fpick"></div>
+      </section>
+
       <section class="panel" aria-labelledby="spots-h" data-tab="farm">
         <div class="panel-head">
           <h2 id="spots-h">Mage farming spots</h2>
@@ -1873,7 +1882,13 @@ const FARM = [
   { item: "Sungrass", skill: 230, where: "Hinterlands, Feralas, Azshara", lv: [42, 55] },
   { item: "Blindweed", skill: 235, where: "Swamp of Sorrows, Un'Goro Crater", lv: [40, 55] },
   { item: "Ghost Mushroom", skill: 245, where: "Hinterlands caves, Maraudon", lv: [45, 55] },
-  { item: "Gromsblood", skill: 250, where: "Felwood, Desolace, Blasted Lands", lv: [45, 55] }
+  { item: "Gromsblood", skill: 250, where: "Felwood, Desolace, Blasted Lands", lv: [45, 55] },
+  { item: "Golden Sansam", skill: 260, where: "Hinterlands, Feralas, Azshara, Felwood, Un'Goro Crater, Burning Steppes", lv: [45, 60] },
+  { item: "Dreamfoil", skill: 270, where: "Un'Goro Crater, Azshara, Felwood, Silithus, Burning Steppes", lv: [48, 60] },
+  { item: "Mountain Silversage", skill: 280, where: "Un'Goro Crater, Azshara, Winterspring, Burning Steppes, Silithus", lv: [48, 60] },
+  { item: "Plaguebloom", skill: 285, where: "Eastern Plaguelands, Western Plaguelands, Felwood", lv: [52, 60] },
+  { item: "Icecap", skill: 290, where: "Winterspring", lv: [55, 60] },
+  { item: "Black Lotus", skill: 300, where: "Burning Steppes, Winterspring, Eastern Plaguelands, Silithus", lv: [55, 60], tip: "Rare spawn. A bonus, not something to plan a route around." }
 ];
 let neededToday = new Set();
 
@@ -1881,29 +1896,29 @@ let neededToday = new Set();
 // Leprestore 2 Dec, RankedBoost, WowGoldFarms' live-price model). Gold per hour is each source's estimate.
 const SPOTS = [
   { name: "Farmhands, Dabyrie's Farmstead", zone: "Arathi Highlands (55, 39)", lv: [30, 37], kind: "AoE", drops: ["Silk Cloth", "Wool Cloth"], note: "Horde-side humanoid camp: cloth, coin and vendor loot. Solo profit in Forever hasn't been measured yet." },
-  { name: "Whirlwind Shredders", zone: "Desolace (58, 81)", lv: [31, 35], kind: "AoE", drops: ["Elemental Air"], note: "About 35g an hour on WowGoldFarms' live-price model, almost all from Elemental Air. Whirlwind Stormwalkers at (43, 50) take over from 36." },
+  { gph: [35, 35], key: ["Elemental Air"], name: "Whirlwind Shredders", zone: "Desolace (58, 81)", lv: [31, 35], kind: "AoE", drops: ["Elemental Air"], note: "About 35g an hour on WowGoldFarms' live-price model, almost all from Elemental Air. Whirlwind Stormwalkers at (43, 50) take over from 36." },
   { name: "Mirefin murlocs, Dreadmurk Shore", zone: "Dustwallow Marsh (54, 16)", lv: [35, 40], kind: "AoE", drops: ["Murloc Fin"], note: "Used by the world-first group, but not solo-tested since the hotfixes. Watch for runners and casters." },
   { name: "Thundering and Cresting Exiles", zone: "Arathi Highlands (52, 51)", lv: [37, 40], kind: "Single", drops: ["Elemental Air", "Elemental Water", "Thundering Charm", "Cresting Charm"], note: "Elemental mats one at a time. Low gold per hour on current prices, so better as a stop on the way." },
   { name: "Skullsplitter trolls, Ruins of Zul'Mamwe", zone: "Stranglethorn Vale", lv: [39, 44], kind: "AoE", drops: ["Mageweave Cloth", "Silk Cloth"], note: "A first-week group route. Watch the mixed abilities in each pack." },
-  { name: "Zul'Farrak (solo AoE)", zone: "Tanaris (dungeon)", lv: [40, 60], kind: "Dungeon", drops: ["Mageweave Cloth"], note: "ConquestCapped (2 Dec) still rates it the best mage farm while leveling at 40 to 50g an hour. It's harder than Classic: Frost Nova breaks on Blizzard damage and each dungeon allows 5 entries an hour. At 60 the graveyard is reported at up to about 60g an hour, but no tested Forever route exists yet." },
+  { gph: [40, 50], key: ["Mageweave Cloth"], name: "Zul'Farrak (solo AoE)", zone: "Tanaris (dungeon)", lv: [40, 60], kind: "Dungeon", drops: ["Mageweave Cloth"], note: "ConquestCapped (2 Dec) still rates it the best mage farm while leveling at 40 to 50g an hour. It's harder than Classic: Frost Nova breaks on Blizzard damage and each dungeon allows 5 entries an hour. At 60 the graveyard is reported at up to about 60g an hour, but no tested Forever route exists yet." },
   { name: "Bloodsail Elder Magus", zone: "Stranglethorn Vale", lv: [43, 45], kind: "Single", drops: ["Needle Threader", "Mageweave Cloth"], note: "Single pulls for Needle Threader and cloth." },
   { name: "Southsea pirates, Lost Rigger Cove", zone: "Tanaris (73, 45)", lv: [44, 49], kind: "AoE", drops: ["Mageweave Cloth"], note: "Dense humanoids with Mageweave and coin, used by the world-first group. Ranged pirates and PvP make big solo packs risky." },
-  { name: "Black Slayers (vultures)", zone: "Blasted Lands (55, 26)", lv: [45, 49], kind: "Single", drops: ["Vulture Gizzard", "Giant Egg", "Razor-sharp Beak"], note: "About 56g an hour on WowGoldFarms' model: Vulture Gizzards sell to people doing the Blasted Lands quests." },
+  { gph: [56, 56], key: ["Vulture Gizzard"], name: "Black Slayers (vultures)", zone: "Blasted Lands (55, 26)", lv: [45, 49], kind: "Single", drops: ["Vulture Gizzard", "Giant Egg", "Razor-sharp Beak"], note: "About 56g an hour on WowGoldFarms' model: Vulture Gizzards sell to people doing the Blasted Lands quests." },
   { name: "Redstone Basilisks", zone: "Blasted Lands", lv: [46, 52], kind: "Single", drops: ["Basilisk Brain", "Prismatic Basilisk Scale", "Large Basilisk Tail"], note: "Basilisk Brain is the money drop, another Blasted Lands quest item." },
-  { name: "Scorpok Stingers", zone: "Blasted Lands (49, 25)", lv: [50, 52], kind: "Single", drops: ["Scorpok Pincer"], note: "43 to 65g an hour (ConquestCapped), more with Skinning. Scorpok Pincers are a Blasted Lands quest item." },
-  { name: "Arkkoran Oracles", zone: "Azshara (77, 40)", lv: [53, 54], kind: "Single", drops: [], note: "About 43g an hour on WowGoldFarms' model. The source doesn't list the drops." },
+  { gph: [43, 65], key: ["Scorpok Pincer"], name: "Scorpok Stingers", zone: "Blasted Lands (49, 25)", lv: [50, 52], kind: "Single", drops: ["Scorpok Pincer"], note: "43 to 65g an hour (ConquestCapped), more with Skinning. Scorpok Pincers are a Blasted Lands quest item." },
+  { gph: [43, 43], key: [], name: "Arkkoran Oracles", zone: "Azshara (77, 40)", lv: [53, 54], kind: "Single", drops: [], note: "About 43g an hour on WowGoldFarms' model. The source doesn't list the drops." },
   { name: "Dalson's Tears and Gahrron's Withering", zone: "Western Plaguelands (45, 53)", lv: [53, 60], kind: "AoE", drops: ["Runecloth"], note: "Undead along the corridor: Runecloth and vendor loot. A group route, so avoid the patrol chains when solo." },
-  { name: "Dark Casters", zone: "Eastern Plaguelands (60, 69)", lv: [55, 58], kind: "Single", drops: ["Dark Rune", "Runecloth"], note: "The top money mob on WowGoldFarms' live-price model, about 120g an hour, but that's a modelled figure, not a measured one. Scourge casters are a Dark Rune source." },
-  { name: "Water elementals", zone: "Eastern Plaguelands: Infectis Scar (51, 50), Pestilent Scar (71, 34), Lake Mereldar (62, 80)", lv: [56, 58], kind: "Single", drops: ["Essence of Water", "Elemental Water"], note: "25 to 60g an hour (ConquestCapped, 2 Dec), almost all from Essence of Water." },
-  { name: "Mossflayer trolls, Zul'Mashar", zone: "Eastern Plaguelands", lv: [57, 59], kind: "Single", drops: ["Powerful Mojo"], note: "50 to 95g an hour, about 150 with lucky drops (ConquestCapped, 2 Dec). Powerful Mojo is the target, and the rares and chests add to it." },
-  { name: "Fungal Vale and Noxious Glade", zone: "Eastern Plaguelands", lv: [57, 60], kind: "Single", drops: ["Runecloth", "Plaguebloom"], note: "About 40g an hour for any class (ConquestCapped), 70 to 100 with Mining. Pick the Plaguebloom as you go." },
-  { name: "Skeleton Terrors, Plaguewood", zone: "Eastern Plaguelands", lv: [56, 60], kind: "AoE", drops: ["Runecloth"], note: "40 to 60g an hour reported for a level 60 mage (late November, before the Revelation nerf)." },
+  { gph: [120, 120], key: ["Dark Rune", "Runecloth"], modelled: true, name: "Dark Casters", zone: "Eastern Plaguelands (60, 69)", lv: [55, 58], kind: "Single", drops: ["Dark Rune", "Runecloth"], note: "The top money mob on WowGoldFarms' live-price model, about 120g an hour, but that's a modelled figure, not a measured one. Scourge casters are a Dark Rune source." },
+  { gph: [25, 60], key: ["Essence of Water"], name: "Water elementals", zone: "Eastern Plaguelands: Infectis Scar (51, 50), Pestilent Scar (71, 34), Lake Mereldar (62, 80)", lv: [56, 58], kind: "Single", drops: ["Essence of Water", "Elemental Water"], note: "25 to 60g an hour (ConquestCapped, 2 Dec), almost all from Essence of Water." },
+  { gph: [50, 95], key: ["Powerful Mojo"], name: "Mossflayer trolls, Zul'Mashar", zone: "Eastern Plaguelands", lv: [57, 59], kind: "Single", drops: ["Powerful Mojo"], note: "50 to 95g an hour, about 150 with lucky drops (ConquestCapped, 2 Dec). Powerful Mojo is the target, and the rares and chests add to it." },
+  { gph: [40, 40], gphMining: [70, 100], key: ["Runecloth", "Plaguebloom"], name: "Fungal Vale and Noxious Glade", zone: "Eastern Plaguelands", lv: [57, 60], kind: "Single", drops: ["Runecloth", "Plaguebloom"], note: "About 40g an hour for any class (ConquestCapped), 70 to 100 with Mining. Pick the Plaguebloom as you go." },
+  { gph: [40, 60], key: ["Runecloth"], name: "Skeleton Terrors, Plaguewood", zone: "Eastern Plaguelands", lv: [56, 60], kind: "AoE", drops: ["Runecloth"], note: "40 to 60g an hour reported for a level 60 mage (late November, before the Revelation nerf)." },
   { name: "Scarlet Spellbinders", zone: "Western Plaguelands, near Hearthglen", lv: [57, 58], kind: "Single", drops: ["Runecloth", "Formula: Enchant Weapon - Crusader"], note: "Mostly Runecloth, with a rare chance at the Crusader formula, which sells for hundreds of gold." },
-  { name: "Desert Rumblers and Dust Stormers, Crystal Vale", zone: "Silithus, north-west (23, 14; valley 19–33, 17–28)", lv: [58, 60], kind: "AoE", drops: ["Essence of Earth", "Essence of Air", "Elemental Earth", "Elemental Air"], note: "The open-world mage AoE farm: pulls of 6 to 8 elementals, about 15s a kill and 25 to 35g an hour at about 200 kills. No lockouts (ConquestCapped, 26 Nov)." },
+  { gph: [25, 35], key: ["Essence of Earth", "Essence of Air"], name: "Desert Rumblers and Dust Stormers, Crystal Vale", zone: "Silithus, north-west (23, 14; valley 19–33, 17–28)", lv: [58, 60], kind: "AoE", drops: ["Essence of Earth", "Essence of Air", "Elemental Earth", "Elemental Air"], note: "The open-world mage AoE farm: pulls of 6 to 8 elementals, about 15s a kill and 25 to 35g an hour at about 200 kills. No lockouts (ConquestCapped, 26 Nov)." },
   { name: "Twilight camps", zone: "Silithus: Twilight Post, Base Camp, Outpost (26, 44)", lv: [59, 60], kind: "Single", drops: ["Encrypted Twilight Text", "Runecloth"], note: "Twilight Geolords and Stonecallers: Runecloth on most kills and Encrypted Twilight Text on about a quarter. Low gold per hour, steady." },
-  { name: "Gordok Mastiff hyenas, Dire Maul North", zone: "Feralas (dungeon)", lv: [58, 60], kind: "Dungeon", drops: ["Rugged Leather", "Mastiff Jawbone", "Gordok Chew Toy"], note: "ConquestCapped's top level 60 mage AoE farm: about 12 minutes a run, 35 to 50g an hour, but most of that is Rugged Leather from Skinning. Guard Mol'dar adds 3 to 5g. 5 entries an hour." },
-  { name: "Dragonkin at the Shade of Eranikus, Sunken Temple", zone: "Swamp of Sorrows (dungeon)", lv: [52, 60], kind: "Dungeon", drops: ["Thick Leather", "Green Dragonscale", "Rugged Leather", "Pristine Scale"], note: "35 to 50g an hour with Skinning, about 30 without; 12 to 15 minute runs. Older 60 to 80g reports were before the Revelation nerf (25 Nov). 5 entries an hour." },
-  { name: "Krol'dok Stronghold ogre pull", zone: "Riverglades (cave at 37.5, 37.2)", lv: [58, 60], kind: "Dungeon", drops: ["Sealed Journeyman's Writ", "Sealed Expert's Writ"], note: "50 to 60 ogres (level 40 to 42 at 60, no experience) in one run. Players report about 100g an hour, but nobody has confirmed it, Blizzard hits big packs for less, and the high-ground pathing it relies on may be treated as abuse. Not skinnable. Needs the Krol'dok Compound Key." }
+  { gph: [35, 50], needSkin: true, key: ["Rugged Leather"], name: "Gordok Mastiff hyenas, Dire Maul North", zone: "Feralas (dungeon)", lv: [58, 60], kind: "Dungeon", drops: ["Rugged Leather", "Mastiff Jawbone", "Gordok Chew Toy"], note: "ConquestCapped's top level 60 mage AoE farm: about 12 minutes a run, 35 to 50g an hour, but most of that is Rugged Leather from Skinning. Guard Mol'dar adds 3 to 5g. 5 entries an hour." },
+  { gph: [35, 50], gphNoSkin: [30, 30], key: ["Rugged Leather", "Green Dragonscale"], name: "Dragonkin at the Shade of Eranikus, Sunken Temple", zone: "Swamp of Sorrows (dungeon)", lv: [52, 60], kind: "Dungeon", drops: ["Thick Leather", "Green Dragonscale", "Rugged Leather", "Pristine Scale"], note: "35 to 50g an hour with Skinning, about 30 without; 12 to 15 minute runs. Older 60 to 80g reports were before the Revelation nerf (25 Nov). 5 entries an hour." },
+  { gph: [100, 100], risky: true, key: [], name: "Krol'dok Stronghold ogre pull", zone: "Riverglades (cave at 37.5, 37.2)", lv: [58, 60], kind: "Dungeon", drops: ["Sealed Journeyman's Writ", "Sealed Expert's Writ"], note: "50 to 60 ogres (level 40 to 42 at 60, no experience) in one run. Players report about 100g an hour, but nobody has confirmed it, Blizzard hits big packs for less, and the high-ground pathing it relies on may be treated as abuse. Not skinnable. Needs the Krol'dok Compound Key." }
 ];
 
 // Pre-raid BiS (Horde), reviewed 5 Dec 2026 from ConquestCapped's Arcane, Fire and Frost pre-raid BiS guides
@@ -2234,6 +2249,73 @@ function renderGear() {
       ${g.also.length ? `<details><summary class="hint">Other options</summary>${g.also.map(a => opt(g.slot, a, "")).join("")}</details>` : ""}
     </span></li>`;
   }).join("");
+}
+
+// ---- What to farm today: source gold-per-hour estimates, scaled by how today's prices for each spot's money
+// drops compare with the 7-day average, filtered by level and professions
+function farmPick() {
+  const lvl = +$("charLevel").value || 1, herb = +$("herbSkill").value || 0;
+  const profs = [$("prof1").value, $("prof2").value];
+  const skin = profs.includes("Skinning"), mine = profs.includes("Mining");
+  const pr = (m) => lastP[m.toLowerCase()];
+  const tr = (m) => { const p = pr(m); return p ? trendFor(m.toLowerCase(), p.price) : null; };
+  const pct = (t) => t === null ? "" : `${t > 0 ? "up" : "down"} ${Math.abs(Math.round(t * 100))}% on the week`;
+  if (!Object.keys(lastP).length) { $("fpick").innerHTML = `<p class="empty">No prices loaded yet.</p>`; return; }
+  const spots = SPOTS.filter(s => s.gph && !s.risky && lvl >= s.lv[0] - 1).map(s => {
+    let [lo, hi] = s.gph, note = [];
+    if (s.gphMining && mine) { [lo, hi] = s.gphMining; note.push("with your Mining"); }
+    if (s.gphNoSkin && !skin) { [lo, hi] = s.gphNoSkin; note.push("without Skinning"); }
+    if (s.needSkin && !skin) return null;
+    const ts = s.key.map(tr).filter(t => t !== null);
+    const t = ts.length ? Math.max(-0.5, Math.min(1, ts.reduce((a, b) => a + b, 0) / ts.length)) : 0;
+    const k = 1 + t;
+    return { s, lo: lo * k, hi: hi * k, mid: (lo + hi) / 2 * k, t, hasTrend: ts.length > 0, note };
+  }).filter(Boolean).sort((a, b) => b.mid - a.mid);
+  const keyLine = (s) => s.key.map(m => { const p = pr(m), t = tr(m);
+    return p ? `${esc(m)} <b>${moneyText(p.price)}</b>${t !== null ? ` ${trendHtml(t)}` : ""}${p.avail != null ? ` <span class="tag">${p.avail} listed</span>` : ""}` : `${esc(m)} <span class="tag">no price</span>`; }).join(", ");
+  const g = (x) => Math.round(x);
+  let html = "";
+  if (spots.length) {
+    const top = spots[0];
+    html += `<div class="group"><span class="eyebrow">Best farm for you today</span>
+      <h3 style="margin:4px 0">${esc(top.s.name)} <span class="pill ${top.s.kind === "AoE" ? "good" : top.s.kind === "Dungeon" ? "fa" : "muted"}">${top.s.kind}</span></h3>
+      <p class="fine" style="margin:0"><b>About ${g(top.lo)}${g(top.hi) !== g(top.lo) ? `–${g(top.hi)}` : ""}g an hour at today's prices</b>${top.note.length ? ` (${top.note.join(", ")})` : ""}. ${esc(top.s.zone)}, levels ${top.s.lv[0]}–${top.s.lv[1]}.</p>
+      ${top.s.key.length ? `<p class="fine" style="margin:4px 0 0">Money drops: ${keyLine(top.s)}</p>` : ""}
+      <p class="fine" style="margin:4px 0 0">${top.hasTrend ? (top.t >= 0.05 ? `Its drops are ${pct(top.t)}, which pushes it up today.` : top.t <= -0.05 ? `Its drops are ${pct(top.t)}, so it's paying less than usual, but it still comes out on top.` : "Its drop prices are steady this week.") : "Not enough price history yet to adjust it, so this is the source's estimate."}${top.s.modelled ? " The source's figure is modelled, not measured." : ""}${top.s.kind === "Dungeon" ? " Dungeons allow 5 entries an hour." : ""}</p>
+    </div>`;
+    const rest = spots.slice(1, 4);
+    if (rest.length) html += `<div class="group"><span class="eyebrow">Also good today</span><ul class="list">${rest.map(x => `<li><span class="left"><span><b>${esc(x.s.name)}</b> <span class="tag">${esc(x.s.zone)}</span></span>${x.s.key.length ? `<span class="tag">${keyLine(x.s)}</span>` : ""}${x.note.length ? `<span class="src">${esc(x.note.join(", "))}</span>` : ""}</span><span class="right">${g(x.lo)}${g(x.hi) !== g(x.lo) ? `–${g(x.hi)}` : ""}g<div class="tag">an hour</div></span></li>`).join("")}</ul></div>`;
+  } else html += `<p class="fine">None of the measured farming spots fit level ${lvl} yet. The spot list below has more.</p>`;
+  // herb run: best zone for the herbs you can pick, weighted by today's price
+  if (herb > 0) {
+    const herbs = FARM.filter(f => f.skill && herb >= f.skill && lvl >= f.lv[0] - 2 && f.item !== "Black Lotus").map(f => ({ f, p: pr(f.item), t: tr(f.item) })).filter(x => x.p);
+    const zones = {};
+    for (const x of herbs) for (const z of x.f.where.split(",").map(z => z.replace(/^and /, "").trim())) {
+      (zones[z] = zones[z] || { z, v: 0, herbs: [] }).v += x.p.price; zones[z].herbs.push(x);
+    }
+    const best = Object.values(zones).sort((a, b) => b.v - a.v)[0];
+    if (best) {
+      best.herbs.sort((a, b) => b.p.price - a.p.price);
+      const planUse = best.herbs.filter(x => neededToday.has(x.f.item));
+      html += `<div class="group"><span class="eyebrow">Best herb run</span>
+        <h3 style="margin:4px 0">${esc(best.z)}</h3>
+        <p class="fine" style="margin:0">${best.herbs.map(x => `${esc(x.f.item)} <b>${moneyText(x.p.price)}</b>${x.t !== null ? ` ${trendHtml(x.t)}` : ""}`).join(", ")}</p>
+        ${planUse.length ? `<p class="fine" style="margin:4px 0 0">Keep your ${planUse.map(x => esc(x.f.item)).join(" and ")}: today's crafting plan uses ${planUse.length > 1 ? "them" : "it"}.</p>` : ""}
+        <p class="fine" style="margin:4px 0 0">Herb zones are the usual Classic ones; Forever's new zones may have more.</p></div>`;
+    }
+  }
+  // market watch: farmable items moving a lot this week
+  const watch = [...new Set([...SPOTS.flatMap(s => s.key || []), ...FARM.map(f => f.item)])].map(m => ({ m, p: pr(m), t: tr(m) })).filter(x => x.p && x.t !== null);
+  const up = watch.filter(x => x.t >= 0.15).sort((a, b) => b.t - a.t).slice(0, 4), down = watch.filter(x => x.t <= -0.15).sort((a, b) => a.t - b.t).slice(0, 4);
+  const thin = watch.filter(x => x.p.avail != null && x.p.avail < 10 && x.p.price >= 10000).slice(0, 3);
+  if (up.length || down.length || thin.length) html += `<div class="group"><span class="eyebrow">Market watch</span>
+    ${up.length ? `<p class="fine" style="margin:0"><b>Sell now:</b> ${up.map(x => `${esc(x.m)} ${trendHtml(x.t)}`).join(", ")}. Above their usual price, so list what you have.</p>` : ""}
+    ${down.length ? `<p class="fine" style="margin:4px 0 0"><b>Hold:</b> ${down.map(x => `${esc(x.m)} ${trendHtml(x.t)}`).join(", ")}. Cheaper than usual, so keep them in the bank or craft with them.</p>` : ""}
+    ${thin.length ? `<p class="fine" style="margin:4px 0 0"><b>Thin market:</b> ${thin.map(x => `${esc(x.m)} (${x.p.avail} listed)`).join(", ")}. Few on sale, so a handful can sell well, but don't flood it.</p>` : ""}</div>`;
+  if (!history.length) html += `<p class="fine">Price history hasn't loaded, so these are the sources' own estimates without today's adjustment.</p>`;
+  const when = new Date();
+  $("fpick").innerHTML = html + `<p class="fine">Worked out at ${when.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })} from prices dated ${esc($("stampText").textContent.replace(/^Prices from /, ""))}. Gold per hour starts from each guide's estimate (see the spot notes below), scaled by how its main drops are priced against your 7-day average. Krol'dok is left out because it isn't confirmed.</p>`;
+  $("fpickGo").textContent = "Work it out again";
 }
 function renderFarm() {
   const lvl = +$("charLevel").value || 1, herb = +$("herbSkill").value || 0;
@@ -2872,6 +2954,7 @@ TOGGLES.forEach(k => $(k).addEventListener("change", () => { run(); queuePrefs()
 $("q").addEventListener("input", run);
 $("allProf").addEventListener("change", () => { window.__rowsAll = false; run(); });
 $("allView").addEventListener("change", run);
+$("fpickGo").addEventListener("click", farmPick);
 $("planProf").addEventListener("change", run);
 $("allCat").addEventListener("change", () => { window.__rowsAll = false; run(); });
 let bagsT; $("bags").addEventListener("input", () => { clearTimeout(bagsT); bagsT = setTimeout(run, 400); });
