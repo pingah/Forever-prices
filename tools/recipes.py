@@ -169,6 +169,12 @@ def main():
                     say("SkillLineAbility sample for", row["name"], row["id"], dict(list(m.items())[:20]))
                     names = True
                 sp = int(m.get("Spell") or 0)
+                try:
+                    yl, gr = int(m.get("TrivialSkillLineRankLow") or 0), int(m.get("TrivialSkillLineRankHigh") or 0)
+                    if yl > 1 and gr > yl:
+                        row["y"], row["g"] = yl, gr  # turns yellow / grey
+                except ValueError:
+                    pass
                 if sp in att:
                     row["skill"] = att[sp][0]; hit += 1
                 else:
