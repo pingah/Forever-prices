@@ -275,14 +275,28 @@ details .fine { margin-top: 8px; }
       <section class="panel" aria-labelledby="set-h" data-tab="setup">
         <h2 id="set-h">Settings</h2>
         <div class="group">
-          <span class="eyebrow">Your professions</span>
+          <span class="eyebrow">Your character</span>
           <div class="fields">
-            <div class="field"><label for="skill">Alchemy skill</label><input id="skill" type="number" min="0" max="450" value="225"></div>
-            <div class="field"><label for="faskill">First Aid skill</label><input id="faskill" type="number" min="0" max="450" value="0"><small>0 if you don't have it</small></div>
-            <div class="field"><label for="herbSkill">Herbalism skill</label><input id="herbSkill" type="number" min="0" max="450" value="225"></div>
+            <div class="field"><label for="charClass">Class</label><select id="charClass"><option>Druid</option><option>Hunter</option><option selected>Mage</option><option>Paladin</option><option>Priest</option><option>Rogue</option><option>Shaman</option><option>Warlock</option><option>Warrior</option></select><small>Sets the class the Specs tab opens on</small></div>
             <div class="field"><label for="charLevel">Character level</label><input id="charLevel" type="number" min="1" max="60" value="31"></div>
           </div>
-          <div class="row" style="justify-content:space-between">
+        </div>
+        <div class="group">
+          <span class="eyebrow">Your professions</span>
+          <div class="fields">
+            <div class="field"><label for="prof1">Profession 1</label><select id="prof1"><option value="">None</option><option selected>Alchemy</option><option>Blacksmithing</option><option>Enchanting</option><option>Engineering</option><option>Herbalism</option><option>Leatherworking</option><option>Mining</option><option>Skinning</option><option>Tailoring</option></select></div>
+            <div class="field"><label for="prof1Skill">Skill</label><input id="prof1Skill" type="number" min="0" max="300" value="225"></div>
+            <div class="field"><label for="prof2">Profession 2</label><select id="prof2"><option value="">None</option><option>Alchemy</option><option>Blacksmithing</option><option>Enchanting</option><option>Engineering</option><option selected>Herbalism</option><option>Leatherworking</option><option>Mining</option><option>Skinning</option><option>Tailoring</option></select></div>
+            <div class="field"><label for="prof2Skill">Skill</label><input id="prof2Skill" type="number" min="0" max="300" value="225"></div>
+          </div>
+          <div class="fields">
+            <div class="field"><label for="faskill">First Aid skill</label><input id="faskill" type="number" min="0" max="300" value="0"><small>0 if you don't have it</small></div>
+            <div class="field"><label for="cookSkill">Cooking skill</label><input id="cookSkill" type="number" min="0" max="300" value="0"></div>
+            <div class="field"><label for="fishSkill">Fishing skill</label><input id="fishSkill" type="number" min="0" max="300" value="0"></div>
+          </div>
+          <input type="hidden" id="skill" value="0"><input type="hidden" id="herbSkill" value="0">
+          <p class="fine" id="profNote"></p>
+          <div class="row" style="justify-content:space-between" id="txRow">
             <span class="fine" id="txStatus">Transmute: ready</span>
             <button type="button" class="mini" id="txDid">I just transmuted</button>
             <input type="hidden" id="txAt" value="">
@@ -302,15 +316,15 @@ details .fine { margin-top: 8px; }
           <span class="eyebrow">Costs</span>
           <div class="fields">
             <div class="field"><label for="cut">AH cut %</label><input id="cut" type="number" min="0" max="50" step="0.5" value="5"></div>
-            <div class="field"><label for="ev">Empty Vial (c)</label><input id="ev" type="number" min="0" step="any" value="4"></div>
-            <div class="field"><label for="lv">Leaded Vial (c)</label><input id="lv" type="number" min="0" step="any" value="40"></div>
-            <div class="field"><label for="cv">Crystal Vial (c)</label><input id="cv" type="number" min="0" step="any" value="500"></div>
-            <div class="field"><label for="iv">Imbued Vial (c)</label><input id="iv" type="number" min="0" step="any" value="6000"></div>
-            <div class="field"><label for="ms">Mild Spices (c)</label><input id="ms" type="number" min="0" step="any" value="1.8"><small>9c for 5 at your vendor</small></div>
-            <div class="field"><label for="hs">Hot Spices (c)</label><input id="hs" type="number" min="0" step="any" value="36"></div>
-            <div class="field"><label for="ss">Soothing Spices (c)</label><input id="ss" type="number" min="0" step="any" value="144"></div>
+            <div class="field" data-need="alch"><label for="ev">Empty Vial (c)</label><input id="ev" type="number" min="0" step="any" value="4"></div>
+            <div class="field" data-need="alch"><label for="lv">Leaded Vial (c)</label><input id="lv" type="number" min="0" step="any" value="40"></div>
+            <div class="field" data-need="alch"><label for="cv">Crystal Vial (c)</label><input id="cv" type="number" min="0" step="any" value="500"></div>
+            <div class="field" data-need="alch"><label for="iv">Imbued Vial (c)</label><input id="iv" type="number" min="0" step="any" value="6000"></div>
+            <div class="field" data-need="spice"><label for="ms">Mild Spices (c)</label><input id="ms" type="number" min="0" step="any" value="1.8"><small>9c for 5 at your vendor</small></div>
+            <div class="field" data-need="spice"><label for="hs">Hot Spices (c)</label><input id="hs" type="number" min="0" step="any" value="36"></div>
+            <div class="field" data-need="spice"><label for="ss">Soothing Spices (c)</label><input id="ss" type="number" min="0" step="any" value="144"></div>
           </div>
-          <details>
+          <details data-need="fa">
             <summary>First Aid vendor items</summary>
             <p class="fine">Leave a box blank to use the auction house price instead.</p>
             <div class="fields">
@@ -325,7 +339,7 @@ details .fine { margin-top: 8px; }
               <div class="field"><label for="vMead">Flagon of Dwarven Honeymead (c)</label><input id="vMead" type="number" min="0" step="any" placeholder="AH price"></div>
             </div>
           </details>
-          <p class="fine">Settings, recipe ticks and your latest prices follow you between your computer and phone. Spice prices are from your vendor screenshot. Vial prices aren't confirmed yet, so check them once at a trade supplies vendor. All prices are in copper (100c = 1s, 100s = 1g).</p>
+          <p class="fine">Vendor prices for the items your professions use. Vials show with Alchemy, spices with First Aid or Cooking. All prices are in copper (100c = 1s, 100s = 1g).</p>
         </div>
       </section>
 
@@ -549,6 +563,7 @@ details .fine { margin-top: 8px; }
       </section>
 
       <section class="panel" aria-labelledby="t05-h" data-tab="gear">
+        <p class="hint" id="gearClassNote" hidden style="margin:0 0 8px"><b>These gear lists are for Mage.</b> Other classes aren't covered here yet.</p>
         <div class="panel-head">
           <h2 id="t05-h">Tier 0.5: Sorcerer's Regalia</h2>
           <span class="hint" id="t05Count"></span>
@@ -924,7 +939,7 @@ for (const r of RECIPES) if (FAV_COST[r.name]) {
 
 const $ = (id) => document.getElementById(id);
 const KEY = "alch2:";
-const SETTINGS = ["raidNights","raidBag","goldHave","goldPct","t05","tlSkill","gearSpec","gearHave","writProf","writDone","repStanding","repBar","favHave","txAt","rpay","skill","faskill","mins","secs","qty","minp","cut","ev","lv","cv","iv","ms","hs","ss","lvFrom","lvTo","herbSkill","charLevel","bags","lvProf","vWater","vWood","vFine","vSilken","vHSilken","vNoir","vAle","vStout","vMead"];
+const SETTINGS = ["raidNights","raidBag","goldHave","goldPct","t05","tlSkill","gearSpec","gearHave","writProf","writDone","repStanding","repBar","favHave","txAt","rpay","skill","faskill","mins","secs","qty","minp","cut","ev","lv","cv","iv","ms","hs","ss","lvFrom","lvTo","herbSkill","charLevel","charClass","prof1","prof1Skill","prof2","prof2Skill","cookSkill","fishSkill","bags","lvProf","vWater","vWood","vFine","vSilken","vHSilken","vNoir","vAle","vStout","vMead"];
 const TOGGLES = ["spotsNear","gProfit","gReach","hideLocked","onlyKnown","hideMissing","lvBuffer","lvBuy","lvResale"];
 function store(k, v) { try { localStorage.setItem(KEY + k, v); } catch (e) {} }
 function load(k) { try { return localStorage.getItem(KEY + k); } catch (e) { return null; } }
@@ -2371,7 +2386,28 @@ function renderSpecClass() {
       <div class="meta"><span><b>Key talents:</b> ${esc(keys)}</span></div></details>`;
   }).join("") + `</div><p class="fine">Tap a build for its key talents. <a href="${url}" target="_blank" rel="noopener">RankedBoost: ${esc(c)} builds</a> has every point laid out on the talent trees. Builds are from 22 Nov and can change as raids open on 9 Dec.</p>`;
 }
+// ---- Settings: two primary professions (any), plus First Aid, Cooking and Fishing.
+// The planner's Alchemy and Herbalism numbers come from whichever slot holds them.
+function profSkill(name) {
+  for (const n of [1, 2]) if ($("prof" + n).value === name) return Math.max(0, +$("prof" + n + "Skill").value || 0);
+  return 0;
+}
+function syncProfs() {
+  if ($("prof1").value && $("prof1").value === $("prof2").value) $("prof2").value = "";
+  $("skill").value = profSkill("Alchemy"); $("herbSkill").value = profSkill("Herbalism");
+  for (const n of [1, 2]) $("prof" + n + "Skill").disabled = !$("prof" + n).value;
+  const alch = profSkill("Alchemy") > 0 || $("prof1").value === "Alchemy" || $("prof2").value === "Alchemy";
+  const fa = (+$("faskill").value || 0) > 0, cook = (+$("cookSkill").value || 0) > 0;
+  document.querySelectorAll("[data-need]").forEach(el => { const k = el.dataset.need; el.hidden = !(k === "alch" ? alch : k === "fa" ? fa : fa || cook); });
+  $("txRow").hidden = !alch;
+  const crafts = [$("prof1").value, $("prof2").value].filter(x => x && !["Herbalism", "Mining", "Skinning"].includes(x));
+  $("profNote").textContent = !alch && crafts.length
+    ? `Today's plan and the recipe deals are built for Alchemy and First Aid. For ${crafts.join(" and ")}, use the Recipes tab for profits and Profession guides for leveling.`
+    : "Today's plan uses your Alchemy and First Aid skills. The Recipes tab covers every profession.";
+  const gn = $("gearClassNote"); if (gn) gn.hidden = $("charClass").value === "Mage";
+}
 function run() {
+  syncProfs();
   renderTx();
   const text = $("csv").value;
   store("csv", text);
@@ -2702,11 +2738,18 @@ const savedCsv = load("csv");
 $("csv").value = savedCsv !== null ? savedCsv : SAMPLE;
 SETTINGS.forEach(k => { const v = load(k); if (v !== null && (v !== "" || k.startsWith("v"))) $(k).value = v; });
 TOGGLES.forEach(k => { const v = load(k); if (v !== null) $(k).checked = v === "1"; });
+if (load("prof1") === null) {
+  // older settings: Alchemy and Herbalism had their own boxes
+  const a = load("skill"), h = load("herbSkill");
+  $("prof1").value = "Alchemy"; $("prof1Skill").value = a !== null ? a : 225;
+  $("prof2").value = "Herbalism"; $("prof2Skill").value = h !== null ? h : 225;
+}
 fillAllProf();
 $("specClass").innerHTML = Object.keys(CLASS_TREES).sort().map(c => `<option>${c}</option>`).join("");
-$("specClass").value = CLASS_TREES[load("specClass")] ? load("specClass") : "Mage";
+$("specClass").value = CLASS_TREES[load("specClass")] ? load("specClass") : ($("charClass").value || "Mage");
 renderSpecClass();
 $("specClass").addEventListener("change", renderSpecClass);
+$("charClass").addEventListener("change", () => { $("specClass").value = $("charClass").value; renderSpecClass(); });
 $("hItem").value = load("hItem") || "Elixir of Agility";
 function setMode(m) {
   const changed = mode !== m;
