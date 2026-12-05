@@ -1,0 +1,18 @@
+static-forever profession index: found
+professions: [(197, 'Tailoring'), (185, 'Cooking'), (165, 'Leatherworking'), (393, 'Skinning'), (333, 'Enchanting'), (186, 'Mining'), (164, 'Blacksmithing'), (202, 'Engineering'), (356, 'Fishing'), (171, 'Alchemy'), (182, 'Herbalism'), (129, 'First Aid'), (2933, 'Test Profession [DNT]')]
+Tailoring tiers 1 recipes 471
+Cooking tiers 1 recipes 132
+Leatherworking tiers 1 recipes 593
+Skinning tiers 1 recipes 3
+Enchanting tiers 1 recipes 262
+Mining tiers 1 recipes 17
+Blacksmithing tiers 1 recipes 507
+Engineering tiers 1 recipes 275
+Fishing tiers 1 recipes 3
+Alchemy tiers 1 recipes 196
+Herbalism tiers 1 recipes 3
+First Aid tiers 1 recipes 32
+Test Profession [DNT] tiers 1 recipes 1
+sample recipe keys: ['_links', 'crafted_item', 'crafted_quantity', 'id', 'media', 'name', 'reagents']
+sample recipe: {"_links": {"self": {"href": "https://us.api.blizzard.com/data/wow/recipe/2359?namespace=static-1.60.1_70399-forever-us"}}, "id": 2359, "name": "Bolt of Linen Cloth", "media": {"key": {"href": "https://us.api.blizzard.com/data/wow/media/recipe/2359?namespace=static-1.60.1_70399-forever-us"}, "id": 2359}, "crafted_item": {"key": {"href": "https://us.api.blizzard.com/data/wow/item/2996?namespace=static-1.60.1_70399-forever-us"}, "name": "Bolt of Linen Cloth", "id": 2996}, "reagents": [{"reagent": {"key": {"href": "https://us.api.blizzard.com/data/wow/item/2589?namespace=static-1.60.1_70399-forever-us"}, "name": "Linen Cloth", "id": 2589}, "quantity": 2}], "crafted_quantity": {"value": 1.0}}
+wrote 2495 recipes
