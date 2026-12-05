@@ -541,6 +541,7 @@ details .fine { margin-top: 8px; }
         </div>
         <div class="table-tools">
           <select id="allProf" aria-label="Profession"><option value="A">Alchemy</option><option value="F">First Aid</option></select>
+          <select id="allCat" aria-label="Recipe type" hidden><option value="">All types</option></select>
           <input type="search" id="q" placeholder="Search recipes or materials" aria-label="Search recipes or materials">
           <div class="filters">
             <label id="hideLockedLbl"><input type="checkbox" id="hideLocked" checked> Within my skill</label>
@@ -2310,7 +2311,7 @@ function renderTx() {
 // ---- All recipes: other professions. Full lists come from data/recipes.json (Blizzard API) when the
 // GitHub copy has it; until then, the profession guide's route recipes stand in.
 let EXTRA_RECIPES = null;
-const ALL_SKIP = new Set(["Alchemy", "First Aid", "Herbalism", "Skinning", "Fishing", "Archaeology"]);
+const ALL_SKIP = new Set(["Alchemy", "First Aid", "Herbalism", "Skinning", "Fishing", "Archaeology", "Test Profession [DNT]"]);
 function allProfList() {
   const extra = EXTRA_RECIPES ? Object.keys(EXTRA_RECIPES).filter(n => !ALL_SKIP.has(n) && EXTRA_RECIPES[n].length) : Object.values(ROUTES).map(r => r.name);
   return [["A", "Alchemy"], ["F", "First Aid"], ...extra.sort().map(n => [n, n])];
@@ -2322,8 +2323,8 @@ function fillAllProf() {
 }
 function otherRecipes(prof) {
   if (EXTRA_RECIPES && EXTRA_RECIPES[prof]) return { full: true, list: EXTRA_RECIPES[prof].map(r => ({
-    name: r.name, req: r.skill || null, mats: r.mats && Object.keys(r.mats).length ? r.mats : null, yld: r.qty || 1,
-    product: r.item || null, src: [r.tier, r.cat].filter(Boolean).join(" · ") })) };
+    name: r.name, req: null, mats: r.mats && Object.keys(r.mats).length ? r.mats : null, yld: r.qty || 1,
+    product: r.item || null, src: r.cat || "", cat: r.cat || "" })) };
   const route = Object.values(ROUTES).find(x => x.name === prof);
   if (!route) return { full: false, list: [] };
   const seen = new Map();
@@ -2589,7 +2590,15 @@ function run() {
   let base = results.filter(r => r.prof === ap), other = null;
   if (!isAF) {
     other = otherRecipes(ap);
-    base = other.list.map(r => {
+    const cats = [...new Set(other.list.map(r => r.cat).filter(Boolean))].sort();
+    const cs = $("allCat"), key = ap + "|" + cats.join(",");
+    if (cs.dataset.key !== key) {
+      const want = cs.dataset.key ? "" : (load("allCat") || "");
+      cs.innerHTML = `<option value="">All types</option>` + cats.map(c => `<option>${esc(c)}</option>`).join("");
+      cs.value = cats.includes(want) ? want : ""; cs.dataset.key = key;
+    }
+    const cat = cs.value; store("allCat", cat);
+    base = other.list.filter(r => !cat || r.cat === cat).map(r => {
       const sell = r.product ? P[r.product.toLowerCase()] : null;
       const missing = []; let cost = 0;
       if (!r.mats) missing.push("ingredients not listed");
@@ -2602,9 +2611,10 @@ function run() {
     });
   }
   $("hideLockedLbl").hidden = !isAF;
+  $("allCat").hidden = isAF || !(other && other.full);
   $("allNote").hidden = isAF;
   if (!isAF) $("allNote").textContent = other.full
-    ? "Recipe list from Blizzard's game data. Skill shows when the data has it. Profit uses live AH prices; vendor items like thread count at their vendor price."
+    ? "Every recipe for this profession, from Blizzard's game data for Forever. Blizzard doesn't publish the skill each one needs, so that column is blank. Profit uses live AH prices, and vendor items like thread at their vendor price."
     : "For now this shows the recipes from the profession guide's 1–300 route. The full list for this profession is being fetched from Blizzard's game data and will fill in by itself.";
   const hideLocked = isAF && $("hideLocked").checked, onlyKnown = $("onlyKnown").checked, hideMissing = $("hideMissing").checked;
   let shown = base.filter(r => !(hideLocked && r.locked) && !(onlyKnown && !r.known) && !(hideMissing && r.profit === null)
@@ -2735,6 +2745,7 @@ SETTINGS.forEach(k => $(k).addEventListener("change", () => { run(); queuePrefs(
 TOGGLES.forEach(k => $(k).addEventListener("change", () => { run(); queuePrefs(); }));
 $("q").addEventListener("input", run);
 $("allProf").addEventListener("change", () => { window.__rowsAll = false; run(); });
+$("allCat").addEventListener("change", () => { window.__rowsAll = false; run(); });
 $("gq").addEventListener("input", run);
 let bagsT; $("bags").addEventListener("input", () => { clearTimeout(bagsT); bagsT = setTimeout(run, 400); });
 $("csv").addEventListener("paste", () => setTimeout(() => { store("pastedAt", new Date().toISOString()); run(); saveScan(); }, 0));

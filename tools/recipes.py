@@ -11,6 +11,9 @@ from forever_prices import creds, token, get  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 REGION = "us"
+# Season of Discovery leftovers and camping recipes aren't part of Forever's professions
+SKIP_CATS = {"SEASON OF DISCOVERY", "CAMPING"}
+SKIP_PROFS = {"Test Profession [DNT]", "Skinning", "Fishing", "Herbalism"}
 log = []
 
 
@@ -35,6 +38,8 @@ def main():
     say("professions:", [(p["id"], p["name"]) for p in idx["professions"]])
     out, sample = {}, None
     for p in idx["professions"]:
+        if p["name"] in SKIP_PROFS:
+            continue
         prof = get(REGION, f"/data/wow/profession/{p['id']}", ns, tok) or {}
         tiers = prof.get("skill_tiers") or []
         ids = []
@@ -63,13 +68,14 @@ def main():
                 sample = r
             item = (r.get("crafted_item") or r.get("alliance_crafted_item") or r.get("horde_crafted_item") or {})
             q = r.get("crafted_quantity") or {}
-            rows.append({
-                "id": rid, "name": r.get("name"), "cat": cat, "tier": tname,
-                "item": item.get("name"), "itemId": item.get("id"),
-                "qty": q.get("value") or q.get("minimum") or 1,
-                "mats": {g["reagent"]["name"]: g["quantity"] for g in r.get("reagents") or [] if g.get("reagent")},
-                "rank": r.get("rank"), "skill": r.get("required_skill") or r.get("skill_level") or r.get("skill"),
-            })
+            if cat.upper() in SKIP_CATS:
+                continue
+            row = {"name": r.get("name"), "cat": cat,
+                   "mats": {g["reagent"]["name"]: g["quantity"] for g in r.get("reagents") or [] if g.get("reagent")}}
+            if item.get("name"): row["item"] = item["name"]
+            qty = q.get("value") or q.get("minimum") or 1
+            if qty != 1: row["qty"] = int(qty) if float(qty).is_integer() else qty
+            rows.append(row)
             time.sleep(0)
         out[p["name"]] = rows
     say("sample recipe keys:", sorted(sample) if sample else None)
