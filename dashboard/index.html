@@ -613,10 +613,12 @@ details .fine { margin-top: 8px; }
 
       <section class="panel" aria-labelledby="specs-h" data-tab="specs">
         <div class="panel-head">
-          <h2 id="specs-h">Specs: raid, farming and PvP</h2>
-          <span class="hint">Dual spec: 50g at any mage trainer</span>
+          <h2 id="specs-h">Class specs</h2>
+          <select id="specClass" aria-label="Class"></select>
         </div>
-        <p class="hint" style="margin:0">Forever has dual spec from level 40, so the usual setup is a raid build plus Frost for farming and battlegrounds. Forever changed all three trees (Arcane Blast, Missile Barrage, Heating Up, Ice Lance, Fingers of Frost and Frostfire Bolt are new), so use the linked calculators for exact points.</p>
+        <div id="specOther" hidden></div>
+        <div id="specMage">
+        <p class="hint" style="margin:0"><b>Dual spec: 50g at any mage trainer.</b> Forever has dual spec from level 40, so the usual setup is a raid build plus Frost for farming and battlegrounds. Forever changed all three trees (Arcane Blast, Missile Barrage, Heating Up, Ice Lance, Fingers of Frost and Frostfire Bolt are new), so use the linked calculators for exact points.</p>
         <div class="plan">
           <details class="craft">
             <summary class="craft-head" style="list-style:none;cursor:pointer"><h3>Raid: Fire (Pyroblast)</h3><span class="tag">14 / 34 / 3</span></summary>
@@ -651,6 +653,7 @@ details .fine { margin-top: 8px; }
           <span class="eyebrow">My suggestion</span>
           <p class="fine"><b>Spec 1: Frost farming (10/0/41)</b>, which also works for battlegrounds while you farm honor and reputation. <b>Spec 2: Fire raid (14/34/3)</b> for dungeons and raids. If you mostly PvP, swap Spec 1 to the 20/0/31 PvP build. Raids are expected to open in early December, so set up the raid spec before then.</p>
           <p class="fine">Gear note: Fire and Frost want the same pre-BiS apart from a few slots (the Pre-BiS tab switches them). Sorcerer's Regalia works for both.</p>
+        </div>
         </div>
       </section>
 
@@ -2339,6 +2342,80 @@ async function loadExtraRecipes() {
     EXTRA_RECIPES = d.professions; fillAllProf(); run();
   } catch (e) {}
 }
+// ---- Specs for every class. Point splits and key talents from RankedBoost's WoW Forever builds (updated 22 Nov 2026).
+// [build, role, {tree: points} in the class's tree order, key talents]
+const CLASS_TREES = {
+  Warrior: ["Arms", "Fury", "Protection"], Paladin: ["Holy", "Protection", "Retribution"], Hunter: ["Beast Mastery", "Marksmanship", "Survival"],
+  Rogue: ["Assassination", "Combat", "Subtlety"], Priest: ["Discipline", "Holy", "Shadow"], Shaman: ["Elemental", "Enhancement", "Restoration"],
+  Mage: ["Arcane", "Fire", "Frost"], Warlock: ["Affliction", "Demonology", "Destruction"], Druid: ["Balance", "Feral Combat", "Restoration"]
+};
+const CLASS_SPECS = {
+  Warrior: { note: "Fury is the usual raid pick, Protection the main tank. Arms with Mortal Strike is the PvP spec.", builds: [
+    ["Fury", "Raid DPS", { Arms: 18, Fury: 33 }, "Spearing Strike, Bloodthirst, Improved Whirlwind, Flurry"],
+    ["Arms", "Raid DPS", { Arms: 32, Fury: 17, Protection: 2 }, "Mortal Strike, Reckless Swings, Improved Bloodrage, Improved Slam"],
+    ["Protection", "Tank", { Arms: 8, Fury: 5, Protection: 38 }, "Improved Tactical Mastery, Cruelty, Shield Slam, Bastion"],
+    ["Arms", "PvP", { Arms: 34, Fury: 17 }, "Mortal Strike, Furious Precision, Improved Hamstring, Bloodthrill"],
+    ["Arms", "Leveling", { Arms: 31, Fury: 20 }, "Mortal Strike, Blood Craze, Improved Slam, Sweeping Strikes"]] },
+  Paladin: { note: "On the Horde only Undead can be Paladins. Forever gave all three trees a big overhaul, and Protection is one of the strongest tanks.", builds: [
+    ["Holy", "Healer", { Holy: 31, Protection: 12, Retribution: 8 }, "Light's Vigil, Toughness, Conviction, Holy Power"],
+    ["Protection", "Tank", { Protection: 44, Retribution: 7 }, "Shieldsworn, Deflection, Iron Creed, Stoicism"],
+    ["Retribution", "Raid DPS", { Holy: 12, Protection: 8, Retribution: 31 }, "Holy Conduit, Precision, Unsealed Wrath, Champion of the Light"],
+    ["Holy", "PvP", { Holy: 24, Protection: 27 }, "Holy Shock, Stoicism, Divine Precision, Infusion of Light"],
+    ["Retribution", "Leveling", { Holy: 14, Protection: 5, Retribution: 32 }, "Holy Conduit, Divine Intellect, Unsealed Wrath, Champion of the Light"]] },
+  Hunter: { note: "All three trees are raid options. Survival is the PvP pick, Beast Mastery the easiest to level.", builds: [
+    ["Beast Mastery", "Raid DPS", { "Beast Mastery": 31, Marksmanship: 20 }, "Bestial Wrath, Trueshot Aura, Frenzy, Intimidation"],
+    ["Marksmanship", "Raid DPS", { "Beast Mastery": 5, Marksmanship: 41, Survival: 5 }, "Deadly Aspects, Sniper Shot, Improved Tracking, Ranged Weapon Specialization"],
+    ["Survival", "Raid DPS", { "Beast Mastery": 5, Marksmanship: 13, Survival: 33 }, "Deadly Aspects, Rapid Killing, Lacerating Strikes, Lightning Reflexes"],
+    ["Survival", "PvP", { Marksmanship: 21, Survival: 30 }, "Scatter Shot, Lightning Reflexes, Resourcefulness, Survivalist's Discipline"],
+    ["Beast Mastery", "Leveling", { "Beast Mastery": 33, Marksmanship: 18 }, "Bestial Wrath, Trueshot Aura, Frenzy, Intimidation"]] },
+  Rogue: { note: "Assassination is new in Forever, built on Mutilate and Venom, with poisons that scale with attack power. Combat is the classic raid spec.", builds: [
+    ["Assassination", "Raid DPS", { Assassination: 36, Combat: 13, Subtlety: 2 }, "Mutilate, Endurance, Opportunity, Seal Fate"],
+    ["Combat", "Raid DPS", { Assassination: 16, Combat: 35 }, "Cold Blood, Adrenaline Rush, Flash of Steel, Dual Wield Specialization"],
+    ["Subtlety", "PvP", { Assassination: 5, Combat: 17, Subtlety: 29 }, "Malice, Improved Kick, Heightened Senses, Preparation"],
+    ["Assassination", "PvP", { Assassination: 33, Combat: 18 }, "Mutilate, Endurance, Seal Fate, Relentless Strikes"],
+    ["Combat", "Leveling", { Assassination: 14, Combat: 37 }, "Vigor, Adrenaline Rush, Flash of Steel, Dual Wield Specialization"]] },
+  Priest: { note: "Holy and Discipline both heal raids. Penance and Divine Aegis are new for Discipline, and Prayer of Mending is Holy's capstone.", builds: [
+    ["Holy", "Healer", { Discipline: 17, Holy: 34 }, "Inner Focus, Prayer of Mending, Spiritual Healing, Litany of Light"],
+    ["Discipline", "Healer", { Discipline: 31, Holy: 20 }, "Power Infusion, Holy Reach, Divine Aegis, Penance"],
+    ["Shadow", "Raid DPS", { Discipline: 15, Holy: 3, Shadow: 33 }, "Meditation, Twilight Focus, Shadowform, Darkness"],
+    ["Discipline", "PvP", { Discipline: 33, Shadow: 18 }, "Power Infusion, Improved Psychic Scream, Divine Aegis, Penance"],
+    ["Shadow", "Leveling", { Discipline: 17, Shadow: 34 }, "Mental Agility, Shadowform, Early Demise, Darkness"]] },
+  Shaman: { note: "Restoration is one of the top raid healers. Riptide and Maelstrom Weapon are in the trees.", builds: [
+    ["Restoration", "Healer", { Enhancement: 10, Restoration: 41 }, "Thundering Strikes, Riptide, Purification, Healing Way"],
+    ["Elemental", "Raid DPS", { Elemental: 35, Enhancement: 5, Restoration: 11 }, "Lightning Mastery, Thundering Strikes, Water Shield, Elemental Fury"],
+    ["Enhancement", "Raid DPS", { Elemental: 8, Enhancement: 33, Restoration: 10 }, "Elemental Devastation, Rage of the Farseer, Totemic Focus, Maelstrom Weapon"],
+    ["Elemental", "PvP", { Elemental: 31, Enhancement: 20 }, "Lightning Mastery, Toughness, Elemental Fury, Elemental Reach"],
+    ["Enhancement", "Leveling", { Enhancement: 43, Restoration: 8 }, "Rage of the Farseer, Mindfulness, Maelstrom Weapon, Spirit Weapons"]] },
+  Warlock: { note: "All three trees are raid options. Destruction gets Incinerate and is the PvP spec, and Affliction levels the smoothest.", builds: [
+    ["Affliction", "Raid DPS", { Affliction: 35, Demonology: 11, Destruction: 5 }, "Wrack, Demonic Sacrifice, Improved Shadow Bolt, Shadow Mastery"],
+    ["Demonology", "Raid DPS", { Affliction: 2, Demonology: 31, Destruction: 18 }, "Suppression, Demonic Pact, Agonizing Flames, Master Demonologist"],
+    ["Destruction", "Raid DPS", { Affliction: 7, Demonology: 11, Destruction: 33 }, "Suppression, Demonic Sacrifice, Incinerate, Shadow and Flame"],
+    ["Destruction", "PvP", { Demonology: 10, Destruction: 41 }, "Demonic Aegis, Incinerate, Shadow and Flame, Pyroclasm"],
+    ["Affliction", "Leveling", { Affliction: 37, Demonology: 14 }, "Wrack, Improved Voidwalker, Shadow Mastery, Siphon Life"]] },
+  Druid: { note: "The only class that can fill every role. Restoration and Bear tanking are the strongest raid spots, and Wild Growth is new for Restoration.", builds: [
+    ["Restoration", "Healer", { Balance: 11, Restoration: 40 }, "Nature's Splendor, Wild Growth, Improved Regrowth, Nature's Swiftness"],
+    ["Feral (Bear)", "Tank", { "Feral Combat": 41, Restoration: 10 }, "Primal Bite, Naturalist, Rend and Tear, Natural Reaction"],
+    ["Feral (Cat)", "Raid DPS", { Balance: 9, "Feral Combat": 32, Restoration: 10 }, "Nature's Majesty, Shifting Power, Naturalist, Rend and Tear"],
+    ["Balance", "Raid DPS", { Balance: 36, Restoration: 15 }, "Moonkin Form, Naturalist, Moonfury, Nature's Grace"],
+    ["Feral hybrid", "Tank or DPS", { Balance: 7, "Feral Combat": 39, Restoration: 5 }, "Nature's Majesty, Primal Bite, Heart of the Wild, Shifting Power"],
+    ["Restoration", "PvP", { "Feral Combat": 11, Restoration: 40 }, "Feral Charge, Wild Growth, Improved Regrowth, Nature's Swiftness"],
+    ["Feral", "PvP", { "Feral Combat": 30, Restoration: 21 }, "Natural Reaction, Nature's Swiftness, Leader of the Pack, Natural Instinct"],
+    ["Feral", "Leveling", { "Feral Combat": 38, Restoration: 13 }, "Primal Bite, Naturalist, Natural Reaction, Leader of the Pack"]] }
+};
+function renderSpecClass() {
+  const sel = $("specClass"), c = sel.value || "Mage"; store("specClass", c);
+  $("specMage").hidden = c !== "Mage"; $("specOther").hidden = c === "Mage";
+  if (c === "Mage") return;
+  const d = CLASS_SPECS[c], trees = CLASS_TREES[c];
+  const roleTag = (r) => `<span class="pill ${r === "Healer" ? "good" : r === "Tank" ? "warn" : r === "PvP" ? "bad" : r === "Leveling" ? "muted" : "fa"}">${esc(r)}</span>`;
+  const url = `https://rankedboost.com/world-of-warcraft/forever/build/${c.toLowerCase()}/`;
+  $("specOther").innerHTML = `<p class="hint" style="margin:0">${esc(d.note)}</p><div class="plan">` + d.builds.map(([name, role, pts, keys]) => {
+    const split = trees.map(t => pts[t] || 0).join(" / ");
+    return `<details class="craft"><summary class="craft-head" style="list-style:none;cursor:pointer"><h3>${roleTag(role)} ${esc(name)}</h3><span class="tag">${split}</span></summary>
+      <p class="fine"><span class="tag">${trees.map(esc).join(" / ")}</span></p>
+      <div class="meta"><span><b>Key talents:</b> ${esc(keys)}</span></div></details>`;
+  }).join("") + `</div><p class="fine">Tap a build for its key talents. <a href="${url}" target="_blank" rel="noopener">RankedBoost: ${esc(c)} builds</a> has every point laid out on the talent trees. Builds are from 22 Nov and can change as raids open on 9 Dec.</p>`;
+}
 function run() {
   renderTx();
   const text = $("csv").value;
@@ -2663,6 +2740,10 @@ $("csv").value = savedCsv !== null ? savedCsv : SAMPLE;
 SETTINGS.forEach(k => { const v = load(k); if (v !== null && (v !== "" || k.startsWith("v"))) $(k).value = v; });
 TOGGLES.forEach(k => { const v = load(k); if (v !== null) $(k).checked = v === "1"; });
 fillAllProf();
+$("specClass").innerHTML = Object.keys(CLASS_TREES).sort().map(c => `<option>${c}</option>`).join("");
+$("specClass").value = CLASS_TREES[load("specClass")] ? load("specClass") : "Mage";
+renderSpecClass();
+$("specClass").addEventListener("change", renderSpecClass);
 $("hItem").value = load("hItem") || "Elixir of Agility";
 function setMode(m) {
   const changed = mode !== m;
