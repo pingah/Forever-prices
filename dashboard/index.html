@@ -432,8 +432,10 @@ details .fine { margin-top: 8px; }
         </div>
         <p class="hint" style="margin:0">Favor only comes from Waylaid Crates: loot one (or buy one on the AH), use it to see what it wants, fill it with one bundle in a single stack, then hand it in to Dokimi just outside the Crossroads. Reputation comes from Craftsman's Writs instead.</p>
         <div class="group">
-          <span class="eyebrow">Best recipes to spend it on</span>
+          <div class="row" style="justify-content:space-between;align-items:center"><span class="eyebrow">Best recipes to spend it on</span><select id="favProf" aria-label="Profession" style="width:auto"></select></div>
           <ul class="list" id="favSpend"></ul>
+          <details id="favMoreBox"><summary class="hint" id="favMoreSum">Show every Favor recipe</summary><ul class="list" id="favMore"></ul></details>
+          <p class="fine" id="favNote"></p>
         </div>
         <div class="group">
           <span class="eyebrow">Cheapest way to fill each crate today</span>
@@ -443,7 +445,7 @@ details .fine { margin-top: 8px; }
         <details>
           <summary>Reputation: Durotar Supply and Logistics</summary>
           <p class="fine">Your first crate gives a one-off 2,000 reputation and a Shipping Label quest worth 50 Favor. After that, reputation comes from Craftsman's Writs: a daily quest to deliver a crafted item. Journeyman writs give 75, Expert 125 and Artisan 200, and they take 8 to 14 hours to arrive. Friendly is 3,000 and Honored is 9,000. That's about 35 Artisan writs after your first crate. Writs can be bought on the AH, so buy them for items you can craft yourself.</p>
-          <p class="fine">Sites disagree on whether the Favor recipes need this reputation. Durelle's list says 120-Favor recipes need Friendly and 180+ need Honored. If a recipe isn't red at her vendor, you don't need it.</p>
+          <p class="fine">Most Favor recipes need this reputation: the game data marks each one Neutral, Friendly, Honored, Revered or Exalted, and the list above shows it. Set your standing on the Writs tab and recipes you can't buy yet are marked.</p>
         </details>
         <p class="fine">Crate Favor: Apprentice 5 (white) or 10 (green), Journeyman 10 or 20. Expert and Artisan payouts aren't published yet, so those show cost only. White crates take raw herbs, ore, cloth and dust; green take bars, bolts, hides and engineering parts. Linen Cloth only stacks to 20, so fill Apprentice Textiles with Light Leather.</p>
       </section>
@@ -1732,10 +1734,49 @@ function renderWrits(results) {
   $("writsMoreBox").hidden = rows.length <= 12;
   $("writsMoreBox").querySelector("summary").textContent = `Show ${rows.length - 12} more`;
 }
+const FAV_PROFS = ["Alchemy", "Blacksmithing", "Cooking", "Enchanting", "Engineering", "Leatherworking", "Tailoring"];
+const REP_NAME = { 0: "Neutral", 3000: "Friendly", 9000: "Honored", 21000: "Revered", 42000: "Exalted" };
 function renderFavor(results) {
-  const have = Math.max(0, +$("favHave").value || 0);
-  const favR = results.filter(r => r.favor).sort((a, b) => (b.profit ?? -1e9) - (a.profit ?? -1e9));
-  $("favSpend").innerHTML = favR.slice(0, 8).map(r => {
+  const have = Math.max(0, +$("favHave").value || 0), myRep = (+$("repStanding").value || 0) + (+$("repBar").value || 0);
+  const mine = [$("prof1").value, $("prof2").value, (+$("cookSkill").value || 0) > 0 ? "Cooking" : ""].filter(x => FAV_PROFS.includes(x));
+  const fp = $("favProf"), key = mine.join("|");
+  if (fp.dataset.key !== key) {
+    const want = fp.dataset.key ? fp.value : (load("favProf") || (mine.length ? "mine" : "all"));
+    fp.innerHTML = (mine.length ? `<option value="mine">My professions</option>` : "") + `<option value="all">Every profession</option>` + FAV_PROFS.map(x => `<option>${x}</option>`).join("");
+    fp.value = [...fp.options].some(o => o.value === want) ? want : (mine.length ? "mine" : "all"); fp.dataset.key = key;
+  }
+  const which = fp.value; store("favProf", which);
+  const profs = which === "mine" ? mine : which === "all" ? FAV_PROFS : [which];
+  const fPrice = (m) => lastP[m.toLowerCase()] ? lastP[m.toLowerCase()].price : null;
+  const fCut = (+$("cut").value || 0) / 100;
+  const skillOf = (pn) => pn === "Cooking" ? (+$("cookSkill").value || 0) : profSkill(pn);
+  const favRows = [];
+  if (profs.includes("Alchemy")) for (const r of results.filter(r => r.favor && r.prof === "A")) favRows.push({ name: r.name, prof: "Alchemy", fav: r.favor, rep: ((EXTRA_RECIPES && EXTRA_RECIPES.Alchemy || []).find(x => x.name === r.name) || {}).favRep || 0, req: r.req, profit: r.profit, sell: r.sell ? r.sell.price : null, locked: r.locked, how: true });
+  for (const pn of profs) {
+    if (pn === "Alchemy" || !EXTRA_RECIPES || !EXTRA_RECIPES[pn]) continue;
+    const sk = skillOf(pn);
+    for (const r of EXTRA_RECIPES[pn]) {
+      if (!r.fav) continue;
+      let cost = 0, ok = !!(r.mats && Object.keys(r.mats).length);
+      for (const [m, q] of Object.entries(r.mats || {})) { const vp = vendorPrice(m) ?? VENDOR_COST[m] ?? null, p = vp ?? fPrice(m); if (p === null) { ok = false; break; } cost += p * q; }
+      const sp = r.item ? fPrice(r.item) : null;
+      favRows.push({ name: r.name, prof: pn, fav: r.fav, rep: r.favRep || 0, req: r.skill || null, sell: sp, profit: ok && sp !== null ? sp * (1 - fCut) * (r.qty || 1) - cost : null, locked: !!(sk && r.skill && r.skill > sk), noSkill: !sk });
+    }
+  }
+  favRows.sort((a, b) => (b.profit ?? -1e12) - (a.profit ?? -1e12) || a.fav - b.fav);
+  const favRow = (r) => {
+    const can = have >= r.fav, repOk = !r.rep || myRep >= r.rep;
+    return `<li${r.locked ? ' class="dim"' : ""}><span class="left"><span>${r.how ? howLink(r.name) : `<b>${esc(r.name)}</b>`} ${can ? '<span class="pill good">can afford</span>' : `<span class="pill muted">${r.fav - have} more Favor</span>`}${r.rep && !repOk ? ` <span class="pill warn">needs ${REP_NAME[r.rep] || r.rep}</span>` : ""}</span>
+      <span class="tag">${r.fav} Favor · ${esc(r.prof)}${r.req ? " " + r.req : ""}${r.rep ? ` · ${REP_NAME[r.rep] || r.rep}` : ""}${r.locked ? ", too high for you now" : ""}</span>
+      ${r.profit === null ? `<span class="src">${r.sell === null ? "Not sold on the AH (most Favor gear binds on pickup), so it's for your own use" : "Missing a material price"}</span>` : ""}</span>
+      <span class="right">${r.profit !== null ? `${money(Math.round(r.profit))}<div class="tag">profit each</div>` : ""}</span></li>`;
+  };
+  $("favSpend").innerHTML = favRows.slice(0, 8).map(favRow).join("") || `<li><span class="left"><span class="empty">${EXTRA_RECIPES || profs.every(x => x === "Alchemy") ? "No Favor recipes for this choice." : "Loading the recipe list…"}</span></span></li>`;
+  $("favMore").innerHTML = favRows.slice(8).map(favRow).join("");
+  $("favMoreBox").hidden = favRows.length <= 8; $("favMoreSum").textContent = `Show all ${favRows.length} Favor recipes`;
+  $("favNote").textContent = `Sorted by profit each at today's prices. Costs and reputation come from Forever's game data (AllTheThings); the vendor for every profession is at the Durotar Supply and Logistics camp outside the Crossroads.`;
+  const favR = [];
+  if (false) $("favSpend").innerHTML = favR.slice(0, 8).map(r => {
     const can = have >= r.favor;
     return `<li${r.locked ? ' class="dim"' : ""}><span class="left"><span>${howLink(r.name)} ${can ? '<span class="pill good">can afford</span>' : `<span class="pill muted">${r.favor - have} more Favor</span>`}</span><span class="tag">${r.favor} Favor · Alchemy ${r.req}${r.locked ? ", too high for you now" : ""}</span></span><span class="right">${r.profit === null ? '<span class="tag">needs prices</span>' : `${money(r.profit)}<div class="tag">profit each</div>`}</span></li>`;
   }).join("");
@@ -3116,6 +3157,7 @@ TOGGLES.forEach(k => $(k).addEventListener("change", () => { run(); queuePrefs()
 $("q").addEventListener("input", run);
 $("allProf").addEventListener("change", () => { window.__rowsAll = false; run(); });
 $("allView").addEventListener("change", run);
+$("favProf").addEventListener("change", run);
 $("fpickGo").addEventListener("click", farmPick);
 $("planProf").addEventListener("change", run);
 $("allCat").addEventListener("change", () => { window.__rowsAll = false; run(); });
