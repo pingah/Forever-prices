@@ -3,7 +3,7 @@
 
 Runs in the GitHub Action. Writes data/recipes-probe.txt either way, so a failed run says why.
 """
-import json, os, sys, time
+import glob, json, os, re, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -19,6 +19,32 @@ log = []
 
 def say(*a):
     s = " ".join(str(x) for x in a); print(s); log.append(s)
+
+
+def att_skills():
+    """Skill each recipe is learned at, from AllTheThings' Forever data (MIT License, (c) AllTheThings WoW Addon).
+    Returns {spellID: (learnedAt, professionID, fromTrainer)}."""
+    d = tempfile.mkdtemp()
+    try:
+        subprocess.run(["git", "clone", "-q", "--depth", "1", "--filter=blob:none", "--sparse",
+                        "https://github.com/ATTWoWAddon/AllTheThings", d], check=True, timeout=600)
+        subprocess.run(["git", "-C", d, "sparse-checkout", "set", "db/Camelot/Categories"], check=True, timeout=600)
+    except Exception as e:  # noqa: BLE001
+        say("ATT download failed:", repr(e)); return {}
+    pat = re.compile(r"\br\((\d+),\{([^{}]*)")
+    out = {}
+    for f in sorted(glob.glob(os.path.join(d, "db/Camelot/Categories/*.lua"))):
+        if "NeverImplemented" in f:
+            continue
+        trainer = os.path.basename(f) == "Professions.lua"
+        for sid, body in pat.findall(open(f, encoding="utf-8-sig").read()):
+            la, rs = re.search(r"learnedAt=(\d+)", body), re.search(r"requireSkill=(\d+)", body)
+            if la and rs:
+                k = int(sid)
+                if k not in out or trainer:
+                    out[k] = (int(la.group(1)), int(rs.group(1)), trainer)
+    say("ATT recipes with a skill level:", len(out))
+    return out
 
 
 def main():
@@ -78,6 +104,33 @@ def main():
             rows.append(row)
             time.sleep(0)
         out[p["name"]] = rows
+    att = att_skills()
+    if att:
+        def spell(sid):
+            try:
+                return sid, (get(REGION, f"/data/wow/spell/{sid}", ns, tok) or {}).get("name")
+            except Exception:  # noqa: BLE001
+                return sid, None
+        with ThreadPoolExecutor(8) as ex:
+            names = dict(ex.map(spell, list(att)))
+        say("spell names found:", sum(1 for v in names.values() if v), "of", len(names))
+        pname = {p["id"]: p["name"] for p in idx["professions"]}
+        by = {}
+        for sid, (la, prof, trainer) in att.items():
+            n = names.get(sid)
+            if not n:
+                continue
+            key = (pname.get(prof), n)
+            if key not in by or la < by[key][0]:
+                by[key] = (la, trainer or (key in by and by[key][1]))
+        for prof, rows in out.items():
+            hit = 0
+            for row in rows:
+                m = by.get((prof, row["name"]))
+                if m:
+                    row["skill"] = m[0]; hit += 1
+                    if m[1]: row["trainer"] = 1
+            say(prof, "skill levels matched:", hit, "of", len(rows))
     say("sample recipe keys:", sorted(sample) if sample else None)
     say("sample recipe:", json.dumps(sample)[:1500] if sample else None)
     if out:
