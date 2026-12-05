@@ -540,9 +540,10 @@ details .fine { margin-top: 8px; }
           <span class="hint" id="count"></span>
         </div>
         <div class="table-tools">
-          <input type="search" id="q" placeholder="Search recipes or herbs" aria-label="Search recipes or herbs">
+          <select id="allProf" aria-label="Profession"><option value="A">Alchemy</option><option value="F">First Aid</option></select>
+          <input type="search" id="q" placeholder="Search recipes or materials" aria-label="Search recipes or materials">
           <div class="filters">
-            <label><input type="checkbox" id="hideLocked" checked> Within my skill</label>
+            <label id="hideLockedLbl"><input type="checkbox" id="hideLocked" checked> Within my skill</label>
             <input type="checkbox" id="onlyKnown" hidden>
             <label><input type="checkbox" id="hideMissing"> Has prices</label>
           </div>
@@ -554,6 +555,7 @@ details .fine { margin-top: 8px; }
           </table>
         </div>
         <button type="button" id="rowsMore" hidden>Show all</button>
+        <p class="fine" id="allNote" hidden></p>
       </section>
 
       <section class="panel" aria-labelledby="t05-h" data-tab="gear">
@@ -1576,6 +1578,7 @@ async function ghLoadRange() {
 }
 async function initGitHub() {
   histMode = "github";
+  loadExtraRecipes();
   $("ghRange").hidden = false;
   $("lede").textContent = "Live Horde auction house prices load by themselves, and it plans what to buy and craft: the most profitable recipes, sized to your time, the market and the herbs on the auction house.";
   $("steps").innerHTML = "<li>Open the dashboard</li><li>Check Today's plan</li><li>Buy, craft, post</li>";
@@ -2304,6 +2307,37 @@ function renderTx() {
   const h = txHoursLeft();
   $("txStatus").textContent = h > 0 ? `Transmute cooldown: ready in ${h >= 1 ? Math.ceil(h) + "h" : Math.ceil(h * 60) + "m"}` : "Transmute: ready";
 }
+// ---- All recipes: other professions. Full lists come from data/recipes.json (Blizzard API) when the
+// GitHub copy has it; until then, the profession guide's route recipes stand in.
+let EXTRA_RECIPES = null;
+const ALL_SKIP = new Set(["Alchemy", "First Aid", "Herbalism", "Skinning", "Fishing", "Archaeology"]);
+function allProfList() {
+  const extra = EXTRA_RECIPES ? Object.keys(EXTRA_RECIPES).filter(n => !ALL_SKIP.has(n) && EXTRA_RECIPES[n].length) : Object.values(ROUTES).map(r => r.name);
+  return [["A", "Alchemy"], ["F", "First Aid"], ...extra.sort().map(n => [n, n])];
+}
+function fillAllProf() {
+  const sel = $("allProf"), want = sel.value || load("allProf") || "A";
+  sel.innerHTML = allProfList().map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
+  sel.value = [...sel.options].some(o => o.value === want) ? want : "A";
+}
+function otherRecipes(prof) {
+  if (EXTRA_RECIPES && EXTRA_RECIPES[prof]) return { full: true, list: EXTRA_RECIPES[prof].map(r => ({
+    name: r.name, req: r.skill || null, mats: r.mats && Object.keys(r.mats).length ? r.mats : null, yld: r.qty || 1,
+    product: r.item || null, src: [r.tier, r.cat].filter(Boolean).join(" · ") })) };
+  const route = Object.values(ROUTES).find(x => x.name === prof);
+  if (!route) return { full: false, list: [] };
+  const seen = new Map();
+  for (const [from, , name, , mats, recipe] of route.steps) if (!seen.has(name)) seen.set(name, { name, req: from, mats, yld: 1, product: name, src: recipe ? `Needs ${recipe}` : "Trainer" });
+  return { full: false, list: [...seen.values()] };
+}
+async function loadExtraRecipes() {
+  if (typeof GH === "undefined" || !GH) return;
+  try {
+    const r = await fetch(GH + "data/recipes.json", { cache: "no-cache" }); if (!r.ok) return;
+    const d = await r.json(); if (!d || !d.professions) return;
+    EXTRA_RECIPES = d.professions; fillAllProf(); run();
+  } catch (e) {}
+}
 function run() {
   renderTx();
   const text = $("csv").value;
@@ -2550,11 +2584,33 @@ function run() {
 
   // ---- Table
   const q = $("q").value.trim().toLowerCase();
-  const hideLocked = $("hideLocked").checked, onlyKnown = $("onlyKnown").checked, hideMissing = $("hideMissing").checked;
-  let shown = results.filter(r => !(hideLocked && r.locked) && !(onlyKnown && !r.known) && !(hideMissing && r.profit === null)
+  const ap = $("allProf").value || "A"; store("allProf", ap);
+  const isAF = ap === "A" || ap === "F";
+  let base = results.filter(r => r.prof === ap), other = null;
+  if (!isAF) {
+    other = otherRecipes(ap);
+    base = other.list.map(r => {
+      const sell = r.product ? P[r.product.toLowerCase()] : null;
+      const missing = []; let cost = 0;
+      if (!r.mats) missing.push("ingredients not listed");
+      for (const [m, qn] of Object.entries(r.mats || {})) { const c = costOf(m); if (!c) missing.push(m); else cost += c.price * qn; }
+      const matsKnown = !!r.mats && missing.length === 0;
+      if (!r.product) missing.push("not sold on the AH"); else if (!sell) missing.push("sell price");
+      const net = sell ? sell.price * (1 - cut) * r.yld : null;
+      return { ...r, prof: ap, sell, cost, net, matsKnown, missing, profit: missing.length ? null : net - cost,
+        trend: sell ? trendFor(r.product.toLowerCase(), sell.price) : null, locked: false, known: true, other: true };
+    });
+  }
+  $("hideLockedLbl").hidden = !isAF;
+  $("allNote").hidden = isAF;
+  if (!isAF) $("allNote").textContent = other.full
+    ? "Recipe list from Blizzard's game data. Skill shows when the data has it. Profit uses live AH prices; vendor items like thread count at their vendor price."
+    : "For now this shows the recipes from the profession guide's 1–300 route. The full list for this profession is being fetched from Blizzard's game data and will fill in by itself.";
+  const hideLocked = isAF && $("hideLocked").checked, onlyKnown = $("onlyKnown").checked, hideMissing = $("hideMissing").checked;
+  let shown = base.filter(r => !(hideLocked && r.locked) && !(onlyKnown && !r.known) && !(hideMissing && r.profit === null)
     && (!q || r.name.toLowerCase().includes(q) || Object.keys(r.mats || {}).some(m => m.toLowerCase().includes(q))));
-  shown.sort((a, b) => (b.profit ?? -1e12) - (a.profit ?? -1e12) || a.req - b.req);
-  $("count").textContent = `${shown.length} of ${results.length} recipes`;
+  shown.sort((a, b) => (b.profit ?? -1e12) - (a.profit ?? -1e12) || (a.req || 0) - (b.req || 0));
+  $("count").textContent = `${shown.length} of ${base.length} recipes`;
   const ROWS_LIMIT = 40, showAll = window.__rowsAll || ($("q").value || "").trim();
   $("rowsMore").hidden = showAll || shown.length <= ROWS_LIMIT;
   $("rowsMore").textContent = `Show all ${shown.length} recipes`;
@@ -2565,13 +2621,14 @@ function run() {
     let verdict;
     if (r.locked) verdict = `<span class="pill muted">Needs ${profLabel(r)} ${r.req}</span>`;
     else if (!r.mats) verdict = `<span class="pill muted">Ingredients unknown</span>`;
+    else if (r.other && !r.product) verdict = `<span class="pill muted">Not sold on the AH</span>`;
     else if (r.missing.length) verdict = `<span class="pill muted">Needs price: ${esc(r.missing.join(", "))}</span>`;
     else if (r.profit >= minp) verdict = `<span class="pill good">Craft</span>`;
     else if (r.profit >= 0) verdict = `<span class="pill warn">Barely worth it</span>`;
     else verdict = `<span class="pill bad">Loses money</span>`;
     return `<tr class="${r.locked ? "locked" : ""}">
-      <td><div><b>${howLink(r.name)}</b>${r.prof === "F" ? ' <span class="pill fa">First Aid</span>' : ""}</div><div class="mats">${esc(mats)}${r.yld > 1 ? ` · makes ${r.yld}` : ""}</div><div class="src">${esc(r.src)}</div></td>
-      <td class="num money">${r.req}</td>
+      <td><div><b>${r.other ? esc(r.name) : howLink(r.name)}</b>${r.other && r.product && r.product !== r.name ? ` <span class="src">makes ${esc(r.product)}</span>` : ""}</div><div class="mats">${esc(mats)}${r.yld > 1 ? ` · makes ${r.yld}` : ""}</div><div class="src">${esc(r.src)}</div></td>
+      <td class="num money">${r.req ?? "–"}</td>
       <td class="num">${r.matsKnown ? money(r.cost) : "–"}</td>
       <td class="num">${r.sell ? money(r.net) : "–"}</td>
       <td class="num">${trendHtml(r.trend)}</td>
@@ -2595,6 +2652,7 @@ const savedCsv = load("csv");
 $("csv").value = savedCsv !== null ? savedCsv : SAMPLE;
 SETTINGS.forEach(k => { const v = load(k); if (v !== null && (v !== "" || k.startsWith("v"))) $(k).value = v; });
 TOGGLES.forEach(k => { const v = load(k); if (v !== null) $(k).checked = v === "1"; });
+fillAllProf();
 $("hItem").value = load("hItem") || "Elixir of Agility";
 function setMode(m) {
   const changed = mode !== m;
@@ -2676,6 +2734,7 @@ $("clear").addEventListener("click", () => { $("csv").value = ""; sessionScan = 
 SETTINGS.forEach(k => $(k).addEventListener("change", () => { run(); queuePrefs(); }));
 TOGGLES.forEach(k => $(k).addEventListener("change", () => { run(); queuePrefs(); }));
 $("q").addEventListener("input", run);
+$("allProf").addEventListener("change", () => { window.__rowsAll = false; run(); });
 $("gq").addEventListener("input", run);
 let bagsT; $("bags").addEventListener("input", () => { clearTimeout(bagsT); bagsT = setTimeout(run, 400); });
 $("csv").addEventListener("paste", () => setTimeout(() => { store("pastedAt", new Date().toISOString()); run(); saveScan(); }, 0));
