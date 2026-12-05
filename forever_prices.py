@@ -83,6 +83,23 @@ def wanted_names():
     return names or None
 
 
+def wago_names(ids):
+    """Names for item IDs from WoW Forever's ItemSparse table on wago.tools (the live "wowf" build)."""
+    hdr = {"User-Agent": "forever-prices"}
+    builds = json.loads(urllib.request.urlopen(urllib.request.Request("https://wago.tools/api/builds", headers=hdr), timeout=60).read())
+    live = [b["version"] for b in builds.get("wowf") or [] if isinstance(b, dict) and b.get("version")]
+    if not live: return {}
+    raw = urllib.request.urlopen(urllib.request.Request(f"https://wago.tools/db2/ItemSparse/csv?build={live[0]}", headers=hdr), timeout=300).read().decode("utf-8-sig")
+    out = {}
+    for row in csv.DictReader(io.StringIO(raw)):
+        try: i = int(row.get("ID") or 0)
+        except ValueError: continue
+        if i in ids:
+            n = row.get("Display_lang") or row.get("Display") or ""
+            if n: out[i] = n
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--region", default="us")
@@ -114,9 +131,13 @@ def main():
     # names: cached, then Forever static data, then Classic Era static data (covers most old items Forever's API misses)
     cache_p = os.path.join(HERE, "names.json")
     names = json.load(open(cache_p, encoding="utf-8")) if os.path.exists(cache_p) else {}
-    todo = [i for i in best if str(i) not in names]
+    # look up new items, and every 6 hours retry the ones that had no name (new Forever items often
+    # appear in the static API a while after they reach the auction house)
+    meta = names.pop("_meta", {}) if isinstance(names.get("_meta"), dict) else {}
+    retry = time.time() - meta.get("retried", 0) > 6 * 3600
+    todo = [i for i in best if str(i) not in names or (retry and not names.get(str(i)))]
     if todo:
-        print(f"  looking up {len(todo):,} item names (only slow the first time)...")
+        print(f"  looking up {len(todo):,} item names...")
         def look(i):
             for ns in ("static-forever", "static-classic1x", "static-classic"):
                 d = get(a.region, f"/data/wow/item/{i}", ns, tok, tries=2)
@@ -125,8 +146,19 @@ def main():
             return i, None
         with ThreadPoolExecutor(max_workers=16) as ex:
             for i, n in ex.map(look, todo):
-                names[str(i)] = n
-        json.dump(names, open(cache_p, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+                if n or not names.get(str(i)): names[str(i)] = n
+        if retry: meta["retried"] = time.time()
+    missing = [i for i in best if not names.get(str(i))]
+    # still nameless: Forever's own item table from wago.tools, at most once a day
+    if missing and time.time() - meta.get("wago", 0) > 20 * 3600:
+        meta["wago"] = time.time()
+        try:
+            n0 = wago_names(set(missing))
+            for i, n in n0.items(): names[str(i)] = n
+            print(f"  named {len(n0)} of {len(missing)} new items from Forever's item table")
+        except Exception as e:  # noqa: BLE001
+            print("  item table lookup failed:", repr(e))
+    json.dump({**names, "_meta": meta}, open(cache_p, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 
     want = None if a.all else wanted_names()
     rows, unnamed = [], 0
