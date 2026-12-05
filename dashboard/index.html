@@ -616,45 +616,7 @@ details .fine { margin-top: 8px; }
           <h2 id="specs-h">Class specs</h2>
           <select id="specClass" aria-label="Class"></select>
         </div>
-        <div id="specOther" hidden></div>
-        <div id="specMage">
-        <p class="hint" style="margin:0"><b>Dual spec: 50g at any mage trainer.</b> Forever has dual spec from level 40, so the usual setup is a raid build plus Frost for farming and battlegrounds. Forever changed all three trees (Arcane Blast, Missile Barrage, Heating Up, Ice Lance, Fingers of Frost and Frostfire Bolt are new), so use the linked calculators for exact points.</p>
-        <div class="plan">
-          <details class="craft">
-            <summary class="craft-head" style="list-style:none;cursor:pointer"><h3>Raid: Fire (Pyroblast)</h3><span class="tag">14 / 34 / 3</span></summary>
-            <p class="fine"><span class="tag">Arcane / Fire / Frost</span></p>
-            <p class="fine">The raid build most guides pick at 60. Fireball and Scorch crits build Heating Up for faster Pyroblasts, Improved Scorch, Ignite and Fire Power stack on the boss, and Combustion is your burst. The Arcane points add Missile Barrage procs; the Frost points add spell hit.</p>
-            <div class="meta"><span><b>Key talents:</b> Heating Up, Ignite, Improved Scorch, Fire Power, Combustion, Missile Barrage</span></div>
-            <p class="fine"><a href="https://metammo.com/wow-forever/builds/mage" target="_blank" rel="noopener">Metammo: Fire raid DPS</a> has the full point-by-point build and a talent calculator link.</p>
-          </details>
-          <details class="craft">
-            <summary class="craft-head" style="list-style:none;cursor:pointer"><h3>Raid alternative: Frostfire</h3><span class="tag">0 / 29 / 22</span></summary>
-            <p class="fine"><span class="tag">Arcane / Fire / Frost</span></p>
-            <p class="fine">Keeps the Fire core and puts 22 points into Frost. Frostfire Bolt counts as both schools, so Ice Shards makes its crits hit for 200% and Ignite still adds 40%. A good fit if you like Frost and want to keep some of its tools.</p>
-            <div class="meta"><span><b>Key talents:</b> Frostfire Bolt, Ice Shards, Ignite, Heating Up, Fire Power</span></div>
-            <p class="fine"><a href="https://conquestcapped.com/guides/wow-forever/wow-forever-fire-mage-talents/" target="_blank" rel="noopener">ConquestCapped: Fire and Frostfire builds</a> has the full point-by-point build and a talent calculator link.</p>
-          </details>
-          <details class="craft">
-            <summary class="craft-head" style="list-style:none;cursor:pointer"><h3>Farming: Frost AoE</h3><span class="tag">10 / 0 / 41</span></summary>
-            <p class="fine"><span class="tag">Arcane / Fire / Frost</span></p>
-            <p class="fine">Your current style. Deep Frost for Improved Blizzard, Ice Barrier and Ice Lance. Forever weakened the slow (40%, not 65%) and shortened Cone of Cold, so pull 4 to 8, not whole rooms.</p>
-            <div class="meta"><span><b>Key talents:</b> Improved Blizzard, Ice Barrier, Ice Lance, Ice Shards</span></div>
-            <p class="fine"><a href="https://metammo.com/wow-forever/builds/mage" target="_blank" rel="noopener">Metammo: Frost build</a> has the full point-by-point build and a talent calculator link.</p>
-          </details>
-          <details class="craft">
-            <summary class="craft-head" style="list-style:none;cursor:pointer"><h3>PvP: Frost control</h3><span class="tag">20 / 0 / 31</span></summary>
-            <p class="fine"><span class="tag">Arcane / Fire / Frost</span></p>
-            <p class="fine">Roots, Nova and sheep uptime. Improved Counterspell silences, Ice Barrier adds 15% Frost damage, and Ice Lance does 300% more to frozen targets (shares an 8 second cooldown with Fire Blast). Frost Nova into Ice Lance is your kill window.</p>
-            <div class="meta"><span><b>Key talents:</b> Improved Counterspell, Ice Barrier, Ice Lance, Ice Shards</span></div>
-            <p class="fine"><a href="https://lfcarry.com/guides/wow-forever-mage-pvp" target="_blank" rel="noopener">LFCarry: Mage PvP guide</a> has the full point-by-point build and a talent calculator link.</p>
-          </details>
-        </div>
-        <div class="group">
-          <span class="eyebrow">My suggestion</span>
-          <p class="fine"><b>Spec 1: Frost farming (10/0/41)</b>, which also works for battlegrounds while you farm honor and reputation. <b>Spec 2: Fire raid (14/34/3)</b> for dungeons and raids. If you mostly PvP, swap Spec 1 to the 20/0/31 PvP build. Raids are expected to open in early December, so set up the raid spec before then.</p>
-          <p class="fine">Gear note: Fire and Frost want the same pre-BiS apart from a few slots (the Pre-BiS tab switches them). Sorcerer's Regalia works for both.</p>
-        </div>
-        </div>
+        <div id="specOther"></div>
       </section>
 
 
@@ -2386,6 +2348,12 @@ const CLASS_SPECS = {
     ["Enhancement", "Raid DPS", { Elemental: 8, Enhancement: 33, Restoration: 10 }, "Elemental Devastation, Rage of the Farseer, Totemic Focus, Maelstrom Weapon"],
     ["Elemental", "PvP", { Elemental: 31, Enhancement: 20 }, "Lightning Mastery, Toughness, Elemental Fury, Elemental Reach"],
     ["Enhancement", "Leveling", { Enhancement: 43, Restoration: 8 }, "Rage of the Farseer, Mindfulness, Maelstrom Weapon, Spirit Weapons"]] },
+  Mage: { note: "Forever has dual spec from level 40 (50g at any mage trainer), so the usual setup is a raid build plus Frost for farming and battlegrounds. Arcane Blast, Missile Barrage, Heating Up, Ice Lance, Fingers of Frost and Frostfire Bolt are new.", builds: [
+    ["Arcane", "Raid DPS", { Arcane: 32, Fire: 16, Frost: 3 }, "Arcane Power, Heating Up, Precision, Arcane Instability"],
+    ["Fire", "Raid DPS", { Arcane: 16, Fire: 32, Frost: 3 }, "Arcane Meditation, Combustion, Precision, Fire Power"],
+    ["Frost", "Raid DPS", { Arcane: 18, Frost: 33 }, "Arcane Meditation, Ice Barrier, Winter's Chill, Improved Cone of Cold"],
+    ["Frost", "PvP", { Arcane: 17, Frost: 34 }, "Improved Counterspell, Ice Barrier, Cold Snap, Fingers of Frost"],
+    ["Frost AoE", "Farming", { Arcane: 10, Frost: 41 }, "Arcane Concentration, Ice Barrier, Winter's Chill, Improved Cone of Cold, Improved Blizzard"]] },
   Warlock: { note: "All three trees are raid options. Destruction gets Incinerate and is the PvP spec, and Affliction levels the smoothest.", builds: [
     ["Affliction", "Raid DPS", { Affliction: 35, Demonology: 11, Destruction: 5 }, "Wrack, Demonic Sacrifice, Improved Shadow Bolt, Shadow Mastery"],
     ["Demonology", "Raid DPS", { Affliction: 2, Demonology: 31, Destruction: 18 }, "Suppression, Demonic Pact, Agonizing Flames, Master Demonologist"],
@@ -2404,10 +2372,8 @@ const CLASS_SPECS = {
 };
 function renderSpecClass() {
   const sel = $("specClass"), c = sel.value || "Mage"; store("specClass", c);
-  $("specMage").hidden = c !== "Mage"; $("specOther").hidden = c === "Mage";
-  if (c === "Mage") return;
   const d = CLASS_SPECS[c], trees = CLASS_TREES[c];
-  const roleTag = (r) => `<span class="pill ${r === "Healer" ? "good" : r === "Tank" ? "warn" : r === "PvP" ? "bad" : r === "Leveling" ? "muted" : "fa"}">${esc(r)}</span>`;
+  const roleTag = (r) => `<span class="pill ${r === "Healer" ? "good" : r === "Tank" ? "warn" : r === "PvP" ? "bad" : r === "Leveling" || r === "Farming" ? "muted" : "fa"}">${esc(r)}</span>`;
   const url = `https://rankedboost.com/world-of-warcraft/forever/build/${c.toLowerCase()}/`;
   $("specOther").innerHTML = `<p class="hint" style="margin:0">${esc(d.note)}</p><div class="plan">` + d.builds.map(([name, role, pts, keys]) => {
     const split = trees.map(t => pts[t] || 0).join(" / ");
