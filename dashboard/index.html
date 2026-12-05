@@ -245,7 +245,7 @@ details .fine { margin-top: 8px; }
     <div class="stamp" id="stamp"><span class="dot"></span><span id="stampText">No prices yet</span></div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Planner sections"><select class="tabpick" id="tabPick" aria-label="Go to section"></select><button type="button" role="tab" id="tab-prices" data-go="prices" aria-selected="false">Prices</button><button type="button" role="tab" id="tab-today" data-go="today" aria-selected="false">Today</button><button type="button" role="tab" id="tab-level" data-go="level" aria-selected="false">Profession guides</button><button type="button" role="tab" id="tab-recipes" data-go="recipes" aria-selected="false">Recipes</button><button type="button" role="tab" id="tab-rep" data-go="rep" aria-selected="false">Favor</button><button type="button" role="tab" id="tab-writs" data-go="writs" aria-selected="false">Writs</button><button type="button" role="tab" id="tab-farm" data-go="farm" aria-selected="false">Farming</button><button type="button" role="tab" id="tab-gear" data-go="gear" aria-selected="false">Pre-BiS</button><button type="button" role="tab" id="tab-raid" data-go="raid" aria-selected="false">Raid bag</button><button type="button" role="tab" id="tab-specs" data-go="specs" aria-selected="false">Specs</button><button type="button" role="tab" id="tab-guides" data-go="guides" aria-selected="false">Guides</button><button type="button" role="tab" id="tab-all" data-go="all" aria-selected="false">All recipes</button><button type="button" role="tab" id="tab-history" data-go="history" aria-selected="false">Charts</button><button type="button" role="tab" id="tab-lists" data-go="lists" aria-selected="false">Lists</button><button type="button" role="tab" id="tab-setup" data-go="setup" aria-selected="false">Settings</button></nav>
+  <nav class="tabs" role="tablist" aria-label="Planner sections"><select class="tabpick" id="tabPick" aria-label="Go to section"></select><button type="button" role="tab" id="tab-prices" data-go="prices" aria-selected="false">Prices</button><button type="button" role="tab" id="tab-today" data-go="today" aria-selected="false">Today</button><button type="button" role="tab" id="tab-level" data-go="level" aria-selected="false">Profession guides</button><button type="button" role="tab" id="tab-recipes" data-go="recipes" aria-selected="false">Recipes</button><button type="button" role="tab" id="tab-rep" data-go="rep" aria-selected="false">Favor</button><button type="button" role="tab" id="tab-writs" data-go="writs" aria-selected="false">Writs</button><button type="button" role="tab" id="tab-farm" data-go="farm" aria-selected="false">Farming</button><button type="button" role="tab" id="tab-gear" data-go="gear" aria-selected="false">Pre-BiS</button><button type="button" role="tab" id="tab-raid" data-go="raid" aria-selected="false">Raid bag</button><button type="button" role="tab" id="tab-specs" data-go="specs" aria-selected="false">Specs</button><button type="button" role="tab" id="tab-all" data-go="all" aria-selected="false">All recipes</button><button type="button" role="tab" id="tab-history" data-go="history" aria-selected="false">Charts</button><button type="button" role="tab" id="tab-lists" data-go="lists" aria-selected="false">Lists</button><button type="button" role="tab" id="tab-setup" data-go="setup" aria-selected="false">Settings</button></nav>
 
   <div class="grid">
     <div class="col">
@@ -471,7 +471,7 @@ details .fine { margin-top: 8px; }
           <h2 id="spots-h">Mage farming spots</h2>
           <label class="hint" style="display:flex;gap:6px;align-items:center;font-weight:500"><input type="checkbox" id="spotsNear" checked> Near my level</label>
         </div>
-        <p class="hint" style="margin:0">AoE pulls and single-target money mobs for a mage, by level. Drop prices come from your last scan (they're in list 10). Forever nerfed Improved Blizzard's slow, and since 13 Nov Frost Nova breaks on Blizzard damage, so pull smaller packs than Classic guides suggest.</p>
+        <p class="hint" style="margin:0">AoE pulls and single-target money mobs for a mage, by level, with today's drop prices. Updated 5 Dec. Forever's AoE is weaker than Classic: Improved Blizzard only slows 40% (50% with Permafrost), Frost Nova breaks on Blizzard damage (13 Nov), Revelation crits only one Blizzard wave (25 Nov) and each dungeon allows 5 entries an hour (20 Nov). Pull smaller packs than Classic guides suggest. Skinning adds a lot at the dungeon farms.</p>
         <ul class="list" id="spots"></ul>
       </section>
 
@@ -506,6 +506,7 @@ details .fine { margin-top: 8px; }
         </div>
         <ul class="list" id="farm"></ul>
         <p class="fine">Spots are for Horde, from community farming guides. Drop rates in Forever aren't published yet, so check your first few kills.</p>
+        <p class="fine">Sources: <a href="https://conquestcapped.com/guides/wow-forever/mage-aoe-farming/" target="_blank" rel="noopener">ConquestCapped mage AoE farming</a>, <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-gold-farming-60/" target="_blank" rel="noopener">ConquestCapped level 60 gold farms</a>, <a href="https://leprestore.com/guides/world-of-warcraft-forever/wow-forever-mage-aoe-gold-farming-spots/" target="_blank" rel="noopener">Leprestore</a>, <a href="https://wowgoldfarms.com/farm/mage/" target="_blank" rel="noopener">WowGoldFarms</a>.</p>
       </section>
 
       <section class="panel" aria-labelledby="hist-h" data-tab="history">
@@ -577,18 +578,18 @@ details .fine { margin-top: 8px; }
       <section class="panel" aria-labelledby="gear-h" data-tab="gear">
         <div class="panel-head">
           <h2 id="gear-h">Pre-raid BiS</h2>
-          <div class="row"><label for="gearSpec" class="hint" style="font-weight:600">Spec</label><select id="gearSpec" style="width:auto"><option value="Frost">Frost</option><option value="Fire">Fire</option><option value="Arcane">Arcane</option></select></div>
+          <div class="row" hidden><label for="gearSpec" class="hint" style="font-weight:600">Spec</label><select id="gearSpec" style="width:auto"><option value="Frost">Frost</option><option value="Fire">Fire</option><option value="Arcane">Arcane</option></select></div>
         </div>
-        <p class="hint" style="margin:0">Level 60 gear to aim for, with a backup for each slot and other good options. Tick what you have. Anything that can be traded shows its AH price from your scans (list 10), so you can grab BoE pieces when they're cheap.</p>
+        <p class="hint" style="margin:0">Level 60 gear to aim for before raids (Barrow Deeps, Hyjal Summit and Onyxia's Lair open 9 Dec), with a backup for each slot and other good options. Six slots are Tier 0.5 (Sorcerer's), because the 6-piece bonus beats the single best pieces. Tick what you have. Anything tradeable shows today's AH price, so you can grab BoE pieces when they're cheap.</p>
         <div id="gearSummary"></div>
         <ul class="list" id="gear"></ul>
         <input type="hidden" id="gearHave" value="">
         <details>
           <summary>Start now, at level 40</summary>
-          <p class="fine">Reputation takes the longest, so start early: Warsong Outriders (Warsong Gulch) for the wrist and legs, Frostwolf Clan (Alterac Valley) for the off-hand, The Defilers (Arathi Basin) for Ironbark Staff, and Timbermaw Hold for the shoulders and belt. The Blackrock Spire, Stratholme and Scholomance drops wait until you're 58 to 60.</p>
-          <p class="fine">Mindtear Band and Elemental Mage Staff are world drops that bind on equip, so watch the AH for them. Robe of the Archmage, Gloves of Spell Mastery and Rime-encrusted Boots are made by tailors, and Sageblade by blacksmiths, so you'll need to find a crafter.</p>
+          <p class="fine">Reputation takes the longest, so start early: Warsong Outriders (Warsong Gulch) for the backup wrists and legs, The Defilers (Arathi Basin) for Ironbark Staff and Mindfang, Darkspear Raiders (battleground) for Raider Handwraps and Darkspear Shoulderpads, and Timbermaw Hold to Revered for the Mantle of the Timbermaw pattern. Save Tarnished Undermine Reals for Pix Xizzix: 75 each for the cloak and ring, 125 for Weakness Analyzer.</p>
+          <p class="fine">Robe of the Archmage, Belt of the Archmage, Mantle of the Timbermaw and Gloves of Spell Mastery are made by tailors, and Sageblade by blacksmiths. Maiden's Circle, Jeweled Amulet of Cainwyn and Elder Wizard's Mantle bind on equip, so watch the AH for them.</p>
         </details>
-        <p class="fine">Lists from FrostyBoost and Zockify (Forever guides, 20 Nov). Cleansed Vilebranch Icon is Alliance-only, so Horde mages use the backup.</p>
+        <p class="fine">Updated 5 Dec from <a href="https://conquestcapped.com/guides/wow-forever/wow-forever-arcane-mage-bis/" target="_blank" rel="noopener">ConquestCapped's pre-raid BiS guides</a> (Arcane, Fire and Frost use the same list) and <a href="https://mythicsim.com/wow-forever/bis/arcane-mage" target="_blank" rel="noopener">MythicSim</a> for the alternatives. Horde versions are listed.</p>
       </section>
 
       <section class="panel" aria-labelledby="raid-h" data-tab="raid">
@@ -650,23 +651,7 @@ details .fine { margin-top: 8px; }
         </div>
       </section>
 
-      <section class="panel" aria-labelledby="dg-h" data-tab="guides">
-        <div class="panel-head">
-          <h2 id="dg-h">Pre-BiS dungeon runs</h2>
-          <span class="hint" id="dgSpec"></span>
-        </div>
-        <p class="hint" style="margin:0">Where each piece of your pre-BiS list comes from, grouped into runs, with how to get there as Horde and what to do inside. It follows the spec and ticks on the Pre-BiS tab.</p>
-        <div id="dungeons" class="plan"></div>
-        <p class="fine">Boss and key details are from Classic and the Forever BiS guides. Forever has changed some dungeons (for example Upper Blackrock Spire's difficulty was fixed on 17 Nov), so check the dungeon journal or your group before a run.</p>
-      </section>
 
-      <section class="panel" aria-labelledby="fw-h" data-tab="guides">
-        <div class="panel-head">
-          <h2 id="fw-h">Farming walkthroughs</h2>
-          <span class="hint">Step by step, as a frost mage</span>
-        </div>
-        <div id="walks" class="plan"></div>
-      </section>
 
       <section class="panel" aria-labelledby="lists-h" data-tab="lists">
         <div class="panel-head">
@@ -1175,7 +1160,7 @@ function buildLists() {
     ["Alch 7 Blueprints", "Every profession's camp blueprint and the camp item it makes", [...ALL_BLUEPRINTS, ...ALL_BLUEPRINTS.map(b => b.replace("Blueprint: ", ""))]],
     ["Alch 8 Crates", "Waylaid crates, Craftsman's Writs and everything that fills a crate (herbs are in list 1)", uniq([...CRATES.map(c => c.item), "Sealed Craftsman's Writ", ...CRATES.flatMap(c => Object.keys(c.opts)).filter(x => !HERBS.includes(x))])],
     ["Alch 9 Writs", "Sealed writs, every writ order from every profession, and the items they ask for", uniq([...SEALED_WRITS, ...WRITS.map(w => "Craftsman's Writ: " + w.writ), ...WRITS.filter(w => w.prof !== "Alchemy").map(w => w.item)])],
-    ["Alch 10 Farming & Gear", "Mage farming spot drops and every pre-BiS item (plus backups)", uniq([...SPOTS.flatMap(s => s.drops), ...WALKS.flatMap(w => w.value), ...FARM.map(f => f.item), ...ALL_GEAR(), ...T05_PIECES.map(p => p[1]), ...T05_STEPS.flatMap(x => Object.keys(x.mats || {})), ...RAID_BAG.map(r => r[0]).filter(x => x !== "Arcane Powder"), "Wizard Oil", "Dark Rune"])],
+    ["Alch 10 Farming & Gear", "Mage farming spot drops and every pre-BiS item (plus backups)", uniq([...SPOTS.flatMap(s => s.drops), ...FARM.map(f => f.item), ...ALL_GEAR(), ...T05_PIECES.map(p => p[1]), ...T05_STEPS.flatMap(x => Object.keys(x.mats || {})), ...RAID_BAG.map(r => r[0]).filter(x => x !== "Arcane Powder"), "Wizard Oil", "Dark Rune"])],
     ["Alch 11 Tailoring", "Cloth, bolts and everything the Tailoring route uses", uniq(TAILOR.flatMap(t => Object.keys(t[4])).concat(Object.values(BOLT_FROM).map(b => b[0]), ["Felcloth", "Mooncloth", "Ironweb Spider Silk", "Rugged Leather", "Gold Bar"]).filter(m => !TAILOR_VENDOR.has(m)))]
   ].map(([name, what, items]) => ({ name, what, items, text: name + "^" + items.map(x => '"' + x + '"').join("^") }));
   const all = uniq(lists.flatMap(l => l.items));
@@ -1918,69 +1903,71 @@ const FARM = [
 ];
 let neededToday = new Set();
 
-// Mage farming spots (Forever guides: Mobalytics, SheepHappens, WowCalc, ZugZugDB, ConquestCapped, 20 Nov)
+// Mage farming spots, reviewed 5 Dec 2026 (ConquestCapped mage AoE guide 26 Nov and level 60 guide 2 Dec,
+// Leprestore 2 Dec, RankedBoost, WowGoldFarms' live-price model). Gold per hour is each source's estimate.
 const SPOTS = [
-  { name: "Whirlwind elementals", zone: "Desolace", lv: [32, 37], kind: "AoE", drops: ["Elemental Air"], note: "About 16s a kill, almost all from Elemental Air." },
-  { name: "Magram Maulers", zone: "Desolace", lv: [35, 36], kind: "Single", drops: ["Mithril Ore", "Solid Stone", "Silk Cloth"], note: "Nearly every kill drops Mithril Ore." },
-  { name: "Farmhands, Dabyrie's Farmstead", zone: "Arathi Highlands", lv: [30, 37], kind: "AoE", drops: ["Silk Cloth", "Wool Cloth"], note: "Humanoid packs in the open. Coin and cloth." },
-  { name: "Mirefin murlocs, Dreadmurk Shore", zone: "Dustwallow Marsh", lv: [35, 40], kind: "AoE", drops: ["Murloc Fin"], note: "S tier density on the world-first 60 route. Watch for fast runners and casters." },
-  { name: "Thundering and Cresting Exiles", zone: "Arathi Highlands", lv: [38, 39], kind: "Single", drops: ["Elemental Air", "Elemental Water", "Thundering Charm", "Cresting Charm"], note: "About 15s a kill." },
-  { name: "Rock Elementals", zone: "Badlands (south)", lv: [38, 42], kind: "AoE", drops: ["Elemental Earth", "Solid Stone"], note: "No ranged attacks and slow hits, easy to kite." },
-  { name: "Skullsplitter trolls, Ruins of Zul'Mamwe", zone: "Stranglethorn Vale", lv: [39, 44], kind: "AoE", drops: ["Mageweave Cloth", "Silk Cloth"], note: "World-first 60 route spot." },
-  { name: "Zul'Farrak (solo AoE)", zone: "Tanaris", lv: [40, 50], kind: "Dungeon", drops: ["Mageweave Cloth"], note: "Was reported at 40 to 50 gold an hour, but players say it's been nerfed (20 Nov), and Frost Nova now breaks on Blizzard damage. Test a few pulls before committing." },
-  { name: "Wastewander bandits, Waterspring Field", zone: "Tanaris", lv: [40, 45], kind: "AoE", drops: ["Mageweave Cloth", "Wastewander Water Pouch"], note: "About thirty melee humans on flat sand." },
-  { name: "Bloodsail Elder Magus", zone: "Stranglethorn Vale", lv: [44, 45], kind: "Single", drops: ["Needle Threader", "Mageweave Cloth"], note: "About 18s a kill." },
-  { name: "Southsea pirates, Lost Rigger Cove", zone: "Tanaris", lv: [44, 49], kind: "AoE", drops: ["Mageweave Cloth"], note: "One of the strongest classic AoE spots." },
-  { name: "Black Slayers (vultures)", zone: "Blasted Lands", lv: [46, 48], kind: "Single", drops: ["Vulture Gizzard", "Giant Egg", "Razor-sharp Beak"], note: "About 1g a kill: Vulture Gizzards sell for people doing the Blasted Lands quests." },
-  { name: "Redstone Basilisks", zone: "Blasted Lands", lv: [47, 52], kind: "Single", drops: ["Basilisk Brain", "Prismatic Basilisk Scale", "Large Basilisk Tail"], note: "Basilisk Brain is the money drop." },
-  { name: "Ravasaur raptors", zone: "Un'Goro Crater", lv: [48, 52], kind: "AoE", drops: ["Thick Leather"], note: "Backup AoE spot." },
-  { name: "Undead on Sorrow Hill", zone: "Western Plaguelands", lv: [50, 54], kind: "AoE", drops: ["Runecloth"], note: "Melee undead with Runecloth." },
-  { name: "Water elementals", zone: "Level 50+ zones (Azshara, Silithus)", lv: [50, 60], kind: "Single", drops: ["Essence of Water", "Elemental Water"], note: "Essence of Water was about 8g each." },
-  { name: "Krol'dok Stronghold (solo at 60)", zone: "Riverglades (cave at 37.5, 37.2)", lv: [58, 60], kind: "Dungeon", drops: ["Mageweave Cloth", "Sealed Journeyman's Writ", "Sealed Expert's Writ", "Waylaid Crate: Journeyman Herbs", "Waylaid Crate: Expert Ore"], note: "Untested: a 40 to 47 dungeon that should be easy at 60. No experience (trivial mobs), so it's loot only: cloth, vendor items, writs and Waylaid Crates (both drop in dungeons since 9 Nov), plus the bosses' blues. Needs the Krol'dok Compound Key. Watch the ogres' Bladestorm, and time how many runs an hour before relying on it." },
-  { name: "Plaguebats", zone: "Eastern Plaguelands", lv: [53, 58], kind: "AoE", drops: ["Large Bat Fang", "Bat Ear", "Evil Bat Eye"], note: "About 1g 20s a kill. Lots of spawns." },
-  { name: "Skeleton Terrors, Plaguewood", zone: "Eastern Plaguelands", lv: [56, 60], kind: "AoE", drops: ["Runecloth"], note: "40 to 60 gold an hour reported at 60." },
-  { name: "Scarlet Spellbinders", zone: "Western Plaguelands", lv: [57, 58], kind: "Single", drops: ["Runecloth", "Formula: Enchant Weapon - Crusader"], note: "Rare Crusader formula drop." }
+  { name: "Farmhands, Dabyrie's Farmstead", zone: "Arathi Highlands (55, 39)", lv: [30, 37], kind: "AoE", drops: ["Silk Cloth", "Wool Cloth"], note: "Horde-side humanoid camp: cloth, coin and vendor loot. Solo profit in Forever hasn't been measured yet." },
+  { name: "Whirlwind Shredders", zone: "Desolace (58, 81)", lv: [31, 35], kind: "AoE", drops: ["Elemental Air"], note: "About 35g an hour on WowGoldFarms' live-price model, almost all from Elemental Air. Whirlwind Stormwalkers at (43, 50) take over from 36." },
+  { name: "Mirefin murlocs, Dreadmurk Shore", zone: "Dustwallow Marsh (54, 16)", lv: [35, 40], kind: "AoE", drops: ["Murloc Fin"], note: "Used by the world-first group, but not solo-tested since the hotfixes. Watch for runners and casters." },
+  { name: "Thundering and Cresting Exiles", zone: "Arathi Highlands (52, 51)", lv: [37, 40], kind: "Single", drops: ["Elemental Air", "Elemental Water", "Thundering Charm", "Cresting Charm"], note: "Elemental mats one at a time. Low gold per hour on current prices, so better as a stop on the way." },
+  { name: "Skullsplitter trolls, Ruins of Zul'Mamwe", zone: "Stranglethorn Vale", lv: [39, 44], kind: "AoE", drops: ["Mageweave Cloth", "Silk Cloth"], note: "A first-week group route. Watch the mixed abilities in each pack." },
+  { name: "Zul'Farrak (solo AoE)", zone: "Tanaris (dungeon)", lv: [40, 60], kind: "Dungeon", drops: ["Mageweave Cloth"], note: "ConquestCapped (2 Dec) still rates it the best mage farm while leveling at 40 to 50g an hour. It's harder than Classic: Frost Nova breaks on Blizzard damage and each dungeon allows 5 entries an hour. At 60 the graveyard is reported at up to about 60g an hour, but no tested Forever route exists yet." },
+  { name: "Bloodsail Elder Magus", zone: "Stranglethorn Vale", lv: [43, 45], kind: "Single", drops: ["Needle Threader", "Mageweave Cloth"], note: "Single pulls for Needle Threader and cloth." },
+  { name: "Southsea pirates, Lost Rigger Cove", zone: "Tanaris (73, 45)", lv: [44, 49], kind: "AoE", drops: ["Mageweave Cloth"], note: "Dense humanoids with Mageweave and coin, used by the world-first group. Ranged pirates and PvP make big solo packs risky." },
+  { name: "Black Slayers (vultures)", zone: "Blasted Lands (55, 26)", lv: [45, 49], kind: "Single", drops: ["Vulture Gizzard", "Giant Egg", "Razor-sharp Beak"], note: "About 56g an hour on WowGoldFarms' model: Vulture Gizzards sell to people doing the Blasted Lands quests." },
+  { name: "Redstone Basilisks", zone: "Blasted Lands", lv: [46, 52], kind: "Single", drops: ["Basilisk Brain", "Prismatic Basilisk Scale", "Large Basilisk Tail"], note: "Basilisk Brain is the money drop, another Blasted Lands quest item." },
+  { name: "Scorpok Stingers", zone: "Blasted Lands (49, 25)", lv: [50, 52], kind: "Single", drops: ["Scorpok Pincer"], note: "43 to 65g an hour (ConquestCapped), more with Skinning. Scorpok Pincers are a Blasted Lands quest item." },
+  { name: "Arkkoran Oracles", zone: "Azshara (77, 40)", lv: [53, 54], kind: "Single", drops: [], note: "About 43g an hour on WowGoldFarms' model. The source doesn't list the drops." },
+  { name: "Dalson's Tears and Gahrron's Withering", zone: "Western Plaguelands (45, 53)", lv: [53, 60], kind: "AoE", drops: ["Runecloth"], note: "Undead along the corridor: Runecloth and vendor loot. A group route, so avoid the patrol chains when solo." },
+  { name: "Dark Casters", zone: "Eastern Plaguelands (60, 69)", lv: [55, 58], kind: "Single", drops: ["Dark Rune", "Runecloth"], note: "The top money mob on WowGoldFarms' live-price model, about 120g an hour, but that's a modelled figure, not a measured one. Scourge casters are a Dark Rune source." },
+  { name: "Water elementals", zone: "Eastern Plaguelands: Infectis Scar (51, 50), Pestilent Scar (71, 34), Lake Mereldar (62, 80)", lv: [56, 58], kind: "Single", drops: ["Essence of Water", "Elemental Water"], note: "25 to 60g an hour (ConquestCapped, 2 Dec), almost all from Essence of Water." },
+  { name: "Mossflayer trolls, Zul'Mashar", zone: "Eastern Plaguelands", lv: [57, 59], kind: "Single", drops: ["Powerful Mojo"], note: "50 to 95g an hour, about 150 with lucky drops (ConquestCapped, 2 Dec). Powerful Mojo is the target, and the rares and chests add to it." },
+  { name: "Fungal Vale and Noxious Glade", zone: "Eastern Plaguelands", lv: [57, 60], kind: "Single", drops: ["Runecloth", "Plaguebloom"], note: "About 40g an hour for any class (ConquestCapped), 70 to 100 with Mining. Pick the Plaguebloom as you go." },
+  { name: "Skeleton Terrors, Plaguewood", zone: "Eastern Plaguelands", lv: [56, 60], kind: "AoE", drops: ["Runecloth"], note: "40 to 60g an hour reported for a level 60 mage (late November, before the Revelation nerf)." },
+  { name: "Scarlet Spellbinders", zone: "Western Plaguelands, near Hearthglen", lv: [57, 58], kind: "Single", drops: ["Runecloth", "Formula: Enchant Weapon - Crusader"], note: "Mostly Runecloth, with a rare chance at the Crusader formula, which sells for hundreds of gold." },
+  { name: "Desert Rumblers and Dust Stormers, Crystal Vale", zone: "Silithus, north-west (23, 14; valley 19–33, 17–28)", lv: [58, 60], kind: "AoE", drops: ["Essence of Earth", "Essence of Air", "Elemental Earth", "Elemental Air"], note: "The open-world mage AoE farm: pulls of 6 to 8 elementals, about 15s a kill and 25 to 35g an hour at about 200 kills. No lockouts (ConquestCapped, 26 Nov)." },
+  { name: "Twilight camps", zone: "Silithus: Twilight Post, Base Camp, Outpost (26, 44)", lv: [59, 60], kind: "Single", drops: ["Encrypted Twilight Text", "Runecloth"], note: "Twilight Geolords and Stonecallers: Runecloth on most kills and Encrypted Twilight Text on about a quarter. Low gold per hour, steady." },
+  { name: "Gordok Mastiff hyenas, Dire Maul North", zone: "Feralas (dungeon)", lv: [58, 60], kind: "Dungeon", drops: ["Rugged Leather", "Mastiff Jawbone", "Gordok Chew Toy"], note: "ConquestCapped's top level 60 mage AoE farm: about 12 minutes a run, 35 to 50g an hour, but most of that is Rugged Leather from Skinning. Guard Mol'dar adds 3 to 5g. 5 entries an hour." },
+  { name: "Dragonkin at the Shade of Eranikus, Sunken Temple", zone: "Swamp of Sorrows (dungeon)", lv: [52, 60], kind: "Dungeon", drops: ["Thick Leather", "Green Dragonscale", "Rugged Leather", "Pristine Scale"], note: "35 to 50g an hour with Skinning, about 30 without; 12 to 15 minute runs. Older 60 to 80g reports were before the Revelation nerf (25 Nov). 5 entries an hour." },
+  { name: "Krol'dok Stronghold ogre pull", zone: "Riverglades (cave at 37.5, 37.2)", lv: [58, 60], kind: "Dungeon", drops: ["Sealed Journeyman's Writ", "Sealed Expert's Writ"], note: "50 to 60 ogres (level 40 to 42 at 60, no experience) in one run. Players report about 100g an hour, but nobody has confirmed it, Blizzard hits big packs for less, and the high-ground pathing it relies on may be treated as abuse. Not skinnable. Needs the Krol'dok Compound Key." }
 ];
 
-// Pre-raid BiS per spec: [slot, BiS, backup, where the BiS comes from]
+// Pre-raid BiS (Horde), reviewed 5 Dec 2026 from ConquestCapped's Arcane, Fire and Frost pre-raid BiS guides
+// (1 Dec; all three share the same list) and MythicSim's alternatives. [slot]: [BiS, backup, BiS source, backup source]
 const PREBIS_COMMON = {
-  Head: ["Spellweaver's Turban", "Crimson Felt Hat", "Blackrock Spire: General Drakkisath"],
-  Neck: ["Nacreous Shell Necklace", "Orb of the Darkmoon", "Stratholme: Cannon Master Willey"],
-  Shoulder: ["Rugged Mantle of the Timbermaw", "Mantle of the Timbermaw", "Meilosh, Felwood (Timbermaw Hold, needs Tailoring 290)"],
-  Back: ["Arcanoweave Cloak", "Hide of the Wild", "Pix Xizzix, Stranglethorn Vale"],
-  Chest: ["Robe of the Archmage", "Robes of Dark Summons", "Crafted: Tailoring"],
-  Wrist: ["Dryad's Wrist Bindings", "Sublime Wristguards", "Warsong Outriders, Exalted"],
-  Hands: ["Gloves of Spell Mastery", "Hands of Power", "Crafted: Tailoring"],
-  Waist: ["Knowledge of the Timbermaw", "Belt of the Archmage", "Meilosh, Felwood (Timbermaw Hold, needs Tailoring 290)"],
-  Legs: ["Sentinel's Silk Leggings", "Skyshroud Leggings", "Warsong Outriders, Exalted"],
-  Feet: ["Kayser's Boots of Precision", "Dragonrider Boots", "Blackrock Spire: War Master Voone"],
-  "Ring 1": ["Mindtear Band", null, "World drop (binds on equip)"],
-  "Ring 2": ["Channeler's Ring", "Warden's Signet of Brilliance", "Pix Xizzix, Stranglethorn Vale"],
-  "Trinket 1": ["Eye of the Beast", null, "Quest: For The Horde!"],
-  "Trinket 2": ["Weakness Analyzer", null, "Backup to Cleansed Vilebranch Icon, which is Alliance-only"],
-  "Two-hand": ["Ironbark Staff", "Crackling Staff", "The Defilers, Exalted"],
-  "Main-hand": ["Sageblade", "Sageclaw", "Crafted: Blacksmithing"],
-  "Off-hand": ["Therazane's Touch", "Tome of the Lost", "Frostwolf Clan, Exalted"],
-  Wand: ["Bonecreeper Stylus", "Brilliant Wand", "Scholomance: Darkmaster Gandling"]
+  Head: ["Sorcerer's Crown", "Spellweaver's Turban", "Tier 0.5 questline: Saving the Best for Last", "General Drakkisath, Upper Blackrock Spire (about 21%)"],
+  Neck: ["Nacreous Shell Necklace", "Star of Mystaria", "Cannon Master Willey, Stratholme (1% hit)", "Balnazzar, Stratholme"],
+  Shoulder: ["Sorcerer's Mantle", "Mantle of the Timbermaw", "Tier 0.5 questline: Anthion's Parting Words", "Tailoring: pattern from Meilosh in Felwood at Revered with Timbermaw Hold, binds on equip. More spell damage (17 vs 7) but costs you a piece of the 6-piece Tier 0.5 bonus"],
+  Back: ["Arcanoweave Cloak", "Shroud of the Exile", "Pix Xizzix, Stranglethorn Vale: 75 Tarnished Undermine Real (1% hit)", "Quest: In Dreams"],
+  Chest: ["Robe of the Archmage", "Sorcerer's Robes", "Tailoring, mage only, binds on pickup: pattern from Firebrand Pyromancer, Lower Blackrock Spire", "Tier 0.5 questline: Saving the Best for Last"],
+  Wrist: ["Sorcerer's Bindings", "Dryad's Wrist Bindings", "Tier 0.5 questline: An Earnest Proposition", "Warsong Gulch reputation"],
+  Hands: ["Sorcerer's Gauntlets", "Raider Handwraps", "Tier 0.5 questline: Just Compensation (1% hit)", "Darkspear Raiders reputation (battleground)"],
+  Waist: ["Belt of the Archmage", "Sorcerer's Belt", "Tailoring, binds on equip: pattern from Knot Thimblejack's Cache, Dire Maul North (about 2%)", "Tier 0.5 questline: Just Compensation"],
+  Legs: ["Sorcerer's Leggings", "Outrider's Silk Leggings", "Tier 0.5 questline: Anthion's Parting Words (1% hit)", "Warsong Outriders reputation (Warsong Gulch)"],
+  Feet: ["Sorcerer's Sandals", "Kayser's Boots of Precision", "Tier 0.5 questline: Anthion's Parting Words", "War Master Voone, Lower Blackrock Spire"],
+  "Ring 1": ["Channeler's Ring", "Rune Band of Wizardry", "Pix Xizzix: 75 Tarnished Undermine Real (1% hit)", "Lord Valthalak, Upper Blackrock Spire (1% hit)"],
+  "Ring 2": ["Eye of Orgrimmar", "Maiden's Circle", "Quest: The Princess Saved?, Blackrock Depths", "World drop, binds on equip (usually on the AH)"],
+  "Trinket 1": ["Eye of the Beast", "Draconic Infused Emblem", "Quest: For The Horde!, Upper Blackrock Spire", "General Drakkisath, Upper Blackrock Spire (about 25%)"],
+  "Trinket 2": ["Weakness Analyzer", "Royal Seal of Eldre'Thalas", "Pix Xizzix: 125 Tarnished Undermine Real", "Mage quest: The Arcanist's Cookbook, Dire Maul"],
+  "Two-hand": ["Ironbark Staff", "Lord Valthalak's Staff of Command", "The Defilers reputation (Arathi Basin), from Rutherford Twing", "Lord Valthalak, Upper Blackrock Spire (1% hit)"],
+  "Main-hand": ["Sageblade", "Mindfang", "Blacksmithing (Master Swordsmith); the plans are a very rare world drop (1% hit)", "The Defilers, Exalted (Arathi Basin)"],
+  "Off-hand": ["Obsidian Bauble", "Tome of the Lost", "Pusillin, Dire Maul", "General Drakkisath, Upper Blackrock Spire (about 21%)"],
+  Wand: ["Bonecreeper Stylus", "Wand of Arcane Potency", "Darkmaster Gandling, Scholomance", "Arcane elementals, Dire Maul East (about 3%, binds on equip)"]
 };
-const PREBIS_SPEC = {
-  Arcane: {},
-  Fire: { Head: ["Spellweaver's Turban", "Eye of Flame", "Blackrock Spire: General Drakkisath"], Feet: ["Fire Striders", "Kayser's Boots of Precision", "Stratholme: Balnazzar"],
-    "Two-hand": ["Elemental Mage Staff", "Ironbark Staff", "World drop (binds on equip)"], "Off-hand": ["Tome of Fiery Arcana", "Tome of the Lost", "Frostwolf Clan, Exalted"] },
-  Frost: { Back: ["Arcanoweave Cloak", "Amplifying Cloak", "Pix Xizzix, Stranglethorn Vale"], Chest: ["Robe of the Archmage", "Robe of Winter Night", "Crafted: Tailoring"],
-    Hands: ["Hands of Power", "Gloves of Spell Mastery", "Blackrock Spire: Quartermaster Zigris"], Feet: ["Rime-encrusted Boots", "Riptide Shoes", "Crafted: Tailoring"],
-    "Two-hand": ["Elemental Mage Staff", "Ironbark Staff", "World drop (binds on equip)"], "Off-hand": ["Tome of the Ice Lord", "Tome of the Lost", "Frostwolf Clan, Exalted"],
-    Wand: ["Wand of Biting Cold", "Bonecreeper Stylus", "Quest: The Legend of Korrak (Alterac Valley)"] }
-};
-// Other good options per slot (Zockify, 20 Nov)
+const PREBIS_SPEC = { Arcane: {}, Fire: {}, Frost: {} };
+// Other good options per slot (ConquestCapped and MythicSim alternatives)
 const PREBIS_ALSO = {
-  Head: ["Sorcerer's Crown", "The Postmaster's Band", "Starfire Tiara"], Neck: ["Star of Mystaria", "Amulet of the Dawn", "Lady Maye's Pendant"],
-  Shoulder: ["Soulstealer Mantle", "Argent Shoulders", "Shroud of the Nathrezim"], Back: ["Shroud of the Exile", "Spritecaster Cape", "Mageflame Cloak"],
-  Chest: ["Sorcerer's Robes"], Feet: ["Sorcerer's Boots", "Necropile Boots"],
-  "Ring 1": ["Eye of Orgrimmar", "Blessed Band of Light", "Don Julio's Band"], "Ring 2": ["Jereman's Bauble", "Emerald Flame Ring", "Blood of the Martyr"],
-  "Trinket 1": ["Draconic Infused Emblem", "Talisman of Ascendance"], "Trinket 2": ["Jewel of the Guard Captain", "Briarwood Reed"]
+  Head: ["Starfire Tiara", "Crimson Felt Hat", "The Postmaster's Band"], Neck: ["Jeweled Amulet of Cainwyn", "Tooth of Gnarr", "Orb of the Darkmoon"],
+  Shoulder: ["Darkspear Shoulderpads", "Burial Shawl", "Elder Wizard's Mantle"], Back: ["Cloak of the Cosmos", "Spritecaster Cape", "Hide of the Wild"],
+  Chest: ["Alanna's Embrace", "Mooncloth Robe"], Wrist: ["Sublime Wristguards", "Magister's Bindings", "Runecloth Cuffs"],
+  Hands: ["Gloves of Spell Mastery", "Hands of Power", "Mana Shaping Handwraps"], Waist: ["Magician's Cord", "Dustfeather Sash", "Defiler's Cloth Girdle"],
+  Legs: ["Skyshroud Leggings", "Spiritshroud Leggings"], Feet: ["Dragonrider Boots", "Omnicast Boots", "Wolfrunner Shoes"],
+  "Ring 1": ["Seal of Rivendare", "Blood of the Martyr"], "Ring 2": ["Seal of Rivendare", "Brainlash"],
+  "Trinket 1": ["Briarwood Reed"], "Trinket 2": ["Burst of Knowledge"],
+  "Two-hand": ["Rod of the Ogre Magi", "Stoneflower Staff", "Crackling Staff"], "Main-hand": ["Witchblade", "Grove Subjugator's Blade"],
+  Wand: ["Ritssyn's Wand of Bad Mojo"]
 };
-const prebisFor = (spec) => Object.keys(PREBIS_COMMON).map(slot => { const [bis, alt, src] = (PREBIS_SPEC[spec] || {})[slot] || PREBIS_COMMON[slot]; return { slot, bis, alt, src, also: PREBIS_ALSO[slot] || [] }; });
+const prebisFor = (spec) => Object.keys(PREBIS_COMMON).map(slot => { const [bis, alt, src, altSrc] = (PREBIS_SPEC[spec] || {})[slot] || PREBIS_COMMON[slot]; return { slot, bis, alt, src, altSrc, also: PREBIS_ALSO[slot] || [] }; });
 const ALL_GEAR = () => [...new Set(["Frost", "Fire", "Arcane"].flatMap(sp => prebisFor(sp).flatMap(g => [g.bis, g.alt, ...g.also])).filter(Boolean))];
 
 function renderSpots() {
@@ -1991,9 +1978,9 @@ function renderSpots() {
   $("spots").innerHTML = rows.length ? rows.map(s => `<li${s.ok ? "" : ' class="dim"'}><span class="left">
       <span><b>${esc(s.name)}</b> <span class="pill ${s.kind === "AoE" ? "good" : s.kind === "Dungeon" ? "fa" : "muted"}">${s.kind}</span></span>
       <span class="tag">${esc(s.zone)} · levels ${s.lv[0]}–${s.lv[1]}${s.ok ? "" : " · a bit high for you"}</span>
-      <span class="tag">Drops: ${s.drops.map(d => pr(d) ? `${esc(d)} <b>${moneyText(pr(d).price)}</b>` : esc(d)).join(", ")}</span>
+      <span class="tag">Drops: ${s.drops.length ? s.drops.map(d => pr(d) ? `${esc(d)} <b>${moneyText(pr(d).price)}</b>` : esc(d)).join(", ") : "not listed by the source"}</span>
       <span class="src">${esc(s.note)}</span></span>
-      <span class="right">${s.best ? `${money(s.best)}<div class="tag">best drop</div>` : '<span class="tag">scan list 10</span>'}</span></li>`).join("")
+      <span class="right">${s.best ? `${money(s.best)}<div class="tag">best drop</div>` : '<span class="tag">no price yet</span>'}</span></li>`).join("")
     : `<li><span class="left"><span class="empty">No spots near your level. Untick "Near my level" to see them all.</span></span></li>`;
 }
 // Tailoring 1-300, trainer-only route (wowforever.be, Forever build 1.60.1)
@@ -2248,79 +2235,6 @@ function renderRaid(results) {
       <span class="right">${x.missing ? (x.unit !== null ? `${money(Math.round(x.unit * x.missing))}<div class="tag">${x.missing} × ${moneyText(Math.round(x.unit))} · ${x.how}</div>` : `<span class="tag">${x.missing} short · ${x.how}</span>`) : '<span class="pill good">packed</span>'}</span></li>`).join("");
 }
 // Pre-BiS runs: where your gear drops (Horde). Matched to the Pre-BiS list by source text.
-const RUNS = [
-  { key: "Blackrock Spire", name: "Blackrock Spire (Lower and Upper)", lv: "55–60, 5 players (Upper is a 10-player run)",
-    where: "Blackrock Mountain, between Searing Gorge and Burning Steppes. Fly to Kargath (Badlands) or Flame Crest (Burning Steppes), ride into the mountain and take the Spire entrance at the top.",
-    key2: "Upper needs the Seal of Ascension, made from a quest chain that starts in Lower (Vaelan). Eye of the Beast comes from For The Horde!, which needs Rend Blackhand's head from Upper.",
-    extra: [["Eye of the Beast", "Quest: For The Horde! (Rend Blackhand, Upper)"], ["Hands of Power", "Quartermaster Zigris, Lower"], ["Kayser's Boots of Precision", "War Master Voone, Lower"], ["Spellweaver's Turban", "General Drakkisath, Upper"]],
-    tips: ["Lower: do Voone and Zigris in the same run. Zigris is in the storeroom past Halycon.", "Upper: General Drakkisath is the last boss. Bring Fire Protection Potions from your own crafting.", "Ask the group to share the Seal of Ascension quests so everyone builds a key."] },
-  { key: "Stratholme", name: "Stratholme (Live side)", lv: "58–60, 5 players",
-    where: "Far north of Eastern Plaguelands. Fly to Light's Hope Chapel and ride north-west. The main gate is the Live side.",
-    key2: "No key for the Live side. Postmaster Malown only appears after you open the three postboxes with a Key to the City (drops from Magistrate Barthilas on the Undead side).",
-    extra: [["Nacreous Shell Necklace", "Cannon Master Willey"], ["Fire Striders", "Balnazzar"], ["Star of Mystaria", "Balnazzar"], ["Shroud of the Nathrezim", "Balnazzar"], ["The Postmaster's Band", "Postmaster Malown"], ["Devout Gloves", "Archivist Galford"]],
-    tips: ["Willey is in the courtyard past the Scarlet Bastion, Galford in the library, Balnazzar at the end of the Live side.", "Runecloth drops all through Stratholme, so bring bag space and sell it.", "Scarlet casters hit hard: Counterspell and Polymorph the healers."] },
-  { key: "Scholomance", name: "Scholomance", lv: "58–60, 5 players",
-    where: "Caer Darrow, the island in the lake in Western Plaguelands. Fly to the Bulwark and ride east, then swim across.",
-    key2: "Needs the Skeleton Key from a quest chain (Alexi Barov's and Eva Sarkhoff's quests). One key opens it for the whole group.",
-    extra: [["Bonecreeper Stylus", "Darkmaster Gandling (last boss)"], ["Dreadmist Mantle", "Jandice Barov"]],
-    tips: ["Clear the side rooms around the big hall to make Gandling appear.", "Jandice Barov makes illusions: AoE them down with Arcane Explosion."] },
-  { key: "Frostwolf Clan", name: "Alterac Valley (Frostwolf Clan)", lv: "battleground, 51–60",
-    where: "Join from any battlemaster in Orgrimmar. Rewards from the Frostwolf quartermaster, Alterac Mountains.",
-    key2: "Off-hands need Frostwolf Clan Exalted. Wand of Biting Cold is from The Legend of Korrak (kill Korrak the Bloodrager in the valley).",
-    extra: [["Wand of Biting Cold", "Quest: The Legend of Korrak"], ["Tome of the Ice Lord", "Frostwolf Clan, Exalted"], ["Tome of Fiery Arcana", "Frostwolf Clan, Exalted"], ["Therazane's Touch", "Frostwolf Clan, Exalted"]],
-    tips: ["Turn in the AV repeatables (Storm Crystals, armor scraps) every game for extra rep.", "Start now: rep is the slowest part of pre-BiS."] },
-  { key: "Warsong Outriders", name: "Warsong Gulch and Arathi Basin (rep)", lv: "battlegrounds",
-    where: "Join from a battlemaster in Orgrimmar.",
-    key2: "Warsong Outriders Exalted for the wrist and legs. The Defilers (Arathi Basin) Exalted for Ironbark Staff.",
-    extra: [["Dryad's Wrist Bindings", "Warsong Outriders, Exalted"], ["Sentinel's Silk Leggings", "Warsong Outriders, Exalted"], ["Ironbark Staff", "The Defilers, Exalted"]],
-    tips: ["Bonus holiday weekends double the rep: save your games for them."] },
-  { key: "Pix Xizzix", name: "Pix Xizzix and Timbermaw (vendors)", lv: "any",
-    where: "Pix Xizzix is the Undermine Trader in Stranglethorn Vale. Meilosh is inside Timbermaw Hold, Felwood.",
-    key2: "Timbermaw shoulders and belt: the Rugged versions need a tailor with 290 skill; the plain ones are rep rewards.",
-    extra: [["Arcanoweave Cloak", "Pix Xizzix"], ["Channeler's Ring", "Pix Xizzix"], ["Rugged Mantle of the Timbermaw", "Meilosh"], ["Knowledge of the Timbermaw", "Meilosh"], ["Mantle of the Timbermaw", "Meilosh"]],
-    tips: ["Timbermaw rep comes from Deadwood and Winterfall furbolgs, plus the new Azshara Blackmaw quests."] }
-];
-const WALKS = [
-  { name: "Rock Elementals, Badlands", lv: "38–42", value: ["Elemental Earth", "Solid Stone"],
-    steps: ["Fly to Kargath, Badlands, then ride south to the elementals in the southern Badlands.", "Pull 3 to 4 at a time: Frost Nova, back off, then Blizzard. They have no ranged attacks and hit slowly.", "Loop the area clockwise so spawns come back behind you.", "Sell Elemental Earth on the AH (alchemists and blacksmiths buy it). Vendor the stones you don't need."],
-    gear: "Bring conjured water. Herbalism: pick the Firebloom and Purple Lotus around Badlands as you go." },
-  { name: "Wastewander bandits, Tanaris", lv: "40–45", value: ["Mageweave Cloth", "Wastewander Water Pouch"],
-    steps: ["Fly to Gadgetzan, ride north-east to Waterspring Field (the wells).", "Pull a well at a time. Since the Frost Nova change, root, step back, and Blizzard only once they're grouped.", "Circle the wells: each well respawns while you clear the next.", "Sell Mageweave Cloth on the AH. Water Pouch Bounty no longer gives experience, but still gives rep and coin."],
-    gear: "Fill bags with cloth. Pick Purple Lotus and Firebloom on the way." },
-  { name: "Black Slayers (vultures), Blasted Lands", lv: "46–48", value: ["Vulture Gizzard", "Giant Egg", "Razor-sharp Beak"],
-    steps: ["Fly to Stonard (Swamp of Sorrows), ride south into Blasted Lands.", "These are single pulls: Frostbolt, Frost Nova, Frostbolt. No Blizzard needed.", "Vulture Gizzards are the money drop (about 1g a kill). Players buy them for the Blasted Lands buff quests.", "Mix in Redstone Basilisks nearby for Basilisk Brains."],
-    gear: "Safe at 46 with Frost Armor. Blasted Lands has no herbs worth picking." },
-  { name: "Plaguebats, Eastern Plaguelands", lv: "53–58", value: ["Large Bat Fang", "Bat Ear", "Evil Bat Eye"],
-    steps: ["Fly to Light's Hope Chapel. Plaguebats fly all over Eastern Plaguelands, densest in the south and east.", "Gather 3 to 5 and Blizzard, or Frostbolt singles if Frost Nova keeps breaking.", "Large Bat Fang and Bat Ear sell well (about 1g 20s a kill all in).", "Pick Arthas' Tears and Plaguebloom as you go: both are in your recipes."],
-    gear: "Lots of spawns, so this is a long-session farm. Bring plenty of bag space." }
-];
-function renderGuides() {
-  const spec = $("gearSpec").value || "Frost", have = gearHaveMap();
-  const gear = prebisFor(spec);
-  const wanted = new Set(gear.flatMap(g => [g.bis, g.alt].filter(Boolean)));
-  const pr = (m) => lastP[m.toLowerCase()] ? lastP[m.toLowerCase()].price : null;
-  $("dgSpec").textContent = `${spec} mage`;
-  $("dungeons").innerHTML = RUNS.map(r => {
-    const loot = r.extra.filter(([it]) => wanted.has(it));
-    const left = loot.filter(([it]) => !Object.values(have).includes(it));
-    return `<details class="craft"${left.length ? "" : ""}><summary class="craft-head" style="list-style:none;cursor:pointer"><h3>${esc(r.name)}</h3><span class="tag">${left.length ? `${left.length} piece${left.length > 1 ? "s" : ""} for you` : loot.length ? "all done ✓" : "nothing on your list"}</span></summary>
-      <div class="meta"><span><b>Level</b> ${esc(r.lv)}</span></div>
-      <p class="fine"><b>Getting there:</b> ${esc(r.where)}</p>
-      <p class="fine"><b>Keys and quests:</b> ${esc(r.key2)}</p>
-      ${loot.length ? `<ul class="list">${loot.map(([it, from]) => { const got = Object.values(have).includes(it), slot = gear.find(g => g.bis === it || g.alt === it); return `<li${got ? ' class="dim"' : ""}><span class="left"><span><b>${esc(it)}</b> <span class="tag">· ${esc(slot ? slot.slot : "")}${slot && slot.bis === it ? " BiS" : " backup"}</span>${got ? ' <span class="pill good">have it</span>' : ""}</span><span class="src">${esc(from)}</span></span><span class="right">${pr(it) !== null ? `${money(pr(it))}<div class="tag">on AH</div>` : ""}</span></li>`; }).join("")}</ul>` : ""}
-      <ul class="fine" style="margin:6px 0 0;padding-left:18px">${r.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
-    </details>`;
-  }).join("");
-  const lvl = +$("charLevel").value || 1;
-  $("walks").innerHTML = WALKS.map(w => {
-    const [a] = w.lv.split("–").map(Number), best = Math.max(0, ...w.value.map(v => pr(v) || 0));
-    return `<details class="craft"${lvl >= a - 2 && lvl <= a + 6 ? " open" : ""}><summary class="craft-head" style="list-style:none;cursor:pointer"><h3>${esc(w.name)}</h3><span class="tag">levels ${esc(w.lv)}${best ? ` · best drop ${moneyText(best)}` : ""}</span></summary>
-      <ol class="fine" style="margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px">${w.steps.map(t => `<li>${esc(t)}</li>`).join("")}</ol>
-      <p class="fine"><b>Sell:</b> ${w.value.map(v => pr(v) !== null ? `${esc(v)} ${moneyText(pr(v))}` : esc(v)).join(", ")}</p>
-      <p class="fine">${esc(w.gear)}</p>
-    </details>`;
-  }).join("");
-}
 function gearHaveMap() { try { return JSON.parse($("gearHave").value || "{}"); } catch (e) { return {}; } }
 function renderGear() {
   const spec = $("gearSpec").value || "Frost", have = gearHaveMap();
@@ -2342,7 +2256,7 @@ function renderGear() {
       <span class="eyebrow">${esc(g.slot)}${done ? " · done" : have[g.slot] ? ` · wearing ${esc(have[g.slot])}` : ""}</span>
       ${opt(g.slot, g.bis, "BiS")}
       <span class="src">${esc(g.src)}</span>
-      ${opt(g.slot, g.alt, "Backup")}
+      ${opt(g.slot, g.alt, "Backup")}${g.alt && g.altSrc ? `<span class="src">${esc(g.altSrc)}</span>` : ""}
       ${g.also.length ? `<details><summary class="hint">Other options</summary>${g.also.map(a => opt(g.slot, a, "")).join("")}</details>` : ""}
     </span></li>`;
   }).join("");
@@ -2671,7 +2585,6 @@ function run() {
   renderFarm();
   renderSpots();
   renderGear();
-  renderGuides();
   renderT05(results);
   renderRaid(results);
   renderHistory();
