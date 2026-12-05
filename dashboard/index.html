@@ -572,7 +572,7 @@ details .fine { margin-top: 8px; }
         <details id="rMoreBox" hidden><summary class="hint">Show the rest</summary><ul class="list" id="rMore"></ul></details>
       </section>
 
-      <section class="panel" aria-labelledby="t05-h" data-tab="gear">
+      <section class="panel" aria-labelledby="t05-h" data-tab="t05-retired">
         <div class="panel-head">
           <h2 id="t05-h">Tier 0.5: Sorcerer's Regalia</h2>
           <span class="hint" id="t05Count"></span>
@@ -2339,12 +2339,15 @@ function renderRaid(results) {
 // Pre-BiS runs: where your gear drops (Horde). Matched to the Pre-BiS list by source text.
 function gearHaveMap() { try { return JSON.parse($("gearHave").value || "{}"); } catch (e) { return {}; } }
 function renderGear() {
-  const gc = $("gearClass").value || "Mage", isMage = gc === "Mage";
+  const gc = $("gearClass").value || "Mage";
+  if (!CLASS_GEAR.Mage) CLASS_GEAR.Mage = { url: "https://conquestcapped.com/guides/wow-forever/wow-forever-arcane-mage-bis/", specs: { "All specs": { role: "caster",
+    slots: Object.entries(PREBIS_COMMON).map(([slot, [bis, alt, src, altSrc]]) => [slot, bis, src, alt, altSrc]) } } };
+  const isMage = false;
   if (isMage) $("gearSpec").value = $("gearSpec2").value || "Arcane";
   $("gearLede").hidden = !isMage; $("gearMageExtra").hidden = !isMage; $("gearLedeOther").hidden = isMage; $("gearOtherSrc").hidden = isMage;
   $("t05Mage").hidden = !isMage; $("t05Other").hidden = isMage; $("t05Count").hidden = !isMage;
   $("t05-h").textContent = isMage ? "Tier 0.5: Sorcerer's Regalia" : "Tier 0.5";
-  if (!isMage) return renderGearOther(gc, $("gearSpec2").value);
+  if (!isMage) return renderGearOther(gc, gc === "Mage" ? "All specs" : $("gearSpec2").value);
   const spec = $("gearSpec").value || "Frost", have = gearHaveMap();
   const pr = (m) => m && lastP[m.toLowerCase()] ? lastP[m.toLowerCase()].price : null;
   const list = prebisFor(spec);
@@ -2374,6 +2377,7 @@ function renderGearOther(c, spec) {
   const have = gearHaveMap(), d = CLASS_GEAR[c], list = d.specs[spec].slots;
   const pr = (m) => m && lastP[m.toLowerCase()] ? lastP[m.toLowerCase()].price : null;
   const key = (slot) => `${c}|${spec}|${slot}`;
+  if (c === "Mage") { let moved = false; for (const [slot] of list) if (have[slot] && !have[key(slot)]) { have[key(slot)] = have[slot]; moved = true; } if (moved) $("gearHave").value = JSON.stringify(have); }
   const got = list.filter(([slot, bis]) => have[key(slot)] === bis).length, gotAlt = list.filter(([slot, bis]) => have[key(slot)] && have[key(slot)] !== bis).length;
   const t05 = list.filter(x => /Tier 0\.5/.test(x[2])).length;
   $("gearLedeOther").textContent = `Level 60 gear to aim for before raids (Barrow Deeps, Hyjal Summit and Onyxia's Lair open 9 Dec), with a backup for each slot.${t05 ? ` ${t05} slots are Tier 0.5 from the Mokvar questline in Orgrimmar.` : ""} Tick what you have. Anything tradeable shows today's AH price.`;
