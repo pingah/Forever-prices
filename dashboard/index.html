@@ -372,7 +372,7 @@ details .fine { margin-top: 8px; }
         <p class="hint" id="lvHint">Picks the cheapest recipe for every skill point at today's prices, allowing for yellow and green recipes not always giving a point.</p>
         <div class="row" style="align-items:flex-end">
           <div class="lvform">
-            <div class="field" style="grid-column:1/-1"><label for="lvProf">Profession</label><select id="lvProf"><option value="A">Alchemy</option><option value="F">First Aid</option><option value="T">Tailoring</option><option value="C">Cooking</option><option value="E">Engineering</option></select></div>
+            <div class="field" style="grid-column:1/-1"><label for="lvProf">Profession</label><select id="lvProf"><optgroup label="Crafting"><option value="A">Alchemy</option><option value="B">Blacksmithing</option><option value="N">Enchanting</option><option value="E">Engineering</option><option value="L">Leatherworking</option><option value="T">Tailoring</option></optgroup><optgroup label="Secondary"><option value="C">Cooking</option><option value="F">First Aid</option><option value="X">Fishing</option></optgroup><optgroup label="Gathering"><option value="H">Herbalism</option><option value="M">Mining</option><option value="S">Skinning</option></optgroup></select></div>
             <div class="field"><label for="lvFrom">From skill</label><input id="lvFrom" type="number" min="1" max="299" value="225"></div>
             <div class="field"><label for="lvTo">To skill</label><input id="lvTo" type="number" min="2" max="300" value="300"></div>
           </div>
@@ -1777,9 +1777,14 @@ function renderLevel(results) {
   const resale = $("lvResale").checked, buyRecipes = $("lvBuy").checked, buffer = $("lvBuffer").checked;
   const usable = () => true;
   const pv = $("lvProf").value;
+  if (GATHER[pv]) {
+    $("lvFilters").hidden = true; $("lvInfo").hidden = true;
+    $("lvHint").textContent = "Where to gather for each skill band. Set From to your current skill.";
+    renderGather(pv, from, to); return;
+  }
   const routeProf = ROUTES[pv] ? pv : null;
   $("lvFilters").hidden = !!routeProf; $("lvInfo").hidden = !routeProf;
-  $("lvHint").textContent = routeProf ? "A tested 1–300 route from Forever's game data, priced at today's AH prices. Set From to your current skill and it shows only what's left." : "Picks the cheapest recipe for every skill point at today's prices, allowing for yellow and green recipes not always giving a point.";
+  $("lvHint").textContent = routeProf && ROUTES[routeProf].auto ? "The cheapest route at today's AH prices, worked out live from Forever's recipe data. Set From to your current skill and it shows only what's left." : routeProf ? "A tested 1–300 route from Forever's game data, priced at today's AH prices. Set From to your current skill and it shows only what's left." : "Picks the cheapest recipe for every skill point at today's prices, allowing for yellow and green recipes not always giving a point.";
   if (routeProf) {
     $("lv-h").textContent = `${ROUTES[routeProf].name} leveling route`;
     $("lvInfoSum").textContent = `${ROUTES[routeProf].name} trainers and notes`; $("lvInfoBody").innerHTML = ROUTES[routeProf].info;
@@ -2060,23 +2065,93 @@ const ROUTES = {
   E: { name: "Engineering", steps: ENGINEERING, ranks: [[75, "Train Journeyman Engineering to go past 75."], [150, "Train Expert Engineering to go past 150."], [225, "Train Artisan Engineering (Buzzek Bracketswing, Gadgetzan, or Kaylaena Springwhisper, Mount Hyjal) to go past 225."]],
     info: `<p class="fine">Work near an anvil with a Blacksmith Hammer, and keep the Arclight Spanner you make at 70–80. Blasting powders, bolts and contacts you make early are used up by later steps, and the shopping list allows for that. Weak Flux and Nightcrawlers are vendor items.</p><p class="fine">Route and craft counts from Forever's game data (metabot.gg). The last three steps need schematics.</p>` }
 };
+// Usual vendor prices (copper) for trade-supply items, used when Settings has no price for them
+const VENDOR_COST = { "Coarse Thread": 10, "Fine Thread": 100, "Silken Thread": 300, "Heavy Silken Thread": 1600, "Rune Thread": 5000,
+  "Red Dye": 50, "Blue Dye": 50, "Bleach": 25, "Weak Flux": 100, "Strong Flux": 2000, "Salt": 50, "Simple Wood": 38, "Star Wood": 3800, "Copper Rod": 124 };
+["Strong Flux", "Salt", "Simple Wood", "Star Wood", "Copper Rod"].forEach(x => ROUTE_VENDOR.add(x));
+const RANKS_STD = (n) => [[75, `Train Journeyman ${n} (from skill 50) to go past 75.`], [150, `Train Expert ${n} (from skill 125) to go past 150.`], [225, `Train Artisan ${n} (from skill 200) to go past 225.`]];
+const AUTO_INFO = (n) => `<p class="fine">This route is worked out live: for every skill point it picks the trainer recipe with the lowest expected cost at today's AH prices, allowing for yellow and green recipes that don't always give a point. It changes as prices move, so check it again before you buy.</p><p class="fine">Recipes and materials come from Blizzard's game data for Forever; learn levels from AllTheThings, the rest estimated. Things you make early that later steps use (bars, leather, stones, rods) are counted, so you don't buy them twice.</p><p class="fine">Near the top end a step can use a specialization recipe (for example Weaponsmith, Armorsmith or Dragonscale). If yours is different, the Recipes tab lists the other recipes at that skill.</p>`;
+ROUTES.B = { name: "Blacksmithing", auto: "Blacksmithing", steps: [], ranks: RANKS_STD("Blacksmithing"), info: AUTO_INFO("Blacksmithing") };
+ROUTES.L = { name: "Leatherworking", auto: "Leatherworking", steps: [], ranks: RANKS_STD("Leatherworking"), info: AUTO_INFO("Leatherworking") };
+ROUTES.N = { name: "Enchanting", auto: "Enchanting", steps: [], ranks: RANKS_STD("Enchanting"), info: AUTO_INFO("Enchanting") + `<p class="fine">Enchants need something to go on: enchant your own cheap gear or offer free enchants in Orgrimmar.</p>` };
+function autoSteps(R, from, to, unit) {
+  const list = (EXTRA_RECIPES && EXTRA_RECIPES[R.auto]) || [];
+  R.make = {};
+  for (const r of list) if (r.item && r.mats && Object.keys(r.mats).length && !R.make[r.item]) R.make[r.item] = Object.fromEntries(Object.entries(r.mats).map(([m, q]) => [m, q / (r.qty || 1)]));
+  const costOf = (r) => { let c = 0, ok = true; for (const [m, q] of Object.entries(r.mats)) { const u = unit(m); if (u.cost === null && !u.vendor) ok = false; else c += (u.cost || 0) * q; } return { c, ok }; };
+  const cands = list.filter(r => r.trainer && r.skill && r.y && r.g && r.mats && Object.keys(r.mats).length && !OTHER_CD.has(r.name)).map(r => ({ r, ...costOf(r) }));
+  const pick = [];
+  for (let sk = from; sk < to; sk++) {
+    let best = null;
+    // learn levels are partly estimated, so if nothing fits allow recipes listed up to 25 points higher
+    for (const [pass, slack] of [[true, 0], [true, 25], [false, 0], [false, 25]]) {
+      for (const x of cands) {
+        if ((pass && !x.ok) || x.r.skill > sk + slack || sk >= x.r.g) continue;
+        const ch = sk < x.r.y ? 1 : (x.r.g - sk) / (x.r.g - x.r.y);
+        const e = x.c / ch;
+        if (!best || e < best.e) best = { x, ch, e };
+      }
+      if (best) break;
+    }
+    pick.push(best);
+  }
+  const steps = []; let cur = null;
+  pick.forEach((b, i) => {
+    const sk = from + i;
+    if (!b) { cur = null; return; }
+    if (cur && cur[2] === b.x.r.name && cur[1] === sk) { cur[1] = sk + 1; cur[6] += 1 / b.ch; }
+    else { cur = [sk, sk + 1, b.x.r.name, 0, b.x.r.mats, null, 1 / b.ch]; steps.push(cur); }
+  });
+  for (const st of steps) { st[3] = Math.ceil(st[6]); st.length = 6; }
+  R.gap = pick.findIndex(b => !b); R.gap = R.gap < 0 ? null : from + R.gap;
+  return steps;
+}
+// Gathering and fishing: where to go for each skill band (usual Classic zones for Horde; Forever's new zones can add more)
+const GATHER = {
+  H: { name: "Herbalism", bands: [[1, 50, "Peacebloom, Silverleaf, Earthroot", "Durotar, Mulgore, Tirisfal Glades"], [50, 100, "Mageroyal, Briarthorn", "The Barrens, Silverpine Forest"], [100, 150, "Bruiseweed, Wild Steelbloom, Kingsblood", "Stonetalon, Ashenvale, Hillsbrad, Thousand Needles"], [150, 205, "Liferoot, Fadeleaf, Goldthorn, Khadgar's Whisker", "Arathi Highlands, Stranglethorn Vale, Dustwallow Marsh"], [205, 230, "Firebloom, Purple Lotus, Arthas' Tears", "Tanaris, Badlands, Feralas, Western Plaguelands"], [230, 270, "Sungrass, Blindweed, Gromsblood, Golden Sansam", "Hinterlands, Feralas, Felwood, Un'Goro Crater"], [270, 300, "Dreamfoil, Mountain Silversage, Plaguebloom, Icecap", "Un'Goro Crater, Eastern Plaguelands, Winterspring, Silithus"]],
+    note: "Pick everything that isn't grey. Each band's herbs are priced on the Farming tab, and the What to farm today pick shows the best herb run for your skill." },
+  M: { name: "Mining", bands: [[1, 65, "Copper", "Durotar, Mulgore, The Barrens, Tirisfal Glades"], [65, 125, "Tin and Silver", "The Barrens, Stonetalon, Hillsbrad, Ashenvale"], [125, 175, "Iron and Gold", "Arathi Highlands, Desolace, Thousand Needles, Stranglethorn Vale"], [175, 245, "Mithril and Truesilver", "Badlands, Searing Gorge, Tanaris, Hinterlands, Feralas"], [245, 275, "Small Thorium", "Un'Goro Crater, Burning Steppes, Felwood, Silithus"], [275, 300, "Rich Thorium", "Winterspring, Eastern Plaguelands, Un'Goro Crater"]],
+    note: "Smelting the ore you mine gives skill points too, so smelt whenever a bar is still orange or yellow." },
+  S: { name: "Skinning", bands: [[1, 75, "Beasts level 1 to 15", "Durotar, Mulgore, The Barrens"], [75, 150, "Beasts level 15 to 30", "The Barrens, Stonetalon, Thousand Needles"], [150, 225, "Beasts level 30 to 45", "Arathi Highlands, Stranglethorn Vale, Desolace, Dustwallow Marsh"], [225, 300, "Beasts level 45 to 60", "Feralas, Tanaris, Un'Goro Crater, Winterspring, Burning Steppes"]],
+    note: "Above level 20 you can skin a beast if your skill is at least five times its level. Skin everything you kill while questing." },
+  X: { name: "Fishing", bands: [[1, 75, "Any starter-zone water", "Durotar, Orgrimmar, Mulgore"], [75, 150, "Rivers and lakes", "The Barrens, Ashenvale, Stonetalon"], [150, 225, "Coasts and lakes", "Desolace, Stranglethorn Vale, Dustwallow Marsh"], [225, 300, "Open sea and high-level water", "Tanaris, Feralas, Azshara, Stranglethorn coast"]],
+    note: "A fishing pole and lures (Shiny Bauble, Nightcrawlers) make low skill much faster. Expert and Artisan Fishing come from a book and a quest rather than the trainer in Classic; check the fishing trainer in Orgrimmar first." }
+};
+function renderGather(pv, from, to) {
+  const G = GATHER[pv];
+  $("lv-h").textContent = `${G.name} leveling guide`;
+  const bands = G.bands.filter(([a, b]) => b > from && a < to);
+  $("lvSummary").innerHTML = "";
+  $("lvSteps").innerHTML = bands.map(([a, b, what, where]) => {
+    const prices = what.split(/, | and /).map(x => x.trim()).filter(x => lastP[x.toLowerCase()]).map(x => `${esc(x)} ${moneyText(lastP[x.toLowerCase()].price)}`);
+    return `<article class="craft"><div class="craft-head"><h3><span class="count">${Math.max(a, from)}–${Math.min(b, to)}</span> ${esc(what)}</h3></div>
+      <div class="meta"><span>${esc(where)}</span></div>${prices.length ? `<div class="mats">On the AH now: ${prices.join(" · ")}</div>` : ""}</article>`;
+  }).join("") + `<p class="fine">${esc(G.note)} Zones are the usual Classic ones for Horde; Forever's new zones can have more.</p>`;
+  $("lvShopWrap").hidden = true;
+  lastLevelText = [`${G.name} ${from} → ${to}`, ...bands.map(([a, b, w, z]) => `${a}–${b}: ${w} (${z})`)].join("\n");
+}
 function renderRoute(prof, from, to, results) {
   const R = ROUTES[prof];
   const pr = (m) => lastP[m.toLowerCase()] ? lastP[m.toLowerCase()].price : null;
   const own = (m) => { const r = results.find(x => x.product === m && x.mats && x.matsKnown); return r ? r.cost / (r.yld || 1) : null; };
   // cheapest way to get one of an item: { cost, how, from: {mat: qty} when making it }
   const unit = (m, depth = 0) => {
-    if (ROUTE_VENDOR.has(m)) { const vp = vendorPrice(m); return { cost: vp, how: "vendor", vendor: true }; }
+    if (ROUTE_VENDOR.has(m)) { const vp = vendorPrice(m) ?? VENDOR_COST[m] ?? null; return { cost: vp, how: "vendor", vendor: true }; }
     const buy = pr(m);
-    if (MAKE_FROM[m] && depth < 3) {
-      let c = 0, ok = true; for (const [x, q] of Object.entries(MAKE_FROM[m])) { const u = unit(x, depth + 1); if (u.cost === null && !u.vendor) ok = false; else c += (u.cost || 0) * q; }
-      if (ok && (buy === null || c < buy)) return { cost: c, how: "make it", from: MAKE_FROM[m] };
+    const mk = MAKE_FROM[m] || (R.make && R.make[m]);
+    if (mk && depth < 3) {
+      let c = 0, ok = true; for (const [x, q] of Object.entries(mk)) { const u = unit(x, depth + 1); if (u.cost === null && !u.vendor) ok = false; else c += (u.cost || 0) * q; }
+      if (ok && (buy === null || c < buy)) return { cost: c, how: "make it", from: mk };
     }
     const craft = own(m);
     if (craft !== null && (buy === null || craft < buy)) return { cost: craft, how: "craft it" };
     return { cost: buy, how: buy !== null ? "AH" : "no price" };
   };
   const shop = {}; const addShop = (m, q) => { const u = unit(m); if (u.from) { for (const [x, k] of Object.entries(u.from)) addShop(x, q * k); return; } const s = shop[m] || (shop[m] = { need: 0, price: u.vendor ? 0 : (u.cost || 0), vendor: !!u.vendor, noPrice: u.cost === null && !u.vendor }); s.need += q; };
+  if (R.auto) {
+    if (!EXTRA_RECIPES) { $("lvSummary").innerHTML = ""; $("lvSteps").innerHTML = `<div class="empty">Loading the ${esc(R.name)} recipe list…</div>`; $("lvShopWrap").hidden = true; return; }
+    R.steps = autoSteps(R, from, to, unit);
+  }
   const made = {}; // items made by earlier steps of this route, used up by later ones
   const recipes = [];
   let total = 0, crafts = 0, unpriced = 0;
@@ -2112,7 +2187,7 @@ function renderRoute(prof, from, to, results) {
       <div class="stat"><span class="k">Recipes</span><span class="v">${recipes.length ? money(recCost) : "–"}</span><span class="sub">${recipes.length ? `${recipes.length} to learn${recipes.some(r => r.rp === null) ? ", some not on the AH" : ""}` : "all from trainers"}</span></div>
       <div class="stat"><span class="k">Crafting</span><span class="v">${fmtTime(crafts * (+$("secs").value || 6))}</span><span class="sub">${crafts} crafts</span></div>
     </div>` : "";
-  $("lvSteps").innerHTML = startRank + (html || `<div class="empty">You're already at ${to}.</div>`);
+  $("lvSteps").innerHTML = startRank + (html || `<div class="empty">You're already at ${to}.</div>`) + (R.auto && R.gap ? `<div class="note">No trainer recipe gives skill from ${R.gap}: you'll need a recipe from a vendor or drop to carry on (see the Recipes tab).</div>` : "");
   const shopRows = Object.entries(shop).sort((a, b) => (a[1].vendor - b[1].vendor) || (b[1].need * b[1].price - a[1].need * a[1].price));
   const lsl = shopListHtml(shopRows.map(([m, s]) => [m, s]), false);
   const recHtml = recipes.map(r => `<li><span class="left"><span>${esc(r.learn)}</span><span class="tag">${r.rp !== null ? `Auction house, ${moneyText(r.rp)} now` : "Not on the AH right now: check vendors or drops"}</span></span><span class="right">${r.rp !== null ? money(r.rp) : ""}</span></li>`).join("");
