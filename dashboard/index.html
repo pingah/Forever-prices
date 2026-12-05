@@ -396,8 +396,9 @@ details .fine { margin-top: 8px; }
       <section class="panel" aria-labelledby="plan-h" data-tab="today">
         <div class="panel-head">
           <h2 id="plan-h">Today's plan</h2>
-          <button id="copy" type="button">Copy plan</button>
+          <div class="row"><select id="planProf" aria-label="Professions to plan" style="width:auto"><option value="all">All my professions</option></select><button id="copy" type="button">Copy plan</button></div>
         </div>
+        <p class="fine" id="planNote" hidden></p>
         <div class="row" style="align-items:flex-end">
           <div class="field" style="width:130px"><label for="goldHave">Gold I have</label><input id="goldHave" type="number" min="0" step="1" placeholder="e.g. 150"></div>
           <div class="field" style="width:130px"><label for="goldPct">Spend up to</label><select id="goldPct"><option value="25">25% of it</option><option value="50" selected>50% of it</option><option value="75">75% of it</option><option value="100">All of it</option></select></div>
@@ -1027,7 +1028,7 @@ function money(c) {
 function moneyText(c) { const neg = c < 0; const [g, s, cc] = split(c); return (neg ? "-" : "") + [g ? g + "g" : "", (g || s) ? s + "s" : "", cc + "c"].filter(Boolean).join(" "); }
 const esc = (s) => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 const fmtTime = (s) => s < 60 ? `${Math.round(s)} sec` : s < 3600 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} hr ${Math.round((s % 3600) / 60)} min`;
-const profLabel = (r) => r.prof === "F" ? "First Aid" : "Alchemy";
+const profLabel = (r) => r.other ? r.prof : r.prof === "F" ? "First Aid" : "Alchemy";
 // Recipes that are items other players can sell (drops and vendor recipes). Rep, quest and Merchant's Favor recipes can't be bought from players.
 function recipeItem(r) {
   if (r.learnable) return null;
@@ -2280,6 +2281,8 @@ function renderTx() {
 // ---- All recipes: other professions. Full lists come from data/recipes.json (Blizzard API) when the
 // GitHub copy has it; until then, the profession guide's route recipes stand in.
 let EXTRA_RECIPES = null;
+// Crafts on a long cooldown (one a few days), kept out of the per-hour maths and today's plan
+const OTHER_CD = new Set(["Mooncloth", "Refined Deeprock Salt", "Cured Rugged Hide", "Smelt Elementium"]);
 const ALL_SKIP = new Set(["Alchemy", "First Aid", "Herbalism", "Skinning", "Fishing", "Archaeology", "Test Profession [DNT]"]);
 function allProfList() {
   const extra = EXTRA_RECIPES ? Object.keys(EXTRA_RECIPES).filter(n => !ALL_SKIP.has(n) && EXTRA_RECIPES[n].length) : Object.values(ROUTES).map(r => r.name);
@@ -2292,8 +2295,8 @@ function fillAllProf() {
 }
 function otherRecipes(prof) {
   if (EXTRA_RECIPES && EXTRA_RECIPES[prof]) return { full: true, list: EXTRA_RECIPES[prof].map(r => ({
-    name: r.name, req: null, mats: r.mats && Object.keys(r.mats).length ? r.mats : null, yld: r.qty || 1,
-    product: r.item || null, src: r.cat || "", cat: r.cat || "" })) };
+    name: r.name, req: r.skill || null, est: !!r.est, mats: r.mats && Object.keys(r.mats).length ? r.mats : null, yld: r.qty || 1,
+    product: r.item || null, src: (r.cat || "") + (r.trainer ? " · Trainer" : ""), cat: r.cat || "" })) };
   const route = Object.values(ROUTES).find(x => x.name === prof);
   if (!route) return { full: false, list: [] };
   const seen = new Map();
@@ -2400,10 +2403,7 @@ function syncProfs() {
   const fa = (+$("faskill").value || 0) > 0, cook = (+$("cookSkill").value || 0) > 0;
   document.querySelectorAll("[data-need]").forEach(el => { const k = el.dataset.need; el.hidden = !(k === "alch" ? alch : k === "fa" ? fa : fa || cook); });
   $("txRow").hidden = !alch;
-  const crafts = [$("prof1").value, $("prof2").value].filter(x => x && !["Herbalism", "Mining", "Skinning"].includes(x));
-  $("profNote").textContent = !alch && crafts.length
-    ? `Today's plan and the recipe deals are built for Alchemy and First Aid. For ${crafts.join(" and ")}, use the Recipes tab for profits and Profession guides for leveling.`
-    : "Today's plan uses your Alchemy and First Aid skills. The Recipes tab covers every profession.";
+  $("profNote").textContent = "Today's plan and the Recipes tab use these skills. Recipe deals and the transmute timer are for Alchemy and First Aid.";
   const gn = $("gearClassNote"); if (gn) gn.hidden = $("charClass").value === "Mage";
 }
 function run() {
@@ -2456,9 +2456,45 @@ function run() {
     return { ...r, sell, cost, net, profit, missing, matsKnown, trend, locked: r.req > skill[r.prof], known: isKnown(r) };
   });
 
-  // ---- Plan
+  // ---- Plan: Alchemy and First Aid from the planner's own lists, every other profession you have from
+  // Blizzard's recipe list (trainer recipes at or under your skill, so ones you can learn today)
   lastResults = results;
-  const profitable = results.filter(r => !r.locked && r.known && r.profit !== null && r.profit >= minp).sort((a, b) => b.profit - a.profit);
+  const myProfs = [];
+  if (profSkill("Alchemy") > 0) myProfs.push(["A", "Alchemy"]);
+  if (skill.F > 0) myProfs.push(["F", "First Aid"]);
+  const otherSkill = {};
+  for (const n of [1, 2]) { const pn = $("prof" + n).value; if (pn && !["Alchemy", "Herbalism", "Skinning"].includes(pn)) { otherSkill[pn] = profSkill(pn); myProfs.push([pn, pn]); } }
+  if ((+$("cookSkill").value || 0) > 0) { otherSkill.Cooking = +$("cookSkill").value; myProfs.push(["Cooking", "Cooking"]); }
+  const pp = $("planProf"), ppKey = myProfs.map(x => x[0]).join("|");
+  if (pp.dataset.key !== ppKey) {
+    const want = pp.dataset.key ? pp.value : (load("planProf") || "all");
+    pp.innerHTML = `<option value="all">All my professions</option>` + myProfs.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
+    pp.value = [...pp.options].some(o => o.value === want) ? want : "all"; pp.dataset.key = ppKey;
+  }
+  const planWhich = pp.value; store("planProf", planWhich);
+  pp.hidden = myProfs.length < 2;
+  const otherRows = [], noSkillData = [];
+  for (const [pn, sk] of Object.entries(otherSkill)) {
+    if (planWhich !== "all" && planWhich !== pn) continue;
+    const list = EXTRA_RECIPES && EXTRA_RECIPES[pn];
+    if (!list || !list.some(r => r.skill)) { noSkillData.push(pn); continue; }
+    for (const r of list) {
+      if (!r.skill || r.skill > sk || !r.trainer || OTHER_CD.has(r.name) || r.name.startsWith("Transmute") || !r.item || !r.mats || !Object.keys(r.mats).length) continue;
+      const sell = P[r.item.toLowerCase()]; if (!sell) continue;
+      let cost = 0, ok = true;
+      for (const [m, qn] of Object.entries(r.mats)) { const c = costOf(m); if (!c) { ok = false; break; } cost += c.price * qn; }
+      if (!ok) continue;
+      const yld = r.qty || 1, net = sell.price * (1 - cut) * yld;
+      otherRows.push({ name: r.name, prof: pn, req: r.skill, mats: r.mats, yld, product: r.item, src: "Trainer", sell, cost, net, profit: net - cost,
+        missing: [], matsKnown: true, trend: trendFor(r.item.toLowerCase(), sell.price), locked: false, known: true, other: true });
+    }
+  }
+  const others = Object.keys(otherSkill).filter(pn => planWhich === "all" || planWhich === pn);
+  $("planNote").hidden = !others.length;
+  $("planNote").textContent = noSkillData.length ? `${noSkillData.join(" and ")} will join the plan once the recipe list has loaded.`
+    : others.length ? `For ${others.join(" and ")}, the plan uses trainer recipes at or under your skill. Recipes learned from patterns, plans or schematics aren't included, since you may not have them.` : "";
+  const mine = results.filter(r => planWhich === "all" ? true : r.prof === planWhich);
+  const profitable = [...mine, ...otherRows].filter(r => !r.locked && r.known && r.profit !== null && r.profit >= minp).sort((a, b) => b.profit - a.profit);
   let timeLeft = budget;
   const goldHave = parseFloat($("goldHave").value);
   const cashCap = isNaN(goldHave) ? Infinity : goldHave * 10000 * (+$("goldPct").value || 50) / 100;
@@ -2541,10 +2577,10 @@ function run() {
     if (r.trend !== null && r.trend >= 0.2) notes.push(`${r.product} is ${Math.round(r.trend * 100)}% above your 7-day average. Good time to sell.`);
     return `<article class="craft">
       <div class="craft-head">
-        <h3>Craft <span class="count">${count}</span> ${howLink(r.name)}</h3>
+        <h3>Craft <span class="count">${count}</span> ${r.other ? esc(r.name) : howLink(r.name)}</h3>
         <div class="craft-profit"><span class="label">profit</span>${money(profit)}</div>
       </div>
-      <div class="meta"><span><b>${fmtTime(t)}</b> to craft</span><span>${money(r.profit)} each</span><span>${money(r.profit * 3600 / secs)} per hour</span><span>sells for ${money(r.sell.price)}</span><span class="pill ${r.prof === "F" ? "fa" : "muted"}">${profLabel(r)} ${r.req}</span></div>
+      <div class="meta"><span><b>${fmtTime(t)}</b> to craft</span><span>${money(r.profit)} each</span><span>${money(r.profit * 3600 / secs)} per hour</span><span>sells for ${money(r.sell.price)}</span><span class="pill ${r.prof === "A" ? "muted" : "fa"}">${esc(profLabel(r))} ${r.req}</span></div>
       <div class="buy">
         <span class="hdr">Buy</span><span class="hdr qty">Qty</span><span class="hdr qty" title="The most you can pay for one and still make your minimum profit">Pay up to</span><span class="hdr qty">Cost</span>
         ${rows.join("")}
@@ -2558,7 +2594,7 @@ function run() {
   $("summary").innerHTML = picked.length ? `
     <div class="summary">
       <div class="stat"><span class="k">Profit</span><span class="v">${money(totProfit)}</span><span class="sub">after the AH cut</span></div>
-      <div class="stat"><span class="k">Spend</span><span class="v">${money(totSpend)}</span><span class="sub">${cashCap < Infinity ? `of ${moneyText(cashCap)} budget` : "herbs and vials"}</span></div>
+      <div class="stat"><span class="k">Spend</span><span class="v">${money(totSpend)}</span><span class="sub">${cashCap < Infinity ? `of ${moneyText(cashCap)} budget` : "on materials"}</span></div>
       <div class="stat"><span class="k">Crafting</span><span class="v">${fmtTime(totTime)}</span><span class="sub">${totCrafts} crafts of ${fmtTime(budget)}</span></div>
       <div class="stat"><span class="k">Per hour</span><span class="v">${money(totTime ? totProfit * 3600 / totTime : 0)}</span><span class="sub">while crafting</span></div>
     </div>
@@ -2665,6 +2701,7 @@ function run() {
       cs.value = cats.includes(want) ? want : ""; cs.dataset.key = key;
     }
     const cat = cs.value; store("allCat", cat);
+    var apSkill = ap === "Cooking" ? (+$("cookSkill").value || 0) : profSkill(ap);
     base = other.list.filter(r => !cat || r.cat === cat).map(r => {
       const sell = r.product ? P[r.product.toLowerCase()] : null;
       const missing = []; let cost = 0;
@@ -2674,12 +2711,12 @@ function run() {
       if (!r.product) missing.push("not sold on the AH"); else if (!sell) missing.push("sell price");
       const net = sell ? sell.price * (1 - cut) * r.yld : null;
       return { ...r, prof: ap, sell, cost, net, matsKnown, missing, profit: missing.length ? null : net - cost,
-        trend: sell ? trendFor(r.product.toLowerCase(), sell.price) : null, locked: false, known: true, other: true };
+        cooldown: OTHER_CD.has(r.name) || r.name.startsWith("Transmute"), trend: sell ? trendFor(r.product.toLowerCase(), sell.price) : null, locked: !!(apSkill && r.req && r.req > apSkill), known: true, other: true };
     });
   }
   const view = isAF ? ($("allView").value || "table") : "table"; store("allView", $("allView").value);
   $("allView").hidden = !isAF;
-  $("hideLockedLbl").hidden = !isAF || view === "guide";
+  $("hideLockedLbl").hidden = view === "guide" || (!isAF && !(other && other.full && apSkill));
   $("hideMissingLbl").hidden = view === "guide";
   $("gProfitLbl").hidden = $("gReachLbl").hidden = view !== "guide";
   $("guide").hidden = view !== "guide";
@@ -2690,9 +2727,9 @@ function run() {
   $("allNote").hidden = isAF;
   if (view === "guide") { renderGuide(results, minp, ap); $("rowsMore").hidden = true; }
   if (!isAF) $("allNote").textContent = other.full
-    ? "Every recipe for this profession, from Blizzard's game data for Forever. Blizzard doesn't publish the skill each one needs, so that column is blank. Profit uses live AH prices, and vendor items like thread at their vendor price."
+    ? "Every recipe for this profession, from Blizzard's game data for Forever. Skill levels come from AllTheThings; a ~ means it's estimated from where the recipe turns yellow. Profit uses live AH prices, and vendor items like thread at their vendor price."
     : "For now this shows the recipes from the profession guide's 1–300 route. The full list for this profession is being fetched from Blizzard's game data and will fill in by itself.";
-  const hideLocked = isAF && $("hideLocked").checked, onlyKnown = $("onlyKnown").checked, hideMissing = $("hideMissing").checked;
+  const hideLocked = (isAF || (other && other.full && apSkill)) && $("hideLocked").checked, onlyKnown = $("onlyKnown").checked, hideMissing = $("hideMissing").checked;
   let shown = base.filter(r => !(hideLocked && r.locked) && !(onlyKnown && !r.known) && !(hideMissing && r.profit === null)
     && (!q || r.name.toLowerCase().includes(q) || Object.keys(r.mats || {}).some(m => m.toLowerCase().includes(q))));
   shown.sort((a, b) => (b.profit ?? -1e12) - (a.profit ?? -1e12) || (a.req || 0) - (b.req || 0));
@@ -2707,6 +2744,7 @@ function run() {
     let verdict;
     if (r.locked) verdict = `<span class="pill muted">Needs ${profLabel(r)} ${r.req}</span>`;
     else if (!r.mats) verdict = `<span class="pill muted">Ingredients unknown</span>`;
+    else if (r.other && r.locked) verdict = `<span class="pill muted">Needs ${esc(r.prof)} ${r.req}</span>`;
     else if (r.other && !r.product) verdict = `<span class="pill muted">Not sold on the AH</span>`;
     else if (r.missing.length) verdict = `<span class="pill muted">Needs price: ${esc(r.missing.join(", "))}</span>`;
     else if (r.profit >= minp) verdict = `<span class="pill good">Craft</span>`;
@@ -2714,12 +2752,12 @@ function run() {
     else verdict = `<span class="pill bad">Loses money</span>`;
     return `<tr class="${r.locked ? "locked" : ""}">
       <td><div><b>${r.other ? esc(r.name) : howLink(r.name)}</b>${r.other && r.product && r.product !== r.name ? ` <span class="src">makes ${esc(r.product)}</span>` : ""}</div><div class="mats">${esc(mats)}${r.yld > 1 ? ` · makes ${r.yld}` : ""}</div><div class="src">${esc(r.src)}</div></td>
-      <td class="num money">${r.req ?? "–"}</td>
+      <td class="num money">${r.req ? (r.est ? "~" : "") + r.req : "–"}</td>
       <td class="num">${r.matsKnown ? money(r.cost) : "–"}</td>
       <td class="num">${r.sell ? money(r.net) : "–"}</td>
       <td class="num">${trendHtml(r.trend)}</td>
       <td class="num">${r.profit === null ? "–" : money(r.profit)}</td>
-      <td class="num">${r.profit === null ? "–" : r.cooldown ? '<span class="tag">2-day cd</span>' : money(r.profit * 3600 / secs)}</td>
+      <td class="num">${r.profit === null ? "–" : r.cooldown ? `<span class="tag">${r.other ? "cooldown" : "2-day cd"}</span>` : money(r.profit * 3600 / secs)}</td>
       <td class="num money">${r.sell && r.sell.avail !== null ? r.sell.avail : "–"}</td>
       <td>${verdict}</td></tr>`;
   }).join("") : `<tr><td colspan="10" class="empty">No recipes match.</td></tr>`;
@@ -2834,6 +2872,7 @@ TOGGLES.forEach(k => $(k).addEventListener("change", () => { run(); queuePrefs()
 $("q").addEventListener("input", run);
 $("allProf").addEventListener("change", () => { window.__rowsAll = false; run(); });
 $("allView").addEventListener("change", run);
+$("planProf").addEventListener("change", run);
 $("allCat").addEventListener("change", () => { window.__rowsAll = false; run(); });
 let bagsT; $("bags").addEventListener("input", () => { clearTimeout(bagsT); bagsT = setTimeout(run, 400); });
 $("csv").addEventListener("paste", () => setTimeout(() => { store("pastedAt", new Date().toISOString()); run(); saveScan(); }, 0));
