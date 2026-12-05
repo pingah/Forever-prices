@@ -20,6 +20,19 @@ Blacksmithing skill levels matched: 4 of 438
 Engineering skill levels matched: 1 of 244
 Alchemy skill levels matched: 1 of 178
 First Aid skill levels matched: 0 of 29
+wago products: ['wowxptr', 'wow', 'wowt', 'wow_beta', 'wowlivetest', 'wow_classic_era_ptr', 'wowz', 'wow_classic', 'wow_classic_ptr', 'wow_classic_beta', 'wow_classic_titan', 'wow_anniversary', 'wowf', 'wow_cn_beta', 'wow_classic_era']
+forever builds: [('wow_classic_beta', '1.60.1.71091'), ('wow_classic_beta', '1.60.1.70532'), ('wow_classic_beta', '1.60.1.70450'), ('wow_classic_beta', '1.60.1.70425'), ('wow_classic_beta', '1.60.1.70374'), ('wow_classic_beta', '1.60.1.70338'), ('wow_classic_beta', '1.60.1.70334'), ('wow_classic_beta', '1.60.1.70291'), ('wow_classic_beta', '1.60.1.70245'), ('wow_classic_beta', '1.60.1.70235')]
+wago SkillLineAbility 1.60.1.71091 7853 rows; columns: ['AbilityVerb_lang', 'AbilityAllVerb_lang', 'ID', 'SkillLine', 'Spell', 'MinSkillLineRank', 'ClassMask', 'SupercedesSpell', 'AcquireMethod', 'TrivialSkillLineRankHigh', 'TrivialSkillLineRankLow', 'Flags', 'NumSkillUps', 'UniqueBit', 'TradeSkillCategoryID', 'SkillupSkillLineID', 'Field_5_5_4_67090_014_0', 'Field_5_5_4_67090_014_1', 'RaceMasks_0', 'RaceMasks_1']
+SkillLineAbility sample for Bolt of Linen Cloth 2359 {'AbilityVerb_lang': '', 'AbilityAllVerb_lang': '', 'ID': '2359', 'SkillLine': '197', 'Spell': '2963', 'MinSkillLineRank': '1', 'ClassMask': '0', 'SupercedesSpell': '0', 'AcquireMethod': '1', 'TrivialSkillLineRankHigh': '50', 'TrivialSkillLineRankLow': '25', 'Flags': '0', 'NumSkillUps': '1', 'UniqueBit': '0', 'TradeSkillCategoryID': '2576', 'SkillupSkillLineID': '2948', 'Field_5_5_4_67090_014_0': '0', 'Field_5_5_4_67090_014_1': '0', 'RaceMasks_0': '0', 'RaceMasks_1': '0'}
+Tailoring skill levels from DB2: 413 of 413 trainer: 253
+Cooking skill levels from DB2: 120 of 120 trainer: 45
+Leatherworking skill levels from DB2: 509 of 510 trainer: 328
+Enchanting skill levels from DB2: 222 of 222 trainer: 167
+Mining skill levels from DB2: 14 of 14 trainer: 14
+Blacksmithing skill levels from DB2: 438 of 438 trainer: 283
+Engineering skill levels from DB2: 244 of 244 trainer: 171
+Alchemy skill levels from DB2: 178 of 178 trainer: 109
+First Aid skill levels from DB2: 29 of 29 trainer: 23
 sample recipe keys: ['_links', 'crafted_item', 'crafted_quantity', 'id', 'media', 'name', 'reagents']
 sample recipe: {"_links": {"self": {"href": "https://us.api.blizzard.com/data/wow/recipe/2359?namespace=static-1.60.1_70399-forever-us"}}, "id": 2359, "name": "Bolt of Linen Cloth", "media": {"key": {"href": "https://us.api.blizzard.com/data/wow/media/recipe/2359?namespace=static-1.60.1_70399-forever-us"}, "id": 2359}, "crafted_item": {"key": {"href": "https://us.api.blizzard.com/data/wow/item/2996?namespace=static-1.60.1_70399-forever-us"}, "name": "Bolt of Linen Cloth", "id": 2996}, "reagents": [{"reagent": {"key": {"href": "https://us.api.blizzard.com/data/wow/item/2589?namespace=static-1.60.1_70399-forever-us"}, "name": "Linen Cloth", "id": 2589}, "quantity": 2}], "crafted_quantity": {"value": 1.0}}
 wrote 2168 recipes
