@@ -3,16 +3,23 @@ professions: [(197, 'Tailoring'), (185, 'Cooking'), (165, 'Leatherworking'), (39
 Tailoring tiers 1 recipes 471
 Cooking tiers 1 recipes 132
 Leatherworking tiers 1 recipes 593
-Skinning tiers 1 recipes 3
 Enchanting tiers 1 recipes 262
 Mining tiers 1 recipes 17
 Blacksmithing tiers 1 recipes 507
 Engineering tiers 1 recipes 275
-Fishing tiers 1 recipes 3
 Alchemy tiers 1 recipes 196
-Herbalism tiers 1 recipes 3
 First Aid tiers 1 recipes 32
-Test Profession [DNT] tiers 1 recipes 1
+ATT recipes with a skill level: 1244
+spell names found: 31 of 1244
+Tailoring skill levels matched: 1 of 413
+Cooking skill levels matched: 1 of 120
+Leatherworking skill levels matched: 1 of 510
+Enchanting skill levels matched: 0 of 222
+Mining skill levels matched: 0 of 14
+Blacksmithing skill levels matched: 4 of 438
+Engineering skill levels matched: 1 of 244
+Alchemy skill levels matched: 1 of 178
+First Aid skill levels matched: 0 of 29
 sample recipe keys: ['_links', 'crafted_item', 'crafted_quantity', 'id', 'media', 'name', 'reagents']
 sample recipe: {"_links": {"self": {"href": "https://us.api.blizzard.com/data/wow/recipe/2359?namespace=static-1.60.1_70399-forever-us"}}, "id": 2359, "name": "Bolt of Linen Cloth", "media": {"key": {"href": "https://us.api.blizzard.com/data/wow/media/recipe/2359?namespace=static-1.60.1_70399-forever-us"}, "id": 2359}, "crafted_item": {"key": {"href": "https://us.api.blizzard.com/data/wow/item/2996?namespace=static-1.60.1_70399-forever-us"}, "name": "Bolt of Linen Cloth", "id": 2996}, "reagents": [{"reagent": {"key": {"href": "https://us.api.blizzard.com/data/wow/item/2589?namespace=static-1.60.1_70399-forever-us"}, "name": "Linen Cloth", "id": 2589}, "quantity": 2}], "crafted_quantity": {"value": 1.0}}
-wrote 2495 recipes
+wrote 2168 recipes
