@@ -74,7 +74,7 @@ def att_skills():
         subprocess.run(["git", "-C", d, "sparse-checkout", "set", "db/Camelot/Categories"], check=True, timeout=600)
     except Exception as e:  # noqa: BLE001
         say("ATT download failed:", repr(e)); return {}
-    pat = re.compile(r"\br\((\d+),\{([^{}]*)")
+    pat = re.compile(r"\br\((\d+),\{([^\n]*)")  # rest of the line: cost={{...}} has braces
     out = {}
     for f in sorted(glob.glob(os.path.join(d, "db/Camelot/Categories/*.lua"))):
         if "NeverImplemented" in f:
