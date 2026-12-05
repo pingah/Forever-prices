@@ -44,7 +44,10 @@ def wago_table(name):
                     if v and (v.startswith("1.60.") or "forever" in prod.lower()):
                         cands.append((prod, v))
             say("forever builds:", cands[:10])
-            WAGO_BUILD = cands[0][1] if cands else ""
+            # live Forever is product "wowf"; fall back to the beta builds
+            live = [b for b in builds.get("wowf") or [] if isinstance(b, dict) and b.get("version")]
+            say("wowf builds:", [b.get("version") for b in live[:5]])
+            WAGO_BUILD = live[0]["version"] if live else (cands[0][1] if cands else "")
         except Exception as e:  # noqa: BLE001
             say("wago builds failed:", repr(e)); WAGO_BUILD = ""
     if not WAGO_BUILD:
@@ -146,32 +149,6 @@ def main():
             time.sleep(0)
         out[p["name"]] = rows
     att = att_skills()
-    if att:
-        def spell(sid):
-            try:
-                return sid, (get(REGION, f"/data/wow/spell/{sid}", ns, tok) or {}).get("name")
-            except Exception:  # noqa: BLE001
-                return sid, None
-        with ThreadPoolExecutor(8) as ex:
-            names = dict(ex.map(spell, list(att)))
-        say("spell names found:", sum(1 for v in names.values() if v), "of", len(names))
-        pname = {p["id"]: p["name"] for p in idx["professions"]}
-        by = {}
-        for sid, (la, prof, trainer) in att.items():
-            n = names.get(sid)
-            if not n:
-                continue
-            key = (pname.get(prof), n)
-            if key not in by or la < by[key][0]:
-                by[key] = (la, trainer or (key in by and by[key][1]))
-        for prof, rows in out.items():
-            hit = 0
-            for row in rows:
-                m = by.get((prof, row["name"]))
-                if m:
-                    row["skill"] = m[0]; hit += 1
-                    if m[1]: row["trainer"] = 1
-            say(prof, "skill levels matched:", hit, "of", len(rows))
     sla = wago_table("SkillLineAbility")
     if sla:
         byid = {}
@@ -182,26 +159,29 @@ def main():
                 pass
         names = None
         for prof, rows in out.items():
-            hit = 0
+            hit = est = 0
             for row in rows:
+                row.pop("skill", None); row.pop("trainer", None)
                 m = byid.get(row["id"])
                 if not m:
                     continue
                 if names is None:
                     say("SkillLineAbility sample for", row["name"], row["id"], dict(list(m.items())[:20]))
                     names = True
-                lv = m.get("MinSkillLineRank")
-                try:
-                    lv = int(lv)
-                except (TypeError, ValueError):
-                    continue
-                row["skill"] = lv; hit += 1
                 sp = int(m.get("Spell") or 0)
-                if sp and sp not in ITEM_TAUGHT and str(m.get("AcquireMethod")) != "1":
+                if sp in att:
+                    row["skill"] = att[sp][0]; hit += 1
+                else:
+                    # not in AllTheThings: estimate from where it turns yellow (usually 10-25 above learn skill)
+                    try:
+                        low = int(m.get("TrivialSkillLineRankLow") or 0)
+                    except ValueError:
+                        low = 0
+                    if low > 1:
+                        row["skill"] = max(1, low - 15); row["est"] = 1; est += 1
+                if sp and sp not in ITEM_TAUGHT:
                     row["trainer"] = 1
-                elif str(m.get("AcquireMethod")) == "1":
-                    row["trainer"] = 1
-            say(prof, "skill levels from DB2:", hit, "of", len(rows), "trainer:", sum(1 for r in rows if r.get("trainer")))
+            say(prof, "skill from AllTheThings:", hit, "estimated:", est, "of", len(rows), "trainer:", sum(1 for r in rows if r.get("trainer")))
     for rows in out.values():
         for row in rows:
             row.pop("id", None)
