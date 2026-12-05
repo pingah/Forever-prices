@@ -179,7 +179,7 @@ def main():
                         low = 0
                     if low > 1:
                         row["skill"] = max(1, low - 15); row["est"] = 1; est += 1
-                if sp and sp not in ITEM_TAUGHT:
+                if sp in att and att[sp][2]:
                     row["trainer"] = 1
             say(prof, "skill from AllTheThings:", hit, "estimated:", est, "of", len(rows), "trainer:", sum(1 for r in rows if r.get("trainer")))
     for rows in out.values():
