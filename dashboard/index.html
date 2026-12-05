@@ -79,6 +79,7 @@ a.btn { display: inline-flex; align-items: center; font-size: 0.84rem; font-weig
 .money { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.86em; }
 .g { color: var(--gold); } .s { color: var(--silver); } .c { color: var(--copper); }
 .neg, .neg .g, .neg .s, .neg .c { color: var(--bad); }
+.pos { color: var(--good); }
 
 .summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
 @media (max-width: 600px) { .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -161,11 +162,20 @@ input[type=text]:focus-visible { outline: 2px solid var(--accent); outline-offse
 .chart .pt { fill: var(--chart); stroke: var(--surface); stroke-width: 2; }
 .chart .xh { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
 .chart .hit { fill: transparent; cursor: crosshair; }
+.chart .cu { fill: var(--good); stroke: var(--good); } .chart .cd { fill: var(--bad); stroke: var(--bad); }
+.chart .wk { stroke-width: 1.2; }
+.chart .vu { fill: var(--good); opacity: 0.32; } .chart .vd { fill: var(--bad); opacity: 0.32; }
+.chart .lastln { stroke-width: 1; stroke-dasharray: 2 3; } .chart .lastln.up { stroke: var(--good); } .chart .lastln.down { stroke: var(--bad); }
+.chart .tag.up { fill: var(--good); } .chart .tag.down { fill: var(--bad); }
+.chart .tagtx { fill: var(--bg); font-family: var(--font-mono); font-size: 11px; font-weight: 700; }
+.chart .lg { fill: var(--muted); font-family: var(--font-mono); font-size: 11px; } .chart .lg .up { fill: var(--good); } .chart .lg .down { fill: var(--bad); } .chart .lg .k { fill: var(--fg); }
+.chart .vlab { fill: var(--muted); font-size: 10px; letter-spacing: 0.04em; }
 .chart.zoomed .hit { cursor: grab; }
 .chart-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0 8px; }
 .chart-tools button { font-size: 0.78rem; padding: 4px 10px; }
 .chart-tools button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .chart-tools .hint { margin-left: auto; }
+.chart-tools .seg { display: inline-flex; gap: 4px; margin-left: 6px; }
 .tip { position: absolute; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 0.75rem; line-height: 1.35; padding: 6px 9px; border-radius: 7px; white-space: nowrap; transform: translate(-50%, calc(-100% - 10px)); }
 .tip b { font-family: var(--font-mono); }
 .hist-empty { border: 1px dashed var(--line); border-radius: 10px; padding: 22px 16px; text-align: center; color: var(--muted); font-size: 0.88rem; }
@@ -1237,36 +1247,86 @@ async function deleteScan(id) {
   else { history = history.filter(h => h.id !== id); saveLocal(); run(); }
 }
 
-function chartSVG(pts, W, view) {
-  const H = W < 500 ? 220 : 230, L = 52, Rm = 16, T = 14, B = 30;
-  const xs = pts.map(p => p.at.getTime());
-  let x0 = Math.min(...xs), x1 = Math.max(...xs);
+function preciseMoney(c) { if (c >= 10000) return (c / 10000).toFixed(c >= 1e6 ? 1 : 2).replace(/\.?0+$/, "") + "g"; if (c >= 100) return (c / 100).toFixed(1).replace(/\.0$/, "") + "s"; return Math.round(c) + "c"; }
+function chartSVG(pts, W, view, allPts, style) {
+  allPts = allPts || pts;
+  const narrow = W < 500, candles = style !== "line";
+  const H = narrow ? 268 : 300, L = 8, Rm = 60, T = 26, B = 26, VH = narrow ? 34 : 44, GAP = 10;
+  const pBot = H - B - VH - GAP;
+  const xsA = allPts.map(p => p.at.getTime());
+  let x0 = Math.min(...xsA), x1 = Math.max(...xsA);
   if (view) { x0 = view.x0; x1 = view.x1; }
   else if (x1 - x0 < DAY) { const mid = (x0 + x1) / 2; x0 = mid - DAY / 2; x1 = mid + DAY / 2; }
-  const inView = pts.filter(p => p.at.getTime() >= x0 && p.at.getTime() <= x1);
-  const ys = (inView.length ? inView : pts).map(p => p.price);
-  // Price scale: from zero for the full view; tight around the visible prices when zoomed in
-  const hiV = Math.max(...ys), loV = Math.min(...ys);
+  const span = x1 - x0, HR = 3600e3;
+  const X = t => L + (t - x0) / span * (W - L - Rm);
+
+  // Group snapshots into candles: pick a size that gives a readable number of them
+  const tz = -new Date().getTimezoneOffset() * 60e3, maxC = narrow ? 30 : 60;
+  const bucket = [HR, 2 * HR, 4 * HR, 6 * HR, 12 * HR, DAY, 2 * DAY, 7 * DAY].find(b => span / b <= maxC) || 7 * DAY;
+  const items = [];
+  if (candles) {
+    let cur = null, prevC = null;
+    for (const p of allPts) {
+      const t = p.at.getTime(); if (t < x0 - bucket || t > x1 + bucket) { prevC = p.price; continue; }
+      const t0 = Math.floor((t + tz) / bucket) * bucket - tz;
+      if (!cur || cur.t0 !== t0) { if (cur) { items.push(cur); prevC = cur.c; } cur = { t0, o: prevC ?? p.price, h: p.price, l: p.price, c: p.price, avail: p.avail, n: 0 }; cur.h = Math.max(cur.h, cur.o); cur.l = Math.min(cur.l, cur.o); }
+      cur.h = Math.max(cur.h, p.price); cur.l = Math.min(cur.l, p.price); cur.c = p.price; cur.avail = p.avail; cur.n++;
+    }
+    if (cur) items.push(cur);
+  }
+  const vis = candles ? items.filter(c => c.t0 + bucket > x0 && c.t0 < x1) : pts.filter(p => p.at.getTime() >= x0 && p.at.getTime() <= x1);
+  const lows = candles ? vis.map(c => c.l) : vis.map(p => p.price), highs = candles ? vis.map(c => c.h) : lows;
+  const loV = lows.length ? Math.min(...lows) : 0, hiV = highs.length ? Math.max(...highs) : 1;
+
+  // Tight price scale on the right, like a trading chart
   const niceStep = (raw) => { const pow = Math.pow(10, Math.floor(Math.log10(raw || 1))), f = raw / pow; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * pow; };
-  let step, y0 = 0;
-  if (view && hiV > loV) { step = niceStep((hiV - loV) / 3); y0 = Math.max(0, Math.floor(loV / step) * step); while (y0 + step * 4 < hiV) step = niceStep(step * 1.5); }
-  else step = niceStep(hiV / 4 || 1);
-  const y1 = y0 + step * 4;
-  const X = t => L + (t - x0) / (x1 - x0) * (W - L - Rm), Y = v => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
+  const pad = Math.max(hiV - loV, hiV * 0.04, 1) * 0.06;
+  const step = niceStep((hiV - loV + 2 * pad) / 4 || 1), y0 = Math.max(0, Math.floor((loV - pad) / step) * step);
+  const nG = Math.max(2, Math.ceil((hiV + pad - y0) / step)), y1 = y0 + step * nG;
+  const Y = v => T + (1 - (v - y0) / (y1 - y0)) * (pBot - T);
   let g = "";
-  for (let i = 0; i <= 4; i++) { const v = y0 + step * i, y = Y(v); g += `<line class="${i ? "gl" : "base"}" x1="${L}" x2="${W - Rm}" y1="${y}" y2="${y}"/><text class="ax" x="${L - 8}" y="${y + 4}" text-anchor="end">${shortMoney(v)}</text>`; }
-  const days = [...new Set(pts.map(p => fmtDate(p.at)))];
-  const span = x1 - x0, narrow = W < 500, nT = narrow ? 2 : 5;
-  const hr = (d) => d.toLocaleTimeString(undefined, { hour: "numeric" });
-  const tLabel = narrow
-    ? (d) => span <= 1.5 * DAY ? hr(d) : fmtDate(d)
-    : (d) => span <= DAY / 2 ? hr(d) : span <= 6 * DAY ? `${fmtDate(d)} ${hr(d)}` : fmtDate(d);
+  for (let i = 0; i <= nG; i++) { const v = y0 + step * i, y = Y(v); g += `<line class="gl" x1="${L}" x2="${W - Rm}" y1="${y}" y2="${y}"/><text class="ax" x="${W - Rm + 6}" y="${y + 4}">${step < 10000 ? preciseMoney(v) : shortMoney(v)}</text>`; }
+  g += `<line class="base" x1="${L}" x2="${W - Rm}" y1="${H - B}" y2="${H - B}"/>`;
+  const nT = narrow ? 2 : 5, hr = (d) => d.toLocaleTimeString(undefined, { hour: "numeric" });
+  const tLabel = narrow ? (d) => span <= 1.5 * DAY ? hr(d) : fmtDate(d) : (d) => span <= DAY / 2 ? hr(d) : span <= 6 * DAY ? `${fmtDate(d)} ${hr(d)}` : fmtDate(d);
   for (let i = 0; i <= nT; i++) { const t = x0 + span * i / nT, x = X(t); const anchor = i === 0 ? "start" : i === nT ? "end" : "middle"; g += `<text class="ax" x="${x}" y="${H - 8}" text-anchor="${anchor}">${esc(tLabel(new Date(t)))}</text>`; }
-  const line = pts.map((p, i) => `${i ? "L" : "M"}${X(p.at.getTime()).toFixed(1)},${Y(p.price).toFixed(1)}`).join("");
-  const area = pts.length > 1 ? `<path class="area" d="${line}L${X(xs[xs.length - 1]).toFixed(1)},${Y(y0)}L${X(xs[0]).toFixed(1)},${Y(y0)}Z"/>` : "";
-  const dots = pts.map((p, i) => `<circle class="pt" cx="${X(p.at.getTime()).toFixed(1)}" cy="${Y(p.price).toFixed(1)}" r="${i === pts.length - 1 ? 5.5 : 4}"/>`).join("");
-  const coords = pts.map(p => [X(p.at.getTime()), Y(p.price)]);
-  return { L, Rm, x0, x1, svg: `<svg class="chart${view ? " zoomed" : ""}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Price over ${days.length} days"><defs><clipPath id="plotclip"><rect x="${L - 6}" y="0" width="${W - L - Rm + 12}" height="${H - B + 6}"/></clipPath></defs>${g}<g clip-path="url(#plotclip)">${area}<path class="ln" d="${line}"/>${dots}</g><line class="xh" id="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" visibility="hidden"/><rect class="hit" x="${L}" y="0" width="${W - L - Rm}" height="${H}"/></svg>`, coords, W };
+
+  // Volume strip: how many are listed
+  const vTop = H - B - VH, vals = candles ? vis.map(c => c.avail || 0) : vis.map(p => p.avail || 0), vMax = Math.max(1, ...vals);
+  g += `<text class="vlab" x="${L + 2}" y="${vTop + 10}">LISTED</text>`;
+  let body = "", vol = "", coords = [], tips = [];
+  const fmtRange = (t0) => bucket >= DAY ? fmtDate(new Date(t0)) : `${fmtDate(new Date(t0))} ${hr(new Date(t0))}–${hr(new Date(t0 + bucket))}`;
+  if (candles) {
+    const bw = Math.max(1.5, Math.min(16, (X(x0 + bucket) - X(x0)) * 0.68));
+    for (const c of items) {
+      const cx = X(c.t0 + bucket / 2), up = c.c >= c.o, cls = up ? "cu" : "cd";
+      const yo = Y(c.o), yc = Y(c.c), top = Math.min(yo, yc), hgt = Math.max(1, Math.abs(yo - yc));
+      body += `<line class="${cls} wk" x1="${cx.toFixed(1)}" x2="${cx.toFixed(1)}" y1="${Y(c.h).toFixed(1)}" y2="${Y(c.l).toFixed(1)}"/><rect class="${cls}" x="${(cx - bw / 2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${hgt.toFixed(1)}" rx="1"/>`;
+      const vh = (c.avail || 0) / vMax * (VH - 12);
+      vol += `<rect class="${up ? "vu" : "vd"}" x="${(cx - bw / 2).toFixed(1)}" y="${(H - B - vh).toFixed(1)}" width="${bw.toFixed(1)}" height="${vh.toFixed(1)}"/>`;
+      coords.push([cx, yc]);
+      const ch = c.o ? (c.c - c.o) / c.o * 100 : 0;
+      tips.push(`${esc(fmtRange(c.t0))}<br>O ${esc(preciseMoney(c.o))} · H ${esc(preciseMoney(c.h))} · L ${esc(preciseMoney(c.l))}<br><b>Close ${esc(moneyText(c.c))}</b> <span class="${up ? "pos" : "neg"}">${ch >= 0 ? "+" : ""}${ch.toFixed(1)}%</span><br>${c.avail ?? "?"} listed`);
+    }
+  } else {
+    const line = pts.map((p, i) => `${i ? "L" : "M"}${X(p.at.getTime()).toFixed(1)},${Y(p.price).toFixed(1)}`).join("");
+    body = pts.length > 1 ? `<path class="area" d="${line}L${X(pts[pts.length - 1].at.getTime()).toFixed(1)},${pBot}L${X(pts[0].at.getTime()).toFixed(1)},${pBot}Z"/>` : "";
+    body += `<path class="ln" d="${line}"/>`;
+    if (vis.length <= 40) body += pts.map(p => `<circle class="pt" cx="${X(p.at.getTime()).toFixed(1)}" cy="${Y(p.price).toFixed(1)}" r="3.5"/>`).join("");
+    const bw = Math.max(1, Math.min(6, (W - L - Rm) / Math.max(vis.length, 1) * 0.6));
+    pts.forEach((p, i) => { const vh = (p.avail || 0) / vMax * (VH - 12), up = i === 0 || p.price >= pts[i - 1].price; vol += `<rect class="${up ? "vu" : "vd"}" x="${(X(p.at.getTime()) - bw / 2).toFixed(1)}" y="${(H - B - vh).toFixed(1)}" width="${bw.toFixed(1)}" height="${vh.toFixed(1)}"/>`; });
+    coords = pts.map(p => [X(p.at.getTime()), Y(p.price)]);
+    tips = pts.map(p => `${esc(fmtDateTime(p.at))}<br><b>${esc(moneyText(p.price))}</b> · ${p.avail ?? "?"} listed`);
+  }
+
+  // Legend for the visible range, and a last-price marker on the scale
+  const first = candles ? vis[0] && vis[0].o : vis[0] && vis[0].price, last = candles ? vis.length && vis[vis.length - 1].c : vis.length && vis[vis.length - 1].price;
+  const chg = first ? (last - first) / first * 100 : 0, dir = chg >= 0 ? "up" : "down";
+  const legend = vis.length ? `<text class="lg" x="${L + 2}" y="14"><tspan>H </tspan><tspan class="k">${esc(preciseMoney(hiV))}</tspan><tspan>  L </tspan><tspan class="k">${esc(preciseMoney(loV))}</tspan><tspan>  Now </tspan><tspan class="k">${esc(preciseMoney(last))}</tspan><tspan class="${dir}">  ${chg >= 0 ? "+" : ""}${chg.toFixed(1)}%</tspan>${candles ? `<tspan>  · ${bucket >= DAY ? bucket / DAY + "d" : bucket / HR + "h"} candles</tspan>` : ""}</text>` : "";
+  const ly = last ? Y(last) : null;
+  const lastMark = ly !== null && ly >= T - 2 && ly <= pBot + 2 ? `<line class="lastln ${dir}" x1="${L}" x2="${W - Rm}" y1="${ly}" y2="${ly}"/><rect class="tag ${dir}" x="${W - Rm + 2}" y="${ly - 9}" width="${Rm - 4}" height="18" rx="3"/><text class="tagtx" x="${W - Rm + 6}" y="${ly + 4}">${esc(preciseMoney(last))}</text>` : "";
+  const days = [...new Set(allPts.map(p => fmtDate(p.at)))];
+  return { L, Rm, x0, x1, coords, tips, W, svg: `<svg class="chart${view ? " zoomed" : ""}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Price over ${days.length} days"><defs><clipPath id="plotclip"><rect x="${L}" y="${T - 4}" width="${W - L - Rm}" height="${H - B - T + 4}"/></clipPath></defs>${g}${legend}<g clip-path="url(#plotclip)">${vol}${body}</g>${lastMark}<line class="xh" id="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" visibility="hidden"/><rect class="hit" x="${L}" y="0" width="${W - L - Rm}" height="${H}"/></svg>` };
 }
 
 // ---------- Zoomable price chart ----------
@@ -1290,16 +1350,19 @@ function drawChart(allPts) {
     pts = allPts.slice(Math.max(0, i0 - 1), Math.min(allPts.length, i1 + 2));
   }
   const W = Math.max(300, Math.round(wrap.clientWidth || 640));
-  const c = chartSVG(pts, W, v);
+  let style = "candle"; try { style = load("chartStyle") || "candle"; } catch (e) {}
+  const c = chartSVG(pts, W, v, allPts, style);
   const spanNow = v ? v.x1 - v.x0 : fx1 - fx0;
   const quick = [["1 day", DAY], ["3 days", 3 * DAY], ["7 days", 7 * DAY], ["30 days", 30 * DAY]].filter(([, d]) => d < fx1 - fx0);
   const btn = (label, d) => `<button type="button" class="mini" data-zoom="${d}" aria-pressed="${v && Math.abs(spanNow - d) < 60e3 && v.x1 >= fx1 - 60e3 ? "true" : "false"}">${label}</button>`;
   wrap.innerHTML = `<div class="chart-tools">${quick.map(([l, d]) => btn(l, d)).join("")}<button type="button" class="mini" data-zoom="0" aria-pressed="${v ? "false" : "true"}">All</button>
     ${v ? `<button type="button" class="mini" data-pan="-1" aria-label="Earlier">←</button><button type="button" class="mini" data-pan="1" aria-label="Later">→</button>` : ""}
+    <span class="seg"><button type="button" class="mini" data-style="candle" aria-pressed="${style !== "line"}">Candles</button><button type="button" class="mini" data-style="line" aria-pressed="${style === "line"}">Line</button></span>
     <span class="hint">${matchMedia("(pointer: coarse)").matches ? "Pinch the chart to zoom" : "Scroll on the chart to zoom, drag to move"}</span></div>` + c.svg + `<div class="tip" id="tip" hidden></div>`;
   const setView = (nv) => { chartView = clampView(nv, fx0, fx1); drawChart(allPts); };
   const x0 = c.x0, x1 = c.x1, plotW = W - c.L - c.Rm;
   wrap.querySelectorAll("[data-zoom]").forEach(b => b.addEventListener("click", () => { const d = +b.dataset.zoom; if (!d) { chartView = null; drawChart(allPts); } else setView({ x0: fx1 - d, x1: fx1 }); }));
+  wrap.querySelectorAll("[data-style]").forEach(b => b.addEventListener("click", () => { store("chartStyle", b.dataset.style); drawChart(allPts); }));
   wrap.querySelectorAll("[data-pan]").forEach(b => b.addEventListener("click", () => { const d = (x1 - x0) * 0.5 * +b.dataset.pan; setView({ x0: x0 + d, x1: x1 + d }); }));
 
   chartCtx = { allPts, pts, c, W, fx0, fx1, x0, x1, plotW, setView };
@@ -1318,11 +1381,11 @@ function wireChart(wrap) {
     const xh = svg.querySelector("#xh"), r = svg.getBoundingClientRect(), sx = svgX(e.clientX);
     let bi = -1; k.c.coords.forEach((p, i) => { if (p[0] < k.c.L - 1 || p[0] > k.W - k.c.Rm + 1) return; if (bi < 0 || Math.abs(p[0] - sx) < Math.abs(k.c.coords[bi][0] - sx)) bi = i; });
     if (bi < 0) return;
-    const [px, py] = k.c.coords[bi], pt = k.pts[bi];
+    const [px, py] = k.c.coords[bi];
     xh.setAttribute("x1", px); xh.setAttribute("x2", px); xh.setAttribute("visibility", "visible");
     const top = svg.offsetTop;
     tip.hidden = false; tip.style.left = (px / k.W * r.width) + "px"; tip.style.top = (top + py * r.width / k.W) + "px";
-    tip.innerHTML = `${esc(fmtDateTime(pt.at))}<br><b>${esc(moneyText(pt.price))}</b> · ${pt.avail ?? "?"} listed`;
+    tip.innerHTML = k.c.tips[bi];
   };
   const hide = () => { const svg = svgOf(), tip = $("tip"); if (tip) tip.hidden = true; if (svg) { const xh = svg.querySelector("#xh"); if (xh) xh.setAttribute("visibility", "hidden"); } };
 
