@@ -1609,6 +1609,9 @@ async function initGitHub() {
   await ghLoadRange();
 }
 
+// Starting settings for friends: the owner's settings as of 4 Dec 2026 (transmute timer and writ ticks left out)
+const FRIEND_DEFAULTS = {"settings":{"bags":"","charLevel":"60","cut":"5","cv":"500","ev":"4","faskill":"200","favHave":"930","gearHave":"{}","gearSpec":"Arcane","goldHave":"177","goldPct":"100","herbSkill":"300","hs":"36","iv":"6000","lv":"40","lvFrom":"100","lvProf":"A","lvTo":"300","minp":"10","mins":"300","ms":"1.8","qty":"100","raidBag":"","raidNights":"1","repBar":"75","repStanding":"9000","rpay":"40","secs":"6","skill":"300","ss":"144","t05":"{\"pieces\":{\"Wrist\":\"T05\",\"Hands\":\"T05\",\"Waist\":\"T05\",\"Feet\":\"T0\",\"Legs\":\"T0\"},\"steps\":{\"0\":1,\"1\":1,\"2\":1,\"3\":1,\"4\":1,\"5\":1,\"6\":1}}","tlSkill":"0","vAle":"","vFine":"","vHSilken":"","vMead":"","vNoir":"","vSilken":"","vStout":"","vWater":"4.6","vWood":"35","writProf":"all"},"toggles":{"gProfit":true,"gReach":false,"hideLocked":false,"hideMissing":false,"lvBuffer":true,"lvBuy":true,"lvResale":false,"onlyKnown":false,"spotsNear":true},"known":{},"hItem":"Draught of Detect Demon"};
+const FRIEND_DEFAULTS_V = "2026-12-04";
 async function initHistory() {
   if (GH) { await initGitHub(); return; }
   let db = null;
@@ -1616,7 +1619,7 @@ async function initHistory() {
   // Friends viewing a shared link get their own history and settings in their browser, not the owner's
   let owner = false;
   if (db) { try { const u = await window.claude.use("user"); owner = u ? u.isOwner() : false; } catch (e) { owner = false; } }
-  if (!db || !owner) { histMode = "local"; loadLocal(); setHistMsg(db ? "Your history and settings are saved in this browser." : "Your history is saved in this browser only here. Open the planner from Claude to keep it everywhere."); run(); checkAutoPrices(); return; }
+  if (!db || !owner) { histMode = "local"; if (load("friendDefaultsV") !== FRIEND_DEFAULTS_V) { applyPrefs({ ...FRIEND_DEFAULTS, updatedAt: "" }); store("friendDefaultsV", FRIEND_DEFAULTS_V); } loadLocal(); setHistMsg(db ? "Your history and settings are saved in this browser." : "Your history is saved in this browser only here. Open the planner from Claude to keep it everywhere."); run(); checkAutoPrices(); return; }
   dbh = db; histMode = "db";
   $("histExportRow").hidden = false;
   let gotScans = false;
