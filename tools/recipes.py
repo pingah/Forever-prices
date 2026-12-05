@@ -22,6 +22,7 @@ def say(*a):
 
 
 ITEM_TAUGHT = set()
+FAVOR = {}  # spell ID -> (Merchant's Favor cost, minimum reputation value)
 
 
 def http(url, timeout=120):
@@ -83,6 +84,10 @@ def att_skills():
             la, rs = re.search(r"learnedAt=(\d+)", body), re.search(r"requireSkill=(\d+)", body)
             if "itemID=" in body:
                 ITEM_TAUGHT.add(int(sid))
+            fv = re.search(r'"c",3402,(\d+)', body)
+            if fv:
+                mr = re.search(r"minReputation=\{\d+,(\d+)\}", body)
+                FAVOR[int(sid)] = (int(fv.group(1)), int(mr.group(1)) if mr else 0)
             if la and rs:
                 k = int(sid)
                 if k not in out or trainer:
@@ -185,9 +190,13 @@ def main():
                         low = 0
                     if low > 1:
                         row["skill"] = max(1, low - 15); row["est"] = 1; est += 1
+                if sp in FAVOR:
+                    row["fav"] = FAVOR[sp][0]
+                    if FAVOR[sp][1]:
+                        row["favRep"] = FAVOR[sp][1]
                 if sp in att and att[sp][2]:
                     row["trainer"] = 1
-            say(prof, "skill from AllTheThings:", hit, "estimated:", est, "of", len(rows), "trainer:", sum(1 for r in rows if r.get("trainer")))
+            say(prof, "favor recipes:", sum(1 for r in rows if r.get("fav")), "skill from AllTheThings:", hit, "estimated:", est, "of", len(rows), "trainer:", sum(1 for r in rows if r.get("trainer")))
     for rows in out.values():
         for row in rows:
             row.pop("id", None)
