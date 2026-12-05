@@ -1,6 +1,6 @@
 # Forever prices
 
-Live Horde auction house prices for WoW: Forever (US PvP), fetched from Blizzard's API by a GitHub Action about every 3 hours.
+Live Horde auction house prices for WoW: Forever (US PvP), fetched from Blizzard's API every hour (cron-job.org triggers the GitHub Action).
 
 - `index.html`: phone page with every current price and a copy button
 - `dashboard/`: the Ping Ah Dashboard, which loads prices and history from this repo
