@@ -245,7 +245,7 @@ details .fine { margin-top: 8px; }
     <div class="stamp" id="stamp"><span class="dot"></span><span id="stampText">No prices yet</span></div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Planner sections"><select class="tabpick" id="tabPick" aria-label="Go to section"></select><button type="button" role="tab" id="tab-prices" data-go="prices" aria-selected="false">Prices</button><button type="button" role="tab" id="tab-today" data-go="today" aria-selected="false">Today</button><button type="button" role="tab" id="tab-history" data-go="history" aria-selected="false">Charts</button><button type="button" role="tab" id="tab-level" data-go="level" aria-selected="false">Profession guides</button><button type="button" role="tab" id="tab-recipes" data-go="recipes" aria-selected="false">Recipes</button><button type="button" role="tab" id="tab-rep" data-go="rep" aria-selected="false">Favor</button><button type="button" role="tab" id="tab-writs" data-go="writs" aria-selected="false">Writs</button><button type="button" role="tab" id="tab-farm" data-go="farm" aria-selected="false">Farming</button><button type="button" role="tab" id="tab-gear" data-go="gear" aria-selected="false">Pre-BiS</button><button type="button" role="tab" id="tab-raid" data-go="raid" aria-selected="false">Raid bag</button><button type="button" role="tab" id="tab-specs" data-go="specs" aria-selected="false">Specs</button><button type="button" role="tab" id="tab-all" data-go="all" aria-selected="false">All recipes</button><button type="button" role="tab" id="tab-lists" data-go="lists" aria-selected="false">Lists</button><button type="button" role="tab" id="tab-setup" data-go="setup" aria-selected="false">Settings</button></nav>
+  <nav class="tabs" role="tablist" aria-label="Planner sections"><select class="tabpick" id="tabPick" aria-label="Go to section"></select><button type="button" role="tab" id="tab-prices" data-go="prices" aria-selected="false">Prices</button><button type="button" role="tab" id="tab-today" data-go="today" aria-selected="false">Today</button><button type="button" role="tab" id="tab-history" data-go="history" aria-selected="false">Charts</button><button type="button" role="tab" id="tab-level" data-go="level" aria-selected="false">Profession guides</button><button type="button" role="tab" id="tab-recipes" data-go="recipes" aria-selected="false">Recipes</button><button type="button" role="tab" id="tab-rep" data-go="rep" aria-selected="false">Favor</button><button type="button" role="tab" id="tab-writs" data-go="writs" aria-selected="false">Writs</button><button type="button" role="tab" id="tab-farm" data-go="farm" aria-selected="false">Farming</button><button type="button" role="tab" id="tab-gear" data-go="gear" aria-selected="false">Pre-BiS</button><button type="button" role="tab" id="tab-raid" data-go="raid" aria-selected="false">Raid bag</button><button type="button" role="tab" id="tab-specs" data-go="specs" aria-selected="false">Specs</button><button type="button" role="tab" id="tab-lists" data-go="lists" aria-selected="false">Lists</button><button type="button" role="tab" id="tab-setup" data-go="setup" aria-selected="false">Settings</button></nav>
 
   <div class="grid">
     <div class="col">
@@ -483,22 +483,6 @@ details .fine { margin-top: 8px; }
         <div class="herbs" id="herbs"></div>
       </section>
 
-      <section class="panel" aria-labelledby="guide-h" data-tab="recipes">
-        <div class="panel-head">
-          <h2 id="guide-h">Recipe guide</h2>
-          <span class="hint" id="gCount"></span>
-        </div>
-        <p class="hint" style="margin:0">Every recipe that isn't taught by a trainer, grouped by how you get it. Tap a name for the full details.</p>
-        <div class="table-tools">
-          <input type="search" id="gq" placeholder="Search a recipe, mob, zone or vendor" aria-label="Search the recipe guide">
-          <div class="filters">
-            <label><input type="checkbox" id="gProfit"> Profitable today</label>
-            <label><input type="checkbox" id="gReach"> Usable at my skill</label>
-          </div>
-        </div>
-        <div id="guide"></div>
-      </section>
-
       <section class="panel" aria-labelledby="farm-h" data-tab="farm">
         <div class="panel-head">
           <h2 id="farm-h">Worth farming</h2>
@@ -534,22 +518,27 @@ details .fine { margin-top: 8px; }
         <div class="row" id="histExportRow" hidden style="margin-top:10px"><button type="button" id="histExport">Download my history</button><span class="hint" id="histExportMsg"></span></div>
       </section>
 
-      <section class="panel" aria-labelledby="all-h" data-tab="all">
+      <section class="panel" aria-labelledby="all-h" data-tab="recipes">
         <div class="panel-head">
-          <h2 id="all-h">Every recipe</h2>
+          <h2 id="all-h">All recipes</h2>
           <span class="hint" id="count"></span>
         </div>
+        <p class="hint" style="margin:0" id="allLede"></p>
         <div class="table-tools">
           <select id="allProf" aria-label="Profession"><option value="A">Alchemy</option><option value="F">First Aid</option></select>
+          <select id="allView" aria-label="Show"><option value="table">Profit and costs</option><option value="guide">Where to get them</option></select>
           <select id="allCat" aria-label="Recipe type" hidden><option value="">All types</option></select>
-          <input type="search" id="q" placeholder="Search recipes or materials" aria-label="Search recipes or materials">
+          <input type="search" id="q" placeholder="Search recipes, materials, mobs or zones" aria-label="Search recipes">
           <div class="filters">
             <label id="hideLockedLbl"><input type="checkbox" id="hideLocked" checked> Within my skill</label>
             <input type="checkbox" id="onlyKnown" hidden>
-            <label><input type="checkbox" id="hideMissing"> Has prices</label>
+            <label id="hideMissingLbl"><input type="checkbox" id="hideMissing"> Has prices</label>
+            <label id="gProfitLbl"><input type="checkbox" id="gProfit"> Profitable today</label>
+            <label id="gReachLbl"><input type="checkbox" id="gReach"> Usable at my skill</label>
           </div>
         </div>
-        <div class="table-wrap">
+        <div id="guide" hidden></div>
+        <div class="table-wrap" id="allTable">
           <table>
             <thead><tr><th>Recipe</th><th class="num">Skill</th><th class="num">Mats</th><th class="num">Sells for</th><th class="num" title="Sell price vs your 7-day average">Trend</th><th class="num">Profit</th><th class="num">Per hour</th><th class="num">Listed</th><th>Verdict</th></tr></thead>
             <tbody id="rows"></tbody>
@@ -1626,11 +1615,11 @@ function guideGroup(r) {
   if (/^Vendor|^Manual:|limited|Rin'wosho|Pestlezugg/i.test(s)) return "vendor";
   return "other";
 }
-function renderGuide(results, minp) {
-  const q = ($("gq").value || "").trim().toLowerCase(), onlyProfit = $("gProfit").checked, reach = $("gReach").checked;
-  const rows = results.filter(r => !r.learnable && !(onlyProfit && !(r.profit !== null && r.profit >= minp)) && !(reach && r.locked)
+function renderGuide(results, minp, ap) {
+  const q = ($("q").value || "").trim().toLowerCase(), onlyProfit = $("gProfit").checked, reach = $("gReach").checked;
+  const rows = results.filter(r => r.prof === ap && !r.learnable && !(onlyProfit && !(r.profit !== null && r.profit >= minp)) && !(reach && r.locked)
     && (!q || (r.name + " " + r.src).toLowerCase().includes(q)));
-  $("gCount").textContent = `${rows.length} recipes`;
+  $("count").textContent = `${rows.length} recipes not from a trainer`;
   $("guide").innerHTML = GUIDE_GROUPS.map(([k, title, note]) => {
     const g = rows.filter(r => guideGroup(r) === k).sort((a, b) => a.req - b.req || a.name.localeCompare(b.name));
     if (!g.length) return "";
@@ -2618,7 +2607,6 @@ function run() {
   $("rMoreBox").querySelector("summary").textContent = `Show ${rRest.length} more`;
 
   // ---- Recipe guide: every non-trainer recipe by source
-  renderGuide(results, minp);
   renderFavor(results);
   renderWrits(results);
 
@@ -2653,9 +2641,18 @@ function run() {
         trend: sell ? trendFor(r.product.toLowerCase(), sell.price) : null, locked: false, known: true, other: true };
     });
   }
-  $("hideLockedLbl").hidden = !isAF;
+  const view = isAF ? ($("allView").value || "table") : "table"; store("allView", $("allView").value);
+  $("allView").hidden = !isAF;
+  $("hideLockedLbl").hidden = !isAF || view === "guide";
+  $("hideMissingLbl").hidden = view === "guide";
+  $("gProfitLbl").hidden = $("gReachLbl").hidden = view !== "guide";
+  $("guide").hidden = view !== "guide";
+  $("allTable").hidden = view === "guide";
+  $("allLede").textContent = view === "guide" ? "Every recipe that isn't taught by a trainer, grouped by how you get it. Tap a name for the full details."
+    : "Every recipe with live material costs, sell price and profit. Switch to Where to get them to see how to learn the ones a trainer doesn't teach.";
   $("allCat").hidden = isAF || !(other && other.full);
   $("allNote").hidden = isAF;
+  if (view === "guide") { renderGuide(results, minp, ap); $("rowsMore").hidden = true; }
   if (!isAF) $("allNote").textContent = other.full
     ? "Every recipe for this profession, from Blizzard's game data for Forever. Blizzard doesn't publish the skill each one needs, so that column is blank. Profit uses live AH prices, and vendor items like thread at their vendor price."
     : "For now this shows the recipes from the profession guide's 1–300 route. The full list for this profession is being fetched from Blizzard's game data and will fill in by itself.";
@@ -2663,9 +2660,9 @@ function run() {
   let shown = base.filter(r => !(hideLocked && r.locked) && !(onlyKnown && !r.known) && !(hideMissing && r.profit === null)
     && (!q || r.name.toLowerCase().includes(q) || Object.keys(r.mats || {}).some(m => m.toLowerCase().includes(q))));
   shown.sort((a, b) => (b.profit ?? -1e12) - (a.profit ?? -1e12) || (a.req || 0) - (b.req || 0));
-  $("count").textContent = `${shown.length} of ${base.length} recipes`;
+  if (view !== "guide") $("count").textContent = `${shown.length} of ${base.length} recipes`;
   const ROWS_LIMIT = 40, showAll = window.__rowsAll || ($("q").value || "").trim();
-  $("rowsMore").hidden = showAll || shown.length <= ROWS_LIMIT;
+  $("rowsMore").hidden = view === "guide" || showAll || shown.length <= ROWS_LIMIT;
   $("rowsMore").textContent = `Show all ${shown.length} recipes`;
   shown = showAll ? shown : shown.slice(0, ROWS_LIMIT);
   $("rows").innerHTML = shown.length ? shown.map(r => {
@@ -2781,7 +2778,8 @@ $("lvCopy").addEventListener("click", async () => {
 });
 run();
 setMode(load("mode") === "level" ? "level" : "gold");
-setTab(load("tab") || "today", true);
+try { const v = load("allView"); if (v === "guide" || v === "table") $("allView").value = v; } catch (e) {}
+setTab(load("tab") === "all" ? "recipes" : (load("tab") || "today"), true);
 initHistory();
 
 $("run").addEventListener("click", () => { store("pastedAt", new Date().toISOString()); run(); saveScan(); setTab("today"); });
@@ -2792,8 +2790,8 @@ SETTINGS.forEach(k => $(k).addEventListener("change", () => { run(); queuePrefs(
 TOGGLES.forEach(k => $(k).addEventListener("change", () => { run(); queuePrefs(); }));
 $("q").addEventListener("input", run);
 $("allProf").addEventListener("change", () => { window.__rowsAll = false; run(); });
+$("allView").addEventListener("change", run);
 $("allCat").addEventListener("change", () => { window.__rowsAll = false; run(); });
-$("gq").addEventListener("input", run);
 let bagsT; $("bags").addEventListener("input", () => { clearTimeout(bagsT); bagsT = setTimeout(run, 400); });
 $("csv").addEventListener("paste", () => setTimeout(() => { store("pastedAt", new Date().toISOString()); run(); saveScan(); }, 0));
 document.addEventListener("click", (e) => {
