@@ -83,20 +83,18 @@ def wanted_names():
     return names or None
 
 
-def wago_names(ids):
-    """Names for item IDs from WoW Forever's ItemSparse table on wago.tools (the live "wowf" build)."""
-    hdr = {"User-Agent": "forever-prices"}
-    builds = json.loads(urllib.request.urlopen(urllib.request.Request("https://wago.tools/api/builds", headers=hdr), timeout=60).read())
-    live = [b["version"] for b in builds.get("wowf") or [] if isinstance(b, dict) and b.get("version")]
-    if not live: return {}
-    raw = urllib.request.urlopen(urllib.request.Request(f"https://wago.tools/db2/ItemSparse/csv?build={live[0]}", headers=hdr), timeout=300).read().decode("utf-8-sig")
+def wowhead_names(ids):
+    """Names for brand-new Forever items. Their names are encrypted in the game files and Blizzard's API
+    doesn't have them yet, so ask Wowhead's public tooltip service, one item at a time, gently."""
     out = {}
-    for row in csv.DictReader(io.StringIO(raw)):
-        try: i = int(row.get("ID") or 0)
-        except ValueError: continue
-        if i in ids:
-            n = row.get("Display_lang") or row.get("Display") or ""
-            if n: out[i] = n
+    for i in sorted(ids):
+        try:
+            req = urllib.request.Request(f"https://nether.wowhead.com/forever/tooltip/item/{i}", headers={"User-Agent": "forever-prices (github.com/pingah/forever-prices)"})
+            d = json.loads(urllib.request.urlopen(req, timeout=20).read())
+            if d.get("name"): out[i] = d["name"]
+        except Exception:  # noqa: BLE001
+            pass
+        time.sleep(0.25)
     return out
 
 
@@ -149,15 +147,12 @@ def main():
                 if n or not names.get(str(i)): names[str(i)] = n
         if retry: meta["retried"] = time.time()
     missing = [i for i in best if not names.get(str(i))]
-    # still nameless: Forever's own item table from wago.tools, at most once a day
-    if missing and time.time() - meta.get("wago", 0) > 20 * 3600:
-        meta["wago"] = time.time()
-        try:
-            n0 = wago_names(set(missing))
-            for i, n in n0.items(): names[str(i)] = n
-            print(f"  named {len(n0)} of {len(missing)} new items from Forever's item table")
-        except Exception as e:  # noqa: BLE001
-            print("  item table lookup failed:", repr(e))
+    # still nameless: new Forever items (dungeon BoEs and so on); try Wowhead, at most every 6 hours
+    if missing and time.time() - meta.get("wowhead", 0) > 6 * 3600:
+        meta["wowhead"] = time.time()
+        n0 = wowhead_names(set(missing))
+        for i, n in n0.items(): names[str(i)] = n
+        print(f"  named {len(n0)} of {len(missing)} new items from Wowhead")
     json.dump({**names, "_meta": meta}, open(cache_p, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 
     want = None if a.all else wanted_names()
