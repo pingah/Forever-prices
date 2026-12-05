@@ -3,7 +3,7 @@
 
 Runs in the GitHub Action. Writes data/recipes-probe.txt either way, so a failed run says why.
 """
-import glob, json, os, re, subprocess, sys, tempfile, time
+import csv, glob, io, json, os, re, subprocess, sys, tempfile, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -19,6 +19,45 @@ log = []
 
 def say(*a):
     s = " ".join(str(x) for x in a); print(s); log.append(s)
+
+
+ITEM_TAUGHT = set()
+
+
+def http(url, timeout=120):
+    req = urllib.request.Request(url, headers={"User-Agent": "forever-prices recipe builder"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8-sig")
+
+
+def wago_table(name):
+    """A DB2 table for WoW Forever from wago.tools, as a list of dicts (or None)."""
+    global WAGO_BUILD
+    if WAGO_BUILD is None:
+        try:
+            builds = json.loads(http("https://wago.tools/api/builds"))
+            say("wago products:", [k for k in builds][:60])
+            cands = []
+            for prod, lst in builds.items():
+                for b in lst if isinstance(lst, list) else []:
+                    v = b.get("version") if isinstance(b, dict) else str(b)
+                    if v and (v.startswith("1.60.") or "forever" in prod.lower()):
+                        cands.append((prod, v))
+            say("forever builds:", cands[:10])
+            WAGO_BUILD = cands[0][1] if cands else ""
+        except Exception as e:  # noqa: BLE001
+            say("wago builds failed:", repr(e)); WAGO_BUILD = ""
+    if not WAGO_BUILD:
+        return None
+    try:
+        rows = list(csv.DictReader(io.StringIO(http(f"https://wago.tools/db2/{name}/csv?build={WAGO_BUILD}", 300))))
+        say("wago", name, WAGO_BUILD, len(rows), "rows; columns:", list(rows[0])[:20] if rows else None)
+        return rows
+    except Exception as e:  # noqa: BLE001
+        say("wago", name, "failed:", repr(e)); return None
+
+
+WAGO_BUILD = None
 
 
 def att_skills():
@@ -39,6 +78,8 @@ def att_skills():
         trainer = os.path.basename(f) == "Professions.lua"
         for sid, body in pat.findall(open(f, encoding="utf-8-sig").read()):
             la, rs = re.search(r"learnedAt=(\d+)", body), re.search(r"requireSkill=(\d+)", body)
+            if "itemID=" in body:
+                ITEM_TAUGHT.add(int(sid))
             if la and rs:
                 k = int(sid)
                 if k not in out or trainer:
@@ -96,7 +137,7 @@ def main():
             q = r.get("crafted_quantity") or {}
             if cat.upper() in SKIP_CATS:
                 continue
-            row = {"name": r.get("name"), "cat": cat,
+            row = {"id": rid, "name": r.get("name"), "cat": cat,
                    "mats": {g["reagent"]["name"]: g["quantity"] for g in r.get("reagents") or [] if g.get("reagent")}}
             if item.get("name"): row["item"] = item["name"]
             qty = q.get("value") or q.get("minimum") or 1
@@ -131,6 +172,39 @@ def main():
                     row["skill"] = m[0]; hit += 1
                     if m[1]: row["trainer"] = 1
             say(prof, "skill levels matched:", hit, "of", len(rows))
+    sla = wago_table("SkillLineAbility")
+    if sla:
+        byid = {}
+        for row in sla:
+            try:
+                byid[int(row.get("ID"))] = row
+            except (TypeError, ValueError):
+                pass
+        names = None
+        for prof, rows in out.items():
+            hit = 0
+            for row in rows:
+                m = byid.get(row["id"])
+                if not m:
+                    continue
+                if names is None:
+                    say("SkillLineAbility sample for", row["name"], row["id"], dict(list(m.items())[:20]))
+                    names = True
+                lv = m.get("MinSkillLineRank")
+                try:
+                    lv = int(lv)
+                except (TypeError, ValueError):
+                    continue
+                row["skill"] = lv; hit += 1
+                sp = int(m.get("Spell") or 0)
+                if sp and sp not in ITEM_TAUGHT and str(m.get("AcquireMethod")) != "1":
+                    row["trainer"] = 1
+                elif str(m.get("AcquireMethod")) == "1":
+                    row["trainer"] = 1
+            say(prof, "skill levels from DB2:", hit, "of", len(rows), "trainer:", sum(1 for r in rows if r.get("trainer")))
+    for rows in out.values():
+        for row in rows:
+            row.pop("id", None)
     say("sample recipe keys:", sorted(sample) if sample else None)
     say("sample recipe:", json.dumps(sample)[:1500] if sample else None)
     if out:
