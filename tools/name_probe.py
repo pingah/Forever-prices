@@ -17,21 +17,12 @@ for iid in miss[:4] + miss[-4:]:
                 log.append(f"{iid} {ns} {path.split('/')[3]} 200 {r.read()[:200]!r}")
             except urllib.error.HTTPError as e:
                 log.append(f"{iid} {ns} {path.split('/')[3]} {e.code}")
-hdr = {"User-Agent": "forever-prices"}
-b = json.loads(urllib.request.urlopen(urllib.request.Request("https://wago.tools/api/builds", headers=hdr), timeout=60).read())
-live = [x["version"] for x in b.get("wowf") or []][:3]
-log.append(f"wowf builds {live}")
-ids = set(int(x) for x in miss)
-for table in ("ItemSparse", "ItemSearchName", "Item"):
-    for q in ("", "&hotfixes=true"):
-        try:
-            raw = urllib.request.urlopen(urllib.request.Request(f"https://wago.tools/db2/{table}/csv?build={live[0]}{q}", headers=hdr), timeout=300).read().decode("utf-8-sig")
-            rows = list(csv.DictReader(io.StringIO(raw)))
-            hit = [r for r in rows if r.get("ID", "").isdigit() and int(r["ID"]) in ids]
-            mx = max((int(r["ID"]) for r in rows if r.get("ID", "").isdigit()), default=0)
-            log.append(f"wago {table}{q}: {len(rows)} rows, max ID {mx}, cols {list(rows[0])[:8] if rows else None}, matches {len(hit)} e.g. {[ (r.get('ID'), r.get('Display_lang') or r.get('Display')) for r in hit[:3]]}")
-        except Exception as e:  # noqa: BLE001
-            log.append(f"wago {table}{q} failed {e!r}")
+for u in ["https://nether.wowhead.com/forever/tooltip/item/287014", "https://nether.wowhead.com/tooltip/item/287014?dataEnv=17", "https://nether.wowhead.com/tooltip/item/287014?dataEnv=4"]:
+    try:
+        r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read()[:160]
+        log.append(f"{u} -> {r!r}")
+    except Exception as e:  # noqa: BLE001
+        log.append(f"{u} -> {e!r}")
 os.makedirs(os.path.join(HERE, "data"), exist_ok=True)
 open(os.path.join(HERE, "data", "name-probe.txt"), "w").write("\n".join(log) + "\n")
 print("\n".join(log))
