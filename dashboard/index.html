@@ -54,6 +54,8 @@ header { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-
 .grid > .col:empty, .grid > .col:not(:has(> [data-tab]:not([hidden]))) { display: none; }
 @media (max-width: 880px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 .col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.linkbtn { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.homelist { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .panel-head { display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: space-between; align-items: center; }
 .hint { color: var(--muted); font-size: 0.8rem; }
@@ -245,10 +247,42 @@ details .fine { margin-top: 8px; }
     <div class="stamp" id="stamp"><span class="dot"></span><span id="stampText">No prices yet</span></div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Planner sections"><select class="tabpick" id="tabPick" aria-label="Go to section"></select><button type="button" role="tab" id="tab-today" data-go="today" aria-selected="false">Today</button><button type="button" role="tab" id="tab-history" data-go="history" aria-selected="false">Charts</button><button type="button" role="tab" id="tab-level" data-go="level" aria-selected="false">Profession guides</button><button type="button" role="tab" id="tab-recipes" data-go="recipes" aria-selected="false">Recipes</button><button type="button" role="tab" id="tab-rep" data-go="rep" aria-selected="false">Favor</button><button type="button" role="tab" id="tab-writs" data-go="writs" aria-selected="false">Writs</button><button type="button" role="tab" id="tab-farm" data-go="farm" aria-selected="false">Farming</button><button type="button" role="tab" id="tab-gear" data-go="gear" aria-selected="false">Pre-BiS</button><button type="button" role="tab" id="tab-raid" data-go="raid" aria-selected="false">Raid bag</button><button type="button" role="tab" id="tab-specs" data-go="specs" aria-selected="false">Specs</button><button type="button" role="tab" id="tab-lists" data-go="lists" aria-selected="false">Lists</button><button type="button" role="tab" id="tab-setup" data-go="setup" aria-selected="false">Settings</button><button type="button" role="tab" id="tab-prices" data-go="prices" aria-selected="false">Prices</button></nav>
+  <nav class="tabs" role="tablist" aria-label="Planner sections"><select class="tabpick" id="tabPick" aria-label="Go to section"></select><button type="button" role="tab" id="tab-home" data-go="home" aria-selected="false">Home</button><button type="button" role="tab" id="tab-today" data-go="today" aria-selected="false">Today</button><button type="button" role="tab" id="tab-history" data-go="history" aria-selected="false">Charts</button><button type="button" role="tab" id="tab-level" data-go="level" aria-selected="false">Profession guides</button><button type="button" role="tab" id="tab-recipes" data-go="recipes" aria-selected="false">Recipes</button><button type="button" role="tab" id="tab-rep" data-go="rep" aria-selected="false">Favor</button><button type="button" role="tab" id="tab-writs" data-go="writs" aria-selected="false">Writs</button><button type="button" role="tab" id="tab-farm" data-go="farm" aria-selected="false">Farming</button><button type="button" role="tab" id="tab-gear" data-go="gear" aria-selected="false">Pre-BiS</button><button type="button" role="tab" id="tab-raid" data-go="raid" aria-selected="false">Raid bag</button><button type="button" role="tab" id="tab-specs" data-go="specs" aria-selected="false">Specs</button><button type="button" role="tab" id="tab-lists" data-go="lists" aria-selected="false">Lists</button><button type="button" role="tab" id="tab-setup" data-go="setup" aria-selected="false">Settings</button><button type="button" role="tab" id="tab-prices" data-go="prices" aria-selected="false">Prices</button></nav>
 
   <div class="grid">
     <div class="col">
+      <section class="panel home" aria-labelledby="home-h" data-tab="home">
+        <div class="panel-head"><h2 id="home-h">Welcome</h2><span class="hint">WoW Forever · US Horde PvP auction house</span></div>
+        <p style="margin:0">Live auction house prices load by themselves and <b>update about every hour</b>. Nothing to install, no scanning.</p>
+        <div class="group">
+          <span class="eyebrow">Start here</span>
+          <p style="margin:0">Open <button type="button" class="linkbtn" data-go="setup">Settings</button> and set your <b>class</b>, <b>level</b> and your <b>two professions with their skill</b> (plus First Aid, Cooking or Fishing). It saves in your own browser and sets up the rest of the dashboard for you.</p>
+          <div class="row"><button type="button" data-go="setup">Open Settings</button><button type="button" data-go="today">Go to Today's plan</button></div>
+        </div>
+        <div class="group">
+          <span class="eyebrow">What's inside</span>
+          <ul class="homelist">
+            <li><button type="button" class="linkbtn" data-go="today">Today</button>: a crafting plan for your professions: what to craft, how many, profit and a shopping list. Pick one profession or all of them.</li>
+            <li><button type="button" class="linkbtn" data-go="history">Charts</button>: price history for any item, with zoomable candles.</li>
+            <li><button type="button" class="linkbtn" data-go="level">Profession guides</button>: the cheapest 1–300 route for every crafting profession at today's prices, plus Herbalism, Mining, Skinning and Fishing guides.</li>
+            <li><button type="button" class="linkbtn" data-go="recipes">Recipes</button>: every recipe for every profession with live profit, where to get them, and recipes worth buying.</li>
+            <li><button type="button" class="linkbtn" data-go="rep">Favor</button> and <button type="button" class="linkbtn" data-go="writs">Writs</button>: the best Merchant's Favor buys and the cheapest writ reputation.</li>
+            <li><button type="button" class="linkbtn" data-go="gear">Pre-BiS</button>: pre-raid gear for every class and spec, with sources and AH prices. Tick what you have.</li>
+            <li><button type="button" class="linkbtn" data-go="raid">Raid bag</button>: consumables for your class and role, priced at the cheaper of buying or crafting.</li>
+            <li><button type="button" class="linkbtn" data-go="specs">Specs</button>: main raid, PvP and leveling builds for every class.</li>
+          </ul>
+        </div>
+        <div class="group">
+          <span class="eyebrow">Farming: Work it out</span>
+          <p style="margin:0">On <button type="button" class="linkbtn" data-go="farm">Farming</button>, tap <b>Work it out</b> for the <b>best farm for you today</b> with gold per hour at today's prices, the <b>best herb run</b> for your Herbalism skill, and a <b>market watch</b> of what to sell now and what to hold. It compares today's prices with the last 7 days, so the pick follows the market.</p>
+        </div>
+        <div class="group">
+          <span class="eyebrow">Tip</span>
+          <p style="margin:0">On <button type="button" class="linkbtn" data-go="prices">Prices</button> you can paste your own Auctionator export to test something. It only lasts until you refresh and doesn't change anything for anyone else.</p>
+        </div>
+        <div class="note">Some info (recipes, drop spots, gear, builds) might not be 100% right. If something looks off, DM Ping Ah and it'll get fixed. All feedback welcome!</div>
+      </section>
+
       <section class="panel" aria-labelledby="paste-h" data-tab="prices">
         <h2 id="paste-h">Today's prices</h2>
         <div class="row" style="margin-bottom:6px">
@@ -3091,7 +3125,7 @@ function setTab(t, keepScroll) {
 }
 $("tabPick").innerHTML = [...document.querySelectorAll(".tabs [data-go]")].map(b => `<option value="${b.dataset.go}">${b.textContent}</option>`).join("");
 $("tabPick").addEventListener("change", () => setTab($("tabPick").value));
-document.querySelector(".tabs").addEventListener("click", (e) => {
+document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-go]"); if (b) setTab(b.dataset.go);
 });
 const LISTS = buildLists();
@@ -3145,7 +3179,7 @@ $("lvCopy").addEventListener("click", async () => {
 run();
 setMode(load("mode") === "level" ? "level" : "gold");
 try { const v = load("allView"); if (v === "guide" || v === "table") $("allView").value = v; } catch (e) {}
-setTab(load("tab") === "all" ? "recipes" : (load("tab") || "today"), true);
+setTab(load("tab") === "all" ? "recipes" : (load("tab") || "home"), true);
 initHistory();
 
 $("run").addEventListener("click", () => { store("pastedAt", new Date().toISOString()); run(); saveScan(); setTab("today"); });
