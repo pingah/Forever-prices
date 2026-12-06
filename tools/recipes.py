@@ -22,6 +22,13 @@ def say(*a):
 
 
 ITEM_TAUGHT = set()
+REAGENT_IDS = {}  # reagent name -> item ID
+# Trade-supply items every vendor sells, whether or not someone also lists them on the AH
+KNOWN_VENDOR = {"Coarse Thread", "Fine Thread", "Silken Thread", "Heavy Silken Thread", "Rune Thread", "Red Dye", "Blue Dye",
+    "Gray Dye", "Black Dye", "Green Dye", "Yellow Dye", "Orange Dye", "Purple Dye", "Pink Dye", "Bleach", "Salt", "Weak Flux",
+    "Strong Flux", "Simple Wood", "Star Wood", "Copper Rod", "Empty Vial", "Leaded Vial", "Crystal Vial", "Imbued Vial",
+    "Mild Spices", "Hot Spices", "Soothing Spices", "Stormwind Seasoning Herbs", "Simple Flour", "Refreshing Spring Water",
+    "Ice Cold Milk", "Fishing Line", "Spool of Light Chartreuse Silk Thread", "Fine Sand", "Coal"}
 FAVOR = {}  # spell ID -> (Merchant's Favor cost, minimum reputation value)
 
 
@@ -96,6 +103,33 @@ def att_skills():
     return out
 
 
+def vendor_prices(tok, ns):
+    """data/vendor.json: vendor price (copper each) for reagents bought from vendors. A reagent counts as
+    vendor-bought if it is a known trade-supply item, or if it never shows up on the auction house."""
+    here = os.path.dirname(OUT)
+    seen = set()
+    for f in sorted(glob.glob(os.path.join(here, "history", "*", "*.json")))[-48:]:
+        try:
+            seen.update(k.lower() for k in json.load(open(f)).get("p", {}))
+        except Exception:  # noqa: BLE001
+            pass
+    cand = {n: i for n, i in REAGENT_IDS.items() if n in KNOWN_VENDOR or n.lower() not in seen}
+    def one(kv):
+        n, i = kv
+        try:
+            d = get(REGION, f"/data/wow/item/{i}", ns, tok) or {}
+            pp, pq = d.get("purchase_price") or 0, d.get("purchase_quantity") or 1
+            return n, round(pp / pq, 2) if pp else None
+        except Exception:  # noqa: BLE001
+            return n, None
+    with ThreadPoolExecutor(8) as ex:
+        res = dict(ex.map(one, cand.items()))
+    out = {n: v for n, v in sorted(res.items()) if v}
+    json.dump(out, open(os.path.join(OUT, "vendor.json"), "w"), indent=0, ensure_ascii=False)
+    say("vendor reagents:", len(out), "of", len(cand), "candidates;", {k: out.get(k) for k in ["Coarse Thread", "Rune Thread", "Salt", "Weak Flux", "Copper Rod", "Simple Flour"]})
+    say("never on the AH, no vendor price:", sorted(n for n, v in res.items() if not v)[:40])
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     tok = token(*creds())
@@ -147,6 +181,9 @@ def main():
                 continue
             row = {"id": rid, "name": r.get("name"), "cat": cat,
                    "mats": {g["reagent"]["name"]: g["quantity"] for g in r.get("reagents") or [] if g.get("reagent")}}
+            for g in r.get("reagents") or []:
+                if g.get("reagent") and g["reagent"].get("id"):
+                    REAGENT_IDS[g["reagent"]["name"]] = g["reagent"]["id"]
             if item.get("name"): row["item"] = item["name"]
             qty = q.get("value") or q.get("minimum") or 1
             if qty != 1: row["qty"] = int(qty) if float(qty).is_integer() else qty
@@ -215,6 +252,7 @@ def main():
             row.pop("id", None)
     say("sample recipe keys:", sorted(sample) if sample else None)
     say("sample recipe:", json.dumps(sample)[:1500] if sample else None)
+    vendor_prices(tok, ns)
     if out:
         json.dump({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "ns": ns, "professions": out},
                   open(os.path.join(OUT, "recipes.json"), "w"), separators=(",", ":"))
