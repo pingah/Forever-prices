@@ -340,7 +340,7 @@ details .fine { margin-top: 8px; }
           <span class="eyebrow">Crafting session</span>
           <div class="fields">
             <div class="field"><label for="mins">Time to craft (min)</label><input id="mins" type="number" min="1" max="600" value="30"></div>
-            <div class="field"><label for="secs">Seconds per craft</label><input id="secs" type="number" min="0.5" max="60" step="0.5" value="6"></div>
+            <div class="field"><label for="secs">Extra seconds per craft</label><input id="secs" type="number" min="0" max="60" step="0.5" value="1"><small>On top of each recipe's own cast time (potions 3s, flasks 25s, most gear 25 to 60s), for gaps, buying and posting</small></div>
             <div class="field"><label for="qty">Max per recipe</label><input id="qty" type="number" min="1" max="1000" value="100"></div>
             <div class="field"><label for="minp">Min profit each (c)</label><input id="minp" type="number" min="0" value="10"></div>
             <div class="field"><label for="rpay">Recipe pays off within</label><input id="rpay" type="number" min="1" max="1000" value="40"><small>crafts. Sets the most to pay for a recipe</small></div>
@@ -1888,7 +1888,7 @@ function renderLevel(results) {
     else { cur = { r: best.r, c: best.c, from: s, to: s + 1, crafts: 1 / best.chance }; steps.push(cur); }
   }
 
-  const shop = {}; let totCost = 0, totBack = 0, totCrafts = 0;
+  const shop = {}; let totCost = 0, totBack = 0, totCrafts = 0, totTimeL = 0;
   const lines = [`${prof === "F" ? "First Aid" : "Alchemy"} ${from} → ${to}`];
   const html = steps.map(st => {
     if (st.gap) return `<div class="note">No recipe you can make has prices at skill ${st.at}. Paste prices for its herbs, or tick "Include recipes I'd need to buy".</div>`;
@@ -1902,7 +1902,7 @@ function renderLevel(results) {
       buys.push(`${q * n} ${m}`);
     }
     const back = st.r.net ? st.r.net * n : 0;
-    totCost += cost; totBack += back; totCrafts += n;
+    totCost += cost; totBack += back; totCrafts += n; totTimeL += n * craftSecs(st.r);
     const startCol = colorAt(st.c, st.from), endCol = colorAt(st.c, st.to - 1);
     const train = TRAIN.filter(([lv]) => (lv > st.from && lv < st.to) || (lv === st.from && st.from !== from)).map(t => t[1]);
     const notes = [];
@@ -1916,7 +1916,7 @@ function renderLevel(results) {
         <h3><span class="count">${st.from}–${st.to}</span> ${esc(st.r.name)}</h3>
         <div class="craft-profit"><span class="label">cost</span>${money(cost)}</div>
       </div>
-      <div class="meta"><span>Craft <b>about ${n}</b></span><span class="colr col-${startCol}">${startCol}</span>${endCol !== startCol ? `<span>→</span><span class="colr col-${endCol}">${endCol}</span>` : ""}<span>${fmtTime(n * (+$("secs").value || 6))}</span>${st.r.net ? `<span>sell back about ${money(back)}</span>` : ""}</div>
+      <div class="meta"><span>Craft <b>about ${n}</b></span><span class="colr col-${startCol}">${startCol}</span>${endCol !== startCol ? `<span>→</span><span class="colr col-${endCol}">${endCol}</span>` : ""}<span>${fmtTime(n * craftSecs(st.r))}</span>${st.r.net ? `<span>sell back about ${money(back)}</span>` : ""}</div>
       <div class="mats">${esc(buys.join(" · "))}</div>
       ${notes.map(x => `<div class="note">${esc(x)}</div>`).join("")}
     </article>`;
@@ -1929,7 +1929,7 @@ function renderLevel(results) {
       <div class="stat"><span class="k">Skill</span><span class="v">${from} → ${steps.some(s => s.gap) ? steps[steps.length - 1].at : to}</span><span class="sub">${done} step${done > 1 ? "s" : ""}</span></div>
       <div class="stat"><span class="k">Cost</span><span class="v">${money(totCost)}</span><span class="sub">herbs and vials${buffer ? ", +10% spare" : ""}</span></div>
       <div class="stat"><span class="k">Sell back</span><span class="v">${money(totBack)}</span><span class="sub">if you sell what you make</span></div>
-      <div class="stat"><span class="k">Crafting</span><span class="v">${fmtTime(totCrafts * (+$("secs").value || 6))}</span><span class="sub">${totCrafts} crafts</span></div>
+      <div class="stat"><span class="k">Crafting</span><span class="v">${fmtTime(totTimeL)}</span><span class="sub">${totCrafts} crafts</span></div>
     </div>` : "";
   $("lvSteps").innerHTML = capNote + (html || `<div class="empty">Paste today's prices to plan a route.</div>`);
 
@@ -2229,7 +2229,7 @@ function renderRoute(prof, from, to, results) {
   }
   const made = {}; // items made by earlier steps of this route, used up by later ones
   const recipes = [];
-  let total = 0, crafts = 0, unpriced = 0;
+  let total = 0, crafts = 0, unpriced = 0, routeSecs = 0;
   const lines = [`${R.name} ${from} → ${to}`];
   const steps = R.steps.filter(([a, b]) => b > from && a < to);
   const html = steps.map(([a, b, name, n, mats, learn]) => {
@@ -2245,12 +2245,12 @@ function renderRoute(prof, from, to, results) {
     });
     made[name] = (made[name] || 0) + k;
     if (learn) { const rp = pr(learn); recipes.push({ learn, rp }); }
-    total += cost; crafts += k; if (!priced) unpriced++;
+    total += cost; crafts += k; routeSecs += k * craftSecs({ name }); if (!priced) unpriced++;
     const rank = R.ranks.filter(([lv]) => lv > lo && lv <= hi || (lv === lo && lo !== from)).map(([, t]) => `<div class="note">${esc(t)}</div>`).join("");
     lines.push("", `${lo}–${hi}: ${name} ×${k} (${moneyText(Math.round(cost))})`, "  each: " + Object.entries(mats).map(([m, q]) => `${q} ${m}`).join(", ") + (learn ? `\n  needs ${learn}` : ""));
     return `<article class="craft">
       <div class="craft-head"><h3><span class="count">${lo}–${hi}</span> ${esc(name)}</h3><div class="craft-profit"><span class="label">cost</span>${money(Math.round(cost))}${priced ? "" : ' <span class="tag">+ unpriced</span>'}</div></div>
-      <div class="meta"><span>Craft <b>about ${k}</b></span><span>${fmtTime(k * (+$("secs").value || 6))}</span>${learn ? `<span class="tag">needs ${esc(learn)}</span>` : '<span class="tag">trainer</span>'}</div>
+      <div class="meta"><span>Craft <b>about ${k}</b></span><span>${fmtTime(k * craftSecs({ name }))}</span>${learn ? `<span class="tag">needs ${esc(learn)}</span>` : '<span class="tag">trainer</span>'}</div>
       <div class="mats">Each: ${parts.join(" + ")}</div>${rank}
     </article>`;
   }).join("");
@@ -2260,7 +2260,7 @@ function renderRoute(prof, from, to, results) {
       <div class="stat"><span class="k">Skill</span><span class="v">${from} → ${to}</span><span class="sub">${steps.length} step${steps.length > 1 ? "s" : ""}</span></div>
       <div class="stat"><span class="k">Mats cost</span><span class="v">${money(Math.round(total))}</span><span class="sub">${unpriced ? `${unpriced} step${unpriced > 1 ? "s" : ""} missing prices` : "plus vendor items"}</span></div>
       <div class="stat"><span class="k">Recipes</span><span class="v">${recipes.length ? money(recCost) : "–"}</span><span class="sub">${recipes.length ? `${recipes.length} to learn${recipes.some(r => r.rp === null) ? ", some not on the AH" : ""}` : "all from trainers"}</span></div>
-      <div class="stat"><span class="k">Crafting</span><span class="v">${fmtTime(crafts * (+$("secs").value || 6))}</span><span class="sub">${crafts} crafts</span></div>
+      <div class="stat"><span class="k">Crafting</span><span class="v">${fmtTime(routeSecs)}</span><span class="sub">${crafts} crafts</span></div>
     </div>` : "";
   $("lvSteps").innerHTML = startRank + (html || `<div class="empty">You're already at ${to}.</div>`) + (R.auto && R.gap ? `<div class="note">No trainer recipe gives skill from ${R.gap}: you'll need a recipe from a vendor or drop to carry on (see the Recipes tab).</div>` : "");
   const shopRows = Object.entries(shop).sort((a, b) => (a[1].vendor - b[1].vendor) || (b[1].need * b[1].price - a[1].need * a[1].price));
@@ -2588,6 +2588,10 @@ function renderTx() {
 // ---- All recipes: other professions. Full lists come from data/recipes.json (Blizzard API) when the
 // GitHub copy has it; until then, the profession guide's route recipes stand in.
 let EXTRA_RECIPES = null;
+// Cast time (seconds) of each recipe, from Forever's spell data via data/recipes.json; 3s until it loads
+let CAST = {};
+function castTime(name) { return CAST[name] || 3; }
+function craftSecs(r) { return castTime(r.name) + Math.max(0, +$("secs").value || 0); }
 // Crafts on a long cooldown (one a few days), kept out of the per-hour maths and today's plan
 const OTHER_CD = new Set(["Mooncloth", "Refined Deeprock Salt", "Cured Rugged Hide", "Smelt Elementium"]);
 const ALL_SKIP = new Set(["Alchemy", "First Aid", "Herbalism", "Skinning", "Fishing", "Archaeology", "Test Profession [DNT]"]);
@@ -2615,7 +2619,9 @@ async function loadExtraRecipes() {
   try {
     const r = await fetch(GH + "data/recipes.json", { cache: "no-cache" }); if (!r.ok) return;
     const d = await r.json(); if (!d || !d.professions) return;
-    EXTRA_RECIPES = d.professions; fillAllProf(); run();
+    EXTRA_RECIPES = d.professions;
+    for (const list of Object.values(EXTRA_RECIPES)) for (const r of list) if (r.cast && !CAST[r.name]) CAST[r.name] = r.cast;
+    fillAllProf(); run();
   } catch (e) {}
 }
 // ---- Specs for every class. Point splits and key talents from RankedBoost's WoW Forever builds (updated 22 Nov 2026).
@@ -2741,7 +2747,7 @@ function run() {
   const skill = { A: +$("skill").value || 0, F: +$("faskill").value || 0 };
   const qty = Math.max(1, +$("qty").value || 100);
   const cut = (+$("cut").value || 0) / 100, minp = +$("minp").value || 0;
-  const secs = Math.max(0.5, +$("secs").value || 6);
+  const secs = Math.max(0, +$("secs").value || 0); // extra seconds on top of each recipe's cast time
   const budget = Math.max(1, +$("mins").value || 30) * 60;
 
   function costOf(item) {
@@ -2801,7 +2807,8 @@ function run() {
   $("planNote").textContent = noSkillData.length ? `${noSkillData.join(" and ")} will join the plan once the recipe list has loaded.`
     : others.length ? `For ${others.join(" and ")}, the plan uses trainer recipes at or under your skill. Recipes learned from patterns, plans or schematics aren't included, since you may not have them.` : "";
   const mine = results.filter(r => planWhich === "all" ? true : r.prof === planWhich);
-  const profitable = [...mine, ...otherRows].filter(r => !r.locked && r.known && r.profit !== null && r.profit >= minp).sort((a, b) => b.profit - a.profit);
+  // best gold per hour first: a 60-second gear craft has to earn far more than a 3-second potion
+  const profitable = [...mine, ...otherRows].filter(r => !r.locked && r.known && r.profit !== null && r.profit >= minp).sort((a, b) => b.profit / craftSecs(b) - a.profit / craftSecs(a));
   let timeLeft = budget;
   const goldHave = parseFloat($("goldHave").value);
   const cashCap = isNaN(goldHave) ? Infinity : goldHave * 10000 * (+$("goldPct").value || 50) / 100;
@@ -2825,7 +2832,7 @@ function run() {
       }
     }
     if (cap <= 0) continue;
-    const fit = Math.floor(timeLeft / secs);
+    const fit = Math.floor(timeLeft / craftSecs(r));
     if (fit < cap) { if (fit > 0) why = "Trimmed to fit your time"; cap = fit; }
     if (cap <= 0) { extra.push(r); continue; }
     if (cashCap < Infinity && r.cost > 0) {
@@ -2834,7 +2841,7 @@ function run() {
       cashLeft -= cap * r.cost;
     }
     for (const [mat, q] of Object.entries(r.mats)) usedMats[mat] = (usedMats[mat] || 0) + q * cap;
-    timeLeft -= cap * secs;
+    timeLeft -= cap * craftSecs(r);
     picked.push({ r, count: cap, why });
   }
 
@@ -2865,7 +2872,7 @@ function run() {
   else if (!picked.length) planEl.innerHTML = `<div class="empty">Nothing you know is profitable at today's prices. Check "Worth learning" below, or sell your herbs raw today.</div>`;
   else planEl.innerHTML = picked.map(({ r, count, why }) => {
     let spend = 0; const rows = [];
-    const t = count * secs, profit = r.profit * count;
+    const t = count * craftSecs(r), profit = r.profit * count;
     planLines.push(`${r.name}: craft ${count} (${fmtTime(t)}), about ${moneyText(profit)} profit`);
     for (const [m, q] of Object.entries(r.mats)) {
       const c = costOf(m); const need = q * count; spend += c.price * need;
@@ -2887,7 +2894,7 @@ function run() {
         <h3>Craft <span class="count">${count}</span> ${r.other ? esc(r.name) : howLink(r.name)}</h3>
         <div class="craft-profit"><span class="label">profit</span>${money(profit)}</div>
       </div>
-      <div class="meta"><span><b>${fmtTime(t)}</b> to craft</span><span>${money(r.profit)} each</span><span>${money(r.profit * 3600 / secs)} per hour</span><span>sells for ${money(r.sell.price)}</span><span class="pill ${r.prof === "A" ? "muted" : "fa"}">${esc(profLabel(r))} ${r.req}</span></div>
+      <div class="meta"><span><b>${fmtTime(t)}</b> to craft</span><span>${money(r.profit)} each</span><span>${money(r.profit * 3600 / craftSecs(r))} per hour</span><span class="tag">${castTime(r.name)}s cast</span><span>sells for ${money(r.sell.price)}</span><span class="pill ${r.prof === "A" ? "muted" : "fa"}">${esc(profLabel(r))} ${r.req}</span></div>
       <div class="buy">
         <span class="hdr">Buy</span><span class="hdr qty">Qty</span><span class="hdr qty" title="The most you can pay for one and still make your minimum profit">Pay up to</span><span class="hdr qty">Cost</span>
         ${rows.join("")}
@@ -3064,7 +3071,7 @@ function run() {
       <td class="num">${r.sell ? money(r.net) : "–"}</td>
       <td class="num">${trendHtml(r.trend)}</td>
       <td class="num">${r.profit === null ? "–" : money(r.profit)}</td>
-      <td class="num">${r.profit === null ? "–" : r.cooldown ? `<span class="tag">${r.other ? "cooldown" : "2-day cd"}</span>` : money(r.profit * 3600 / secs)}</td>
+      <td class="num">${r.profit === null ? "–" : r.cooldown ? `<span class="tag">${r.other ? "cooldown" : "2-day cd"}</span>` : money(r.profit * 3600 / craftSecs(r))}</td>
       <td class="num money">${r.sell && r.sell.avail !== null ? r.sell.avail : "–"}</td>
       <td>${verdict}</td></tr>`;
   }).join("") : `<tr><td colspan="10" class="empty">No recipes match.</td></tr>`;
@@ -3083,6 +3090,11 @@ const savedCsv = load("csv");
 $("csv").value = savedCsv !== null ? savedCsv : SAMPLE;
 SETTINGS.forEach(k => { const v = load(k); if (v !== null && (v !== "" || k.startsWith("v"))) $(k).value = v; });
 TOGGLES.forEach(k => { const v = load(k); if (v !== null) $(k).checked = v === "1"; });
+if (load("secsV2") === null) {
+  // "Seconds per craft" used to be the whole craft; now each recipe's cast time is added on top
+  if ($("secs").value === "6" || +$("secs").value > 3) $("secs").value = "1";
+  store("secsV2", "1");
+}
 if (load("prof1") === null) {
   // older settings: Alchemy and Herbalism had their own boxes
   const a = load("skill"), h = load("herbSkill");
