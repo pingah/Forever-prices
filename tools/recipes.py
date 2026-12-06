@@ -28,7 +28,7 @@ KNOWN_VENDOR = {"Coarse Thread", "Fine Thread", "Silken Thread", "Heavy Silken T
     "Gray Dye", "Black Dye", "Green Dye", "Yellow Dye", "Orange Dye", "Purple Dye", "Pink Dye", "Bleach", "Salt", "Weak Flux",
     "Strong Flux", "Simple Wood", "Star Wood", "Copper Rod", "Empty Vial", "Leaded Vial", "Crystal Vial", "Imbued Vial",
     "Mild Spices", "Hot Spices", "Soothing Spices", "Stormwind Seasoning Herbs", "Simple Flour", "Refreshing Spring Water",
-    "Ice Cold Milk", "Fishing Line", "Spool of Light Chartreuse Silk Thread", "Fine Sand", "Coal"}
+    "Ice Cold Milk", "Rhapsody Malt", "Holiday Spirits", "Holiday Spices", "Fishing Line", "Spool of Light Chartreuse Silk Thread", "Fine Sand", "Coal"}
 FAVOR = {}  # spell ID -> (Merchant's Favor cost, minimum reputation value)
 
 
@@ -124,7 +124,9 @@ def vendor_prices(tok, ns):
             return n, None
     with ThreadPoolExecutor(8) as ex:
         res = dict(ex.map(one, cand.items()))
-    out = {n: v for n, v in sorted(res.items()) if v}
+    # raid and rare drops also have a nominal price in the item data, so for items not on the known list
+    # only trust cheap ones (a vendor sells them for pennies; a drop that never reaches the AH isn't)
+    out = {n: v for n, v in sorted(res.items()) if v and (n in KNOWN_VENDOR or v <= 100)}
     json.dump(out, open(os.path.join(OUT, "vendor.json"), "w"), indent=0, ensure_ascii=False)
     say("vendor reagents:", len(out), "of", len(cand), "candidates;", {k: out.get(k) for k in ["Coarse Thread", "Rune Thread", "Salt", "Weak Flux", "Copper Rod", "Simple Flour"]})
     say("never on the AH, no vendor price:", sorted(n for n, v in res.items() if not v)[:40])
