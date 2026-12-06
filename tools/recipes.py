@@ -154,6 +154,17 @@ def main():
             time.sleep(0)
         out[p["name"]] = rows
     att = att_skills()
+    # cast time of each recipe's spell: SpellMisc.CastingTimeIndex -> SpellCastTimes.Base (ms)
+    cast_of = {}
+    try:
+        sct = {int(r["ID"]): int(float(r.get("Base") or 0)) for r in (wago_table("SpellCastTimes") or []) if (r.get("ID") or "").isdigit()}
+        for r in wago_table("SpellMisc") or []:
+            sp, ci = r.get("SpellID"), r.get("CastingTimeIndex")
+            if sp and ci and sp.isdigit() and ci.isdigit() and int(ci) in sct:
+                cast_of[int(sp)] = sct[int(ci)] / 1000
+        say("cast times for", len(cast_of), "spells")
+    except Exception as e:  # noqa: BLE001
+        say("cast times failed:", repr(e))
     sla = wago_table("SkillLineAbility")
     if sla:
         byid = {}
@@ -174,6 +185,8 @@ def main():
                     say("SkillLineAbility sample for", row["name"], row["id"], dict(list(m.items())[:20]))
                     names = True
                 sp = int(m.get("Spell") or 0)
+                if sp in cast_of and cast_of[sp] > 0:
+                    row["cast"] = cast_of[sp]
                 try:
                     yl, gr = int(m.get("TrivialSkillLineRankLow") or 0), int(m.get("TrivialSkillLineRankHigh") or 0)
                     if yl > 1 and gr > yl:
@@ -196,7 +209,7 @@ def main():
                         row["favRep"] = FAVOR[sp][1]
                 if sp in att and att[sp][2]:
                     row["trainer"] = 1
-            say(prof, "favor recipes:", sum(1 for r in rows if r.get("fav")), "skill from AllTheThings:", hit, "estimated:", est, "of", len(rows), "trainer:", sum(1 for r in rows if r.get("trainer")))
+            say(prof, "cast times:", sorted(__import__("collections").Counter(r.get("cast") for r in rows).items(), key=lambda x: -x[1])[:5], "favor recipes:", sum(1 for r in rows if r.get("fav")), "skill from AllTheThings:", hit, "estimated:", est, "of", len(rows), "trainer:", sum(1 for r in rows if r.get("trainer")))
     for rows in out.values():
         for row in rows:
             row.pop("id", None)
