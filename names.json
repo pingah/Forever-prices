@@ -7116,7 +7116,7 @@
 "14686": "Indomitable Headdress",
 "1384": "Dull Blade",
 "252763": "Pattern: Murloc Scale Shoes",
-"282097": null,
+"282097": "Unbreakable Golem Grips",
 "2312": "Fine Leather Gloves",
 "922": "Dacian Falx",
 "254013": "Earthen Silk Slippers",
@@ -7175,7 +7175,7 @@
 "718": "Scalemail Gloves",
 "282551": null,
 "15941": "High Councillor's Scepter",
-"284707": null,
+"284707": "Basilisk Sinew Belt",
 "3414": "Crested Scepter",
 "250537": "Hard Gold Coif",
 "9744": "Simple Bands",
@@ -7194,7 +7194,7 @@
 "5208": "Smoldering Wand",
 "5782": "Thick Murloc Armor",
 "1761": "Reinforced Chain Vest",
-"277063": null,
+"277063": "Al'Aketh Bracers",
 "3997": "Laminated Scale Pants",
 "2528": "Falchion",
 "6510": "Infantry Gauntlets",
@@ -7412,7 +7412,7 @@
 "2204": "Brashclaw's Skewer",
 "18674": "Hardened Stone Band",
 "3423": "Bouquet of White Roses",
-"282012": null,
+"282012": "Corsepickers",
 "2260": "Frostmane Hand Axe",
 "5767": "Violet Robes",
 "8094": "Platemail Armor",
@@ -7425,9 +7425,10 @@
 "18287": "Evermurky",
 "4372": "Lovingly Crafted Boomstick",
 "2015": "Black Metal War Axe",
+"284161": "Treads of Rotting Flesh",
 "_meta": {
-"retried": 1796512528.1092296,
+"retried": 1796534129.9089456,
 "wago": 1796465738.367415,
-"wowhead": 1796512528.1117194
+"wowhead": 1796534129.9113533
 }
 }
