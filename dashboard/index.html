@@ -753,7 +753,14 @@ const VENDOR = { "Empty Vial": "ev", "Leaded Vial": "lv", "Crystal Vial": "cv", 
   "Refreshing Spring Water": "vWater", "Simple Wood": "vWood", "Fine Thread": "vFine", "Silken Thread": "vSilken", "Heavy Silken Thread": "vHSilken",
   "Bottle of Dalaran Noir": "vNoir", "Thunder Ale": "vAle", "Skin of Dwarven Stout": "vStout", "Flagon of Dwarven Honeymead": "vMead" };
 // Vendor price from Settings, or null when that box is blank (then the auction house price is used)
-function vendorPrice(item) { const k = VENDOR[item]; if (!k) return null; const v = ($(k).value || "").trim(); return v === "" ? null : (+v || 0); }
+// Vendor prices: your own numbers in Settings win, then the game's vendor price for every vendor-bought
+// reagent (data/vendor.json, built by the price bot from Blizzard's item data)
+let VENDOR_DATA = {};
+function vendorPrice(item) {
+  const k = VENDOR[item];
+  if (k) { const v = ($(k).value || "").trim(); if (v !== "") return +v || 0; }
+  return VENDOR_DATA[item] ?? null;
+}
 
 // Recipe sources (Horde)
 const T = "Trainer", FA = "First Aid trainer", FAV = "Merchant's Favor (Apothecary Durelle)",
@@ -2211,7 +2218,7 @@ function renderRoute(prof, from, to, results) {
   const own = (m) => { const r = results.find(x => x.product === m && x.mats && x.matsKnown); return r ? r.cost / (r.yld || 1) : null; };
   // cheapest way to get one of an item: { cost, how, from: {mat: qty} when making it }
   const unit = (m, depth = 0) => {
-    if (ROUTE_VENDOR.has(m)) { const vp = vendorPrice(m) ?? VENDOR_COST[m] ?? null; return { cost: vp, how: "vendor", vendor: true }; }
+    if (ROUTE_VENDOR.has(m) || vendorPrice(m) !== null) { const vp = vendorPrice(m) ?? VENDOR_COST[m] ?? null; return { cost: vp, how: "vendor", vendor: true }; }
     const buy = pr(m);
     const mk = MAKE_FROM[m] || (R.make && R.make[m]);
     if (mk && depth < 3) {
@@ -2617,6 +2624,7 @@ function otherRecipes(prof) {
 async function loadExtraRecipes() {
   if (typeof GH === "undefined" || !GH) return;
   try {
+    try { const v = await fetch(GH + "data/vendor.json", { cache: "no-cache" }); if (v.ok) VENDOR_DATA = await v.json(); } catch (e) {}
     const r = await fetch(GH + "data/recipes.json", { cache: "no-cache" }); if (!r.ok) return;
     const d = await r.json(); if (!d || !d.professions) return;
     EXTRA_RECIPES = d.professions;
