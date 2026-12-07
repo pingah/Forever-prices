@@ -6766,7 +6766,7 @@
 "4045": "Mistscape Bracers",
 "13911": "19 Pound Lobster",
 "920": "Wicked Spiked Mace",
-"284046": null,
+"284046": "Witherheart's Stabber",
 "252606": "Pristine Scorpid Leggings",
 "15682": "Triumphant Gauntlets",
 "4796": "Owl Bracers",
@@ -7139,7 +7139,7 @@
 "250078": "Giant Scrambled Eggs",
 "2682": "Cooked Crab Claw",
 "4876": "Bloody Leather Boot",
-"284322": null,
+"284322": "Invading Marine's Shield",
 "210781": "Phoenix Bindings",
 "10423": "Silvered Bronze Leggings",
 "271673": "Grove Scoundrel's Boots",
@@ -7363,7 +7363,7 @@
 "275606": "Venomspew Footpads",
 "5750": "Warchief's Girdle",
 "10158": "Mercurial Guard",
-"286572": null,
+"286572": "Ogre Casting Cloak",
 "2396": "Light Mail Bracers",
 "2392": "Light Mail Armor",
 "2395": "Light Mail Boots",
@@ -7461,8 +7461,8 @@
 "2446": "Kite Shield",
 "2527": "Battle Staff",
 "_meta": {
-"retried": 1796580938.2138917,
+"retried": 1796606128.716386,
 "wago": 1796465738.367415,
-"wowhead": 1796580938.215396
+"wowhead": 1796606128.7187233
 }
 }
