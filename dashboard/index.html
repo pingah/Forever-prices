@@ -55,6 +55,9 @@ header { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-
 @media (max-width: 880px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 .col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 .linkbtn { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.simframe { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); }
+.simframe iframe { display: block; width: 100%; height: 80vh; min-height: 560px; border: 0; }
+@media (max-width: 700px) { .simframe { display: none; } }
 .homelist { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .panel-head { display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: space-between; align-items: center; }
@@ -247,7 +250,7 @@ details .fine { margin-top: 8px; }
     <div class="stamp" id="stamp"><span class="dot"></span><span id="stampText">No prices yet</span></div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Planner sections"><select class="tabpick" id="tabPick" aria-label="Go to section"></select><button type="button" role="tab" id="tab-home" data-go="home" aria-selected="false">Home</button><button type="button" role="tab" id="tab-today" data-go="today" aria-selected="false">Today</button><button type="button" role="tab" id="tab-history" data-go="history" aria-selected="false">Charts</button><button type="button" role="tab" id="tab-level" data-go="level" aria-selected="false">Profession guides</button><button type="button" role="tab" id="tab-recipes" data-go="recipes" aria-selected="false">Recipes</button><button type="button" role="tab" id="tab-ench" data-go="ench" aria-selected="false">Enchants</button><button type="button" role="tab" id="tab-rep" data-go="rep" aria-selected="false">Favor</button><button type="button" role="tab" id="tab-writs" data-go="writs" aria-selected="false">Writs</button><button type="button" role="tab" id="tab-farm" data-go="farm" aria-selected="false">Farming</button><button type="button" role="tab" id="tab-gear" data-go="gear" aria-selected="false">Pre-BiS</button><button type="button" role="tab" id="tab-raid" data-go="raid" aria-selected="false">Raid bag</button><button type="button" role="tab" id="tab-specs" data-go="specs" aria-selected="false">Specs</button><button type="button" role="tab" id="tab-lists" data-go="lists" aria-selected="false">Lists</button><button type="button" role="tab" id="tab-setup" data-go="setup" aria-selected="false">Settings</button><button type="button" role="tab" id="tab-prices" data-go="prices" aria-selected="false">Prices</button></nav>
+  <nav class="tabs" role="tablist" aria-label="Planner sections"><select class="tabpick" id="tabPick" aria-label="Go to section"></select><button type="button" role="tab" id="tab-home" data-go="home" aria-selected="false">Home</button><button type="button" role="tab" id="tab-today" data-go="today" aria-selected="false">Today</button><button type="button" role="tab" id="tab-history" data-go="history" aria-selected="false">Charts</button><button type="button" role="tab" id="tab-level" data-go="level" aria-selected="false">Profession guides</button><button type="button" role="tab" id="tab-recipes" data-go="recipes" aria-selected="false">Recipes</button><button type="button" role="tab" id="tab-ench" data-go="ench" aria-selected="false">Enchants</button><button type="button" role="tab" id="tab-rep" data-go="rep" aria-selected="false">Favor</button><button type="button" role="tab" id="tab-writs" data-go="writs" aria-selected="false">Writs</button><button type="button" role="tab" id="tab-farm" data-go="farm" aria-selected="false">Farming</button><button type="button" role="tab" id="tab-gear" data-go="gear" aria-selected="false">Pre-BiS</button><button type="button" role="tab" id="tab-raid" data-go="raid" aria-selected="false">Raid bag</button><button type="button" role="tab" id="tab-specs" data-go="specs" aria-selected="false">Specs</button><button type="button" role="tab" id="tab-sim" data-go="sim" aria-selected="false">Sim</button><button type="button" role="tab" id="tab-lists" data-go="lists" aria-selected="false">Lists</button><button type="button" role="tab" id="tab-setup" data-go="setup" aria-selected="false">Settings</button><button type="button" role="tab" id="tab-prices" data-go="prices" aria-selected="false">Prices</button></nav>
 
   <div class="grid">
     <div class="col">
@@ -270,6 +273,7 @@ details .fine { margin-top: 8px; }
             <li><button type="button" class="linkbtn" data-go="gear">Pre-BiS</button>: pre-raid gear for every class and spec, with sources and AH prices. Tick what you have.</li>
             <li><button type="button" class="linkbtn" data-go="raid">Raid bag</button>: consumables for your class and role, priced at the cheaper of buying or crafting.</li>
             <li><button type="button" class="linkbtn" data-go="specs">Specs</button>: main raid, PvP and leveling builds for every class.</li>
+            <li><button type="button" class="linkbtn" data-go="sim">Sim</button>: MythicSim's Forever DPS simulator, to test your own gear and talents.</li>
           </ul>
         </div>
         <div class="group">
@@ -296,6 +300,25 @@ details .fine { margin-top: 8px; }
         </div>
         <ul class="list" id="enchList"></ul>
         <p class="fine">Costs use the cheapest listing on the AH for each material and vendor prices for vendor items, updated about every hour. The enchanter also needs the right rod (Runed Copper to Runed Arcanite), which isn't used up. Recipes from Blizzard's game data for Forever.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="sim-h" data-tab="sim">
+        <div class="panel-head">
+          <h2 id="sim-h">DPS sim</h2>
+          <a class="hint" href="https://mythicsim.com/wow-forever/sim" target="_blank" rel="noopener">Open full screen ↗</a>
+        </div>
+        <p class="hint" style="margin:0">MythicSim's WoW Forever simulator, built on SimulationCraft. Sim your own character to compare gear, talents and trinkets.</p>
+        <details>
+          <summary>How to sim your character</summary>
+          <ol class="homelist">
+            <li>Install the <b>MythicSim</b> addon (version 0.3.0 or newer) and log in to your character.</li>
+            <li>Type <b>/msim</b> in game and copy the text it gives you.</li>
+            <li>Paste it into <b>Quick Sim</b> (your DPS now) or <b>Best Gear</b> (which of your items to wear) below, and run it.</li>
+          </ol>
+          <p class="fine">Retail /simc strings don't work for Forever; it has to be the /msim string.</p>
+        </details>
+        <div class="simframe"><iframe src="https://mythicsim.com/wow-forever/sim" title="MythicSim WoW Forever simulator" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <p class="fine">If the sim doesn't appear here, use <a href="https://mythicsim.com/wow-forever/sim" target="_blank" rel="noopener">Open full screen</a>. On a phone it opens in its own tab, since it needs the room.</p>
       </section>
 
       <section class="panel" aria-labelledby="paste-h" data-tab="prices">
