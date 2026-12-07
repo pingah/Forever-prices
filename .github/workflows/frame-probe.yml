@@ -1,0 +1,12 @@
+name: Frame probe
+on:
+  push:
+    paths: [".github/workflows/frame-probe.yml"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in https://mythicsim.com/ https://www.mythicsim.com/ https://mythicsim.com/forever https://mythicsim.gg/ ; do
+            echo "=== $u"; curl -sIL --max-time 20 "$u" | grep -iE '^(HTTP|location|x-frame-options|content-security-policy)' || true
+          done
