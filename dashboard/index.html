@@ -247,7 +247,7 @@ details .fine { margin-top: 8px; }
     <div class="stamp" id="stamp"><span class="dot"></span><span id="stampText">No prices yet</span></div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Planner sections"><select class="tabpick" id="tabPick" aria-label="Go to section"></select><button type="button" role="tab" id="tab-home" data-go="home" aria-selected="false">Home</button><button type="button" role="tab" id="tab-today" data-go="today" aria-selected="false">Today</button><button type="button" role="tab" id="tab-history" data-go="history" aria-selected="false">Charts</button><button type="button" role="tab" id="tab-level" data-go="level" aria-selected="false">Profession guides</button><button type="button" role="tab" id="tab-recipes" data-go="recipes" aria-selected="false">Recipes</button><button type="button" role="tab" id="tab-rep" data-go="rep" aria-selected="false">Favor</button><button type="button" role="tab" id="tab-writs" data-go="writs" aria-selected="false">Writs</button><button type="button" role="tab" id="tab-farm" data-go="farm" aria-selected="false">Farming</button><button type="button" role="tab" id="tab-gear" data-go="gear" aria-selected="false">Pre-BiS</button><button type="button" role="tab" id="tab-raid" data-go="raid" aria-selected="false">Raid bag</button><button type="button" role="tab" id="tab-specs" data-go="specs" aria-selected="false">Specs</button><button type="button" role="tab" id="tab-lists" data-go="lists" aria-selected="false">Lists</button><button type="button" role="tab" id="tab-setup" data-go="setup" aria-selected="false">Settings</button><button type="button" role="tab" id="tab-prices" data-go="prices" aria-selected="false">Prices</button></nav>
+  <nav class="tabs" role="tablist" aria-label="Planner sections"><select class="tabpick" id="tabPick" aria-label="Go to section"></select><button type="button" role="tab" id="tab-home" data-go="home" aria-selected="false">Home</button><button type="button" role="tab" id="tab-today" data-go="today" aria-selected="false">Today</button><button type="button" role="tab" id="tab-history" data-go="history" aria-selected="false">Charts</button><button type="button" role="tab" id="tab-level" data-go="level" aria-selected="false">Profession guides</button><button type="button" role="tab" id="tab-recipes" data-go="recipes" aria-selected="false">Recipes</button><button type="button" role="tab" id="tab-ench" data-go="ench" aria-selected="false">Enchants</button><button type="button" role="tab" id="tab-rep" data-go="rep" aria-selected="false">Favor</button><button type="button" role="tab" id="tab-writs" data-go="writs" aria-selected="false">Writs</button><button type="button" role="tab" id="tab-farm" data-go="farm" aria-selected="false">Farming</button><button type="button" role="tab" id="tab-gear" data-go="gear" aria-selected="false">Pre-BiS</button><button type="button" role="tab" id="tab-raid" data-go="raid" aria-selected="false">Raid bag</button><button type="button" role="tab" id="tab-specs" data-go="specs" aria-selected="false">Specs</button><button type="button" role="tab" id="tab-lists" data-go="lists" aria-selected="false">Lists</button><button type="button" role="tab" id="tab-setup" data-go="setup" aria-selected="false">Settings</button><button type="button" role="tab" id="tab-prices" data-go="prices" aria-selected="false">Prices</button></nav>
 
   <div class="grid">
     <div class="col">
@@ -281,6 +281,21 @@ details .fine { margin-top: 8px; }
           <p style="margin:0">On <button type="button" class="linkbtn" data-go="prices">Prices</button> you can paste your own Auctionator export to test something. It only lasts until you refresh and doesn't change anything for anyone else.</p>
         </div>
         <div class="note">Some info (recipes, drop spots, gear, builds) might not be 100% right. If something looks off, DM Ping Ah and it'll get fixed. All feedback welcome!</div>
+      </section>
+
+      <section class="panel" aria-labelledby="ench-h" data-tab="ench">
+        <div class="panel-head">
+          <h2 id="ench-h">Enchant costs</h2>
+          <span class="hint" id="enchCount"></span>
+        </div>
+        <p class="hint" style="margin:0">Look up any enchant and see what its materials cost on the auction house right now. Handy for pricing an enchant you're asked for, or checking a tip.</p>
+        <div class="table-tools">
+          <select id="enchSlot" aria-label="Slot"><option value="">All slots</option></select>
+          <input type="search" id="enchQ" placeholder="Search enchants or materials, e.g. crusader, agility, bracer" aria-label="Search enchants">
+          <select id="enchSort" aria-label="Sort"><option value="name">A to Z</option><option value="cost">Cheapest first</option><option value="costd">Dearest first</option><option value="skill">By skill</option></select>
+        </div>
+        <ul class="list" id="enchList"></ul>
+        <p class="fine">Costs use the cheapest listing on the AH for each material and vendor prices for vendor items, updated about every hour. The enchanter also needs the right rod (Runed Copper to Runed Arcanite), which isn't used up. Recipes from Blizzard's game data for Forever.</p>
       </section>
 
       <section class="panel" aria-labelledby="paste-h" data-tab="prices">
@@ -2483,6 +2498,34 @@ function renderGearOther(c, spec) {
   }).join("");
 }
 
+
+// ---- Enchant costs: every enchant with its live material cost
+const ENCH_CATS = ["Bracer Enchants", "Boots Enchants", "Chest Enchants", "Cloak Enchants", "Glove Enchants", "Shield Enchants", "Weapon Enchants", "Two-Handed Weapon Enchants", "Amulet Enchants", "Off-Hand Enchants", "Wizard Oils"];
+function renderEnchants() {
+  const list = (EXTRA_RECIPES && EXTRA_RECIPES.Enchanting || []).filter(r => ENCH_CATS.includes(r.cat) && r.mats && Object.keys(r.mats).length);
+  const ss = $("enchSlot");
+  if (ss.options.length < 2 && list.length) {
+    ss.innerHTML = `<option value="">All slots</option>` + ENCH_CATS.filter(c => list.some(r => r.cat === c)).map(c => `<option value="${esc(c)}">${esc(c.replace(" Enchants", ""))}</option>`).join("");
+    const w = load("enchSlot"); if (w && [...ss.options].some(o => o.value === w)) ss.value = w;
+    const so = load("enchSort"); if (so) $("enchSort").value = so;
+  }
+  if (!list.length) { $("enchList").innerHTML = `<li><span class="left"><span class="empty">Loading the enchant list…</span></span></li>`; return; }
+  store("enchSlot", ss.value); store("enchSort", $("enchSort").value);
+  const q = ($("enchQ").value || "").trim().toLowerCase(), slot = ss.value;
+  const unit = (m) => { const v = vendorPrice(m); if (v !== null) return { p: v, v: true }; const a = lastP[m.toLowerCase()]; return a ? { p: a.price, avail: a.avail } : null; };
+  let rows = list.filter(r => (!slot || r.cat === slot) && (!q || r.name.toLowerCase().includes(q) || Object.keys(r.mats).some(m => m.toLowerCase().includes(q)))).map(r => {
+    let cost = 0, missing = [];
+    const mats = Object.entries(r.mats).map(([m, n]) => { const u = unit(m); if (u) cost += u.p * n; else missing.push(m); return { m, n, u }; });
+    return { r, cost, missing, mats };
+  });
+  const sort = $("enchSort").value;
+  rows.sort((a, b) => sort === "cost" ? (a.missing.length - b.missing.length || a.cost - b.cost) : sort === "costd" ? (a.missing.length - b.missing.length || b.cost - a.cost) : sort === "skill" ? ((a.r.skill || 0) - (b.r.skill || 0)) : a.r.name.localeCompare(b.r.name));
+  $("enchCount").textContent = `${rows.length} enchants`;
+  $("enchList").innerHTML = rows.map(({ r, cost, missing, mats }) => `<li><span class="left">
+      <span><b>${esc(r.name.replace(/^Enchant /, ""))}</b> <span class="tag">${esc(r.cat.replace(" Enchants", ""))}${r.skill ? ` · Enchanting ${r.skill}` : ""}</span></span>
+      <span class="tag">${mats.map(({ m, n, u }) => `${n} × ${esc(m)}${u ? ` <span class="src">${moneyText(u.p)}${u.v ? " vendor" : ""}</span>` : ' <span class="src">no price</span>'}`).join(" · ")}</span>
+    </span><span class="right">${missing.length ? `${money(Math.round(cost))}<div class="tag">+ ${missing.length} unpriced</div>` : `${money(Math.round(cost))}<div class="tag">materials</div>`}</span></li>`).join("") || `<li><span class="left"><span class="empty">No enchant matches that.</span></span></li>`;
+}
 // ---- What to farm today: source gold-per-hour estimates, scaled by how today's prices for each spot's money
 // drops compare with the 7-day average, filtered by level and professions
 function farmPick() {
@@ -2729,6 +2772,7 @@ function syncProfs() {
 }
 function run() {
   syncProfs();
+  try { renderEnchants(); } catch (e) { console.error(e); }
   renderTx();
   const text = $("csv").value;
   store("csv", text);
@@ -3211,6 +3255,7 @@ TOGGLES.forEach(k => $(k).addEventListener("change", () => { run(); queuePrefs()
 $("q").addEventListener("input", run);
 $("allProf").addEventListener("change", () => { window.__rowsAll = false; run(); });
 $("allView").addEventListener("change", run);
+["enchQ", "enchSlot", "enchSort"].forEach(id => $(id).addEventListener(id === "enchQ" ? "input" : "change", renderEnchants));
 $("favProf").addEventListener("change", run);
 $("fpickGo").addEventListener("click", farmPick);
 $("planProf").addEventListener("change", run);
