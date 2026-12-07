@@ -58,6 +58,11 @@ header { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-
 .simframe { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); }
 .simframe iframe { display: block; width: 100%; height: 80vh; min-height: 560px; border: 0; }
 @media (max-width: 700px) { .simframe { display: none; } }
+.suggest-wrap { position: relative; flex: 1 1 260px; min-width: 0; }
+.suggest-wrap input { width: 100%; }
+.suggest { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; background: var(--raised); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.35); max-height: 320px; overflow-y: auto; }
+.suggest li { padding: 8px 10px; border-radius: 6px; cursor: pointer; }
+.suggest li:hover, .suggest li.on { background: var(--accent-soft); }
 .homelist { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .panel-head { display: flex; flex-wrap: wrap; gap: 8px 12px; justify-content: space-between; align-items: center; }
@@ -592,8 +597,8 @@ details .fine { margin-top: 8px; }
           <select id="ghDays" style="width:auto"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="0">Everything</option></select>
         </div>
         <div class="hist-head">
-          <input type="text" id="hItem" list="itemList" placeholder="Type an item, e.g. Elixir of Agility" aria-label="Item to chart" autocomplete="off">
-          <datalist id="itemList"></datalist>
+          <div class="suggest-wrap"><input type="search" id="hItem" placeholder="Type an item, e.g. Elixir of Agility" aria-label="Item to chart" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="hSuggest" aria-expanded="false">
+          <ul class="suggest" id="hSuggest" role="listbox" hidden></ul></div>
           <span class="hint" id="hItemNote"></span>
         </div>
         <div id="hStats"></div>
@@ -1469,14 +1474,34 @@ function wireChart(wrap) {
   wrap.addEventListener("dblclick", (e) => { if (chartCtx && onPlot(e)) { chartView = null; drawChart(chartCtx.allPts); } });
 }
 
+let ITEM_NAMES = [], ITEM_NAMES_KEY = "", sugTimer = null, sugIdx = -1;
+// Search-as-you-type: at most 12 matches, names starting with what you typed first
+function showSuggest() {
+  const q = ($("hItem").value || "").trim().toLowerCase(), ul = $("hSuggest");
+  if (q.length < 2) { ul.hidden = true; $("hItem").setAttribute("aria-expanded", "false"); return; }
+  const starts = [], has = [];
+  for (const [nm, lo] of ITEM_NAMES) { if (lo.startsWith(q)) starts.push(nm); else if (lo.includes(q)) has.push(nm); if (starts.length >= 12) break; }
+  const hits = [...starts, ...has].slice(0, 12);
+  sugIdx = -1;
+  ul.innerHTML = hits.map((nm, i) => `<li role="option" data-i="${i}">${esc(nm)}</li>`).join("");
+  ul.hidden = !hits.length || (hits.length === 1 && hits[0].toLowerCase() === q);
+  $("hItem").setAttribute("aria-expanded", String(!ul.hidden));
+}
+function pickItem(nm) {
+  $("hItem").value = nm; $("hSuggest").hidden = true; $("hItem").setAttribute("aria-expanded", "false");
+  store("hItem", nm); renderHistory(); queuePrefs();
+}
 function renderHistory() {
   const n = history.length;
   $("histCount").textContent = histMode === "loading" ? "Loading your saved scans…"
     : n ? `${n} ${histMode === "github" ? "snapshot" : "scan"}${n > 1 ? "s" : ""} since ${fmtDate(new Date(history[0].at))}${histMode === "local" ? " · this browser only" : histMode === "github" ? " · from GitHub" : ""}` : "No scans saved yet";
-  // item list
-  const names = new Set(); history.forEach(h => Object.keys(h.prices || {}).forEach(k => names.add(NAME_OF[k] || k)));
-  Object.values(lastP).forEach(v => names.add(v.name));
-  $("itemList").innerHTML = [...names].sort().map(nm => `<option value="${esc(nm)}"></option>`).join("");
+  // item names for the search box: rebuilt only when the data changes, not on every keystroke
+  const nameKey = n + "|" + Object.keys(lastP).length;
+  if (ITEM_NAMES_KEY !== nameKey) {
+    const names = new Set(); history.forEach(h => Object.keys(h.prices || {}).forEach(k => names.add(NAME_OF[k] || k)));
+    Object.values(lastP).forEach(v => names.add(v.name));
+    ITEM_NAMES = [...names].sort().map(nm => [nm, nm.toLowerCase()]); ITEM_NAMES_KEY = nameKey;
+  }
 
   const sel = ($("hItem").value || "").trim();
   const key = sel.toLowerCase();
@@ -3271,7 +3296,30 @@ initHistory();
 
 $("run").addEventListener("click", () => { store("pastedAt", new Date().toISOString()); run(); saveScan(); setTab("today"); });
 let rsz; window.addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(renderHistory, 150); });
-$("hItem").addEventListener("input", () => { store("hItem", $("hItem").value); renderHistory(); queuePrefs(); });
+$("hItem").addEventListener("input", () => {
+  clearTimeout(sugTimer);
+  sugTimer = setTimeout(() => {
+    showSuggest();
+    // redraw only once the box holds a real item name
+    const v = ($("hItem").value || "").trim().toLowerCase();
+    if (ITEM_NAMES.some(([, lo]) => lo === v)) { store("hItem", $("hItem").value); renderHistory(); queuePrefs(); }
+  }, 120);
+});
+$("hItem").addEventListener("keydown", (e) => {
+  const ul = $("hSuggest"), items = [...ul.children];
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    if (ul.hidden || !items.length) return; e.preventDefault();
+    sugIdx = (sugIdx + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+    items.forEach((li, i) => li.classList.toggle("on", i === sugIdx));
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    if (!ul.hidden && items.length) pickItem(items[Math.max(0, sugIdx)].textContent);
+    else { store("hItem", $("hItem").value); renderHistory(); queuePrefs(); }
+  } else if (e.key === "Escape") ul.hidden = true;
+});
+$("hSuggest").addEventListener("mousedown", (e) => { const li = e.target.closest("li"); if (li) { e.preventDefault(); pickItem(li.textContent); } });
+$("hItem").addEventListener("blur", () => setTimeout(() => { $("hSuggest").hidden = true; }, 150));
+$("hItem").addEventListener("focus", () => { if (($("hItem").value || "").length >= 2) showSuggest(); });
 $("clear").addEventListener("click", () => { $("csv").value = ""; sessionScan = null; $("csv").focus(); });
 SETTINGS.forEach(k => $(k).addEventListener("change", () => { run(); queuePrefs(); }));
 TOGGLES.forEach(k => $(k).addEventListener("change", () => { run(); queuePrefs(); }));
