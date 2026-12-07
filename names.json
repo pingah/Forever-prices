@@ -5287,7 +5287,7 @@
 "14744": "Hulking Chestguard",
 "7759": "Archon Chestpiece",
 "10177": "Mystical Leggings",
-"286755": null,
+"286755": "Helm Splitter",
 "15967": "Highborne Star",
 "3644": "Barbaric Cloth Bracers",
 "14423": "Silksand Shoulder Pads",
@@ -7465,9 +7465,10 @@
 "2530": "Francisca",
 "17188": "Ringed Buckler",
 "18504": "Girdle of Insight",
+"1218": "Heavy Gnoll War Club",
 "_meta": {
-"retried": 1796606128.716386,
+"retried": 1796627730.0380516,
 "wago": 1796465738.367415,
-"wowhead": 1796606128.7187233
+"wowhead": 1796627730.0403721
 }
 }
