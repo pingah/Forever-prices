@@ -7190,7 +7190,7 @@
 "2400": "Light Chain Leggings",
 "281891": "Fishscale Hauberk",
 "10721": "Gnomish Harm Prevention Belt",
-"263937": null,
+"263937": "Skyseeker's Greatstaff",
 "5208": "Smoldering Wand",
 "5782": "Thick Murloc Armor",
 "1761": "Reinforced Chain Vest",
@@ -7495,9 +7495,10 @@
 "14140": "Mooncloth Circlet",
 "282559": "Fallen Adventurer's Femur",
 "14982": "Exalted Shield",
+"282010": "Tusk of Grunter",
 "_meta": {
-"retried": 1796696133.5057094,
+"retried": 1796721331.3590078,
 "wago": 1796465738.367415,
-"wowhead": 1796696133.5078707
+"wowhead": 1796721331.3616138
 }
 }
