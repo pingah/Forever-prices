@@ -7281,7 +7281,7 @@
 "8082": "Light Plate Boots",
 "15221": "Holy War Sword",
 "284197": "Hide of Mongress",
-"263936": null,
+"263936": "Windforged Shortblade",
 "18509": "Chromatic Cloak",
 "5371": "Piece of Coral",
 "6455": "Old Wagonwheel",
@@ -7506,9 +7506,10 @@
 "18634": "Gyrofreeze Ice Reflector",
 "6204": "Tribal Worg Helm",
 "15057": "Stormshroud Pants",
+"277073": "Al'Aketh Footwraps",
 "_meta": {
-"retried": 1796742933.053105,
+"retried": 1796768130.360067,
 "wago": 1796465738.367415,
-"wowhead": 1796742933.0553381
+"wowhead": 1796768130.3623002
 }
 }
