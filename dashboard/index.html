@@ -706,6 +706,7 @@ details .fine { margin-top: 8px; }
         </div>
         <p class="hint" style="margin:0" id="raidLede">An Arcane mage's bag for a 3-hour raid night. Tick what's packed, or type how many you have. Owned counts from Syndicator fill in by themselves. Each missing item is priced at the cheaper of the AH or crafting it yourself.</p>
         <div id="raidSummary"></div>
+        <div id="raidTiming"></div>
         <ul class="list" id="raidList"></ul>
         <input type="hidden" id="raidBag" value="">
         <p class="fine" id="raidFoot">Picks from ConquestCapped's Arcane and Frost mage consumables guides and Wowhead's Fire guide (Forever, early Dec). Battle elixirs don't stack with each other: Greater Arcane Elixir is the spell damage one, Elixir of the Owl the crit one. Greater Fire Protection is for Molten Core. Raids open 9 December.</p>
@@ -2475,11 +2476,56 @@ function renderRaid(results) {
     <div class="stat"><span class="k">Essentials</span><span class="v">${rows.filter(x => x.core && !x.missing).length} / ${rows.filter(x => x.core).length}</span><span class="sub">the must-haves</span></div>
     <div class="stat"><span class="k">To buy</span><span class="v">${money(Math.round(cost))}</span><span class="sub">${unpriced ? unpriced + " items not priced yet" : "at today's prices"}</span></div>
     <div class="stat"><span class="k">Items short</span><span class="v">${rows.reduce((t, x) => t + x.missing, 0)}</span><span class="sub">across ${rows.filter(x => x.missing).length} lines</span></div></div>`;
+  const tim = {};
+  for (const x of rows) if (x.how === "AH" || x.how === "craft it") tim[x.item] = buyTiming(x.item);
+  const toBuy = rows.filter(x => x.missing && tim[x.item]);
+  const nowList = toBuy.filter(x => tim[x.item].verdict === "buy"), waitList = toBuy.filter(x => tim[x.item].verdict === "wait");
+  $("raidTiming").innerHTML = toBuy.length ? `<div class="note"><b>When to buy.</b> ${nowList.length ? `Cheaper than usual right now: <b>${nowList.map(x => esc(x.item)).join(", ")}</b>. ` : "Nothing you still need is unusually cheap right now. "}${waitList.length ? `Dearer than usual, wait if you can: <b>${waitList.map(x => esc(x.item)).join(", ")}</b>.` : ""} Raids open 9 Dec, so prices on raid consumables may climb before then.</div>` : "";
+  const timTag = (x) => {
+    const b = tim[x.item]; if (!b || !x.missing) return "";
+    const pill = b.verdict === "buy" ? `<span class="pill good">Good time to buy · ${Math.round(-b.t * 100)}% under its usual</span>`
+      : b.verdict === "wait" ? `<span class="pill warn">Pricey now · ${Math.round(b.t * 100)}% over its usual</span>`
+      : b.verdict === "normal" ? `<span class="pill muted">Normal price</span>` : "";
+    return `<span class="tag">${pill}${b.hint ? ` ${esc(b.hint)}` : ""}</span>`;
+  };
   $("raidList").innerHTML = rows.map(x => `<li${x.missing ? "" : ' class="dim"'}><span class="left">
       <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" data-rpack="${esc(x.item)}"${x.missing ? "" : " checked"}> ${esc(x.item)} ${x.core ? "" : '<span class="pill muted">optional</span>'}</label>
       <span class="tag">${esc(x.slot)} · ${esc(x.note)}</span>
+      ${timTag(x)}
       <span class="tag">Have <input type="number" min="0" value="${x.have}" data-rhave="${esc(x.item)}" style="width:64px;padding:2px 6px;display:inline-block" aria-label="How many ${esc(x.item)} you have"> of ${x.need}${x.fromSynd ? " (from Syndicator)" : ""}</span></span>
       <span class="right">${x.missing ? (x.unit !== null ? `${money(Math.round(x.unit * x.missing))}<div class="tag">${x.missing} × ${moneyText(Math.round(x.unit))} · ${x.how}</div>` : `<span class="tag">${x.missing} short · ${x.how}</span>`) : '<span class="pill good">packed</span>'}</span></li>`).join("");
+}
+// When to buy: today's price against the 7-day average, plus the time of day and day of week an item is
+// usually cheapest, from the hourly price history
+function buyTiming(item) {
+  const key = item.toLowerCase(), cur = lastP[key];
+  if (!cur || !history.length) return null;
+  const t = trendFor(key, cur.price);
+  const latest = new Date(history[history.length - 1].at).getTime();
+  const pts = seriesFor(key).filter(p => p.at.getTime() >= latest - 14 * DAY);
+  let hint = "";
+  const days = new Set(pts.map(p => p.at.toDateString())).size;
+  if (pts.length >= 24 && days >= 4) {
+    const avg = pts.reduce((a, p) => a + p.price, 0) / pts.length;
+    const best = (groups, label) => {
+      let b = null;
+      for (const [k, arr] of Object.entries(groups)) {
+        if (arr.length < 3) continue;
+        const m = arr.reduce((a, x) => a + x, 0) / arr.length;
+        if (!b || m < b.m) b = { k, m };
+      }
+      return b && b.m <= avg * 0.95 ? { label: label(b.k), pct: Math.round((1 - b.m / avg) * 100) } : null;
+    };
+    const byBlock = {}, byDay = {};
+    for (const p of pts) { (byBlock[Math.floor(p.at.getHours() / 4)] = byBlock[Math.floor(p.at.getHours() / 4)] || []).push(p.price); (byDay[p.at.getDay()] = byDay[p.at.getDay()] || []).push(p.price); }
+    const fmtH = (h) => h === 0 ? "midnight" : h === 12 ? "midday" : h < 12 ? `${h}am` : `${h - 12}pm`;
+    const hb = best(byBlock, k => `${fmtH(k * 4)} to ${fmtH((k * 4 + 4) % 24)}`);
+    const dd = days >= 7 ? best(byDay, k => ["Sundays", "Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays"][k]) : null;
+    const parts = [hb && `${hb.label} (about ${hb.pct}% cheaper)`, dd && `on ${dd.label} (about ${dd.pct}% cheaper)`].filter(Boolean);
+    if (parts.length) hint = `Usually cheapest ${parts.join(" and ")}.`;
+  }
+  const verdict = t === null ? "unknown" : t <= -0.05 ? "buy" : t >= 0.08 ? "wait" : "normal";
+  return { t, verdict, hint };
 }
 // Pre-BiS runs: where your gear drops (Horde). Matched to the Pre-BiS list by source text.
 function gearHaveMap() { try { return JSON.parse($("gearHave").value || "{}"); } catch (e) { return {}; } }
