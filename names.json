@@ -7173,7 +7173,7 @@
 "1853": "Scalemail Belt",
 "287": "Scalemail Boots",
 "718": "Scalemail Gloves",
-"282551": null,
+"282551": "Golem Fist",
 "15941": "High Councillor's Scepter",
 "284707": "Basilisk Sinew Belt",
 "3414": "Crested Scepter",
@@ -7290,7 +7290,7 @@
 "13365": "Town Meeting Notice",
 "21033": "Radish Kimchi",
 "4825": "Callous Axe",
-"282071": null,
+"282071": "Shin Slicers",
 "5379": "Boot Knife",
 "2844": "Copper Mace",
 "277067": null,
@@ -7491,9 +7491,10 @@
 "2145": "Cuirboulli Gloves",
 "22251": "Cenarion Herb Bag",
 "826": "Brutish Riverpaw Axe",
+"250601": "Breastplate of Salvation",
 "_meta": {
-"retried": 1796673108.1536653,
+"retried": 1796696133.5057094,
 "wago": 1796465738.367415,
-"wowhead": 1796673108.1560967
+"wowhead": 1796696133.5078707
 }
 }
