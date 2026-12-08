@@ -731,6 +731,7 @@ details .fine { margin-top: 8px; }
           <div class="row">
             <select id="raidClass" aria-label="Class" style="width:auto"></select><select id="raidSpec" aria-label="Spec" style="width:auto"></select>
             <label for="raidNights" class="hint" style="font-weight:600">Raid nights</label><input id="raidNights" type="number" min="1" max="10" value="1" style="width:70px">
+            <button type="button" class="mini" id="raidBudget">Swap all to cheaper</button>
             <button type="button" class="mini" id="raidCopy">Copy shopping list</button>
             <button type="button" class="mini" id="raidReset">Raid's over: reset</button>
           </div>
@@ -750,6 +751,7 @@ details .fine { margin-top: 8px; }
           <p class="fine" style="margin:0">Adds it to this class and spec's bag, priced live like the rest. The number is how many you use per raid night. Anything you add or remove is saved in this browser only.</p>
           <input type="hidden" id="raidCustom" value="{}">
           <input type="hidden" id="raidHidden" value="{}">
+          <input type="hidden" id="raidSwap" value="{}">
         </div>
         <input type="hidden" id="raidBag" value="">
         <p class="fine" id="raidFoot">Picks from ConquestCapped's Arcane and Frost mage consumables guides and Wowhead's Fire guide (Forever, early Dec). Battle elixirs don't stack with each other: Greater Arcane Elixir is the spell damage one, Elixir of the Owl the crit one. Greater Fire Protection is for Molten Core. Raids open 9 December.</p>
@@ -1086,7 +1088,7 @@ for (const r of RECIPES) if (FAV_COST[r.name]) {
 
 const $ = (id) => document.getElementById(id);
 const KEY = "alch2:";
-const SETTINGS = ["raidNights","raidBag","raidCustom","raidHidden","goldHave","goldPct","t05","tlSkill","gearSpec","gearHave","writProf","writDone","repStanding","repBar","favHave","txAt","rpay","skill","faskill","mins","secs","qty","minp","cut","ev","lv","cv","iv","ms","hs","ss","lvFrom","lvTo","herbSkill","charLevel","charClass","prof1","prof1Skill","prof2","prof2Skill","cookSkill","fishSkill","bags","lvProf","vWater","vWood","vFine","vSilken","vHSilken","vNoir","vAle","vStout","vMead"];
+const SETTINGS = ["raidNights","raidBag","raidCustom","raidHidden","raidSwap","goldHave","goldPct","t05","tlSkill","gearSpec","gearHave","writProf","writDone","repStanding","repBar","favHave","txAt","rpay","skill","faskill","mins","secs","qty","minp","cut","ev","lv","cv","iv","ms","hs","ss","lvFrom","lvTo","herbSkill","charLevel","charClass","prof1","prof1Skill","prof2","prof2Skill","cookSkill","fishSkill","bags","lvProf","vWater","vWood","vFine","vSilken","vHSilken","vNoir","vAle","vStout","vMead"];
 const TOGGLES = ["spotsNear","gProfit","gReach","hideLocked","onlyKnown","hideMissing","lvBuffer","lvBuy","lvResale"];
 function store(k, v) { try { localStorage.setItem(KEY + k, v); } catch (e) {} }
 function load(k) { try { return localStorage.getItem(KEY + k); } catch (e) { return null; } }
@@ -2491,23 +2493,67 @@ function raidCustomMap() { try { return JSON.parse($("raidCustom").value || "{}"
 function raidCustomSave(m) { $("raidCustom").value = JSON.stringify(m); run(); queuePrefs(); }
 function raidHiddenMap() { try { return JSON.parse($("raidHidden").value || "{}") || {}; } catch (e) { return {}; } }
 function raidKey() { return ($("raidClass").value || "Mage") + "|" + ($("raidSpec").value || ""); }
+// Cheaper stand-ins for raid consumables: "same" gives the same buff, "weaker" is the scaled-down version
+const RAID_STEP = {
+  "Major Troll's Blood Elixir": [["Troll's Blood Elixir", "weaker"]],
+  "Elixir of the Mongoose": [["Elixir of Greater Agility", "weaker"], ["Elixir of Agility", "weaker"]],
+  "Elixir of the Grizzly": [["Elixir of Greater Strength", "weaker"]],
+  "Elixir of Brute Force": [["Elixir of Greater Fortitude", "weaker"]],
+  "Greater Arcane Elixir": [["Arcane Elixir", "weaker"]],
+  "Elixir of the Owl": [["Elixir of Greater Intellect", "weaker"]],
+  "Greater Mageblood Elixir": [["Lesser Mageblood Elixir", "weaker"]],
+  "Greater Cleric's Elixir": [["Cleric's Elixir", "weaker"]],
+  "Elixir of the Phalanx": [["Elixir of Greater Defense", "weaker"]],
+  "Distilled Firewater": [["Winterfall Firewater", "weaker"]],
+  "Major Healing Potion": [["Superior Healing Potion", "weaker"]],
+  "Major Mana Potion": [["Superior Mana Potion", "weaker"]],
+  "Major Frenzy Potion": [["Superior Frenzy Potion", "weaker"], ["Greater Frenzy Potion", "weaker"]],
+  "Mighty Rage Potion": [["Great Rage Potion", "weaker"]],
+  "Greater Stoneshield Potion": [["Lesser Stoneshield Potion", "weaker"]],
+  "Greater Fire Protection Potion": [["Fire Protection Potion", "weaker"]],
+  "Major Spellblasting Potion": [["Superior Spellblasting Potion", "weaker"], ["Greater Spellblasting Potion", "weaker"]],
+  "Major Mender's Potion": [["Superior Mender's Potion", "weaker"], ["Greater Mender's Potion", "weaker"]],
+  "Brilliant Wizard Oil": [["Wizard Oil", "weaker"], ["Lesser Wizard Oil", "weaker"]],
+  "Brilliant Mana Oil": [["Lesser Mana Oil", "weaker"]],
+  "Elemental Sharpening Stone": [["Dense Sharpening Stone", "weaker"]],
+  "Demonic Rune": [["Dark Rune", "same"]],
+  "Steaming Stag Steak": [["Bear Bruscitti", "same"], ["Smoked Desert Dumplings", "same"], ["Savory Stag Sliders", "weaker"]],
+  "Swiftstrike Steak": [["Flank au Poivre", "same"], ["Tender Wolf Steak", "weaker"]],
+  "Mightfish Steak": [["Poached Sunscale Salmon", "same"]],
+  "Sage's Tea": [["Lobster Stew", "weaker"]],
+  "Savory Turtle Stew": [["Monster Omelet", "weaker"]],
+};
+function raidSwapMap() { try { return JSON.parse($("raidSwap").value || "{}") || {}; } catch (e) { return {}; } }
+function raidUnit(item, results) {
+  const a = lastP[item.toLowerCase()];
+  const r = results.find(x => x.product === item && x.mats && x.matsKnown && !x.locked);
+  const craft = r ? r.cost / (r.yld || 1) : null, buy = a ? a.price : null;
+  const unit = craft !== null && (buy === null || craft < buy) ? craft : buy;
+  return { unit, how: unit === null ? (item === "Arcane Powder" ? "vendor" : "not in your scan") : unit === craft ? "craft it" : "AH" };
+}
 function raidRows(results) {
   const bag = raidBagMap(), nights = Math.max(1, +$("raidNights").value || 1);
   const pr = (m) => lastP[m.toLowerCase()];
   const rc = $("raidClass").value || "Mage";
   const bag0 = rc === "Mage" ? RAID_BAG : ROLE_BAGS[CLASS_GEAR[rc].specs[$("raidSpec").value].role].items;
   const ck = rc + "|" + ($("raidSpec").value || ""), custom = raidCustomMap()[ck] || [];
-  const hid = new Set(raidHiddenMap()[ck] || []);
+  const hid = new Set(raidHiddenMap()[ck] || []), sw = raidSwapMap()[ck] || {};
   const all = [...bag0.filter(([item]) => !hid.has(item)), ...custom.map(([item, per]) => [item, per, "Your pick", "Added by you", true, true])];
-  return all.map(([item, per, slot, note, core, mine]) => {
+  return all.map(([orig, per, slot, note0, core, mine]) => {
+    const alt = !mine && sw[orig] ? (RAID_STEP[orig] || []).find(([n]) => n === sw[orig]) : null;
+    const item = alt ? alt[0] : orig;
+    const note = alt ? (alt[1] === "same" ? `Same buff as ${orig}, swapped in because it's cheaper` : `Cheaper, weaker version of ${orig}`) : note0;
     const need = per * nights, a = pr(item);
-    const r = results.find(x => x.product === item && x.mats && x.matsKnown && !x.locked);
-    const craft = r ? r.cost / (r.yld || 1) : null, buy = a ? a.price : null;
-    const unit = craft !== null && (buy === null || craft < buy) ? craft : buy;
-    const how = unit === null ? (item === "Arcane Powder" ? "vendor" : "not in your scan") : unit === craft ? "craft it" : "AH";
+    const { unit, how } = raidUnit(item, results);
     const manual = bag[item] != null ? +bag[item] : null, synd = a && a.owned ? a.owned : 0;
     const have = manual !== null ? manual : synd;
-    return { item, slot, note, core, mine: !!mine, need, have, missing: Math.max(0, need - have), unit, how, fromSynd: manual === null && synd > 0 };
+    // the closest stand-in (same buff first, then the next tier down) that costs less right now
+    let cheaper = null;
+    if (!mine && !alt) for (const [n, kind] of RAID_STEP[orig] || []) {
+      const u = raidUnit(n, results).unit;
+      if (u !== null && (unit === null || u < unit * 0.95)) { cheaper = { item: n, kind, unit: u }; break; } // nearest step down first
+    }
+    return { item, orig, swapped: !!alt, cheaper, slot, note, core, mine: !!mine, need, have, missing: Math.max(0, need - have), unit, how, fromSynd: manual === null && synd > 0 };
   });
 }
 function renderRaid(results) {
@@ -2539,13 +2585,17 @@ function renderRaid(results) {
       : b.verdict === "normal" ? `<span class="pill muted">Normal price</span>` : "";
     return `<span class="tag">${pill}${b.hint ? ` ${esc(b.hint)}` : ""}</span>`;
   };
+  const nCheap = rows.filter(x => x.cheaper).length, nSw = rows.filter(x => x.swapped).length, bb = $("raidBudget");
+  bb.hidden = !nCheap && !nSw; bb.textContent = nCheap ? `Swap all to cheaper (${nCheap})` : "Undo all swaps"; bb.dataset.mode = nCheap ? "swap" : "undo";
   const hidN = (raidHiddenMap()[raidKey()] || []).length, hn = $("raidHiddenNote");
   hn.hidden = !hidN; hn.innerHTML = hidN ? `${hidN} item${hidN > 1 ? "s" : ""} removed from this bag: ${(raidHiddenMap()[raidKey()]).map(esc).join(", ")}. <button type="button" class="mini" id="raidUnhide">Put them back</button>` : "";
   $("raidList").innerHTML = rows.map(x => `<li${x.missing ? "" : ' class="dim"'}><span class="left">
       <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" data-rpack="${esc(x.item)}"${x.missing ? "" : " checked"}> ${esc(x.item)} ${x.core ? "" : '<span class="pill muted">optional</span>'}</label>
       <span class="tag">${esc(x.slot)} · ${esc(x.note)}</span>
       ${timTag(x)}
-      <span class="tag">Have <input type="number" min="0" value="${x.have}" data-rhave="${esc(x.item)}" style="width:64px;padding:2px 6px;display:inline-block" aria-label="How many ${esc(x.item)} you have"> of ${x.need}${x.fromSynd ? " (from Syndicator)" : ""}${x.mine ? ` <button type="button" class="mini" data-rdel="${esc(x.item)}">Remove</button>` : ` <button type="button" class="mini" data-rhide="${esc(x.item)}" aria-label="Remove ${esc(x.item)} from your bag">Remove</button>`}</span></span>
+      ${x.cheaper ? `<span class="tag"><span class="pill ${x.cheaper.kind === "same" ? "good" : "muted"}">${x.cheaper.kind === "same" ? "Same buff, cheaper" : "Budget option"}</span> ${esc(x.cheaper.item)} at ${moneyText(Math.round(x.cheaper.unit))} each${x.unit !== null ? `, saves ${moneyText(Math.round((x.unit - x.cheaper.unit) * x.need))} for ${x.need}` : ""}. <button type="button" class="mini" data-rswap="${esc(x.orig)}" data-to="${esc(x.cheaper.item)}">Swap</button></span>` : ""}
+      ${x.swapped ? `<span class="tag"><button type="button" class="mini" data-rswap="${esc(x.orig)}" data-to="">Swap back to ${esc(x.orig)}</button></span>` : ""}
+      <span class="tag">Have <input type="number" min="0" value="${x.have}" data-rhave="${esc(x.item)}" style="width:64px;padding:2px 6px;display:inline-block" aria-label="How many ${esc(x.item)} you have"> of ${x.need}${x.fromSynd ? " (from Syndicator)" : ""}${x.mine ? ` <button type="button" class="mini" data-rdel="${esc(x.item)}">Remove</button>` : ` <button type="button" class="mini" data-rhide="${esc(x.orig)}" aria-label="Remove ${esc(x.item)} from your bag">Remove</button>`}</span></span>
       <span class="right">${x.missing ? (x.unit !== null ? `${money(Math.round(x.unit * x.missing))}<div class="tag">${x.missing} × ${moneyText(Math.round(x.unit))} · ${x.how}</div>` : `<span class="tag">${x.missing} short · ${x.how}</span>`) : '<span class="pill good">packed</span>'}</span></li>`).join("");
 }
 // When to buy: today's price against the 7-day average, plus the time of day and day of week an item is
@@ -3445,6 +3495,8 @@ $("raidList").addEventListener("change", (e) => {
   if (h) setRaidHave(h.dataset.rhave, Math.max(0, parseInt(h.value, 10) || 0));
 });
 $("raidList").addEventListener("click", (e) => {
+  const sb = e.target.closest("[data-rswap]");
+  if (sb) { const m = raidSwapMap(), k = raidKey(); m[k] = m[k] || {}; if (sb.dataset.to) m[k][sb.dataset.rswap] = sb.dataset.to; else delete m[k][sb.dataset.rswap]; if (!Object.keys(m[k]).length) delete m[k]; $("raidSwap").value = JSON.stringify(m); run(); queuePrefs(); return; }
   const hb = e.target.closest("[data-rhide]");
   if (hb) { const m = raidHiddenMap(), k = raidKey(); m[k] = [...new Set([...(m[k] || []), hb.dataset.rhide])]; $("raidHidden").value = JSON.stringify(m); run(); queuePrefs(); return; }
   const d = e.target.closest("[data-rdel]"); if (!d) return;
@@ -3475,6 +3527,12 @@ $("raidAddItem").addEventListener("input", () => {
 $("raidAddSuggest").addEventListener("mousedown", (e) => { const li = e.target.closest("li"); if (li) { e.preventDefault(); $("raidAddItem").value = li.textContent; $("raidAddSuggest").hidden = true; } });
 $("raidAddItem").addEventListener("blur", () => setTimeout(() => { $("raidAddSuggest").hidden = true; }, 150));
 $("raidReset").addEventListener("click", () => { $("raidBag").value = "{}"; run(); queuePrefs(); });
+$("raidBudget").addEventListener("click", () => {
+  const m = raidSwapMap(), k = raidKey();
+  if ($("raidBudget").dataset.mode === "undo") delete m[k];
+  else { m[k] = m[k] || {}; for (const x of raidRows(lastResults)) if (x.cheaper) m[k][x.orig] = x.cheaper.item; }
+  $("raidSwap").value = JSON.stringify(m); run(); queuePrefs();
+});
 $("raidCopy").addEventListener("click", async () => {
   const miss = raidRows(lastResults).filter(x => x.missing && x.how !== "vendor");
   const txt = "Raid Bag^" + miss.map(x => '"' + x.item + '"').join("^");
