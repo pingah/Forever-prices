@@ -54,6 +54,22 @@ header { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-
 .grid > .col:empty, .grid > .col:not(:has(> [data-tab]:not([hidden]))) { display: none; }
 @media (max-width: 880px) { .grid { grid-template-columns: minmax(0, 1fr); } }
 .col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.hero { text-align: center; padding: 8px 0 4px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
+.hero h2 { font-size: clamp(22px, 3.2vw, 30px); margin: 0; color: var(--accent); text-wrap: balance; }
+.hero p { margin: 0; max-width: 60ch; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+.chip { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line); }
+.hstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.hstat { text-align: center; padding: 12px 8px; border-radius: 12px; background: var(--raised); border: 1px solid var(--line); display: flex; flex-direction: column; }
+.hstat b { font-size: 22px; color: var(--accent); }
+.hstat span { font-size: 12px; color: var(--muted); }
+.hgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+.hcard { background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
+.hcard.feat { border-color: var(--accent); }
+.hcard h3 { margin: 0 0 4px; font-size: 15px; display: flex; gap: 8px; align-items: center; }
+.hcard h3 .ic { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--accent-soft); flex: none; }
+.hcard p { margin: 0; font-size: 14px; color: var(--muted); }
+.hsteps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
 .linkbtn { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--accent); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .simframe { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); }
 .simframe iframe { display: block; width: 100%; height: 80vh; min-height: 560px; border: 0; }
@@ -260,36 +276,50 @@ details .fine { margin-top: 8px; }
   <div class="grid">
     <div class="col">
       <section class="panel home" aria-labelledby="home-h" data-tab="home">
-        <div class="panel-head"><h2 id="home-h">Welcome</h2><span class="hint">WoW Forever · US Horde PvP auction house</span></div>
-        <p style="margin:0">Live auction house prices load by themselves and <b>update about every hour</b>. Nothing to install, no scanning.</p>
-        <div class="group">
-          <span class="eyebrow">Start here</span>
-          <p style="margin:0">Open <button type="button" class="linkbtn" data-go="setup">Settings</button> and set your <b>class</b>, <b>level</b> and your <b>two professions with their skill</b> (plus First Aid, Cooking or Fishing). It saves in your own browser and sets up the rest of the dashboard for you.</p>
-          <div class="row"><button type="button" data-go="setup">Open Settings</button><button type="button" data-go="today">Go to Today's plan</button></div>
+        <div class="hero">
+          <div class="eyebrow">WoW Forever · US Horde PvP auction house</div>
+          <h2 id="home-h">A free gold-making and raid-prep dashboard</h2>
+          <p>Live auction house prices every hour, turned into what to craft, what to farm and what to buy, for every profession and class.</p>
+          <div class="row" style="justify-content:center"><button type="button" data-go="setup">Set up in Settings</button><button type="button" data-go="today">Go to Today's plan</button></div>
+          <div class="chips"><span class="chip">Free</span><span class="chip">No addon or scanning</span><span class="chip">No login</span><span class="chip">Works on phone</span></div>
+        </div>
+        <div class="hstats">
+          <div class="hstat"><b>Hourly</b><span>fresh AH prices from Blizzard</span></div>
+          <div class="hstat"><b>7,000+</b><span>items with price history</span></div>
+          <div class="hstat"><b>2,100+</b><span>recipes, all professions</span></div>
+          <div class="hstat"><b>9</b><span>classes covered</span></div>
         </div>
         <div class="group">
-          <span class="eyebrow">What's inside</span>
-          <ul class="homelist">
-            <li><button type="button" class="linkbtn" data-go="today">Today</button>: a crafting plan for your professions: what to craft, how many, profit and a shopping list. Pick one profession or all of them.</li>
-            <li><button type="button" class="linkbtn" data-go="history">Charts</button>: price history for any item, with zoomable candles.</li>
-            <li><button type="button" class="linkbtn" data-go="level">Profession guides</button>: the cheapest 1–300 route for every crafting profession at today's prices, plus Herbalism, Mining, Skinning and Fishing guides.</li>
-            <li><button type="button" class="linkbtn" data-go="recipes">Recipes</button>: every recipe for every profession with live profit, where to get them, and recipes worth buying.</li>
-            <li><button type="button" class="linkbtn" data-go="rep">Favor</button> and <button type="button" class="linkbtn" data-go="writs">Writs</button>: the best Merchant's Favor buys and the cheapest writ reputation.</li>
-            <li><button type="button" class="linkbtn" data-go="gear">Pre-BiS</button>: pre-raid gear for every class and spec, with sources and AH prices. Tick what you have.</li>
-            <li><button type="button" class="linkbtn" data-go="raid">Raid bag</button>: consumables for your class and role, priced at the cheaper of buying or crafting.</li>
-            <li><button type="button" class="linkbtn" data-go="specs">Specs</button>: main raid, PvP and leveling builds for every class.</li>
-            <li><button type="button" class="linkbtn" data-go="sim">Sim</button>: MythicSim's Forever DPS simulator, to test your own gear and talents.</li>
-          </ul>
+          <span class="eyebrow">Get started in a minute</span>
+          <ol class="hsteps">
+            <li><b>Open <button type="button" class="linkbtn" data-go="setup">Settings</button></b> and set your class, level and two professions with their skill (plus First Aid, Cooking or Fishing). It saves in your own browser.</li>
+            <li><b>Check <button type="button" class="linkbtn" data-go="today">Today</button></b> for your crafting plan and <button type="button" class="linkbtn" data-go="farm">Farming</button> for today's best farm.</li>
+            <li><b>Explore the rest</b> below. Every name is a link.</li>
+          </ol>
         </div>
-        <div class="group">
-          <span class="eyebrow">Farming: Work it out</span>
-          <p style="margin:0">On <button type="button" class="linkbtn" data-go="farm">Farming</button>, tap <b>Work it out</b> for the <b>best farm for you today</b> with gold per hour at today's prices, the <b>best herb run</b> for your Herbalism skill, and a <b>market watch</b> of what to sell now and what to hold. It compares today's prices with the last 7 days, so the pick follows the market.</p>
-        </div>
+        <div class="group"><span class="eyebrow">Make gold</span><div class="hgrid">
+          <div class="hcard feat"><h3><span class="ic">⚗️</span><button type="button" class="linkbtn" data-go="today">Today's plan</button></h3><p>The most profitable crafts for your professions, ranked by gold per hour using each recipe's real cast time. Sized to your time, gold and the market, with a shopping list and “pay up to” prices.</p></div>
+          <div class="hcard"><h3><span class="ic">📜</span><button type="button" class="linkbtn" data-go="recipes">Recipes</button></h3><p>Every recipe for every profession with material cost, sell price and profit right now, where to get them, and recipes worth buying.</p></div>
+          <div class="hcard"><h3><span class="ic">✨</span><button type="button" class="linkbtn" data-go="ench">Enchants</button></h3><p>Look up any of 177 enchants and see what its materials cost on the AH today.</p></div>
+          <div class="hcard"><h3><span class="ic">🪙</span><button type="button" class="linkbtn" data-go="rep">Favor</button></h3><p>The best Merchant's Favor buys across every profession, with cost, reputation needed and profit.</p></div>
+          <div class="hcard"><h3><span class="ic">📋</span><button type="button" class="linkbtn" data-go="writs">Writs</button></h3><p>The cheapest writs for Durotar Supply reputation.</p></div>
+          <div class="hcard"><h3><span class="ic">📈</span><button type="button" class="linkbtn" data-go="history">Charts</button></h3><p>Hourly price history for any item as zoomable candles, with highs, lows and how today compares with the week.</p></div>
+        </div></div>
+        <div class="group"><span class="eyebrow">Level and farm</span><div class="hgrid">
+          <div class="hcard feat"><h3><span class="ic">🌾</span><button type="button" class="linkbtn" data-go="farm">Farming</button></h3><p>Tap <b>Work it out</b> for the best farm spot for your level and professions at today's prices, the best herb run, and what to sell now or hold.</p></div>
+          <div class="hcard"><h3><span class="ic">🛠️</span><button type="button" class="linkbtn" data-go="level">Profession guides</button></h3><p>The cheapest 1–300 route for every crafting profession at today's prices, plus Herbalism, Mining, Skinning and Fishing guides.</p></div>
+        </div></div>
+        <div class="group"><span class="eyebrow">Get raid ready</span><div class="hgrid">
+          <div class="hcard"><h3><span class="ic">🛡️</span><button type="button" class="linkbtn" data-go="gear">Pre-BiS</button></h3><p>Pre-raid gear and a backup for every slot, for every class and spec, with sources and AH prices. Tick what you have.</p></div>
+          <div class="hcard"><h3><span class="ic">🎒</span><button type="button" class="linkbtn" data-go="raid">Raid bag</button></h3><p>Consumables for your class and role, priced at the cheaper of buying or crafting, with when each one is cheaper than usual.</p></div>
+          <div class="hcard"><h3><span class="ic">🌳</span><button type="button" class="linkbtn" data-go="specs">Specs</button></h3><p>Main raid, PvP and leveling builds for every class.</p></div>
+          <div class="hcard"><h3><span class="ic">🎯</span><button type="button" class="linkbtn" data-go="sim">Sim</button></h3><p>MythicSim's Forever DPS simulator, built in, to test your own gear and talents.</p></div>
+        </div></div>
         <div class="group">
           <span class="eyebrow">Tip</span>
           <p style="margin:0">On <button type="button" class="linkbtn" data-go="prices">Prices</button> you can paste your own Auctionator export to test something. It only lasts until you refresh and doesn't change anything for anyone else.</p>
         </div>
-        <div class="note">Some info (recipes, drop spots, gear, builds) might not be 100% right. If something looks off, DM Ping Ah and it'll get fixed. All feedback welcome!</div>
+        <div class="note">Forever is still new, so some info (recipes, drop spots, gear, builds) might not be 100% right. If something looks off, DM Ping Ah and it'll get fixed. All feedback welcome!</div>
       </section>
 
       <section class="panel" aria-labelledby="ench-h" data-tab="ench">
@@ -3337,7 +3367,10 @@ $("lvCopy").addEventListener("click", async () => {
 run();
 setMode(load("mode") === "level" ? "level" : "gold");
 try { const v = load("allView"); if (v === "guide" || v === "table") $("allView").value = v; } catch (e) {}
-setTab(load("tab") === "all" ? "recipes" : (load("tab") || "home"), true);
+{ // a link like dashboard/#setup opens that tab
+  const h = (location.hash || "").slice(1), ok = h && document.querySelector(`[data-tab="${h.replace(/[^a-z]/g, "")}"]`);
+  setTab(ok ? h : load("tab") === "all" ? "recipes" : (load("tab") || "home"), true);
+}
 initHistory();
 
 $("run").addEventListener("click", () => { store("pastedAt", new Date().toISOString()); run(); saveScan(); setTab("today"); });
