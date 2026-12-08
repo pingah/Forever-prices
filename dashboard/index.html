@@ -739,6 +739,16 @@ details .fine { margin-top: 8px; }
         <div id="raidSummary"></div>
         <div id="raidTiming"></div>
         <ul class="list" id="raidList"></ul>
+        <div class="group">
+          <span class="eyebrow">Add your own</span>
+          <div class="row" style="flex-wrap:wrap;gap:8px">
+            <div class="suggest-wrap"><input type="search" id="raidAddItem" placeholder="Item name, e.g. Greater Stoneshield Potion" aria-label="Item to add" autocomplete="off"><ul class="suggest" id="raidAddSuggest" role="listbox" hidden></ul></div>
+            <input type="number" id="raidAddPer" min="1" value="1" aria-label="How many per raid night" style="width:90px">
+            <button type="button" id="raidAddBtn">Add to bag</button>
+          </div>
+          <p class="fine" style="margin:0">Adds it to this class and spec's bag, priced live like the rest. The number is how many you use per raid night.</p>
+          <input type="hidden" id="raidCustom" value="{}">
+        </div>
         <input type="hidden" id="raidBag" value="">
         <p class="fine" id="raidFoot">Picks from ConquestCapped's Arcane and Frost mage consumables guides and Wowhead's Fire guide (Forever, early Dec). Battle elixirs don't stack with each other: Greater Arcane Elixir is the spell damage one, Elixir of the Owl the crit one. Greater Fire Protection is for Molten Core. Raids open 9 December.</p>
       </section>
@@ -1074,7 +1084,7 @@ for (const r of RECIPES) if (FAV_COST[r.name]) {
 
 const $ = (id) => document.getElementById(id);
 const KEY = "alch2:";
-const SETTINGS = ["raidNights","raidBag","goldHave","goldPct","t05","tlSkill","gearSpec","gearHave","writProf","writDone","repStanding","repBar","favHave","txAt","rpay","skill","faskill","mins","secs","qty","minp","cut","ev","lv","cv","iv","ms","hs","ss","lvFrom","lvTo","herbSkill","charLevel","charClass","prof1","prof1Skill","prof2","prof2Skill","cookSkill","fishSkill","bags","lvProf","vWater","vWood","vFine","vSilken","vHSilken","vNoir","vAle","vStout","vMead"];
+const SETTINGS = ["raidNights","raidBag","raidCustom","goldHave","goldPct","t05","tlSkill","gearSpec","gearHave","writProf","writDone","repStanding","repBar","favHave","txAt","rpay","skill","faskill","mins","secs","qty","minp","cut","ev","lv","cv","iv","ms","hs","ss","lvFrom","lvTo","herbSkill","charLevel","charClass","prof1","prof1Skill","prof2","prof2Skill","cookSkill","fishSkill","bags","lvProf","vWater","vWood","vFine","vSilken","vHSilken","vNoir","vAle","vStout","vMead"];
 const TOGGLES = ["spotsNear","gProfit","gReach","hideLocked","onlyKnown","hideMissing","lvBuffer","lvBuy","lvResale"];
 function store(k, v) { try { localStorage.setItem(KEY + k, v); } catch (e) {} }
 function load(k) { try { return localStorage.getItem(KEY + k); } catch (e) { return null; } }
@@ -2440,12 +2450,12 @@ const CLASS_GEAR = {"Warrior":{"url":"https://conquestcapped.com/guides/wow-fore
 // [item, per 3-hour night, slot, note, core]
 const COMMON_OPT = [["Major Healing Potion", 3, "Potion", "Emergency heal", false], ["Greater Fire Protection Potion", 3, "Potion", "Fire-heavy bosses", false], ["Free Action Potion", 1, "Potion", "Stuns and roots", false]];
 const ROLE_BAGS = {
-  str: { label: "Strength melee", items: [["Flask of the Titans", 1, "Flask", "1,200 health for 2 hours, lasts through death", true], ["Elixir of the Grizzly", 6, "Elixir", "25 Strength and 2% crit for 30 min", true], ["Distilled Firewater", 9, "Elixir", "35 attack power for 20 min", false], ["Smoked Desert Dumplings", 12, "Food", "20 Strength for 15 min", true], ["Elemental Sharpening Stone", 6, "Weapon stone", "2% crit for 30 min (double it if you dual wield)", true], ["Major Frenzy Potion", 3, "Potion", "80 attack power for 30 sec", true], ["Mighty Rage Potion", 3, "Potion", "Rage and 60 Strength (Warriors)", false], ...COMMON_OPT] },
-  agi: { label: "Agility melee", items: [["Flask of the Titans", 1, "Flask", "1,200 health for 2 hours, lasts through death", true], ["Elixir of the Mongoose", 6, "Elixir", "25 Agility and 2% crit for 30 min", true], ["Distilled Firewater", 9, "Elixir", "35 attack power for 20 min", false], ["Swiftstrike Steak", 12, "Food", "Agility food", true], ["Elemental Sharpening Stone", 6, "Weapon stone", "2% crit for 30 min (double it if you dual wield)", true], ["Major Frenzy Potion", 3, "Potion", "80 attack power for 30 sec", true], ...COMMON_OPT] },
-  hunter: { label: "Hunter", items: [["Flask of the Titans", 1, "Flask", "1,200 health for 2 hours, lasts through death", true], ["Elixir of the Mongoose", 6, "Elixir", "25 Agility and 2% crit for 30 min", true], ["Swiftstrike Steak", 12, "Food", "Agility food", true], ["Major Frenzy Potion", 3, "Potion", "80 attack power for 30 sec", true], ["Major Mana Potion", 5, "Potion", "Mana on long fights", true], ...COMMON_OPT] },
-  caster: { label: "Caster", items: [["Flask of Supreme Power", 1, "Flask", "150 spell damage for 2 hours, lasts through death", true], ["Greater Arcane Elixir", 3, "Elixir", "35 spell damage for 1 hour", true], ["Elixir of Shadow Power", 6, "Elixir", "40 Shadow damage for 30 min (Shadow and Warlocks only)", false], ["Elixir of the Owl", 6, "Elixir", "25 Intellect and 2% crit for 30 min", true], ["Lobster Stew", 12, "Food", "Caster food", true], ["Brilliant Wizard Oil", 3, "Weapon oil", "Spell damage and crit", true], ["Major Spellblasting Potion", 3, "Potion", "47 spell damage for 30 sec", true], ["Major Mana Potion", 5, "Potion", "Mana on long fights", true], ["Demonic Rune", 5, "Rune", "Mana on a separate cooldown, costs health", false], ...COMMON_OPT] },
-  heal: { label: "Healer", items: [["Flask of Distilled Wisdom", 1, "Flask", "2,000 mana for 2 hours, lasts through death", true], ["Greater Cleric's Elixir", 6, "Elixir", "40 healing for 30 min", true], ["Greater Mageblood Elixir", 6, "Elixir", "20 mana every 5 sec for 30 min", true], ["Elixir of the Owl", 6, "Elixir", "25 Intellect and 2% crit for 30 min", true], ["Sage's Tea", 12, "Food", "44 healing", true], ["Brilliant Mana Oil", 3, "Weapon oil", "Mana regen and healing", true], ["Major Mender's Potion", 3, "Potion", "88 healing for 30 sec", true], ["Major Mana Potion", 5, "Potion", "Mana on long fights", true], ["Dark Rune", 5, "Rune", "Mana on a separate cooldown, costs health", false], ...COMMON_OPT] },
-  tank: { label: "Tank", items: [["Flask of the Titans", 1, "Flask", "1,200 health for 2 hours, lasts through death", true], ["Elixir of the Phalanx", 6, "Elixir", "400 health and 500 armor for 30 min", true], ["Major Troll's Blood Elixir", 3, "Elixir", "20 health every 5 sec for 1 hour", true], ["Elixir of Brute Force", 3, "Elixir", "18 Strength and 18 Stamina for 1 hour", true], ["Savory Turtle Stew", 12, "Food", "Tank food", true], ["Greater Stoneshield Potion", 3, "Potion", "2,000 armor for 2 min", true], ["Greater Fire Protection Potion", 3, "Potion", "Fire-heavy bosses", true], ["Major Healing Potion", 3, "Potion", "Emergency heal", false], ["Free Action Potion", 1, "Potion", "Stuns and roots", false]] }
+  str: { label: "Strength melee", items: [["Flask of the Titans", 1, "Flask", "1,200 health for 2 hours, lasts through death", true], ["Elixir of the Grizzly", 6, "Elixir", "25 Strength and 2% crit for 30 min", true], ["Distilled Firewater", 9, "Elixir", "35 attack power for 20 min", false], ["Steaming Stag Steak", 12, "Food", "20 Strength for 15 min (or Bear Bruscitti, Smoked Desert Dumplings)", true], ["Mightfish Steak", 12, "Food", "40 attack power instead, if it's cheaper", false], ["Elemental Sharpening Stone", 6, "Weapon stone", "2% crit for 30 min (double it if you dual wield)", true], ["Major Frenzy Potion", 3, "Potion", "80 attack power for 30 sec", true], ["Mighty Rage Potion", 3, "Potion", "Rage and 60 Strength (Warriors)", false], ...COMMON_OPT] },
+  agi: { label: "Agility melee", items: [["Flask of the Titans", 1, "Flask", "1,200 health for 2 hours, lasts through death", true], ["Elixir of the Mongoose", 6, "Elixir", "25 Agility and 2% crit for 30 min", true], ["Distilled Firewater", 9, "Elixir", "35 attack power for 20 min", false], ["Swiftstrike Steak", 12, "Food", "20 Agility for 15 min (or Flank au Poivre)", true], ["Mightfish Steak", 12, "Food", "40 attack power instead, if it's cheaper", false], ["Elemental Sharpening Stone", 6, "Weapon stone", "2% crit for 30 min (double it if you dual wield)", true], ["Major Frenzy Potion", 3, "Potion", "80 attack power for 30 sec", true], ...COMMON_OPT] },
+  hunter: { label: "Hunter", items: [["Flask of the Titans", 1, "Flask", "1,200 health for 2 hours, lasts through death", true], ["Elixir of the Mongoose", 6, "Elixir", "25 Agility and 2% crit for 30 min", true], ["Swiftstrike Steak", 12, "Food", "20 Agility for 15 min (or Flank au Poivre)", true], ["Poached Sunscale Salmon", 12, "Food", "40 attack power instead, if it's cheaper", false], ["Major Frenzy Potion", 3, "Potion", "80 attack power for 30 sec", true], ["Major Mana Potion", 5, "Potion", "Mana on long fights", true], ...COMMON_OPT] },
+  caster: { label: "Caster", items: [["Flask of Supreme Power", 1, "Flask", "150 spell damage for 2 hours, lasts through death", true], ["Greater Arcane Elixir", 3, "Elixir", "35 spell damage for 1 hour", true], ["Elixir of Shadow Power", 6, "Elixir", "40 Shadow damage for 30 min (Shadow and Warlocks only)", false], ["Elixir of the Owl", 6, "Elixir", "25 Intellect and 2% crit for 30 min", true], ["Baked Salmon", 12, "Food", "28 spell damage for 15 min", true], ["Nightfin Soup", 12, "Food", "Mana regeneration, for long fights", false], ["Brilliant Wizard Oil", 3, "Weapon oil", "Spell damage and crit", true], ["Major Spellblasting Potion", 3, "Potion", "47 spell damage for 30 sec", true], ["Major Mana Potion", 5, "Potion", "Mana on long fights", true], ["Demonic Rune", 5, "Rune", "Mana on a separate cooldown, costs health", false], ...COMMON_OPT] },
+  heal: { label: "Healer", items: [["Flask of Distilled Wisdom", 1, "Flask", "2,000 mana for 2 hours, lasts through death", true], ["Greater Cleric's Elixir", 6, "Elixir", "40 healing for 30 min", true], ["Greater Mageblood Elixir", 6, "Elixir", "20 mana every 5 sec for 30 min", true], ["Elixir of the Owl", 6, "Elixir", "25 Intellect and 2% crit for 30 min", true], ["Sage's Tea", 12, "Food", "44 healing for 15 min (or Lobster Stew, 28 healing)", true], ["Wicked Smoothie", 12, "Food", "20 Spirit instead", false], ["Brilliant Mana Oil", 3, "Weapon oil", "Mana regen and healing", true], ["Major Mender's Potion", 3, "Potion", "88 healing for 30 sec", true], ["Major Mana Potion", 5, "Potion", "Mana on long fights", true], ["Dark Rune", 5, "Rune", "Mana on a separate cooldown, costs health", false], ...COMMON_OPT] },
+  tank: { label: "Tank", items: [["Flask of the Titans", 1, "Flask", "1,200 health for 2 hours, lasts through death", true], ["Elixir of the Phalanx", 6, "Elixir", "400 health and 500 armor for 30 min", true], ["Major Troll's Blood Elixir", 3, "Elixir", "20 health every 5 sec for 1 hour", true], ["Elixir of Brute Force", 3, "Elixir", "18 Strength and 18 Stamina for 1 hour", true], ["Savory Turtle Stew", 12, "Food", "20 Stamina for 15 min", true], ["Plated Armorfish", 12, "Food", "150 armor instead", false], ["Greater Stoneshield Potion", 3, "Potion", "2,000 armor for 2 min", true], ["Greater Fire Protection Potion", 3, "Potion", "Fire-heavy bosses", true], ["Major Healing Potion", 3, "Potion", "Emergency heal", false], ["Free Action Potion", 1, "Potion", "Stuns and roots", false]] }
 };
 const GEAR_CLASSES = ["Druid","Hunter","Mage","Paladin","Priest","Rogue","Shaman","Warlock","Warrior"];
 function fillClassSpec(clsSel, specSel, storeKey) {
@@ -2464,6 +2474,7 @@ const RAID_BAG = [
   ["Greater Mageblood Elixir", 6, "Elixir", "20 mana every 5 sec for 30 min", true],
   ["Brilliant Wizard Oil", 3, "Weapon oil", "36 spell damage and 1% crit. Wizard Oil (24) if Brilliant isn't on the AH", true],
   ["Baked Salmon", 12, "Food", "28 spell damage for 15 min", true],
+  ["Nightfin Soup", 12, "Food", "Mana regeneration instead, for long fights", false],
   ["Major Mana Potion", 5, "Potion", "Use alongside your Mana Ruby on long fights", true],
   ["Major Spellblasting Potion", 3, "Potion", "Pop with Arcane Power", true],
   ["Demonic Rune", 5, "Rune", "Mana back on a separate cooldown from potions (Dark Rune works too)", false],
@@ -2474,12 +2485,16 @@ const RAID_BAG = [
   ["Free Action Potion", 1, "Potion", "Stuns and roots", false]
 ];
 function raidBagMap() { try { return JSON.parse($("raidBag").value || "{}"); } catch (e) { return {}; } }
+function raidCustomMap() { try { return JSON.parse($("raidCustom").value || "{}") || {}; } catch (e) { return {}; } }
+function raidCustomSave(m) { $("raidCustom").value = JSON.stringify(m); run(); queuePrefs(); }
 function raidRows(results) {
   const bag = raidBagMap(), nights = Math.max(1, +$("raidNights").value || 1);
   const pr = (m) => lastP[m.toLowerCase()];
   const rc = $("raidClass").value || "Mage";
   const bag0 = rc === "Mage" ? RAID_BAG : ROLE_BAGS[CLASS_GEAR[rc].specs[$("raidSpec").value].role].items;
-  return bag0.map(([item, per, slot, note, core]) => {
+  const ck = rc + "|" + ($("raidSpec").value || ""), custom = raidCustomMap()[ck] || [];
+  const all = [...bag0, ...custom.map(([item, per]) => [item, per, "Your pick", "Added by you", true, true])];
+  return all.map(([item, per, slot, note, core, mine]) => {
     const need = per * nights, a = pr(item);
     const r = results.find(x => x.product === item && x.mats && x.matsKnown && !x.locked);
     const craft = r ? r.cost / (r.yld || 1) : null, buy = a ? a.price : null;
@@ -2487,7 +2502,7 @@ function raidRows(results) {
     const how = unit === null ? (item === "Arcane Powder" ? "vendor" : "not in your scan") : unit === craft ? "craft it" : "AH";
     const manual = bag[item] != null ? +bag[item] : null, synd = a && a.owned ? a.owned : 0;
     const have = manual !== null ? manual : synd;
-    return { item, slot, note, core, need, have, missing: Math.max(0, need - have), unit, how, fromSynd: manual === null && synd > 0 };
+    return { item, slot, note, core, mine: !!mine, need, have, missing: Math.max(0, need - have), unit, how, fromSynd: manual === null && synd > 0 };
   });
 }
 function renderRaid(results) {
@@ -2523,7 +2538,7 @@ function renderRaid(results) {
       <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" data-rpack="${esc(x.item)}"${x.missing ? "" : " checked"}> ${esc(x.item)} ${x.core ? "" : '<span class="pill muted">optional</span>'}</label>
       <span class="tag">${esc(x.slot)} · ${esc(x.note)}</span>
       ${timTag(x)}
-      <span class="tag">Have <input type="number" min="0" value="${x.have}" data-rhave="${esc(x.item)}" style="width:64px;padding:2px 6px;display:inline-block" aria-label="How many ${esc(x.item)} you have"> of ${x.need}${x.fromSynd ? " (from Syndicator)" : ""}</span></span>
+      <span class="tag">Have <input type="number" min="0" value="${x.have}" data-rhave="${esc(x.item)}" style="width:64px;padding:2px 6px;display:inline-block" aria-label="How many ${esc(x.item)} you have"> of ${x.need}${x.fromSynd ? " (from Syndicator)" : ""}${x.mine ? ` <button type="button" class="mini" data-rdel="${esc(x.item)}">Remove</button>` : ""}</span></span>
       <span class="right">${x.missing ? (x.unit !== null ? `${money(Math.round(x.unit * x.missing))}<div class="tag">${x.missing} × ${moneyText(Math.round(x.unit))} · ${x.how}</div>` : `<span class="tag">${x.missing} short · ${x.how}</span>`) : '<span class="pill good">packed</span>'}</span></li>`).join("");
 }
 // When to buy: today's price against the 7-day average, plus the time of day and day of week an item is
@@ -3422,6 +3437,30 @@ $("raidList").addEventListener("change", (e) => {
   if (c) { const x = raidRows(lastResults).find(r => r.item === c.dataset.rpack); setRaidHave(c.dataset.rpack, c.checked ? x.need : 0); }
   if (h) setRaidHave(h.dataset.rhave, Math.max(0, parseInt(h.value, 10) || 0));
 });
+$("raidList").addEventListener("click", (e) => {
+  const d = e.target.closest("[data-rdel]"); if (!d) return;
+  const m = raidCustomMap(), ck = ($("raidClass").value || "Mage") + "|" + ($("raidSpec").value || "");
+  m[ck] = (m[ck] || []).filter(([it]) => it !== d.dataset.rdel); if (!m[ck].length) delete m[ck]; raidCustomSave(m);
+});
+function raidNames() { return ITEM_NAMES.length ? ITEM_NAMES : Object.values(lastP).filter(v => v && v.name).map(v => [v.name, v.name.toLowerCase()]).sort((a, b) => a[0] < b[0] ? -1 : 1); }
+function raidAdd() {
+  const raw = ($("raidAddItem").value || "").trim(); if (!raw) return;
+  const hit = raidNames().find(([, lo]) => lo === raw.toLowerCase()), item = hit ? hit[0] : raw;
+  const per = Math.max(1, parseInt($("raidAddPer").value, 10) || 1);
+  const m = raidCustomMap(), ck = ($("raidClass").value || "Mage") + "|" + ($("raidSpec").value || "");
+  m[ck] = (m[ck] || []).filter(([it]) => it !== item); m[ck].push([item, per]);
+  $("raidAddItem").value = ""; $("raidAddSuggest").hidden = true; raidCustomSave(m);
+}
+$("raidAddBtn").addEventListener("click", raidAdd);
+$("raidAddItem").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); const f = $("raidAddSuggest").querySelector("li"); if (!$("raidAddSuggest").hidden && f && !raidNames().some(([, lo]) => lo === $("raidAddItem").value.trim().toLowerCase())) $("raidAddItem").value = f.textContent; raidAdd(); } });
+$("raidAddItem").addEventListener("input", () => {
+  const q = ($("raidAddItem").value || "").trim().toLowerCase(), ul = $("raidAddSuggest");
+  if (q.length < 2) { ul.hidden = true; return; }
+  const a = [], b = []; for (const [nm, lo] of raidNames()) { if (lo.startsWith(q)) a.push(nm); else if (lo.includes(q)) b.push(nm); if (a.length >= 8) break; }
+  const hits = [...a, ...b].slice(0, 8); ul.innerHTML = hits.map(nm => `<li role="option">${esc(nm)}</li>`).join(""); ul.hidden = !hits.length;
+});
+$("raidAddSuggest").addEventListener("mousedown", (e) => { const li = e.target.closest("li"); if (li) { e.preventDefault(); $("raidAddItem").value = li.textContent; $("raidAddSuggest").hidden = true; } });
+$("raidAddItem").addEventListener("blur", () => setTimeout(() => { $("raidAddSuggest").hidden = true; }, 150));
 $("raidReset").addEventListener("click", () => { $("raidBag").value = "{}"; run(); queuePrefs(); });
 $("raidCopy").addEventListener("click", async () => {
   const miss = raidRows(lastResults).filter(x => x.missing && x.how !== "vendor");
