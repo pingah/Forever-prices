@@ -739,6 +739,7 @@ details .fine { margin-top: 8px; }
         <div id="raidSummary"></div>
         <div id="raidTiming"></div>
         <ul class="list" id="raidList"></ul>
+        <p class="fine" id="raidHiddenNote" hidden></p>
         <div class="group">
           <span class="eyebrow">Add your own</span>
           <div class="row" style="flex-wrap:wrap;gap:8px">
@@ -746,8 +747,9 @@ details .fine { margin-top: 8px; }
             <input type="number" id="raidAddPer" min="1" value="1" aria-label="How many per raid night" style="width:90px">
             <button type="button" id="raidAddBtn">Add to bag</button>
           </div>
-          <p class="fine" style="margin:0">Adds it to this class and spec's bag, priced live like the rest. The number is how many you use per raid night.</p>
+          <p class="fine" style="margin:0">Adds it to this class and spec's bag, priced live like the rest. The number is how many you use per raid night. Anything you add or remove is saved in this browser only.</p>
           <input type="hidden" id="raidCustom" value="{}">
+          <input type="hidden" id="raidHidden" value="{}">
         </div>
         <input type="hidden" id="raidBag" value="">
         <p class="fine" id="raidFoot">Picks from ConquestCapped's Arcane and Frost mage consumables guides and Wowhead's Fire guide (Forever, early Dec). Battle elixirs don't stack with each other: Greater Arcane Elixir is the spell damage one, Elixir of the Owl the crit one. Greater Fire Protection is for Molten Core. Raids open 9 December.</p>
@@ -1084,7 +1086,7 @@ for (const r of RECIPES) if (FAV_COST[r.name]) {
 
 const $ = (id) => document.getElementById(id);
 const KEY = "alch2:";
-const SETTINGS = ["raidNights","raidBag","raidCustom","goldHave","goldPct","t05","tlSkill","gearSpec","gearHave","writProf","writDone","repStanding","repBar","favHave","txAt","rpay","skill","faskill","mins","secs","qty","minp","cut","ev","lv","cv","iv","ms","hs","ss","lvFrom","lvTo","herbSkill","charLevel","charClass","prof1","prof1Skill","prof2","prof2Skill","cookSkill","fishSkill","bags","lvProf","vWater","vWood","vFine","vSilken","vHSilken","vNoir","vAle","vStout","vMead"];
+const SETTINGS = ["raidNights","raidBag","raidCustom","raidHidden","goldHave","goldPct","t05","tlSkill","gearSpec","gearHave","writProf","writDone","repStanding","repBar","favHave","txAt","rpay","skill","faskill","mins","secs","qty","minp","cut","ev","lv","cv","iv","ms","hs","ss","lvFrom","lvTo","herbSkill","charLevel","charClass","prof1","prof1Skill","prof2","prof2Skill","cookSkill","fishSkill","bags","lvProf","vWater","vWood","vFine","vSilken","vHSilken","vNoir","vAle","vStout","vMead"];
 const TOGGLES = ["spotsNear","gProfit","gReach","hideLocked","onlyKnown","hideMissing","lvBuffer","lvBuy","lvResale"];
 function store(k, v) { try { localStorage.setItem(KEY + k, v); } catch (e) {} }
 function load(k) { try { return localStorage.getItem(KEY + k); } catch (e) { return null; } }
@@ -2487,13 +2489,16 @@ const RAID_BAG = [
 function raidBagMap() { try { return JSON.parse($("raidBag").value || "{}"); } catch (e) { return {}; } }
 function raidCustomMap() { try { return JSON.parse($("raidCustom").value || "{}") || {}; } catch (e) { return {}; } }
 function raidCustomSave(m) { $("raidCustom").value = JSON.stringify(m); run(); queuePrefs(); }
+function raidHiddenMap() { try { return JSON.parse($("raidHidden").value || "{}") || {}; } catch (e) { return {}; } }
+function raidKey() { return ($("raidClass").value || "Mage") + "|" + ($("raidSpec").value || ""); }
 function raidRows(results) {
   const bag = raidBagMap(), nights = Math.max(1, +$("raidNights").value || 1);
   const pr = (m) => lastP[m.toLowerCase()];
   const rc = $("raidClass").value || "Mage";
   const bag0 = rc === "Mage" ? RAID_BAG : ROLE_BAGS[CLASS_GEAR[rc].specs[$("raidSpec").value].role].items;
   const ck = rc + "|" + ($("raidSpec").value || ""), custom = raidCustomMap()[ck] || [];
-  const all = [...bag0, ...custom.map(([item, per]) => [item, per, "Your pick", "Added by you", true, true])];
+  const hid = new Set(raidHiddenMap()[ck] || []);
+  const all = [...bag0.filter(([item]) => !hid.has(item)), ...custom.map(([item, per]) => [item, per, "Your pick", "Added by you", true, true])];
   return all.map(([item, per, slot, note, core, mine]) => {
     const need = per * nights, a = pr(item);
     const r = results.find(x => x.product === item && x.mats && x.matsKnown && !x.locked);
@@ -2534,11 +2539,13 @@ function renderRaid(results) {
       : b.verdict === "normal" ? `<span class="pill muted">Normal price</span>` : "";
     return `<span class="tag">${pill}${b.hint ? ` ${esc(b.hint)}` : ""}</span>`;
   };
+  const hidN = (raidHiddenMap()[raidKey()] || []).length, hn = $("raidHiddenNote");
+  hn.hidden = !hidN; hn.innerHTML = hidN ? `${hidN} item${hidN > 1 ? "s" : ""} removed from this bag: ${(raidHiddenMap()[raidKey()]).map(esc).join(", ")}. <button type="button" class="mini" id="raidUnhide">Put them back</button>` : "";
   $("raidList").innerHTML = rows.map(x => `<li${x.missing ? "" : ' class="dim"'}><span class="left">
       <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" data-rpack="${esc(x.item)}"${x.missing ? "" : " checked"}> ${esc(x.item)} ${x.core ? "" : '<span class="pill muted">optional</span>'}</label>
       <span class="tag">${esc(x.slot)} · ${esc(x.note)}</span>
       ${timTag(x)}
-      <span class="tag">Have <input type="number" min="0" value="${x.have}" data-rhave="${esc(x.item)}" style="width:64px;padding:2px 6px;display:inline-block" aria-label="How many ${esc(x.item)} you have"> of ${x.need}${x.fromSynd ? " (from Syndicator)" : ""}${x.mine ? ` <button type="button" class="mini" data-rdel="${esc(x.item)}">Remove</button>` : ""}</span></span>
+      <span class="tag">Have <input type="number" min="0" value="${x.have}" data-rhave="${esc(x.item)}" style="width:64px;padding:2px 6px;display:inline-block" aria-label="How many ${esc(x.item)} you have"> of ${x.need}${x.fromSynd ? " (from Syndicator)" : ""}${x.mine ? ` <button type="button" class="mini" data-rdel="${esc(x.item)}">Remove</button>` : ` <button type="button" class="mini" data-rhide="${esc(x.item)}" aria-label="Remove ${esc(x.item)} from your bag">Remove</button>`}</span></span>
       <span class="right">${x.missing ? (x.unit !== null ? `${money(Math.round(x.unit * x.missing))}<div class="tag">${x.missing} × ${moneyText(Math.round(x.unit))} · ${x.how}</div>` : `<span class="tag">${x.missing} short · ${x.how}</span>`) : '<span class="pill good">packed</span>'}</span></li>`).join("");
 }
 // When to buy: today's price against the 7-day average, plus the time of day and day of week an item is
@@ -3438,9 +3445,15 @@ $("raidList").addEventListener("change", (e) => {
   if (h) setRaidHave(h.dataset.rhave, Math.max(0, parseInt(h.value, 10) || 0));
 });
 $("raidList").addEventListener("click", (e) => {
+  const hb = e.target.closest("[data-rhide]");
+  if (hb) { const m = raidHiddenMap(), k = raidKey(); m[k] = [...new Set([...(m[k] || []), hb.dataset.rhide])]; $("raidHidden").value = JSON.stringify(m); run(); queuePrefs(); return; }
   const d = e.target.closest("[data-rdel]"); if (!d) return;
   const m = raidCustomMap(), ck = ($("raidClass").value || "Mage") + "|" + ($("raidSpec").value || "");
   m[ck] = (m[ck] || []).filter(([it]) => it !== d.dataset.rdel); if (!m[ck].length) delete m[ck]; raidCustomSave(m);
+});
+$("raidHiddenNote").addEventListener("click", (e) => {
+  if (!e.target.closest("#raidUnhide")) return;
+  const m = raidHiddenMap(); delete m[raidKey()]; $("raidHidden").value = JSON.stringify(m); run(); queuePrefs();
 });
 function raidNames() { return ITEM_NAMES.length ? ITEM_NAMES : Object.values(lastP).filter(v => v && v.name).map(v => [v.name, v.name.toLowerCase()]).sort((a, b) => a[0] < b[0] ? -1 : 1); }
 function raidAdd() {
