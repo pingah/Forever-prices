@@ -5,6 +5,10 @@ on:
   workflow_dispatch: {}
 permissions:
   contents: write
+# cron-job.org and GitHub's backup schedule can fire together; run one at a time so they never clash
+concurrency:
+  group: prices
+  cancel-in-progress: false
 jobs:
   prices:
     runs-on: ubuntu-latest
@@ -33,5 +37,10 @@ jobs:
           git add prices.csv index.html names.json history
           git add data || true
           git commit -m "Prices $(date -u +%H:%M)" || echo "No changes"
-          git pull --rebase -q || true
+          if ! git pull --rebase -q; then
+            # another run already saved this hour's snapshot; keep theirs and stop quietly
+            git rebase --abort || true
+            echo "Another run saved this hour first, nothing to add"
+            exit 0
+          fi
           git push
