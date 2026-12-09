@@ -9,7 +9,7 @@ Blacksmithing tiers 1 recipes 507
 Engineering tiers 1 recipes 275
 Alchemy tiers 1 recipes 196
 First Aid tiers 1 recipes 32
-ATT recipes with a skill level: 1963
+ATT recipes with a skill level: 1963 ; needing a specialization: 100
 wago products: ['wowxptr', 'wow', 'wowt', 'wow_beta', 'wowlivetest', 'wow_classic_era_ptr', 'wowz', 'wow_classic', 'wow_classic_ptr', 'wow_classic_beta', 'wow_classic_titan', 'wow_anniversary', 'wowf', 'wow_cn_beta', 'wow_classic_era']
 forever builds: [('wow_classic_beta', '1.60.1.71091'), ('wow_classic_beta', '1.60.1.70532'), ('wow_classic_beta', '1.60.1.70450'), ('wow_classic_beta', '1.60.1.70425'), ('wow_classic_beta', '1.60.1.70374'), ('wow_classic_beta', '1.60.1.70338'), ('wow_classic_beta', '1.60.1.70334'), ('wow_classic_beta', '1.60.1.70291'), ('wow_classic_beta', '1.60.1.70245'), ('wow_classic_beta', '1.60.1.70235')]
 wowf builds: ['1.60.1.71346', '1.60.1.71309', '1.60.1.71139', '1.60.1.71091', '1.60.1.71037']
@@ -33,6 +33,7 @@ Alchemy cast times: [(3.0, 144), (25.0, 19), (5.0, 13), (30.0, 1), (60.0, 1)] fa
 First Aid cast times: [(3.0, 29)] favor recipes: 0 skill from AllTheThings: 23 estimated: 6 of 29 trainer: 13
 wowhead tooltips read: 2168 of 2168 ; reagents differ from API/client: 137
 hotfix reagent changes applied: 105 already live: 283 conflicts: 0
+recipes needing a specialization: {('Leatherworking', 'Tribal'): 14, ('Leatherworking', 'Elemental'): 10, ('Leatherworking', 'Dragonscale'): 11, ('Blacksmithing', 'Weaponsmith'): 7, ('Blacksmithing', 'Master Hammersmith'): 4, ('Blacksmithing', 'Master Axesmith'): 3, ('Blacksmithing', 'Master Swordsmith'): 4, ('Blacksmithing', 'Armorsmith'): 8, ('Engineering', 'Goblin'): 12, ('Engineering', 'Gnomish'): 13}
 reagents corrected from game data: 192 ; changed in the newest build: 0
    Tailoring | White Wedding Dress | was {'Bolt of Mageweave': 5, 'Heavy Silken Thread': 3} | now {'Bolt of Mageweave': 5, 'Heavy Silken Thread': 3, 'Bleach': 1} | client
    Tailoring | Filigreed Pristine Gown | was {'Bolt of Woolen Cloth': 8, 'Fine Thread': 4, 'Cerulean Dye': 2, 'Pristine Leather': 2} | now {'Bolt of Woolen Cloth': 8, 'Fine Thread': 4, 'Cerulean Dye': 1, 'Pristine Leather': 2} | wowhead
