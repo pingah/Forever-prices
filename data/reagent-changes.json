@@ -20,6 +20,1178 @@
 "Bleach": 1
 },
 "newThisBuild": false
+},
+{
+"prof": "Tailoring",
+"name": "Pristine Gown",
+"api": {
+"Bolt of Silk Cloth": 12,
+"Silken Thread": 2,
+"Cerulean Dye": 6,
+"Pristine Leather": 6,
+"Silver Bar": 2,
+"Greater Astral Essence": 2
+},
+"game": {
+"Bolt of Silk Cloth": 6,
+"Silken Thread": 2,
+"Cerulean Dye": 4,
+"Pristine Leather": 6,
+"Silver Bar": 2
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Silky Gown",
+"api": {
+"Bolt of Silk Cloth": 12,
+"Silken Thread": 2,
+"Cerulean Dye": 6,
+"Spider's Silk": 6,
+"Silver Bar": 2,
+"Greater Astral Essence": 2
+},
+"game": {
+"Bolt of Silk Cloth": 6,
+"Silken Thread": 2,
+"Cerulean Dye": 4,
+"Spider's Silk": 6,
+"Silver Bar": 2
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Flame Gown",
+"api": {
+"Bolt of Silk Cloth": 12,
+"Silken Thread": 2,
+"Cerulean Dye": 6,
+"Fire Oil": 6,
+"Silver Bar": 2,
+"Greater Astral Essence": 2
+},
+"game": {
+"Bolt of Silk Cloth": 6,
+"Silken Thread": 2,
+"Cerulean Dye": 4,
+"Fire Oil": 6,
+"Silver Bar": 2
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Shadow Gown",
+"api": {
+"Bolt of Silk Cloth": 12,
+"Silken Thread": 2,
+"Cerulean Dye": 6,
+"Shadowgem": 6,
+"Silver Bar": 2,
+"Greater Astral Essence": 2
+},
+"game": {
+"Bolt of Silk Cloth": 6,
+"Silken Thread": 2,
+"Cerulean Dye": 4,
+"Shadowgem": 6,
+"Silver Bar": 2
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Pearly Gown",
+"api": {
+"Bolt of Silk Cloth": 12,
+"Silken Thread": 2,
+"Cerulean Dye": 6,
+"Small Lustrous Pearl": 6,
+"Silver Bar": 2,
+"Greater Astral Essence": 2
+},
+"game": {
+"Bolt of Silk Cloth": 6,
+"Silken Thread": 2,
+"Cerulean Dye": 4,
+"Small Lustrous Pearl": 6,
+"Silver Bar": 2
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Gilded Slippers",
+"api": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Gold Bar": 2
+},
+"game": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 1,
+"Cerulean Dye": 1,
+"Gold Bar": 1
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Frothing Slippers",
+"api": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Globe of Water": 2
+},
+"game": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 1,
+"Cerulean Dye": 1,
+"Globe of Water": 1
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Fiery Slippers",
+"api": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Heart of Fire": 2
+},
+"game": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 1,
+"Heart of Fire": 2
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Golden Slippers",
+"api": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Golden Pearl": 2
+},
+"game": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 1,
+"Cerulean Dye": 1,
+"Golden Pearl": 1
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Frothing Sandals",
+"api": {
+"Bolt of Runecloth": 10,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 10,
+"Cerulean Dye": 6,
+"Globe of Water": 14,
+"Pristine Leather": 4
+},
+"game": {
+"Bolt of Runecloth": 6,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 6,
+"Cerulean Dye": 4,
+"Globe of Water": 6,
+"Pristine Leather": 4
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Tailoring",
+"name": "Fiery Sandals",
+"api": {
+"Bolt of Runecloth": 10,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 10,
+"Cerulean Dye": 6,
+"Heart of Fire": 14,
+"Pristine Leather": 4
+},
+"game": {
+"Bolt of Runecloth": 6,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 6,
+"Cerulean Dye": 4,
+"Heart of Fire": 6,
+"Pristine Leather": 4
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Tailoring",
+"name": "Golden Sandals",
+"api": {
+"Bolt of Runecloth": 10,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 10,
+"Cerulean Dye": 6,
+"Golden Pearl": 14,
+"Pristine Leather": 4
+},
+"game": {
+"Bolt of Runecloth": 6,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 6,
+"Cerulean Dye": 4,
+"Golden Pearl": 2,
+"Pristine Leather": 4
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Tailoring",
+"name": "Pristine Gloves",
+"api": {
+"Bolt of Woolen Cloth": 6,
+"Fine Thread": 4,
+"Cerulean Dye": 3,
+"Pristine Leather": 2
+},
+"game": {
+"Bolt of Woolen Cloth": 6,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Pristine Leather": 2
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Silky Gloves",
+"api": {
+"Bolt of Woolen Cloth": 6,
+"Fine Thread": 4,
+"Cerulean Dye": 3,
+"Spider's Silk": 2
+},
+"game": {
+"Bolt of Woolen Cloth": 6,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Spider's Silk": 2
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Flame Gloves",
+"api": {
+"Bolt of Woolen Cloth": 6,
+"Fine Thread": 4,
+"Cerulean Dye": 3,
+"Fire Oil": 2
+},
+"game": {
+"Bolt of Woolen Cloth": 6,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Fire Oil": 2
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Shadow Gloves",
+"api": {
+"Bolt of Woolen Cloth": 6,
+"Fine Thread": 4,
+"Cerulean Dye": 3,
+"Shadowgem": 2
+},
+"game": {
+"Bolt of Woolen Cloth": 6,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Shadowgem": 2
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Pearly Gloves",
+"api": {
+"Bolt of Woolen Cloth": 6,
+"Fine Thread": 4,
+"Cerulean Dye": 3,
+"Small Lustrous Pearl": 2
+},
+"game": {
+"Bolt of Woolen Cloth": 6,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Small Lustrous Pearl": 2
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Shining Gloves",
+"api": {
+"Bolt of Woolen Cloth": 6,
+"Fine Thread": 4,
+"Cerulean Dye": 3,
+"Pyrite": 2
+},
+"game": {
+"Bolt of Woolen Cloth": 6,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Pyrite": 2
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Frothing Handwraps",
+"api": {
+"Bolt of Mageweave": 12,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 1,
+"Globe of Water": 4
+},
+"game": {
+"Bolt of Mageweave": 6,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 1,
+"Globe of Water": 2
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Fiery Handwraps",
+"api": {
+"Bolt of Mageweave": 12,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 1,
+"Heart of Fire": 4
+},
+"game": {
+"Bolt of Mageweave": 6,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 1,
+"Heart of Fire": 2
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Golden Handwraps",
+"api": {
+"Bolt of Mageweave": 12,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 1,
+"Golden Pearl": 4
+},
+"game": {
+"Bolt of Mageweave": 6,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 1,
+"Golden Pearl": 1
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Netherfroth Cuffs",
+"api": {
+"Bolt of Mageweave": 18,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 6,
+"Cerulean Dye": 4,
+"Globe of Water": 10,
+"Greater Nether Essence": 4
+},
+"game": {
+"Bolt of Mageweave": 10,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 4,
+"Cerulean Dye": 2,
+"Globe of Water": 6
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Netherflame Cuffs",
+"api": {
+"Bolt of Mageweave": 18,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 6,
+"Cerulean Dye": 4,
+"Heart of Fire": 10,
+"Greater Nether Essence": 4
+},
+"game": {
+"Bolt of Mageweave": 10,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 4,
+"Cerulean Dye": 2,
+"Heart of Fire": 6
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Netherpearl Cuffs",
+"api": {
+"Bolt of Mageweave": 18,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 6,
+"Cerulean Dye": 4,
+"Black Pearl": 10,
+"Greater Nether Essence": 4
+},
+"game": {
+"Bolt of Mageweave": 10,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 4,
+"Cerulean Dye": 2,
+"Black Pearl": 6
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Nethershine Cuffs",
+"api": {
+"Bolt of Mageweave": 18,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 6,
+"Cerulean Dye": 4,
+"Golden Pearl": 10,
+"Greater Nether Essence": 4
+},
+"game": {
+"Bolt of Mageweave": 10,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 4,
+"Cerulean Dye": 2,
+"Golden Pearl": 1
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Filigreed Pristine Leggings",
+"api": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Pristine Leather": 4
+},
+"game": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 1,
+"Pristine Leather": 4
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Pristine Leggings",
+"api": {
+"Bolt of Silk Cloth": 14,
+"Fine Thread": 3,
+"Cerulean Dye": 8,
+"Pristine Leather": 8,
+"Silver Bar": 2,
+"Greater Astral Essence": 3
+},
+"game": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 3,
+"Cerulean Dye": 4,
+"Pristine Leather": 8,
+"Silver Bar": 2
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Flame Leggings",
+"api": {
+"Bolt of Silk Cloth": 14,
+"Fine Thread": 3,
+"Cerulean Dye": 8,
+"Fire Oil": 8,
+"Silver Bar": 2,
+"Greater Astral Essence": 3
+},
+"game": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 3,
+"Cerulean Dye": 4,
+"Fire Oil": 8,
+"Silver Bar": 2
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Shadow Leggings",
+"api": {
+"Bolt of Silk Cloth": 14,
+"Fine Thread": 3,
+"Cerulean Dye": 8,
+"Shadowgem": 8,
+"Silver Bar": 2,
+"Greater Astral Essence": 3
+},
+"game": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 3,
+"Cerulean Dye": 4,
+"Shadowgem": 8,
+"Silver Bar": 2
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Pearly Leggings",
+"api": {
+"Bolt of Silk Cloth": 14,
+"Fine Thread": 3,
+"Cerulean Dye": 8,
+"Small Lustrous Pearl": 8,
+"Silver Bar": 2,
+"Greater Astral Essence": 3
+},
+"game": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 3,
+"Cerulean Dye": 4,
+"Small Lustrous Pearl": 8,
+"Silver Bar": 2
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Nethergeld Shoulders",
+"api": {
+"Bolt of Mageweave": 16,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 4,
+"Cerulean Dye": 3,
+"Gold Bar": 8,
+"Greater Nether Essence": 2
+},
+"game": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Gold Bar": 4
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Netherfroth Shoulders",
+"api": {
+"Bolt of Mageweave": 16,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 4,
+"Cerulean Dye": 3,
+"Globe of Water": 8,
+"Greater Nether Essence": 2
+},
+"game": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Globe of Water": 4
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Netherflame Shoulders",
+"api": {
+"Bolt of Mageweave": 16,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 4,
+"Cerulean Dye": 3,
+"Heart of Fire": 8,
+"Greater Nether Essence": 2
+},
+"game": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Heart of Fire": 4
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Netherpearl Shoulders",
+"api": {
+"Bolt of Mageweave": 16,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 4,
+"Cerulean Dye": 3,
+"Black Pearl": 8,
+"Greater Nether Essence": 2
+},
+"game": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Black Pearl": 4
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Nethershine Shoulders",
+"api": {
+"Bolt of Mageweave": 16,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 4,
+"Cerulean Dye": 3,
+"Golden Pearl": 8,
+"Greater Nether Essence": 2
+},
+"game": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Golden Pearl": 1
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Pristine Circlet",
+"api": {
+"Bolt of Silk Cloth": 10,
+"Silken Thread": 2,
+"Cerulean Dye": 4,
+"Pristine Leather": 4,
+"Silver Bar": 1,
+"Greater Astral Essence": 2
+},
+"game": {
+"Bolt of Silk Cloth": 6,
+"Silken Thread": 2,
+"Cerulean Dye": 2,
+"Pristine Leather": 4,
+"Silver Bar": 1
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Silky Circlet",
+"api": {
+"Bolt of Silk Cloth": 10,
+"Silken Thread": 2,
+"Cerulean Dye": 4,
+"Spider's Silk": 4,
+"Silver Bar": 1,
+"Greater Astral Essence": 2
+},
+"game": {
+"Bolt of Silk Cloth": 6,
+"Silken Thread": 2,
+"Cerulean Dye": 2,
+"Spider's Silk": 4,
+"Silver Bar": 1
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Flame Circlet",
+"api": {
+"Bolt of Silk Cloth": 10,
+"Silken Thread": 2,
+"Cerulean Dye": 4,
+"Fire Oil": 4,
+"Silver Bar": 1,
+"Greater Astral Essence": 2
+},
+"game": {
+"Bolt of Silk Cloth": 6,
+"Silken Thread": 2,
+"Cerulean Dye": 2,
+"Fire Oil": 4,
+"Silver Bar": 1
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Shadow Circlet",
+"api": {
+"Bolt of Silk Cloth": 10,
+"Silken Thread": 2,
+"Cerulean Dye": 4,
+"Shadowgem": 4,
+"Silver Bar": 1,
+"Greater Astral Essence": 2
+},
+"game": {
+"Bolt of Silk Cloth": 6,
+"Silken Thread": 2,
+"Cerulean Dye": 2,
+"Shadowgem": 4,
+"Silver Bar": 1
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Pearly Circlet",
+"api": {
+"Bolt of Silk Cloth": 10,
+"Silken Thread": 2,
+"Cerulean Dye": 4,
+"Small Lustrous Pearl": 4,
+"Silver Bar": 1,
+"Greater Astral Essence": 2
+},
+"game": {
+"Bolt of Silk Cloth": 6,
+"Silken Thread": 2,
+"Cerulean Dye": 2,
+"Small Lustrous Pearl": 4,
+"Silver Bar": 1
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Shining Circlet",
+"api": {
+"Bolt of Silk Cloth": 10,
+"Silken Thread": 2,
+"Cerulean Dye": 4,
+"Pyrite": 4,
+"Silver Bar": 1,
+"Greater Astral Essence": 2
+},
+"game": {
+"Bolt of Silk Cloth": 6,
+"Silken Thread": 2,
+"Cerulean Dye": 2,
+"Pyrite": 4,
+"Silver Bar": 1
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Pristine Sash",
+"api": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 3,
+"Pristine Leather": 3
+},
+"game": {
+"Bolt of Silk Cloth": 4,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Pristine Leather": 3
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Silky Sash",
+"api": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 3,
+"Spider's Silk": 3
+},
+"game": {
+"Bolt of Silk Cloth": 4,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Spider's Silk": 3
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Flame Sash",
+"api": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 3,
+"Fire Oil": 3
+},
+"game": {
+"Bolt of Silk Cloth": 4,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Fire Oil": 3
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Shadow Sash",
+"api": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 3,
+"Shadowgem": 3
+},
+"game": {
+"Bolt of Silk Cloth": 4,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Shadowgem": 3
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Pearly Sash",
+"api": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 3,
+"Small Lustrous Pearl": 3
+},
+"game": {
+"Bolt of Silk Cloth": 4,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Small Lustrous Pearl": 3
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Gilded Waistcord",
+"api": {
+"Bolt of Runecloth": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 8,
+"Cerulean Dye": 5,
+"Gold Bar": 12
+},
+"game": {
+"Bolt of Runecloth": 4,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 4,
+"Cerulean Dye": 4,
+"Gold Bar": 6
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Frothing Waistcord",
+"api": {
+"Bolt of Runecloth": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 8,
+"Cerulean Dye": 5,
+"Globe of Water": 12
+},
+"game": {
+"Bolt of Runecloth": 4,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 4,
+"Cerulean Dye": 4,
+"Globe of Water": 6
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Fiery Waistcord",
+"api": {
+"Bolt of Runecloth": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 8,
+"Cerulean Dye": 5,
+"Heart of Fire": 12
+},
+"game": {
+"Bolt of Runecloth": 4,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 4,
+"Cerulean Dye": 4,
+"Heart of Fire": 6
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Golden Waistcord",
+"api": {
+"Bolt of Runecloth": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 8,
+"Cerulean Dye": 5,
+"Golden Pearl": 12
+},
+"game": {
+"Bolt of Runecloth": 4,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 4,
+"Cerulean Dye": 4,
+"Golden Pearl": 2
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Mageweave Reagent Bag",
+"api": {
+"Bolt of Mageweave": 4,
+"Heavy Silken Thread": 2,
+"Magenta Dye": 1,
+"Cerulean Dye": 1
+},
+"game": {
+"Bolt of Mageweave": 2,
+"Heavy Silken Thread": 2,
+"Magenta Dye": 1,
+"Cerulean Dye": 1
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Runecloth Reagent Bag",
+"api": {
+"Bolt of Runecloth": 5,
+"Rugged Leather": 2,
+"Rune Thread": 1,
+"Viridian Dye": 1
+},
+"game": {
+"Bolt of Runecloth": 4,
+"Rugged Leather": 2,
+"Rune Thread": 1,
+"Viridian Dye": 1
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Leatherworking",
+"name": "Totemic Leather Boots",
+"api": {
+"Light Leather": 14,
+"Cured Light Hide": 4,
+"Pristine Leather": 3,
+"Fine Thread": 1,
+"Sulfuric Acid": 3
+},
+"game": {
+"Light Leather": 14,
+"Cured Light Hide": 4,
+"Pristine Leather": 3,
+"Fine Thread": 1,
+"Sulfuric Acid": 2
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Leatherworking",
+"name": "Stormrider's Leather Pants",
+"api": {
+"Medium Leather": 8,
+"Cured Light Hide": 4,
+"Cerulean Dye": 2
+},
+"game": {
+"Medium Leather": 8,
+"Cured Light Hide": 4,
+"Cerulean Dye": 1
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Leather Shoulders",
+"api": {
+"Thick Leather": 10,
+"Cured Heavy Hide": 3,
+"Pristine Hide": 4,
+"Silken Thread": 2,
+"Elemental Water": 3,
+"Pristine Leather": 2
+},
+"game": {
+"Thick Leather": 10,
+"Cured Heavy Hide": 3,
+"Pristine Hide": 4,
+"Silken Thread": 2,
+"Elemental Water": 1,
+"Pristine Leather": 2
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Leatherworking",
+"name": "Stalker's Mail Gauntlets",
+"api": {
+"Thick Leather": 16,
+"Cured Thick Hide": 2,
+"Elemental Air": 4
+},
+"game": {
+"Thick Leather": 16,
+"Cured Thick Hide": 2,
+"Elemental Air": 2
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Necklace - Spell Power",
+"api": {
+"Greater Nether Essence": 5,
+"Large Radiant Shard": 3,
+"Dream Dust": 8,
+"Cerulean Dye": 4,
+"Magenta Dye": 4
+},
+"game": {
+"Greater Nether Essence": 5,
+"Large Radiant Shard": 2,
+"Dream Dust": 8,
+"Cerulean Dye": 2,
+"Magenta Dye": 2
+},
+"source": "wowhead",
+"fav": 120
+},
+{
+"prof": "Blacksmithing",
+"name": "Prefect's Belt",
+"api": {
+"Iron Bar": 6,
+"Heavy Grinding Stone": 2,
+"Golden Pearl": 2
+},
+"game": {
+"Iron Bar": 6,
+"Heavy Grinding Stone": 2,
+"Golden Pearl": 1
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Prefect's Gauntlet",
+"api": {
+"Steel Bar": 10,
+"Heavy Grinding Stone": 4,
+"Sandpaper": 4,
+"Sulfuric Acid": 2,
+"Golden Pearl": 4
+},
+"game": {
+"Steel Bar": 10,
+"Heavy Grinding Stone": 4,
+"Sandpaper": 4,
+"Sulfuric Acid": 2,
+"Golden Pearl": 1
+},
+"source": "wowhead",
+"fav": 60
 }
 ]
 }
