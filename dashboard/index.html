@@ -567,7 +567,7 @@ details .fine { margin-top: 8px; }
           <h2 id="writ-h">Craftsman's Writs</h2>
           <span class="hint" id="writToday"></span>
         </div>
-        <p class="hint" style="margin:0">Writs are how you gain Durotar Supply and Logistics reputation. They drop from any mob (better from chests and dungeons) and sell on the AH. Right-click a Sealed Writ to turn it into a random order, then deliver the item to the customer (the map now marks where, even before you have the item). Since the 8 December hotfixes each order is a one-time quest: Journeyman gives 175 reputation and up to 1g, Expert 225 and up to 2g 50s (level 20+), Artisan 300 and up to 6g (level 35+). You don't need the profession to deliver one, just the item, so any profession's writ works. Ranked by net cost (writ + item, less the gold it pays) per 100 reputation.</p>
+        <p class="hint" style="margin:0">Writs are how you gain Durotar Supply and Logistics reputation. They drop from any mob (better from chests and dungeons) and sell on the AH. Right-click a Sealed Writ to turn it into a random order, then deliver the item to the customer (the map now marks where, even before you have the item). Since the 8 December hotfixes each order is a one-time quest: Journeyman gives 175 reputation, Expert 225 (level 20+) and Artisan 300 (level 35+). The gold comes in a Coin Pouch with a random amount: up to 1g, 2g 50s or 6g. Pouches have paid about 70% of the top amount on average, so that's what's counted here. You don't need the profession to deliver one, just the item, so any profession's writ works. Ranked by net cost (writ + item, less an average pouch) per 100 reputation.</p>
         <p class="fine" style="margin:0"><b>Two big one-off quests:</b> after the Shipping Label, <b>You're Hired!</b> asks for 3 more stocked Waylaid Crates (3,000 rep, 25 Favor and a Sealed Journeyman Writ), then <b>Special Deliveries</b> asks for 3 Craftsman's Writs (4,000 rep, 30 Favor and your pick of a Sealed Journeyman, Expert or Artisan Writ). Do those first: they're worth more than 20 writs.</p>
         <div class="row" style="align-items:flex-end">
           <div class="field" style="width:150px"><label for="repStanding">Your standing</label><select id="repStanding"><option value="0">Neutral</option><option value="3000">Friendly</option><option value="9000">Honored</option><option value="21000">Revered</option></select></div>
@@ -1230,6 +1230,10 @@ const CRATES = [
   favor: CRATE_FAVOR[tier] ? CRATE_FAVOR[tier][green ? 1 : 0] : null, lvl: CRATE_LVL[tier] }));
 // Writ rewards from the 8 Dec 2026 hotfixes: one-time quests now, with more reputation and up to this much gold (copper)
 const WRIT_REP = { Journeyman: 175, Expert: 225, Artisan: 300 }, WRIT_GOLD = { Journeyman: 10000, Expert: 25000, Artisan: 60000 }, WRIT_LVL = { Journeyman: 10, Expert: 20, Artisan: 35 };
+// The gold comes in a Coin Pouch with a random amount. Before the hotfix, pouches players opened paid about
+// 45-90% of the tier's maximum and 70% on average, so the planner counts 70% and shows the likely range.
+const POUCH_AVG = 0.7, POUCH_LO = 0.45, POUCH_HI = 0.9;
+const gShort = (c) => { const g = Math.floor(c / 10000), sv = Math.round((c % 10000) / 100); return g ? `${g}g${sv ? " " + sv + "s" : ""}` : `${sv}s`; };
 // Alchemy Craftsman's Writs: [item, tier, skill, customer, zone]
 const WRITS = [
   ["Draught of Water Breathing", "Journeyman", 120, "Kixxle", "Wetlands"], ["Elixir of Wisdom", "Journeyman", 120, "Muggol Breezebeard", "Arathi Highlands"],
@@ -1844,7 +1848,7 @@ function renderWrits(results) {
     const how = item === null ? "" : (buy !== null && (craft === null || buy <= craft) ? "buy it" : "craft it");
     const writAH = price("Craftsman's Writ: " + w.writ);
     // net cost: writ + item, less the gold the quest pays back
-    const total = item !== null && writAH !== null ? writAH + item - w.gold : null; // below zero = the quest pays you
+    const total = item !== null && writAH !== null ? writAH + item - w.gold * POUCH_AVG : null; // below zero = the quest pays you (on average)
     const isDone = !!done[w.writ]; // one-time quests since 8 Dec, so a tick stays ticked
     return { w, r, item, how, writAH, total, per: total !== null ? total / w.rep * 100 : null, isDone };
   }).sort((a, b) => (a.isDone - b.isDone) || ((a.per ?? 1e12) - (b.per ?? 1e12)) || (b.w.rep - a.w.rep));
@@ -1859,7 +1863,7 @@ function renderWrits(results) {
   const seal = SEALED_WRITS.slice(1).map(n => [n, price(n)]).filter(([, p]) => p !== null);
   $("repSummary").innerHTML = `<div class="summary">
     <div class="stat"><span class="k">To ${goal[1]}</span><span class="v">${left.toLocaleString()}</span><span class="sub">reputation left</span></div>
-    <div class="stat"><span class="k">Cheapest writ</span><span class="v">${priced[0] ? netMoney(Math.round(priced[0].per)) : "–"}</span><span class="sub">per 100 rep, after the gold reward</span></div>
+    <div class="stat"><span class="k">Cheapest writ</span><span class="v">${priced[0] ? netMoney(Math.round(priced[0].per)) : "–"}</span><span class="sub">per 100 rep, after an average Coin Pouch</span></div>
     <div class="stat"><span class="k">Cheapest ${used} to go</span><span class="v">${used ? netMoney(Math.round(spend)) : "–"}</span><span class="sub">${used ? `for ${Math.min(left, left - need).toLocaleString()} rep${need > 0 ? " (not enough priced orders left)" : ""}` : "scan list 9 to price writs"}</span></div>
     <div class="stat"><span class="k">Writs priced</span><span class="v">${rows.filter(x => x.per !== null).length}</span><span class="sub">of ${rows.length} orders</span></div></div>
     ${seal.length ? `<p class="fine">Sealed writs (a random order of that tier, opened for free): ${seal.map(([n, p]) => `${esc(n.replace("Sealed ", "").replace("'s Writ", ""))} ${moneyText(p)}`).join(" · ")}. Cheap, but you then have to get whatever item it asks for.</p>` : ""}`;
@@ -1886,11 +1890,11 @@ function renderWrits(results) {
   const html = (x) => {
     const w = x.w, tierPill = w.tier === "Artisan" ? "good" : w.tier === "Expert" ? "fa" : "muted";
     const name = x.r ? howLink(w.item) : esc(w.writ);
-    const parts = [x.writAH !== null ? `writ ${moneyText(x.writAH)}` : "writ not in scan", x.item !== null ? `${w.qty > 1 ? w.qty + " × " : ""}item ${moneyText(Math.round(x.item))} (${x.how})` : "item not in scan", `pays up to ${Math.floor(w.gold / 10000)}g${w.gold % 10000 ? " " + Math.round(w.gold % 10000 / 100) + "s" : ""} back`];
+    const parts = [x.writAH !== null ? `writ ${moneyText(x.writAH)}` : "writ not in scan", x.item !== null ? `${w.qty > 1 ? w.qty + " × " : ""}item ${moneyText(Math.round(x.item))} (${x.how})` : "item not in scan", `pays a Coin Pouch of about ${gShort(w.gold * POUCH_AVG)} (${gShort(w.gold * POUCH_LO)}–${gShort(w.gold * POUCH_HI)})`];
     return `<li${x.isDone ? ' class="dim"' : ""}><span class="left"><span>${name} <span class="pill ${tierPill}">${w.tier} · ${w.rep} rep</span></span>
-      <span class="tag">${esc(w.prof)} · ${parts.join(" + ")}</span>
+      <span class="tag">${esc(w.prof)} · ${parts.slice(0, 2).join(" + ")} · ${parts[2]}</span>
       <span class="src">Deliver to ${w.npc ? esc(w.npc) + ", " + esc(w.zone) : w.zone ? esc(w.zone) : "customer not known yet (it's on the writ)"}${w.item !== w.writ ? ` · needs ${esc(w.item)}` : ""}</span></span>
-      <span class="right">${x.total !== null ? `${netMoney(Math.round(x.total))}<div class="tag">${x.total < 0 ? "after the gold reward" : `net · ${moneyText(Math.round(x.per))} per 100 rep`}</div>` : '<span class="tag">not fully priced</span>'}
+      <span class="right">${x.total !== null ? `${netMoney(Math.round(x.total))}<div class="tag">${x.total < 0 ? "with an average Coin Pouch" : `net · ${moneyText(Math.round(x.per))} per 100 rep`}</div>` : '<span class="tag">not fully priced</span>'}
       <div style="margin-top:4px">${x.isDone ? `<button type="button" class="mini" data-writ="${esc(w.writ)}" data-undo="1">Done ✓</button>` : `<button type="button" class="mini" data-writ="${esc(w.writ)}">Delivered</button>`}</div></span></li>`;
   };
   $("writs").innerHTML = rows.slice(0, 12).map(html).join("");
