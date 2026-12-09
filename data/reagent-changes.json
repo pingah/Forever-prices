@@ -23,6 +23,78 @@
 },
 {
 "prof": "Tailoring",
+"name": "Filigreed Pristine Gown",
+"api": {
+"Bolt of Woolen Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Pristine Leather": 2
+},
+"game": {
+"Bolt of Woolen Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 1,
+"Pristine Leather": 2
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Filigreed Silky Gown",
+"api": {
+"Bolt of Woolen Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Spider's Silk": 2
+},
+"game": {
+"Bolt of Woolen Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 1,
+"Spider's Silk": 2
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Filigreed Flame Gown",
+"api": {
+"Bolt of Woolen Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Fire Oil": 2
+},
+"game": {
+"Bolt of Woolen Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 1,
+"Fire Oil": 2
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Filigreed Shadow Gown",
+"api": {
+"Bolt of Woolen Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Shadowgem": 2
+},
+"game": {
+"Bolt of Woolen Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 1,
+"Shadowgem": 2
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
 "name": "Pristine Gown",
 "api": {
 "Bolt of Silk Cloth": 12,
@@ -382,6 +454,26 @@
 },
 {
 "prof": "Tailoring",
+"name": "Gilded Handwraps",
+"api": {
+"Bolt of Mageweave": 12,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 1,
+"Gold Bar": 4
+},
+"game": {
+"Bolt of Mageweave": 6,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 1,
+"Gold Bar": 4
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
 "name": "Frothing Handwraps",
 "api": {
 "Bolt of Mageweave": 12,
@@ -422,6 +514,26 @@
 },
 {
 "prof": "Tailoring",
+"name": "Black Handwraps",
+"api": {
+"Bolt of Mageweave": 12,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 1,
+"Black Pearl": 4
+},
+"game": {
+"Bolt of Mageweave": 6,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 1,
+"Black Pearl": 2
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
 "name": "Golden Handwraps",
 "api": {
 "Bolt of Mageweave": 12,
@@ -436,6 +548,127 @@
 "Magenta Dye": 2,
 "Cerulean Dye": 1,
 "Golden Pearl": 1
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Gilded Gloves",
+"api": {
+"Bolt of Runecloth": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 4,
+"Cerulean Dye": 4,
+"Gold Bar": 4
+},
+"game": {
+"Bolt of Runecloth": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Gold Bar": 2
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Frothing Gloves",
+"api": {
+"Bolt of Runecloth": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 4,
+"Cerulean Dye": 4,
+"Globe of Water": 4
+},
+"game": {
+"Bolt of Runecloth": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Globe of Water": 2
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Fiery Gloves",
+"api": {
+"Bolt of Runecloth": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 4,
+"Cerulean Dye": 4,
+"Heart of Fire": 4
+},
+"game": {
+"Bolt of Runecloth": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Heart of Fire": 4
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Black Gloves",
+"api": {
+"Bolt of Runecloth": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 4,
+"Cerulean Dye": 4,
+"Black Pearl": 4
+},
+"game": {
+"Bolt of Runecloth": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Black Pearl": 4
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Golden Gloves",
+"api": {
+"Bolt of Runecloth": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 4,
+"Cerulean Dye": 4,
+"Golden Pearl": 4
+},
+"game": {
+"Bolt of Runecloth": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Golden Pearl": 1
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Nethergeld Cuffs",
+"api": {
+"Bolt of Mageweave": 18,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 6,
+"Cerulean Dye": 4,
+"Gold Bar": 10,
+"Greater Nether Essence": 4
+},
+"game": {
+"Bolt of Mageweave": 10,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 4,
+"Cerulean Dye": 2,
+"Gold Bar": 6
 },
 "source": "wowhead",
 "fav": 60
@@ -544,6 +777,78 @@
 },
 {
 "prof": "Tailoring",
+"name": "Filigreed Silky Leggings",
+"api": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Spider's Silk": 4
+},
+"game": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 1,
+"Spider's Silk": 4
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Filigreed Flame Leggings",
+"api": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Fire Oil": 4
+},
+"game": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 1,
+"Fire Oil": 4
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Filigreed Shadow Leggings",
+"api": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Shadowgem": 4
+},
+"game": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 1,
+"Shadowgem": 4
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Filigreed Pearly Leggings",
+"api": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Small Lustrous Pearl": 4
+},
+"game": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 1,
+"Small Lustrous Pearl": 4
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
 "name": "Pristine Leggings",
 "api": {
 "Bolt of Silk Cloth": 14,
@@ -558,6 +863,27 @@
 "Fine Thread": 3,
 "Cerulean Dye": 4,
 "Pristine Leather": 8,
+"Silver Bar": 2
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Silky Leggings",
+"api": {
+"Bolt of Silk Cloth": 14,
+"Fine Thread": 3,
+"Cerulean Dye": 8,
+"Spider's Silk": 8,
+"Silver Bar": 2,
+"Greater Astral Essence": 3
+},
+"game": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 3,
+"Cerulean Dye": 4,
+"Spider's Silk": 8,
 "Silver Bar": 2
 },
 "source": "wowhead",
@@ -859,6 +1185,78 @@
 },
 {
 "prof": "Tailoring",
+"name": "Filigreed Silky Circlet",
+"api": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Spider's Silk": 6
+},
+"game": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 1,
+"Spider's Silk": 6
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Filigreed Flame Circlet",
+"api": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Fire Oil": 6
+},
+"game": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 1,
+"Fire Oil": 6
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Filigreed Shadow Circlet",
+"api": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Shadowgem": 6
+},
+"game": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 1,
+"Shadowgem": 6
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Filigreed Pearly Circlet",
+"api": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Small Lustrous Pearl": 6
+},
+"game": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 1,
+"Small Lustrous Pearl": 6
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
 "name": "Pristine Sash",
 "api": {
 "Bolt of Silk Cloth": 8,
@@ -946,6 +1344,106 @@
 },
 "source": "wowhead",
 "fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Gilded Cord",
+"api": {
+"Bolt of Mageweave": 28,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 6,
+"Cerulean Dye": 4,
+"Gold Bar": 12
+},
+"game": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 3,
+"Cerulean Dye": 2,
+"Gold Bar": 6
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Frothing Cord",
+"api": {
+"Bolt of Mageweave": 28,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 6,
+"Cerulean Dye": 4,
+"Globe of Water": 12
+},
+"game": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 3,
+"Cerulean Dye": 2,
+"Globe of Water": 6
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Fiery Cord",
+"api": {
+"Bolt of Mageweave": 28,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 6,
+"Cerulean Dye": 4,
+"Heart of Fire": 12
+},
+"game": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 3,
+"Cerulean Dye": 2,
+"Heart of Fire": 6
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Black Cord",
+"api": {
+"Bolt of Mageweave": 28,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 6,
+"Cerulean Dye": 4,
+"Black Pearl": 12
+},
+"game": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 3,
+"Cerulean Dye": 2,
+"Black Pearl": 6
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Golden Cord",
+"api": {
+"Bolt of Mageweave": 28,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 6,
+"Cerulean Dye": 4,
+"Golden Pearl": 12
+},
+"game": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 3,
+"Cerulean Dye": 2,
+"Golden Pearl": 1
+},
+"source": "wowhead",
+"fav": null
 },
 {
 "prof": "Tailoring",
@@ -1065,6 +1563,48 @@
 },
 {
 "prof": "Leatherworking",
+"name": "Skycaller's Leather Boots",
+"api": {
+"Thick Leather": 16,
+"Cured Thick Hide": 2,
+"Pristine Hide": 8,
+"Heavy Silken Thread": 2,
+"Elemental Water": 6,
+"Pristine Leather": 4
+},
+"game": {
+"Thick Leather": 16,
+"Cured Thick Hide": 2,
+"Pristine Hide": 8,
+"Heavy Silken Thread": 2,
+"Elemental Water": 2,
+"Pristine Leather": 4
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Leatherworking",
+"name": "Stormrider's Leather Boots",
+"api": {
+"Light Leather": 14,
+"Cured Light Hide": 4,
+"Pristine Leather": 3,
+"Fine Thread": 1,
+"Cerulean Dye": 3
+},
+"game": {
+"Light Leather": 14,
+"Cured Light Hide": 4,
+"Pristine Leather": 3,
+"Fine Thread": 1,
+"Cerulean Dye": 1
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Leatherworking",
 "name": "Totemic Leather Boots",
 "api": {
 "Light Leather": 14,
@@ -1085,6 +1625,46 @@
 },
 {
 "prof": "Leatherworking",
+"name": "Stormrider's Leather Kilt",
+"api": {
+"Medium Leather": 12,
+"Cured Medium Hide": 4,
+"Pristine Leather": 8,
+"Fine Thread": 3,
+"Cerulean Dye": 8
+},
+"game": {
+"Medium Leather": 12,
+"Cured Medium Hide": 4,
+"Pristine Leather": 8,
+"Fine Thread": 3,
+"Cerulean Dye": 1
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Leatherworking",
+"name": "Totemic Leather Leggings",
+"api": {
+"Medium Leather": 12,
+"Cured Medium Hide": 4,
+"Pristine Leather": 8,
+"Fine Thread": 3,
+"Sulfuric Acid": 8
+},
+"game": {
+"Medium Leather": 12,
+"Cured Medium Hide": 4,
+"Pristine Leather": 8,
+"Fine Thread": 3,
+"Sulfuric Acid": 4
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Leatherworking",
 "name": "Stormrider's Leather Pants",
 "api": {
 "Medium Leather": 8,
@@ -1098,6 +1678,148 @@
 },
 "source": "wowhead",
 "fav": null
+},
+{
+"prof": "Leatherworking",
+"name": "Stormrider's Leather Tunic",
+"api": {
+"Medium Leather": 10,
+"Cured Medium Hide": 3,
+"Pristine Leather": 6,
+"Fine Thread": 3,
+"Cerulean Dye": 6
+},
+"game": {
+"Medium Leather": 10,
+"Cured Medium Hide": 3,
+"Pristine Leather": 6,
+"Fine Thread": 3,
+"Cerulean Dye": 1
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Leather Gauntlets",
+"api": {
+"Thick Leather": 16,
+"Cured Thick Hide": 2,
+"Elemental Water": 4
+},
+"game": {
+"Thick Leather": 16,
+"Cured Thick Hide": 2,
+"Elemental Water": 2
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Leather Gloves",
+"api": {
+"Heavy Leather": 16,
+"Cured Heavy Hide": 2,
+"Pristine Hide": 2,
+"Silken Thread": 2,
+"Elemental Water": 2,
+"Pristine Leather": 1
+},
+"game": {
+"Heavy Leather": 16,
+"Cured Heavy Hide": 2,
+"Pristine Hide": 2,
+"Silken Thread": 2,
+"Elemental Water": 1,
+"Pristine Leather": 1
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Leatherworking",
+"name": "Warden's Leather Gloves",
+"api": {
+"Heavy Leather": 16,
+"Cured Heavy Hide": 2,
+"Pristine Hide": 2,
+"Silken Thread": 2,
+"Elemental Earth": 2,
+"Pristine Leather": 1
+},
+"game": {
+"Heavy Leather": 16,
+"Cured Heavy Hide": 2,
+"Pristine Hide": 2,
+"Silken Thread": 2,
+"Elemental Earth": 1,
+"Pristine Leather": 1
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Leatherworking",
+"name": "Stormrider's Leather Gloves",
+"api": {
+"Light Leather": 12,
+"Cured Light Hide": 3,
+"Pristine Leather": 2,
+"Fine Thread": 1,
+"Cerulean Dye": 2
+},
+"game": {
+"Light Leather": 12,
+"Cured Light Hide": 3,
+"Pristine Leather": 2,
+"Fine Thread": 1,
+"Cerulean Dye": 1
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Leatherworking",
+"name": "Totemic Leather Gloves",
+"api": {
+"Light Leather": 12,
+"Cured Light Hide": 3,
+"Pristine Leather": 2,
+"Fine Thread": 1,
+"Sulfuric Acid": 2
+},
+"game": {
+"Light Leather": 12,
+"Cured Light Hide": 3,
+"Pristine Leather": 2,
+"Fine Thread": 1,
+"Sulfuric Acid": 1
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Leather Waistguard",
+"api": {
+"Rugged Leather": 12,
+"Cured Thick Hide": 4,
+"Pristine Hide": 10,
+"Heavy Silken Thread": 2,
+"Elemental Water": 8,
+"Pristine Leather": 5
+},
+"game": {
+"Rugged Leather": 12,
+"Cured Thick Hide": 4,
+"Pristine Hide": 10,
+"Heavy Silken Thread": 2,
+"Elemental Water": 3,
+"Pristine Leather": 5
+},
+"source": "wowhead",
+"fav": 90
 },
 {
 "prof": "Leatherworking",
@@ -1123,6 +1845,144 @@
 },
 {
 "prof": "Leatherworking",
+"name": "Warden's Leather Shoulders",
+"api": {
+"Thick Leather": 10,
+"Cured Heavy Hide": 3,
+"Pristine Hide": 4,
+"Silken Thread": 2,
+"Elemental Earth": 3,
+"Pristine Leather": 2
+},
+"game": {
+"Thick Leather": 10,
+"Cured Heavy Hide": 3,
+"Pristine Hide": 4,
+"Silken Thread": 2,
+"Elemental Earth": 1,
+"Pristine Leather": 2
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Leather Bracers",
+"api": {
+"Thick Leather": 12,
+"Cured Heavy Hide": 4,
+"Pristine Hide": 6,
+"Heavy Silken Thread": 2,
+"Elemental Water": 4,
+"Pristine Leather": 3
+},
+"game": {
+"Thick Leather": 12,
+"Cured Heavy Hide": 4,
+"Pristine Hide": 6,
+"Heavy Silken Thread": 2,
+"Elemental Water": 2,
+"Pristine Leather": 3
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Leatherworking",
+"name": "Warden's Leather Bracers",
+"api": {
+"Thick Leather": 12,
+"Cured Heavy Hide": 4,
+"Pristine Hide": 6,
+"Heavy Silken Thread": 2,
+"Elemental Earth": 4,
+"Pristine Leather": 3
+},
+"game": {
+"Thick Leather": 12,
+"Cured Heavy Hide": 4,
+"Pristine Hide": 6,
+"Heavy Silken Thread": 2,
+"Elemental Earth": 2,
+"Pristine Leather": 3
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Leatherworking",
+"name": "Stormrider's Leather Helm",
+"api": {
+"Medium Leather": 12,
+"Cured Medium Hide": 2,
+"Cerulean Dye": 3
+},
+"game": {
+"Medium Leather": 12,
+"Cured Medium Hide": 2,
+"Cerulean Dye": 1
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Leatherworking",
+"name": "Stormrider's Leather Hood",
+"api": {
+"Medium Leather": 8,
+"Cured Medium Hide": 2,
+"Pristine Leather": 4,
+"Fine Thread": 2,
+"Cerulean Dye": 4
+},
+"game": {
+"Medium Leather": 8,
+"Cured Medium Hide": 2,
+"Pristine Leather": 4,
+"Fine Thread": 2,
+"Cerulean Dye": 1
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Leatherworking",
+"name": "Totemic Leather Hood",
+"api": {
+"Medium Leather": 8,
+"Cured Medium Hide": 2,
+"Pristine Leather": 4,
+"Fine Thread": 2,
+"Sulfuric Acid": 4
+},
+"game": {
+"Medium Leather": 8,
+"Cured Medium Hide": 2,
+"Pristine Leather": 4,
+"Fine Thread": 2,
+"Sulfuric Acid": 2
+},
+"source": "wowhead",
+"fav": 30
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Mail Gauntlets",
+"api": {
+"Thick Leather": 16,
+"Cured Thick Hide": 2,
+"Elemental Water": 4
+},
+"game": {
+"Thick Leather": 16,
+"Cured Thick Hide": 2,
+"Elemental Water": 2
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Leatherworking",
 "name": "Stalker's Mail Gauntlets",
 "api": {
 "Thick Leather": 16,
@@ -1136,6 +1996,184 @@
 },
 "source": "wowhead",
 "fav": null
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Mail Bracers",
+"api": {
+"Thick Leather": 12,
+"Cured Heavy Hide": 4,
+"Pristine Hide": 6,
+"Heavy Silken Thread": 2,
+"Elemental Water": 4,
+"Pristine Leather": 3
+},
+"game": {
+"Thick Leather": 12,
+"Cured Heavy Hide": 4,
+"Pristine Hide": 6,
+"Heavy Silken Thread": 2,
+"Elemental Water": 1,
+"Pristine Leather": 3
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Leatherworking",
+"name": "Stalker's Mail Bracers",
+"api": {
+"Thick Leather": 12,
+"Cured Heavy Hide": 4,
+"Pristine Hide": 6,
+"Heavy Silken Thread": 2,
+"Elemental Air": 4,
+"Pristine Leather": 3
+},
+"game": {
+"Thick Leather": 12,
+"Cured Heavy Hide": 4,
+"Pristine Hide": 6,
+"Heavy Silken Thread": 2,
+"Elemental Air": 1,
+"Pristine Leather": 3
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Mail Sabatons",
+"api": {
+"Thick Leather": 16,
+"Cured Thick Hide": 2,
+"Pristine Hide": 8,
+"Heavy Silken Thread": 2,
+"Elemental Water": 6,
+"Pristine Leather": 4
+},
+"game": {
+"Thick Leather": 16,
+"Cured Thick Hide": 2,
+"Pristine Hide": 8,
+"Heavy Silken Thread": 2,
+"Elemental Water": 2,
+"Pristine Leather": 4
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Mail Shoulders",
+"api": {
+"Thick Leather": 10,
+"Cured Heavy Hide": 3,
+"Pristine Hide": 4,
+"Silken Thread": 2,
+"Elemental Water": 3,
+"Pristine Leather": 2
+},
+"game": {
+"Thick Leather": 10,
+"Cured Heavy Hide": 3,
+"Pristine Hide": 4,
+"Silken Thread": 2,
+"Elemental Water": 1,
+"Pristine Leather": 2
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Leatherworking",
+"name": "Stalker's Mail Shoulders",
+"api": {
+"Thick Leather": 10,
+"Cured Heavy Hide": 3,
+"Pristine Hide": 4,
+"Silken Thread": 2,
+"Elemental Air": 3,
+"Pristine Leather": 2
+},
+"game": {
+"Thick Leather": 10,
+"Cured Heavy Hide": 3,
+"Pristine Hide": 4,
+"Silken Thread": 2,
+"Elemental Air": 1,
+"Pristine Leather": 2
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Leatherworking",
+"name": "Skycaller's Mail Belt",
+"api": {
+"Rugged Leather": 12,
+"Cured Thick Hide": 4,
+"Pristine Hide": 10,
+"Heavy Silken Thread": 2,
+"Elemental Water": 8,
+"Pristine Leather": 5
+},
+"game": {
+"Rugged Leather": 12,
+"Cured Thick Hide": 4,
+"Pristine Hide": 10,
+"Heavy Silken Thread": 2,
+"Elemental Water": 3,
+"Pristine Leather": 5
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Leatherworking",
+"name": "Stalker's Mail Belt",
+"api": {
+"Rugged Leather": 12,
+"Cured Thick Hide": 4,
+"Pristine Hide": 10,
+"Heavy Silken Thread": 2,
+"Elemental Air": 8,
+"Pristine Leather": 5
+},
+"game": {
+"Rugged Leather": 12,
+"Cured Thick Hide": 4,
+"Pristine Hide": 10,
+"Heavy Silken Thread": 2,
+"Elemental Air": 3,
+"Pristine Leather": 5
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Enchanting",
+"name": "Truesilver Conduit",
+"api": {
+"Large Radiant Shard": 3,
+"Small Radiant Shard": 1,
+"Star Wood": 2,
+"Greater Nether Essence": 2,
+"Dream Dust": 3,
+"Cerulean Dye": 1,
+"Magenta Dye": 2
+},
+"game": {
+"Large Radiant Shard": 3,
+"Small Radiant Shard": 2,
+"Star Wood": 2,
+"Greater Nether Essence": 2,
+"Dream Dust": 3,
+"Cerulean Dye": 1,
+"Magenta Dye": 2
+},
+"source": "wowhead",
+"fav": 120
 },
 {
 "prof": "Enchanting",
@@ -1192,6 +2230,1629 @@
 },
 "source": "wowhead",
 "fav": 60
+},
+{
+"prof": "Blacksmithing",
+"name": "Thorium Greatmace",
+"api": {
+"Thorium Bar": 30,
+"Heavy Thorium Bar": 4,
+"Essence of Earth": 4,
+"Azerothium Bar": 10,
+"Dense Grinding Stone": 2
+},
+"game": {
+"Thorium Bar": 18,
+"Heavy Thorium Bar": 4,
+"Essence of Earth": 4,
+"Azerothium Bar": 10,
+"Dense Grinding Stone": 2
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Blacksmithing",
+"name": "Officer's Pauldrons",
+"api": {
+"Mithril Bar": 20,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Jade": 8,
+"Large Glowing Shard": 1
+},
+"game": {
+"Mithril Bar": 12,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Jade": 8,
+"Large Glowing Shard": 1
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Blacksmithing",
+"name": "Warder's Pauldrons",
+"api": {
+"Mithril Bar": 20,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Black Pearl": 8,
+"Large Glowing Shard": 1
+},
+"game": {
+"Mithril Bar": 12,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Black Pearl": 4,
+"Large Glowing Shard": 1
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Blacksmithing",
+"name": "Prefect's Pauldrons",
+"api": {
+"Mithril Bar": 20,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Golden Pearl": 8,
+"Large Glowing Shard": 1
+},
+"game": {
+"Mithril Bar": 12,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Golden Pearl": 1,
+"Large Glowing Shard": 1
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Blacksmithing",
+"name": "Justicar's Pauldrons",
+"api": {
+"Mithril Bar": 20,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Globe of Water": 8,
+"Large Glowing Shard": 1
+},
+"game": {
+"Mithril Bar": 12,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Globe of Water": 4,
+"Large Glowing Shard": 1
+},
+"source": "wowhead",
+"fav": 60
+},
+{
+"prof": "Blacksmithing",
+"name": "Prefect's Gloves",
+"api": {
+"Thorium Bar": 8,
+"Solid Grinding Stone": 4,
+"Golden Pearl": 4
+},
+"game": {
+"Thorium Bar": 8,
+"Solid Grinding Stone": 4,
+"Golden Pearl": 1
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Enriched Thorium Leggings",
+"api": {
+"Legionite Bar": 10,
+"Heavy Thorium Bar": 20,
+"Essence of Air": 6,
+"Azerothium Bar": 3
+},
+"game": {
+"Legionite Bar": 10,
+"Heavy Thorium Bar": 12,
+"Essence of Air": 6,
+"Azerothium Bar": 3
+},
+"source": "wowhead",
+"fav": 120
+},
+{
+"prof": "Blacksmithing",
+"name": "Enriched Thorium Breastplate",
+"api": {
+"Legionite Bar": 8,
+"Heavy Thorium Bar": 24,
+"Essence of Air": 4,
+"Essence of Fire": 4,
+"Azerothium Bar": 4
+},
+"game": {
+"Legionite Bar": 8,
+"Heavy Thorium Bar": 16,
+"Essence of Air": 4,
+"Essence of Fire": 4,
+"Azerothium Bar": 4
+},
+"source": "wowhead",
+"fav": 120
+},
+{
+"prof": "Blacksmithing",
+"name": "Prefect's Boots",
+"api": {
+"Steel Bar": 4,
+"Heavy Grinding Stone": 4,
+"Golden Pearl": 4
+},
+"game": {
+"Steel Bar": 4,
+"Heavy Grinding Stone": 4,
+"Golden Pearl": 1
+},
+"source": "wowhead",
+"fav": null
+},
+{
+"prof": "Blacksmithing",
+"name": "Sentinel's Sabatons",
+"api": {
+"Thorium Bar": 20,
+"Solid Grinding Stone": 3,
+"Sandpaper": 4,
+"Sulfuric Acid": 4,
+"Purple Lotus": 6,
+"Pristine Leather": 4
+},
+"game": {
+"Thorium Bar": 12,
+"Solid Grinding Stone": 3,
+"Sandpaper": 4,
+"Sulfuric Acid": 4,
+"Purple Lotus": 6,
+"Pristine Leather": 4
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Blacksmithing",
+"name": "Warder's Sabatons",
+"api": {
+"Thorium Bar": 20,
+"Solid Grinding Stone": 3,
+"Sandpaper": 4,
+"Sulfuric Acid": 4,
+"Black Pearl": 6,
+"Pristine Leather": 4
+},
+"game": {
+"Thorium Bar": 12,
+"Solid Grinding Stone": 3,
+"Sandpaper": 4,
+"Sulfuric Acid": 4,
+"Black Pearl": 3,
+"Pristine Leather": 4
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Blacksmithing",
+"name": "Prefect's Sabatons",
+"api": {
+"Thorium Bar": 20,
+"Solid Grinding Stone": 3,
+"Sandpaper": 4,
+"Sulfuric Acid": 4,
+"Golden Pearl": 6,
+"Pristine Leather": 4
+},
+"game": {
+"Thorium Bar": 12,
+"Solid Grinding Stone": 3,
+"Sandpaper": 4,
+"Sulfuric Acid": 4,
+"Golden Pearl": 1,
+"Pristine Leather": 4
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Blacksmithing",
+"name": "Justicar's Sabatons",
+"api": {
+"Thorium Bar": 20,
+"Solid Grinding Stone": 3,
+"Sandpaper": 4,
+"Sulfuric Acid": 4,
+"Globe of Water": 6,
+"Pristine Leather": 4
+},
+"game": {
+"Thorium Bar": 12,
+"Solid Grinding Stone": 3,
+"Sandpaper": 4,
+"Sulfuric Acid": 4,
+"Globe of Water": 3,
+"Pristine Leather": 4
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Blacksmithing",
+"name": "Officer's Waistguard",
+"api": {
+"Thorium Bar": 24,
+"Solid Grinding Stone": 4,
+"Sandpaper": 6,
+"Sulfuric Acid": 6,
+"Jade": 10
+},
+"game": {
+"Thorium Bar": 16,
+"Solid Grinding Stone": 4,
+"Sandpaper": 6,
+"Sulfuric Acid": 6,
+"Jade": 10
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Blacksmithing",
+"name": "Sentinel's Waistguard",
+"api": {
+"Thorium Bar": 24,
+"Solid Grinding Stone": 4,
+"Sandpaper": 6,
+"Sulfuric Acid": 6,
+"Purple Lotus": 10
+},
+"game": {
+"Thorium Bar": 16,
+"Solid Grinding Stone": 4,
+"Sandpaper": 6,
+"Sulfuric Acid": 6,
+"Purple Lotus": 10
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Blacksmithing",
+"name": "Warder's Waistguard",
+"api": {
+"Thorium Bar": 24,
+"Solid Grinding Stone": 4,
+"Sandpaper": 6,
+"Sulfuric Acid": 6,
+"Black Pearl": 10
+},
+"game": {
+"Thorium Bar": 16,
+"Solid Grinding Stone": 4,
+"Sandpaper": 6,
+"Sulfuric Acid": 6,
+"Black Pearl": 5
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Blacksmithing",
+"name": "Prefect's Waistguard",
+"api": {
+"Thorium Bar": 24,
+"Solid Grinding Stone": 4,
+"Sandpaper": 6,
+"Sulfuric Acid": 6,
+"Golden Pearl": 10
+},
+"game": {
+"Thorium Bar": 16,
+"Solid Grinding Stone": 4,
+"Sandpaper": 6,
+"Sulfuric Acid": 6,
+"Golden Pearl": 1
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Blacksmithing",
+"name": "Justicar's Waistguard",
+"api": {
+"Thorium Bar": 24,
+"Solid Grinding Stone": 4,
+"Sandpaper": 6,
+"Sulfuric Acid": 6,
+"Globe of Water": 10
+},
+"game": {
+"Thorium Bar": 16,
+"Solid Grinding Stone": 4,
+"Sandpaper": 6,
+"Sulfuric Acid": 6,
+"Globe of Water": 5
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Blacksmithing",
+"name": "Officer's Wristguards",
+"api": {
+"Thorium Bar": 16,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Jade": 6,
+"Large Glowing Shard": 1
+},
+"game": {
+"Thorium Bar": 10,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Jade": 6,
+"Large Glowing Shard": 1
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Blacksmithing",
+"name": "Sentinel's Wristguards",
+"api": {
+"Thorium Bar": 16,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Purple Lotus": 6,
+"Large Glowing Shard": 1
+},
+"game": {
+"Thorium Bar": 10,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Purple Lotus": 6,
+"Large Glowing Shard": 1
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Blacksmithing",
+"name": "Warder's Wristguards",
+"api": {
+"Thorium Bar": 16,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Black Pearl": 6,
+"Large Glowing Shard": 1
+},
+"game": {
+"Thorium Bar": 10,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Black Pearl": 3,
+"Large Glowing Shard": 1
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Blacksmithing",
+"name": "Prefect's Wristguards",
+"api": {
+"Thorium Bar": 16,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Golden Pearl": 6,
+"Large Glowing Shard": 1
+},
+"game": {
+"Thorium Bar": 10,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Golden Pearl": 1,
+"Large Glowing Shard": 1
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Blacksmithing",
+"name": "Justicar's Wristguards",
+"api": {
+"Thorium Bar": 16,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Globe of Water": 6,
+"Large Glowing Shard": 1
+},
+"game": {
+"Thorium Bar": 10,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Globe of Water": 3,
+"Large Glowing Shard": 1
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Blacksmithing",
+"name": "Thorium Cestus",
+"api": {
+"Thorium Bar": 20,
+"Heavy Thorium Bar": 8,
+"Essence of Air": 4,
+"Azerothium Bar": 10,
+"Dense Grinding Stone": 1
+},
+"game": {
+"Thorium Bar": 12,
+"Heavy Thorium Bar": 6,
+"Essence of Air": 4,
+"Azerothium Bar": 10,
+"Dense Grinding Stone": 1
+},
+"source": "wowhead",
+"fav": 90
+},
+{
+"prof": "Engineering",
+"name": "Ultralight Goblin Glider",
+"api": {
+"Viridian Dye": 2,
+"Azerothium Bar": 2,
+"Pristine Scale": 8,
+"Thorium Bar": 8
+},
+"game": {
+"Viridian Dye": 2,
+"Azerothium Bar": 2,
+"Pristine Scale": 8,
+"Thorium Bar": 6
+},
+"source": "wowhead",
+"fav": 360
+},
+{
+"prof": "Engineering",
+"name": "Ultrasafe Rechargeable Battery",
+"api": {
+"Sulfuric Acid": 2,
+"Pitchblende": 1,
+"Viridian Dye": 1,
+"Thorium Bar": 3,
+"Mithril Bar": 1,
+"Death Lotus": 1
+},
+"game": {
+"Sulfuric Acid": 2,
+"Pitchblende": 1,
+"Viridian Dye": 1,
+"Thorium Bar": 2,
+"Mithril Bar": 1,
+"Death Lotus": 1
+},
+"source": "wowhead",
+"fav": 360
+},
+{
+"prof": "Tailoring",
+"name": "Filigreed Pearly Gown",
+"api": {
+"Bolt of Woolen Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Small Lustrous Pearl": 2
+},
+"game": {
+"Bolt of Woolen Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 1,
+"Small Lustrous Pearl": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Filigreed Shining Gown",
+"api": {
+"Bolt of Woolen Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Pyrite": 2
+},
+"game": {
+"Bolt of Woolen Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 1,
+"Pyrite": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Shining Gown",
+"api": {
+"Bolt of Silk Cloth": 12,
+"Silken Thread": 2,
+"Cerulean Dye": 6,
+"Pyrite": 6,
+"Silver Bar": 2,
+"Greater Astral Essence": 2
+},
+"game": {
+"Bolt of Silk Cloth": 6,
+"Silken Thread": 2,
+"Cerulean Dye": 4,
+"Pyrite": 6,
+"Silver Bar": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Black Slippers",
+"api": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Black Pearl": 2
+},
+"game": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 1,
+"Cerulean Dye": 1,
+"Black Pearl": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Radiant Slippers",
+"api": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Large Radiant Shard": 2
+},
+"game": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 1,
+"Cerulean Dye": 1,
+"Large Radiant Shard": 1
+},
+"source": "hotfix 2026-12-08",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Gilded Sandals",
+"api": {
+"Bolt of Runecloth": 10,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 10,
+"Cerulean Dye": 6,
+"Gold Bar": 14,
+"Pristine Leather": 4
+},
+"game": {
+"Bolt of Runecloth": 6,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 6,
+"Cerulean Dye": 4,
+"Gold Bar": 6,
+"Pristine Leather": 4
+},
+"source": "hotfix 2026-12-08",
+"fav": 90
+},
+{
+"prof": "Tailoring",
+"name": "Black Sandals",
+"api": {
+"Bolt of Runecloth": 10,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 10,
+"Cerulean Dye": 6,
+"Black Pearl": 14,
+"Pristine Leather": 4
+},
+"game": {
+"Bolt of Runecloth": 6,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 6,
+"Cerulean Dye": 4,
+"Black Pearl": 6,
+"Pristine Leather": 4
+},
+"source": "hotfix 2026-12-08",
+"fav": 90
+},
+{
+"prof": "Tailoring",
+"name": "Radiant Sandals",
+"api": {
+"Bolt of Runecloth": 10,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 10,
+"Cerulean Dye": 6,
+"Large Radiant Shard": 14,
+"Pristine Leather": 4
+},
+"game": {
+"Bolt of Runecloth": 6,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 6,
+"Cerulean Dye": 4,
+"Large Radiant Shard": 2,
+"Pristine Leather": 4
+},
+"source": "hotfix 2026-12-08",
+"fav": 90
+},
+{
+"prof": "Tailoring",
+"name": "Radiant Handwraps",
+"api": {
+"Bolt of Mageweave": 12,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 1,
+"Large Radiant Shard": 4
+},
+"game": {
+"Bolt of Mageweave": 6,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 1,
+"Large Radiant Shard": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Radiant Gloves",
+"api": {
+"Bolt of Runecloth": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 4,
+"Cerulean Dye": 4,
+"Large Radiant Shard": 4
+},
+"game": {
+"Bolt of Runecloth": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Large Radiant Shard": 1
+},
+"source": "hotfix 2026-12-08",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Netherlight Cuffs",
+"api": {
+"Bolt of Mageweave": 18,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 6,
+"Cerulean Dye": 4,
+"Large Radiant Shard": 10,
+"Greater Nether Essence": 4
+},
+"game": {
+"Bolt of Mageweave": 10,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 4,
+"Cerulean Dye": 2,
+"Large Radiant Shard": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Filigreed Shining Leggings",
+"api": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Pyrite": 4
+},
+"game": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 1,
+"Pyrite": 4
+},
+"source": "hotfix 2026-12-08",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Shining Leggings",
+"api": {
+"Bolt of Silk Cloth": 14,
+"Fine Thread": 3,
+"Cerulean Dye": 8,
+"Pyrite": 8,
+"Silver Bar": 2,
+"Greater Astral Essence": 3
+},
+"game": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 3,
+"Cerulean Dye": 4,
+"Pyrite": 8,
+"Silver Bar": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Netherlight Shoulders",
+"api": {
+"Bolt of Mageweave": 16,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 4,
+"Cerulean Dye": 3,
+"Large Radiant Shard": 8,
+"Greater Nether Essence": 2
+},
+"game": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 3,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Large Radiant Shard": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Filigreed Pristine Circlet",
+"api": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Pristine Leather": 6
+},
+"game": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 1,
+"Pristine Leather": 6
+},
+"source": "hotfix 2026-12-08",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Filigreed Shining Circlet",
+"api": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Pyrite": 6
+},
+"game": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 1,
+"Pyrite": 6
+},
+"source": "hotfix 2026-12-08",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Novice Ardent's Sash",
+"api": {
+"Bolt of Linen Cloth": 12,
+"Fine Thread": 2,
+"Minor Healing Potion": 2
+},
+"game": {
+"Bolt of Linen Cloth": 8,
+"Fine Thread": 2,
+"Minor Healing Potion": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Shining Sash",
+"api": {
+"Bolt of Silk Cloth": 8,
+"Fine Thread": 4,
+"Cerulean Dye": 3,
+"Pyrite": 3
+},
+"game": {
+"Bolt of Silk Cloth": 4,
+"Fine Thread": 4,
+"Cerulean Dye": 2,
+"Pyrite": 3
+},
+"source": "hotfix 2026-12-08",
+"fav": 30
+},
+{
+"prof": "Tailoring",
+"name": "Radiant Cord",
+"api": {
+"Bolt of Mageweave": 28,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 6,
+"Cerulean Dye": 4,
+"Large Radiant Shard": 12
+},
+"game": {
+"Bolt of Mageweave": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 3,
+"Cerulean Dye": 2,
+"Large Radiant Shard": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Black Waistcord",
+"api": {
+"Bolt of Runecloth": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 8,
+"Cerulean Dye": 5,
+"Black Pearl": 12
+},
+"game": {
+"Bolt of Runecloth": 4,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 4,
+"Cerulean Dye": 4,
+"Black Pearl": 6
+},
+"source": "hotfix 2026-12-08",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Radiant Waistcord",
+"api": {
+"Bolt of Runecloth": 8,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 8,
+"Cerulean Dye": 5,
+"Large Radiant Shard": 12
+},
+"game": {
+"Bolt of Runecloth": 4,
+"Heavy Silken Thread": 4,
+"Magenta Dye": 4,
+"Cerulean Dye": 4,
+"Large Radiant Shard": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": 60
+},
+{
+"prof": "Tailoring",
+"name": "Runecloth Bag",
+"api": {
+"Bolt of Runecloth": 5,
+"Rugged Leather": 2,
+"Rune Thread": 1,
+"Magenta Dye": 4,
+"Cerulean Dye": 2
+},
+"game": {
+"Bolt of Runecloth": 5,
+"Rugged Leather": 2,
+"Rune Thread": 1
+},
+"source": "hotfix 2026-12-08",
+"fav": null
+},
+{
+"prof": "Tailoring",
+"name": "Bottomless Reagent Bag",
+"api": {
+"Bolt of Runecloth": 8,
+"Mooncloth": 12,
+"Large Brilliant Shard": 2,
+"Pristine Leather": 5,
+"Rune Thread": 2,
+"Pristine Hide": 5,
+"Pristine Scale": 5
+},
+"game": {
+"Bolt of Runecloth": 8,
+"Mooncloth": 4,
+"Large Brilliant Shard": 2,
+"Pristine Leather": 5,
+"Rune Thread": 2,
+"Pristine Hide": 5,
+"Pristine Scale": 5
+},
+"source": "hotfix 2026-12-08",
+"fav": null
+},
+{
+"prof": "Leatherworking",
+"name": "Warden's Leather Boots",
+"api": {
+"Thick Leather": 16,
+"Cured Thick Hide": 2,
+"Pristine Hide": 8,
+"Heavy Silken Thread": 2,
+"Elemental Earth": 6,
+"Pristine Leather": 4
+},
+"game": {
+"Thick Leather": 16,
+"Cured Thick Hide": 2,
+"Pristine Hide": 8,
+"Heavy Silken Thread": 2,
+"Elemental Earth": 2,
+"Pristine Leather": 4
+},
+"source": "hotfix 2026-12-08",
+"fav": 90
+},
+{
+"prof": "Leatherworking",
+"name": "Totemic Leather Tunic",
+"api": {
+"Medium Leather": 10,
+"Cured Medium Hide": 3,
+"Pristine Leather": 6,
+"Fine Thread": 3,
+"Sulfuric Acid": 6
+},
+"game": {
+"Medium Leather": 10,
+"Cured Medium Hide": 3,
+"Pristine Leather": 6,
+"Fine Thread": 3,
+"Sulfuric Acid": 3
+},
+"source": "hotfix 2026-12-08",
+"fav": 30
+},
+{
+"prof": "Leatherworking",
+"name": "Warden's Leather Gauntlets",
+"api": {
+"Thick Leather": 16,
+"Cured Thick Hide": 2,
+"Elemental Earth": 4
+},
+"game": {
+"Thick Leather": 16,
+"Cured Thick Hide": 2,
+"Elemental Earth": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": null
+},
+{
+"prof": "Leatherworking",
+"name": "Stalker's Leather Gloves",
+"api": {
+"Heavy Leather": 16,
+"Cured Heavy Hide": 2,
+"Pristine Hide": 2,
+"Silken Thread": 2,
+"Elemental Air": 2,
+"Pristine Leather": 1
+},
+"game": {
+"Heavy Leather": 16,
+"Cured Heavy Hide": 2,
+"Pristine Hide": 2,
+"Silken Thread": 2,
+"Elemental Air": 1,
+"Pristine Leather": 1
+},
+"source": "hotfix 2026-12-08",
+"fav": 60
+},
+{
+"prof": "Leatherworking",
+"name": "Warden's Leather Waistguard",
+"api": {
+"Rugged Leather": 12,
+"Cured Thick Hide": 4,
+"Pristine Hide": 10,
+"Heavy Silken Thread": 2,
+"Elemental Earth": 8,
+"Pristine Leather": 5
+},
+"game": {
+"Rugged Leather": 12,
+"Cured Thick Hide": 4,
+"Pristine Hide": 10,
+"Heavy Silken Thread": 2,
+"Elemental Earth": 3,
+"Pristine Leather": 5
+},
+"source": "hotfix 2026-12-08",
+"fav": 90
+},
+{
+"prof": "Leatherworking",
+"name": "Stalker's Mail Sabatons",
+"api": {
+"Thick Leather": 16,
+"Cured Thick Hide": 2,
+"Pristine Hide": 8,
+"Heavy Silken Thread": 2,
+"Elemental Air": 6,
+"Pristine Leather": 4
+},
+"game": {
+"Thick Leather": 16,
+"Cured Thick Hide": 2,
+"Pristine Hide": 8,
+"Heavy Silken Thread": 2,
+"Elemental Air": 2,
+"Pristine Leather": 4
+},
+"source": "hotfix 2026-12-08",
+"fav": 90
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Weapon - Revelation",
+"api": {
+"Soul Dust": 8,
+"Large Glimmering Shard": 6,
+"Greater Astral Essence": 2,
+"Cerulean Dye": 4,
+"Sulfuric Acid": 4
+},
+"game": {
+"Soul Dust": 8,
+"Large Glimmering Shard": 6,
+"Greater Astral Essence": 2,
+"Cerulean Dye": 2,
+"Sulfuric Acid": 4
+},
+"source": "hotfix 2026-12-08",
+"fav": 45
+},
+{
+"prof": "Enchanting",
+"name": "Enchant 2H Weapon - Mighty Spell Power",
+"api": {
+"Fel Crystal": 4,
+"Greater Eternal Essence": 6,
+"Essence of Earth": 4,
+"Essence of Undeath": 4,
+"Nexus Crystal": 4,
+"Torbernite": 2
+},
+"game": {
+"Fel Crystal": 2,
+"Greater Eternal Essence": 6,
+"Essence of Earth": 4,
+"Essence of Undeath": 4,
+"Nexus Crystal": 2,
+"Torbernite": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": 240
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Gloves - Holy Power",
+"api": {
+"Nexus Crystal": 2,
+"Large Brilliant Shard": 5,
+"Stratholme Holy Water": 5,
+"Frayed Abomination Stitching": 2
+},
+"game": {
+"Nexus Crystal": 2,
+"Large Brilliant Shard": 5,
+"Stratholme Holy Water": 2,
+"Frayed Abomination Stitching": 1
+},
+"source": "hotfix 2026-12-08",
+"fav": 240
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Gloves - Arcane Power",
+"api": {
+"Nexus Crystal": 2,
+"Large Brilliant Shard": 5,
+"Skin of Shadow": 2
+},
+"game": {
+"Nexus Crystal": 2,
+"Large Brilliant Shard": 5,
+"Skin of Shadow": 1
+},
+"source": "hotfix 2026-12-08",
+"fav": 240
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Gloves - Superior Strength",
+"api": {
+"Nexus Crystal": 4,
+"Greater Eternal Essence": 8,
+"Essence of Earth": 4
+},
+"game": {
+"Nexus Crystal": 4,
+"Greater Eternal Essence": 8,
+"Essence of Earth": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": 240
+},
+{
+"prof": "Enchanting",
+"name": "Libram of Invocation",
+"api": {
+"Large Radiant Shard": 3,
+"Greater Nether Essence": 3,
+"Dream Dust": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 1,
+"Scroll of Strength II": 4
+},
+"game": {
+"Large Radiant Shard": 2,
+"Greater Nether Essence": 3,
+"Dream Dust": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 1,
+"Scroll of Strength II": 4
+},
+"source": "hotfix 2026-12-08",
+"fav": 120
+},
+{
+"prof": "Enchanting",
+"name": "Totem of Ancestral Protection",
+"api": {
+"Large Radiant Shard": 4,
+"Greater Nether Essence": 2,
+"Dream Dust": 2,
+"Sandpaper": 4,
+"Sulfuric Acid": 2,
+"Star Wood": 2
+},
+"game": {
+"Large Radiant Shard": 2,
+"Greater Nether Essence": 2,
+"Dream Dust": 2,
+"Sandpaper": 4,
+"Sulfuric Acid": 2,
+"Star Wood": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": 120
+},
+{
+"prof": "Enchanting",
+"name": "Idol of the Dream",
+"api": {
+"Large Brilliant Shard": 2,
+"Greater Eternal Essence": 4,
+"Illusion Dust": 6,
+"Viridian Dye": 8,
+"Magenta Dye": 4,
+"Cerulean Dye": 2,
+"Star Wood": 4
+},
+"game": {
+"Large Brilliant Shard": 2,
+"Greater Eternal Essence": 4,
+"Illusion Dust": 6,
+"Viridian Dye": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Star Wood": 4
+},
+"source": "hotfix 2026-12-08",
+"fav": 240
+},
+{
+"prof": "Enchanting",
+"name": "Libram of Holy Alacrity",
+"api": {
+"Large Brilliant Shard": 4,
+"Greater Eternal Essence": 3,
+"Illusion Dust": 4,
+"Viridian Dye": 8,
+"Magenta Dye": 4,
+"Cerulean Dye": 2,
+"Scroll of Intellect IV": 4
+},
+"game": {
+"Large Brilliant Shard": 4,
+"Greater Eternal Essence": 3,
+"Illusion Dust": 4,
+"Viridian Dye": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Scroll of Intellect IV": 4
+},
+"source": "hotfix 2026-12-08",
+"fav": 240
+},
+{
+"prof": "Enchanting",
+"name": "Totem of Thunder",
+"api": {
+"Large Brilliant Shard": 1,
+"Greater Eternal Essence": 8,
+"Illusion Dust": 10,
+"Viridian Dye": 8,
+"Magenta Dye": 4,
+"Cerulean Dye": 2,
+"Star Wood": 4
+},
+"game": {
+"Large Brilliant Shard": 1,
+"Greater Eternal Essence": 8,
+"Illusion Dust": 10,
+"Viridian Dye": 4,
+"Magenta Dye": 2,
+"Cerulean Dye": 2,
+"Star Wood": 4
+},
+"source": "hotfix 2026-12-08",
+"fav": 240
+},
+{
+"prof": "Enchanting",
+"name": "Radiant Staff",
+"api": {
+"Large Radiant Shard": 6,
+"Small Radiant Shard": 2,
+"Star Wood": 4,
+"Greater Nether Essence": 4,
+"Dream Dust": 6,
+"Cerulean Dye": 2,
+"Magenta Dye": 4
+},
+"game": {
+"Large Radiant Shard": 4,
+"Small Radiant Shard": 2,
+"Star Wood": 4,
+"Greater Nether Essence": 4,
+"Dream Dust": 6,
+"Cerulean Dye": 2,
+"Magenta Dye": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": 120
+},
+{
+"prof": "Enchanting",
+"name": "Dreamstaff",
+"api": {
+"Large Radiant Shard": 4,
+"Small Radiant Shard": 4,
+"Star Wood": 4,
+"Greater Nether Essence": 6,
+"Dream Dust": 8,
+"Cerulean Dye": 2,
+"Magenta Dye": 4
+},
+"game": {
+"Large Radiant Shard": 4,
+"Small Radiant Shard": 2,
+"Star Wood": 4,
+"Greater Nether Essence": 6,
+"Dream Dust": 8,
+"Cerulean Dye": 2,
+"Magenta Dye": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": 120
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Necklace - Strength",
+"api": {
+"Greater Nether Essence": 4,
+"Large Radiant Shard": 4,
+"Dream Dust": 10,
+"Sulfuric Acid": 4,
+"Bauxite": 4
+},
+"game": {
+"Greater Nether Essence": 4,
+"Large Radiant Shard": 2,
+"Dream Dust": 10,
+"Sulfuric Acid": 4,
+"Bauxite": 4
+},
+"source": "hotfix 2026-12-08",
+"fav": 120
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Necklace - Healing Power",
+"api": {
+"Greater Nether Essence": 3,
+"Large Radiant Shard": 5,
+"Dream Dust": 4,
+"Pyrite": 4,
+"Rosecap": 4
+},
+"game": {
+"Greater Nether Essence": 3,
+"Large Radiant Shard": 2,
+"Dream Dust": 4,
+"Pyrite": 4,
+"Rosecap": 4
+},
+"source": "hotfix 2026-12-08",
+"fav": 120
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Necklace - Agility",
+"api": {
+"Greater Nether Essence": 2,
+"Large Radiant Shard": 8,
+"Dream Dust": 6,
+"Sulfuric Acid": 4,
+"Magenta Dye": 4
+},
+"game": {
+"Greater Nether Essence": 2,
+"Large Radiant Shard": 2,
+"Dream Dust": 6,
+"Sulfuric Acid": 4,
+"Magenta Dye": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": 120
+},
+{
+"prof": "Enchanting",
+"name": "Enchant Necklace - Deflection",
+"api": {
+"Greater Nether Essence": 8,
+"Large Radiant Shard": 2,
+"Dream Dust": 2,
+"Cerulean Dye": 4,
+"Magenta Dye": 4
+},
+"game": {
+"Greater Nether Essence": 8,
+"Large Radiant Shard": 2,
+"Dream Dust": 2,
+"Cerulean Dye": 2,
+"Magenta Dye": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": 120
+},
+{
+"prof": "Blacksmithing",
+"name": "Warder's Gauntlet",
+"api": {
+"Steel Bar": 10,
+"Heavy Grinding Stone": 4,
+"Sandpaper": 4,
+"Sulfuric Acid": 2,
+"Black Pearl": 4
+},
+"game": {
+"Steel Bar": 10,
+"Heavy Grinding Stone": 4,
+"Sandpaper": 4,
+"Sulfuric Acid": 2,
+"Black Pearl": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": 60
+},
+{
+"prof": "Blacksmithing",
+"name": "Justicar's Gauntlet",
+"api": {
+"Steel Bar": 10,
+"Heavy Grinding Stone": 4,
+"Sandpaper": 4,
+"Sulfuric Acid": 2,
+"Globe of Water": 4
+},
+"game": {
+"Steel Bar": 10,
+"Heavy Grinding Stone": 4,
+"Sandpaper": 4,
+"Sulfuric Acid": 2,
+"Globe of Water": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": 60
+},
+{
+"prof": "Blacksmithing",
+"name": "Sentinel's Pauldrons",
+"api": {
+"Mithril Bar": 20,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Purple Lotus": 8,
+"Large Glowing Shard": 1
+},
+"game": {
+"Mithril Bar": 12,
+"Solid Grinding Stone": 2,
+"Sandpaper": 6,
+"Sulfuric Acid": 4,
+"Purple Lotus": 8,
+"Large Glowing Shard": 1
+},
+"source": "hotfix 2026-12-08",
+"fav": 60
+},
+{
+"prof": "Blacksmithing",
+"name": "Enriched Thorium Helm",
+"api": {
+"Legionite Bar": 6,
+"Heavy Thorium Bar": 16,
+"Essence of Fire": 6,
+"Azerothium Bar": 3
+},
+"game": {
+"Legionite Bar": 6,
+"Heavy Thorium Bar": 10,
+"Essence of Fire": 6,
+"Azerothium Bar": 3
+},
+"source": "hotfix 2026-12-08",
+"fav": 120
+},
+{
+"prof": "Blacksmithing",
+"name": "Officer's Sabatons",
+"api": {
+"Thorium Bar": 20,
+"Solid Grinding Stone": 3,
+"Sandpaper": 4,
+"Sulfuric Acid": 4,
+"Jade": 6,
+"Pristine Leather": 4
+},
+"game": {
+"Thorium Bar": 12,
+"Solid Grinding Stone": 3,
+"Sandpaper": 4,
+"Sulfuric Acid": 4,
+"Jade": 6,
+"Pristine Leather": 4
+},
+"source": "hotfix 2026-12-08",
+"fav": 90
+},
+{
+"prof": "Blacksmithing",
+"name": "Legionite Glaive",
+"api": {
+"Legionite Bar": 15,
+"Heavy Thorium Bar": 8,
+"Azerothium Bar": 10,
+"Torbernite": 4,
+"Death Lotus": 1
+},
+"game": {
+"Legionite Bar": 15,
+"Heavy Thorium Bar": 6,
+"Azerothium Bar": 10,
+"Torbernite": 4,
+"Death Lotus": 1
+},
+"source": "hotfix 2026-12-08",
+"fav": 120
+},
+{
+"prof": "Engineering",
+"name": "Unsanctified Grenade",
+"api": {
+"Truesilver Transformer": 1,
+"Enchanted Thorium Bar": 2,
+"Dense Blasting Powder": 3,
+"Runecloth": 2
+},
+"game": {
+"Truesilver Transformer": 1,
+"Dense Blasting Powder": 3,
+"Runecloth": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": null
+},
+{
+"prof": "Engineering",
+"name": "Floppy Goggles",
+"api": {
+"Ornate Spyglass": 1,
+"Gyrochronatom": 1,
+"Bolt of Mageweave": 4
+},
+"game": {
+"Ornate Spyglass": 1,
+"Gyrochronatom": 1,
+"Bolt of Mageweave": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": 180
+},
+{
+"prof": "Engineering",
+"name": "Stealthman 52",
+"api": {
+"Essence of Air": 6,
+"Illusion Dust": 6,
+"Torbernite": 2,
+"Legionite Bar": 2,
+"Marefoil": 4
+},
+"game": {
+"Illusion Dust": 2
+},
+"source": "hotfix 2026-12-08",
+"fav": 360
 }
 ]
 }
