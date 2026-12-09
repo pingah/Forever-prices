@@ -63,6 +63,10 @@ header { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-
 .hstat { text-align: center; padding: 12px 8px; border-radius: 12px; background: var(--raised); border: 1px solid var(--line); display: flex; flex-direction: column; }
 .hstat b { font-size: 22px; color: var(--accent); }
 .hstat span { font-size: 12px; color: var(--muted); }
+.htabs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 24px; }
+.htabs li { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.htabs li .linkbtn { font-weight: 600; text-align: left; align-self: flex-start; }
+.htabs li span { color: var(--muted); font-size: 0.92em; }
 .hgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
 .hcard { background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 14px; min-width: 0; }
 .hcard.feat { border-color: var(--accent); }
@@ -285,48 +289,38 @@ details .fine { margin-top: 8px; }
       <section class="panel home" aria-labelledby="home-h" data-tab="home">
         <div class="hero">
           <div class="eyebrow">WoW Forever · US Horde PvP auction house</div>
-          <h2 id="home-h">Your gold-making and raid-prep dashboard</h2>
+          <h2 id="home-h">Welcome to Ping Ah’s All-In-One</h2>
           <p>Hourly auction house updates to help you make better decisions on what to craft, farm and buy, whatever your profession or class.</p>
-          <div class="row" style="justify-content:center"><button type="button" data-go="setup">Set up in Settings</button><button type="button" data-go="today">Go to Today's plan</button></div>
-          <div class="chips"><span class="chip">No addon or scanning</span><span class="chip">No login</span><span class="chip">Works on phone</span></div>
-        </div>
-        <div class="hstats">
-          <div class="hstat"><b>Hourly</b><span>fresh AH prices from Blizzard</span></div>
-          <div class="hstat"><b>7,000+</b><span>items with price history</span></div>
-          <div class="hstat"><b>2,100+</b><span>recipes, all professions</span></div>
-          <div class="hstat"><b>9</b><span>classes covered</span></div>
         </div>
         <div class="group">
-          <span class="eyebrow">Get started in a minute</span>
+          <span class="eyebrow">How to use it</span>
           <ol class="hsteps">
-            <li><b>Open <button type="button" class="linkbtn" data-go="setup">Settings</button></b> and set your class, level and two professions with their skill (plus First Aid, Cooking or Fishing). It saves in your own browser.</li>
-            <li><b>Check <button type="button" class="linkbtn" data-go="today">Today</button></b> for your crafting plan and <button type="button" class="linkbtn" data-go="farm">Farming</button> for today's best farm.</li>
-            <li><b>Explore the rest</b> below. Every name is a link.</li>
+            <li>Open <button type="button" class="linkbtn" data-go="setup">Settings</button> and set your class, level and professions. It saves in your browser.</li>
+            <li>Pick a tab from the menu at the top. Every tab uses your settings and the latest prices.</li>
+            <li>Prices update every hour by themselves, so just refresh to see the newest.</li>
           </ol>
         </div>
-        <div class="group"><span class="eyebrow">Make gold</span><div class="hgrid">
-          <div class="hcard feat"><h3><span class="ic">⚗️</span><button type="button" class="linkbtn" data-go="today">Today's plan</button></h3><p>The most profitable crafts for your professions, ranked by gold per hour using each recipe's real cast time. Sized to your time, gold and the market, with a shopping list and “pay up to” prices.</p></div>
-          <div class="hcard"><h3><span class="ic">📜</span><button type="button" class="linkbtn" data-go="recipes">Recipes</button></h3><p>Every recipe for every profession with material cost, sell price and profit right now, where to get them, and recipes worth buying.</p></div>
-          <div class="hcard"><h3><span class="ic">✨</span><button type="button" class="linkbtn" data-go="ench">Enchants</button></h3><p>Look up any of 177 enchants and see what its materials cost on the AH today.</p></div>
-          <div class="hcard"><h3><span class="ic">🪙</span><button type="button" class="linkbtn" data-go="rep">Favor</button></h3><p>The best Merchant's Favor buys across every profession, with cost, reputation needed and profit.</p></div>
-          <div class="hcard"><h3><span class="ic">📋</span><button type="button" class="linkbtn" data-go="writs">Writs</button></h3><p>The cheapest writs for Durotar Supply reputation.</p></div>
-          <div class="hcard"><h3><span class="ic">📈</span><button type="button" class="linkbtn" data-go="history">Charts</button></h3><p>Hourly price history for any item as zoomable candles, with highs, lows and how today compares with the week.</p></div>
-        </div></div>
-        <div class="group"><span class="eyebrow">Level and farm</span><div class="hgrid">
-          <div class="hcard feat"><h3><span class="ic">🌾</span><button type="button" class="linkbtn" data-go="farm">Farming</button></h3><p>Tap <b>Work it out</b> for the best farm spot for your level and professions at today's prices, the best herb run, and what to sell now or hold.</p></div>
-          <div class="hcard"><h3><span class="ic">🛠️</span><button type="button" class="linkbtn" data-go="level">Profession guides</button></h3><p>The cheapest 1–300 route for every crafting profession at today's prices, plus Herbalism, Mining, Skinning and Fishing guides.</p></div>
-        </div></div>
-        <div class="group"><span class="eyebrow">Get raid ready</span><div class="hgrid">
-          <div class="hcard"><h3><span class="ic">🛡️</span><button type="button" class="linkbtn" data-go="gear">Pre-BiS</button></h3><p>Pre-raid gear and a backup for every slot, for every class and spec, with sources and AH prices. Tick what you have.</p></div>
-          <div class="hcard"><h3><span class="ic">🎒</span><button type="button" class="linkbtn" data-go="raid">Raid bag</button></h3><p>Everything your class and role needs for a raid night, with live prices and a heads-up when it's a good time to buy.</p></div>
-          <div class="hcard"><h3><span class="ic">🌳</span><button type="button" class="linkbtn" data-go="specs">Specs</button></h3><p>Main raid, PvP and leveling builds for every class.</p></div>
-          <div class="hcard"><h3><span class="ic">🎯</span><button type="button" class="linkbtn" data-go="sim">Sim</button></h3><p>MythicSim's Forever DPS simulator, built in, to test your own gear and talents.</p></div>
-        </div></div>
         <div class="group">
-          <span class="eyebrow">Tip</span>
-          <p style="margin:0">On <button type="button" class="linkbtn" data-go="prices">Prices</button> you can paste your own Auctionator export to test something. It only lasts until you refresh and doesn't change anything for anyone else.</p>
+          <span class="eyebrow">What each tab does</span>
+          <ul class="htabs">
+            <li><button type="button" class="linkbtn" data-go="today">Today</button><span>Your most profitable crafts right now, with a shopping list.</span></li>
+            <li><button type="button" class="linkbtn" data-go="history">Charts</button><span>Price history for any item, so you can see if it's cheap or dear.</span></li>
+            <li><button type="button" class="linkbtn" data-go="level">Profession guides</button><span>The cheapest route to 300 for any profession at today's prices.</span></li>
+            <li><button type="button" class="linkbtn" data-go="recipes">Recipes</button><span>Every recipe's cost and profit, and where to learn it.</span></li>
+            <li><button type="button" class="linkbtn" data-go="ench">Enchants</button><span>What any enchant costs to make today.</span></li>
+            <li><button type="button" class="linkbtn" data-go="rep">Favor</button><span>The best things to spend Merchant's Favor on.</span></li>
+            <li><button type="button" class="linkbtn" data-go="writs">Writs</button><span>The cheapest Craftsman's Writs for reputation, and which ones pay you.</span></li>
+            <li><button type="button" class="linkbtn" data-go="farm">Farming</button><span>Tap Work it out for the best place to farm today.</span></li>
+            <li><button type="button" class="linkbtn" data-go="gear">Pre-BiS</button><span>Pre-raid gear for your class and spec, with where to get it.</span></li>
+            <li><button type="button" class="linkbtn" data-go="raid">Raid bag</button><span>Consumables for raid night, with prices and when to buy.</span></li>
+            <li><button type="button" class="linkbtn" data-go="specs">Specs</button><span>Talent builds for every class.</span></li>
+            <li><button type="button" class="linkbtn" data-go="sim">Sim</button><span>Test your gear and talents in a DPS simulator.</span></li>
+            <li><button type="button" class="linkbtn" data-go="lists">Lists</button><span>Auctionator shopping lists for everything in here.</span></li>
+            <li><button type="button" class="linkbtn" data-go="setup">Settings</button><span>Your class, level and professions. Start here.</span></li>
+            <li><button type="button" class="linkbtn" data-go="prices">Prices</button><span>Paste your own Auctionator scan to test something.</span></li>
+          </ul>
         </div>
-        <div class="note">Forever is still new, so some info (recipes, drop spots, gear, builds) might not be 100% right. If something looks off, DM Ping Ah and it'll get fixed. All feedback welcome!</div>
+        <p class="fine">Something look wrong? DM Ping Ah and it'll get fixed.</p>
       </section>
 
       <section class="panel" aria-labelledby="ench-h" data-tab="ench">
