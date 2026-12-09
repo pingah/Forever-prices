@@ -29,6 +29,8 @@ KNOWN_VENDOR = {"Coarse Thread", "Fine Thread", "Silken Thread", "Heavy Silken T
     "Strong Flux", "Simple Wood", "Star Wood", "Copper Rod", "Empty Vial", "Leaded Vial", "Crystal Vial", "Imbued Vial",
     "Mild Spices", "Hot Spices", "Soothing Spices", "Stormwind Seasoning Herbs", "Simple Flour", "Refreshing Spring Water",
     "Ice Cold Milk", "Rhapsody Malt", "Holiday Spirits", "Holiday Spices", "Fishing Line", "Spool of Light Chartreuse Silk Thread", "Fine Sand", "Coal"}
+WAGO_BUILD = None
+WAGO_PREV = ""
 FAVOR = {}  # spell ID -> (Merchant's Favor cost, minimum reputation value)
 
 
@@ -38,9 +40,9 @@ def http(url, timeout=120):
         return r.read().decode("utf-8-sig")
 
 
-def wago_table(name):
+def wago_table(name, build=None):
     """A DB2 table for WoW Forever from wago.tools, as a list of dicts (or None)."""
-    global WAGO_BUILD
+    global WAGO_BUILD, WAGO_PREV
     if WAGO_BUILD is None:
         try:
             builds = json.loads(http("https://wago.tools/api/builds"))
@@ -56,13 +58,15 @@ def wago_table(name):
             live = [b for b in builds.get("wowf") or [] if isinstance(b, dict) and b.get("version")]
             say("wowf builds:", [b.get("version") for b in live[:5]])
             WAGO_BUILD = live[0]["version"] if live else (cands[0][1] if cands else "")
+            WAGO_PREV = live[1]["version"] if len(live) > 1 else ""
         except Exception as e:  # noqa: BLE001
             say("wago builds failed:", repr(e)); WAGO_BUILD = ""
-    if not WAGO_BUILD:
+    b = build or WAGO_BUILD
+    if not b:
         return None
     try:
-        rows = list(csv.DictReader(io.StringIO(http(f"https://wago.tools/db2/{name}/csv?build={WAGO_BUILD}", 300))))
-        say("wago", name, WAGO_BUILD, len(rows), "rows; columns:", list(rows[0])[:20] if rows else None)
+        rows = list(csv.DictReader(io.StringIO(http(f"https://wago.tools/db2/{name}/csv?build={b}", 300))))
+        say("wago", name, b, len(rows), "rows; columns:", list(rows[0])[:20] if rows else None)
         return rows
     except Exception as e:  # noqa: BLE001
         say("wago", name, "failed:", repr(e)); return None
@@ -205,6 +209,42 @@ def main():
     except Exception as e:  # noqa: BLE001
         say("cast times failed:", repr(e))
     sla = wago_table("SkillLineAbility")
+
+    # Reagents from the game client's own tables (newest build). Blizzard's API can lag behind hotfixes
+    # and client patches, so where the two disagree the game data wins. Diffs go to data/reagent-changes.json.
+    def spell_reagents(build=None):
+        out_ = {}
+        for r in wago_table("SpellReagents", build) or []:
+            try:
+                sp = int(r.get("SpellID") or 0)
+            except ValueError:
+                continue
+            m = {}
+            for i in range(8):
+                try:
+                    it, n = int(r.get(f"Reagent_{i}") or 0), int(r.get(f"ReagentCount_{i}") or 0)
+                except ValueError:
+                    continue
+                if it > 0 and n > 0:
+                    m[it] = m.get(it, 0) + n
+            if m:
+                out_[sp] = m
+        return out_
+    game_mats = spell_reagents()
+    prev_mats = spell_reagents(WAGO_PREV) if WAGO_PREV else {}
+    say("game reagents for", len(game_mats), "spells (build", WAGO_BUILD, "); previous build", WAGO_PREV, len(prev_mats))
+    id_name = {v: k for k, v in REAGENT_IDS.items()}
+    def item_name(i):
+        if i not in id_name:
+            try:
+                id_name[i] = (get(REGION, f"/data/wow/item/{i}", ns, tok) or {}).get("name") or ""
+            except Exception:  # noqa: BLE001
+                id_name[i] = ""
+        return id_name[i]
+    changes = []
+    if prev_mats:
+        moved = [sp for sp in set(game_mats) | set(prev_mats) if game_mats.get(sp) != prev_mats.get(sp)]
+        say("spells whose reagents changed between", WAGO_PREV, "and", WAGO_BUILD, ":", len(moved))
     if sla:
         byid = {}
         for row in sla:
@@ -224,6 +264,15 @@ def main():
                     say("SkillLineAbility sample for", row["name"], row["id"], dict(list(m.items())[:20]))
                     names = True
                 sp = int(m.get("Spell") or 0)
+                g = game_mats.get(sp)
+                if g:
+                    named = {item_name(i): n for i, n in g.items()}
+                    if all(named) and named != row["mats"]:
+                        pm = prev_mats.get(sp)
+                        prev = {item_name(i): n for i, n in pm.items()} if pm else None
+                        changes.append({"prof": prof, "name": row["name"], "api": row["mats"], "game": named,
+                                        "prevBuild": prev, "newThisBuild": prev is not None and prev != named})
+                        row["mats"] = named
                 if sp in cast_of and cast_of[sp] > 0:
                     row["cast"] = cast_of[sp]
                 try:
@@ -249,6 +298,10 @@ def main():
                 if sp in att and att[sp][2]:
                     row["trainer"] = 1
             say(prof, "cast times:", sorted(__import__("collections").Counter(r.get("cast") for r in rows).items(), key=lambda x: -x[1])[:5], "favor recipes:", sum(1 for r in rows if r.get("fav")), "skill from AllTheThings:", hit, "estimated:", est, "of", len(rows), "trainer:", sum(1 for r in rows if r.get("trainer")))
+    say("reagents corrected from game data:", len(changes), "; changed in the newest build:", sum(1 for c in changes if c["newThisBuild"]))
+    for c in changes[:400]:
+        say("  ", c["prof"], "|", c["name"], "| API", c["api"], "| game", c["game"], "| NEW" if c["newThisBuild"] else "")
+    json.dump({"build": WAGO_BUILD, "prev": WAGO_PREV, "changes": changes}, open(os.path.join(OUT, "reagent-changes.json"), "w"), indent=0)
     for rows in out.values():
         for row in rows:
             row.pop("id", None)
