@@ -330,6 +330,35 @@ def main():
             changes.append({"prof": prof, "name": row["name"], "api": row["mats"], "game": wm, "source": "wowhead", "fav": row.get("fav")})
             row["mats"] = wm
     say("wowhead tooltips read:", wh_ok, "of", len(jobs), "; reagents differ from API/client:", wh_changed)
+    # Known hotfixes that no feed carries yet, from patch-diff write-ups (data/reagent-hotfixes.json).
+    # Each change applies only while the recipe still shows the old amount, so it retires itself once
+    # Blizzard's data catches up.
+    try:
+        hf = json.load(open(os.path.join(OUT, "reagent-hotfixes.json")))["recipes"]
+    except Exception:  # noqa: BLE001
+        hf = {}
+    hf_applied = hf_done = hf_conflict = 0
+    for prof, rows in out.items():
+        for row in rows:
+            v = hf.get(row["name"])
+            if not v or v.get("prof") != prof:
+                continue
+            before = dict(row["mats"])
+            for it, (old, new) in v["changes"].items():
+                cur = row["mats"].get(it)
+                if (new == 0 and cur is None) or cur == new:
+                    hf_done += 1
+                elif old is None or cur == old:
+                    if new == 0:
+                        row["mats"].pop(it, None)
+                    else:
+                        row["mats"][it] = new
+                    hf_applied += 1
+                else:
+                    hf_conflict += 1; say("hotfix conflict:", prof, row["name"], it, "has", cur, "expected", old, "->", new)
+            if row["mats"] != before:
+                changes.append({"prof": prof, "name": row["name"], "api": before, "game": dict(row["mats"]), "source": "hotfix " + str(json.load(open(os.path.join(OUT, "reagent-hotfixes.json"))).get("hotfix")), "fav": row.get("fav")})
+    say("hotfix reagent changes applied:", hf_applied, "already live:", hf_done, "conflicts:", hf_conflict)
     say("reagents corrected from game data:", len(changes), "; changed in the newest build:", sum(1 for c in changes if c.get("newThisBuild")))
     for c in changes[:400]:
         say("  ", c["prof"], "|", c["name"], "| was", c["api"], "| now", c["game"], "|", c.get("source", "client"))

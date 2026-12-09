@@ -1,0 +1,2704 @@
+{
+ "source": "https://www.wowhead.com/forever/news/massive-crafting-cost-nerfs-in-wow-forever-384156",
+ "hotfix": "2026-12-08",
+ "recipes": {
+  "Enriched Thorium Breastplate": {
+   "prof": "Blacksmithing",
+   "spell": 1252344,
+   "changes": {
+    "Heavy Thorium Bar": [
+     24,
+     16
+    ]
+   }
+  },
+  "Enriched Thorium Helm": {
+   "prof": "Blacksmithing",
+   "spell": 1252346,
+   "changes": {
+    "Heavy Thorium Bar": [
+     16,
+     10
+    ]
+   }
+  },
+  "Enriched Thorium Leggings": {
+   "prof": "Blacksmithing",
+   "spell": 1252345,
+   "changes": {
+    "Heavy Thorium Bar": [
+     20,
+     12
+    ]
+   }
+  },
+  "Justicar's Gauntlet": {
+   "prof": "Blacksmithing",
+   "spell": 1252319,
+   "changes": {
+    "Globe of Water": [
+     4,
+     2
+    ]
+   }
+  },
+  "Justicar's Pauldrons": {
+   "prof": "Blacksmithing",
+   "spell": 1252329,
+   "changes": {
+    "Mithril Bar": [
+     20,
+     12
+    ],
+    "Globe of Water": [
+     8,
+     4
+    ]
+   }
+  },
+  "Justicar's Sabatons": {
+   "prof": "Blacksmithing",
+   "spell": 1252314,
+   "changes": {
+    "Globe of Water": [
+     6,
+     3
+    ],
+    "Thorium Bar": [
+     20,
+     12
+    ]
+   }
+  },
+  "Justicar's Waistguard": {
+   "prof": "Blacksmithing",
+   "spell": 1252324,
+   "changes": {
+    "Globe of Water": [
+     10,
+     5
+    ],
+    "Thorium Bar": [
+     24,
+     16
+    ]
+   }
+  },
+  "Justicar's Wristguards": {
+   "prof": "Blacksmithing",
+   "spell": 1252334,
+   "changes": {
+    "Globe of Water": [
+     6,
+     3
+    ],
+    "Thorium Bar": [
+     16,
+     10
+    ]
+   }
+  },
+  "Legionite Glaive": {
+   "prof": "Blacksmithing",
+   "spell": 1252368,
+   "changes": {
+    "Heavy Thorium Bar": [
+     8,
+     6
+    ]
+   }
+  },
+  "Officer's Pauldrons": {
+   "prof": "Blacksmithing",
+   "spell": 1252325,
+   "changes": {
+    "Mithril Bar": [
+     20,
+     12
+    ]
+   }
+  },
+  "Officer's Sabatons": {
+   "prof": "Blacksmithing",
+   "spell": 1252310,
+   "changes": {
+    "Thorium Bar": [
+     20,
+     12
+    ]
+   }
+  },
+  "Officer's Waistguard": {
+   "prof": "Blacksmithing",
+   "spell": 1252320,
+   "changes": {
+    "Thorium Bar": [
+     24,
+     16
+    ]
+   }
+  },
+  "Officer's Wristguards": {
+   "prof": "Blacksmithing",
+   "spell": 1252330,
+   "changes": {
+    "Thorium Bar": [
+     16,
+     10
+    ]
+   }
+  },
+  "Prefect's Belt": {
+   "prof": "Blacksmithing",
+   "spell": 1252308,
+   "changes": {
+    "Golden Pearl": [
+     2,
+     1
+    ]
+   }
+  },
+  "Prefect's Boots": {
+   "prof": "Blacksmithing",
+   "spell": 1252298,
+   "changes": {
+    "Golden Pearl": [
+     4,
+     1
+    ]
+   }
+  },
+  "Prefect's Gauntlet": {
+   "prof": "Blacksmithing",
+   "spell": 1252318,
+   "changes": {
+    "Golden Pearl": [
+     4,
+     1
+    ]
+   }
+  },
+  "Prefect's Gloves": {
+   "prof": "Blacksmithing",
+   "spell": 1252303,
+   "changes": {
+    "Golden Pearl": [
+     4,
+     1
+    ]
+   }
+  },
+  "Prefect's Pauldrons": {
+   "prof": "Blacksmithing",
+   "spell": 1252328,
+   "changes": {
+    "Mithril Bar": [
+     20,
+     12
+    ],
+    "Golden Pearl": [
+     8,
+     1
+    ]
+   }
+  },
+  "Prefect's Sabatons": {
+   "prof": "Blacksmithing",
+   "spell": 1252313,
+   "changes": {
+    "Thorium Bar": [
+     20,
+     12
+    ],
+    "Golden Pearl": [
+     6,
+     1
+    ]
+   }
+  },
+  "Prefect's Waistguard": {
+   "prof": "Blacksmithing",
+   "spell": 1252323,
+   "changes": {
+    "Thorium Bar": [
+     24,
+     16
+    ],
+    "Golden Pearl": [
+     10,
+     1
+    ]
+   }
+  },
+  "Prefect's Wristguards": {
+   "prof": "Blacksmithing",
+   "spell": 1252333,
+   "changes": {
+    "Thorium Bar": [
+     16,
+     10
+    ],
+    "Golden Pearl": [
+     6,
+     1
+    ]
+   }
+  },
+  "Sentinel's Pauldrons": {
+   "prof": "Blacksmithing",
+   "spell": 1252326,
+   "changes": {
+    "Mithril Bar": [
+     20,
+     12
+    ]
+   }
+  },
+  "Sentinel's Sabatons": {
+   "prof": "Blacksmithing",
+   "spell": 1252311,
+   "changes": {
+    "Thorium Bar": [
+     20,
+     12
+    ]
+   }
+  },
+  "Sentinel's Waistguard": {
+   "prof": "Blacksmithing",
+   "spell": 1252321,
+   "changes": {
+    "Thorium Bar": [
+     24,
+     16
+    ]
+   }
+  },
+  "Sentinel's Wristguards": {
+   "prof": "Blacksmithing",
+   "spell": 1252331,
+   "changes": {
+    "Thorium Bar": [
+     16,
+     10
+    ]
+   }
+  },
+  "Thorium Cestus": {
+   "prof": "Blacksmithing",
+   "spell": 1252363,
+   "changes": {
+    "Thorium Bar": [
+     20,
+     12
+    ],
+    "Heavy Thorium Bar": [
+     8,
+     6
+    ]
+   }
+  },
+  "Thorium Greatmace": {
+   "prof": "Blacksmithing",
+   "spell": 1252362,
+   "changes": {
+    "Thorium Bar": [
+     30,
+     18
+    ]
+   }
+  },
+  "Warder's Gauntlet": {
+   "prof": "Blacksmithing",
+   "spell": 1252317,
+   "changes": {
+    "Black Pearl": [
+     4,
+     2
+    ]
+   }
+  },
+  "Warder's Pauldrons": {
+   "prof": "Blacksmithing",
+   "spell": 1252327,
+   "changes": {
+    "Mithril Bar": [
+     20,
+     12
+    ],
+    "Black Pearl": [
+     8,
+     4
+    ]
+   }
+  },
+  "Warder's Sabatons": {
+   "prof": "Blacksmithing",
+   "spell": 1252312,
+   "changes": {
+    "Black Pearl": [
+     6,
+     3
+    ],
+    "Thorium Bar": [
+     20,
+     12
+    ]
+   }
+  },
+  "Warder's Waistguard": {
+   "prof": "Blacksmithing",
+   "spell": 1252322,
+   "changes": {
+    "Black Pearl": [
+     10,
+     5
+    ],
+    "Thorium Bar": [
+     24,
+     16
+    ]
+   }
+  },
+  "Warder's Wristguards": {
+   "prof": "Blacksmithing",
+   "spell": 1252332,
+   "changes": {
+    "Black Pearl": [
+     6,
+     3
+    ],
+    "Thorium Bar": [
+     16,
+     10
+    ]
+   }
+  },
+  "Dreamstaff": {
+   "prof": "Enchanting",
+   "spell": 1249064,
+   "changes": {
+    "Small Radiant Shard": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     4,
+     2
+    ]
+   }
+  },
+  "Enchant 2H Weapon - Mighty Spell Power": {
+   "prof": "Enchanting",
+   "spell": 1248607,
+   "changes": {
+    "Nexus Crystal": [
+     4,
+     2
+    ],
+    "Fel Crystal": [
+     4,
+     2
+    ]
+   }
+  },
+  "Enchant Gloves - Arcane Power": {
+   "prof": "Enchanting",
+   "spell": 1213626,
+   "changes": {
+    "Skin of Shadow": [
+     2,
+     1
+    ]
+   }
+  },
+  "Enchant Gloves - Holy Power": {
+   "prof": "Enchanting",
+   "spell": 1213622,
+   "changes": {
+    "Frayed Abomination Stitching": [
+     2,
+     1
+    ],
+    "Stratholme Holy Water": [
+     5,
+     2
+    ]
+   }
+  },
+  "Enchant Gloves - Superior Strength": {
+   "prof": "Enchanting",
+   "spell": 1248640,
+   "changes": {
+    "Essence of Earth": [
+     4,
+     2
+    ]
+   }
+  },
+  "Enchant Necklace - Agility": {
+   "prof": "Enchanting",
+   "spell": 1249059,
+   "changes": {
+    "Large Radiant Shard": [
+     8,
+     2
+    ],
+    "Magenta Dye": [
+     4,
+     2
+    ]
+   }
+  },
+  "Enchant Necklace - Deflection": {
+   "prof": "Enchanting",
+   "spell": 1249060,
+   "changes": {
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     4,
+     2
+    ]
+   }
+  },
+  "Enchant Necklace - Healing Power": {
+   "prof": "Enchanting",
+   "spell": 1249058,
+   "changes": {
+    "Large Radiant Shard": [
+     5,
+     2
+    ]
+   }
+  },
+  "Enchant Necklace - Spell Power": {
+   "prof": "Enchanting",
+   "spell": 1249057,
+   "changes": {
+    "Large Radiant Shard": [
+     3,
+     2
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     4,
+     2
+    ]
+   }
+  },
+  "Enchant Necklace - Strength": {
+   "prof": "Enchanting",
+   "spell": 1249019,
+   "changes": {
+    "Large Radiant Shard": [
+     4,
+     2
+    ]
+   }
+  },
+  "Enchant Weapon - Revelation": {
+   "prof": "Enchanting",
+   "spell": 1248805,
+   "changes": {
+    "Cerulean Dye": [
+     4,
+     2
+    ]
+   }
+  },
+  "Idol of the Dream": {
+   "prof": "Enchanting",
+   "spell": 1249128,
+   "changes": {
+    "Magenta Dye": [
+     4,
+     2
+    ],
+    "Viridian Dye": [
+     8,
+     4
+    ]
+   }
+  },
+  "Libram of Holy Alacrity": {
+   "prof": "Enchanting",
+   "spell": 1249152,
+   "changes": {
+    "Magenta Dye": [
+     4,
+     2
+    ],
+    "Viridian Dye": [
+     8,
+     4
+    ]
+   }
+  },
+  "Libram of Invocation": {
+   "prof": "Enchanting",
+   "spell": 1249006,
+   "changes": {
+    "Large Radiant Shard": [
+     3,
+     2
+    ]
+   }
+  },
+  "Radiant Staff": {
+   "prof": "Enchanting",
+   "spell": 1249061,
+   "changes": {
+    "Large Radiant Shard": [
+     6,
+     4
+    ],
+    "Magenta Dye": [
+     4,
+     2
+    ]
+   }
+  },
+  "Totem of Ancestral Protection": {
+   "prof": "Enchanting",
+   "spell": 1249015,
+   "changes": {
+    "Large Radiant Shard": [
+     4,
+     2
+    ]
+   }
+  },
+  "Totem of Thunder": {
+   "prof": "Enchanting",
+   "spell": 1249154,
+   "changes": {
+    "Magenta Dye": [
+     4,
+     2
+    ],
+    "Viridian Dye": [
+     8,
+     4
+    ]
+   }
+  },
+  "Truesilver Conduit": {
+   "prof": "Enchanting",
+   "spell": 1249069,
+   "changes": {
+    "Small Radiant Shard": [
+     1,
+     2
+    ]
+   }
+  },
+  "Floppy Goggles": {
+   "prof": "Engineering",
+   "spell": 1308183,
+   "changes": {
+    "Bolt of Mageweave": [
+     4,
+     2
+    ]
+   }
+  },
+  "Stealthman 52": {
+   "prof": "Engineering",
+   "spell": 1266940,
+   "changes": {
+    "Illusion Dust": [
+     6,
+     2
+    ],
+    "Essence of Air": [
+     null,
+     0
+    ],
+    "Torbernite": [
+     null,
+     0
+    ],
+    "Marefoil": [
+     null,
+     0
+    ],
+    "Legionite Bar": [
+     null,
+     0
+    ]
+   }
+  },
+  "Ultralight Goblin Glider": {
+   "prof": "Engineering",
+   "spell": 1266938,
+   "changes": {
+    "Thorium Bar": [
+     8,
+     6
+    ]
+   }
+  },
+  "Ultrasafe Rechargeable Battery": {
+   "prof": "Engineering",
+   "spell": 1266935,
+   "changes": {
+    "Thorium Bar": [
+     3,
+     2
+    ]
+   }
+  },
+  "Unsanctified Grenade": {
+   "prof": "Engineering",
+   "spell": 1317270,
+   "changes": {
+    "Enchanted Thorium Bar": [
+     null,
+     0
+    ]
+   }
+  },
+  "Skycaller's Leather Boots": {
+   "prof": "Leatherworking",
+   "spell": 1255044,
+   "changes": {
+    "Elemental Water": [
+     6,
+     2
+    ]
+   }
+  },
+  "Skycaller's Leather Bracers": {
+   "prof": "Leatherworking",
+   "spell": 1255051,
+   "changes": {
+    "Elemental Water": [
+     4,
+     2
+    ]
+   }
+  },
+  "Skycaller's Leather Gauntlets": {
+   "prof": "Leatherworking",
+   "spell": 1255037,
+   "changes": {
+    "Elemental Water": [
+     4,
+     2
+    ]
+   }
+  },
+  "Skycaller's Leather Gloves": {
+   "prof": "Leatherworking",
+   "spell": 1255066,
+   "changes": {
+    "Elemental Water": [
+     2,
+     1
+    ]
+   }
+  },
+  "Skycaller's Leather Shoulders": {
+   "prof": "Leatherworking",
+   "spell": 1255056,
+   "changes": {
+    "Elemental Water": [
+     3,
+     1
+    ]
+   }
+  },
+  "Skycaller's Leather Waistguard": {
+   "prof": "Leatherworking",
+   "spell": 1255032,
+   "changes": {
+    "Elemental Water": [
+     8,
+     3
+    ]
+   }
+  },
+  "Skycaller's Mail Belt": {
+   "prof": "Leatherworking",
+   "spell": 1254984,
+   "changes": {
+    "Elemental Water": [
+     8,
+     3
+    ]
+   }
+  },
+  "Skycaller's Mail Bracers": {
+   "prof": "Leatherworking",
+   "spell": 1255002,
+   "changes": {
+    "Elemental Water": [
+     4,
+     1
+    ]
+   }
+  },
+  "Skycaller's Mail Gauntlets": {
+   "prof": "Leatherworking",
+   "spell": 1254988,
+   "changes": {
+    "Elemental Water": [
+     4,
+     2
+    ]
+   }
+  },
+  "Skycaller's Mail Sabatons": {
+   "prof": "Leatherworking",
+   "spell": 1254996,
+   "changes": {
+    "Elemental Water": [
+     6,
+     2
+    ]
+   }
+  },
+  "Skycaller's Mail Shoulders": {
+   "prof": "Leatherworking",
+   "spell": 1255006,
+   "changes": {
+    "Elemental Water": [
+     3,
+     1
+    ]
+   }
+  },
+  "Stalker's Leather Gloves": {
+   "prof": "Leatherworking",
+   "spell": 1255069,
+   "changes": {
+    "Elemental Air": [
+     2,
+     1
+    ]
+   }
+  },
+  "Stalker's Mail Belt": {
+   "prof": "Leatherworking",
+   "spell": 1254985,
+   "changes": {
+    "Elemental Air": [
+     8,
+     3
+    ]
+   }
+  },
+  "Stalker's Mail Bracers": {
+   "prof": "Leatherworking",
+   "spell": 1255003,
+   "changes": {
+    "Elemental Air": [
+     4,
+     1
+    ]
+   }
+  },
+  "Stalker's Mail Gauntlets": {
+   "prof": "Leatherworking",
+   "spell": 1254989,
+   "changes": {
+    "Elemental Air": [
+     4,
+     2
+    ]
+   }
+  },
+  "Stalker's Mail Sabatons": {
+   "prof": "Leatherworking",
+   "spell": 1254997,
+   "changes": {
+    "Elemental Air": [
+     6,
+     2
+    ]
+   }
+  },
+  "Stalker's Mail Shoulders": {
+   "prof": "Leatherworking",
+   "spell": 1255007,
+   "changes": {
+    "Elemental Air": [
+     3,
+     1
+    ]
+   }
+  },
+  "Stormrider's Leather Boots": {
+   "prof": "Leatherworking",
+   "spell": 1255117,
+   "changes": {
+    "Cerulean Dye": [
+     3,
+     1
+    ]
+   }
+  },
+  "Stormrider's Leather Gloves": {
+   "prof": "Leatherworking",
+   "spell": 1255126,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Stormrider's Leather Helm": {
+   "prof": "Leatherworking",
+   "spell": 1255089,
+   "changes": {
+    "Cerulean Dye": [
+     3,
+     1
+    ]
+   }
+  },
+  "Stormrider's Leather Hood": {
+   "prof": "Leatherworking",
+   "spell": 1255105,
+   "changes": {
+    "Cerulean Dye": [
+     4,
+     1
+    ]
+   }
+  },
+  "Stormrider's Leather Kilt": {
+   "prof": "Leatherworking",
+   "spell": 1255083,
+   "changes": {
+    "Cerulean Dye": [
+     8,
+     1
+    ]
+   }
+  },
+  "Stormrider's Leather Pants": {
+   "prof": "Leatherworking",
+   "spell": 1255111,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Stormrider's Leather Tunic": {
+   "prof": "Leatherworking",
+   "spell": 1255098,
+   "changes": {
+    "Cerulean Dye": [
+     6,
+     1
+    ]
+   }
+  },
+  "Totemic Leather Boots": {
+   "prof": "Leatherworking",
+   "spell": 1255118,
+   "changes": {
+    "Sulfuric Acid": [
+     3,
+     2
+    ]
+   }
+  },
+  "Totemic Leather Gloves": {
+   "prof": "Leatherworking",
+   "spell": 1255127,
+   "changes": {
+    "Sulfuric Acid": [
+     2,
+     1
+    ]
+   }
+  },
+  "Totemic Leather Hood": {
+   "prof": "Leatherworking",
+   "spell": 1255106,
+   "changes": {
+    "Sulfuric Acid": [
+     4,
+     2
+    ]
+   }
+  },
+  "Totemic Leather Leggings": {
+   "prof": "Leatherworking",
+   "spell": 1255084,
+   "changes": {
+    "Sulfuric Acid": [
+     8,
+     4
+    ]
+   }
+  },
+  "Totemic Leather Tunic": {
+   "prof": "Leatherworking",
+   "spell": 1255099,
+   "changes": {
+    "Sulfuric Acid": [
+     6,
+     3
+    ]
+   }
+  },
+  "Warden's Leather Boots": {
+   "prof": "Leatherworking",
+   "spell": 1255045,
+   "changes": {
+    "Elemental Earth": [
+     6,
+     2
+    ]
+   }
+  },
+  "Warden's Leather Bracers": {
+   "prof": "Leatherworking",
+   "spell": 1255052,
+   "changes": {
+    "Elemental Earth": [
+     4,
+     2
+    ]
+   }
+  },
+  "Warden's Leather Gauntlets": {
+   "prof": "Leatherworking",
+   "spell": 1255038,
+   "changes": {
+    "Elemental Earth": [
+     4,
+     2
+    ]
+   }
+  },
+  "Warden's Leather Gloves": {
+   "prof": "Leatherworking",
+   "spell": 1255068,
+   "changes": {
+    "Elemental Earth": [
+     2,
+     1
+    ]
+   }
+  },
+  "Warden's Leather Shoulders": {
+   "prof": "Leatherworking",
+   "spell": 1255057,
+   "changes": {
+    "Elemental Earth": [
+     3,
+     1
+    ]
+   }
+  },
+  "Warden's Leather Waistguard": {
+   "prof": "Leatherworking",
+   "spell": 1255033,
+   "changes": {
+    "Elemental Earth": [
+     8,
+     3
+    ]
+   }
+  },
+  "Black Cord": {
+   "prof": "Tailoring",
+   "spell": 1257447,
+   "changes": {
+    "Bolt of Mageweave": [
+     28,
+     8
+    ],
+    "Black Pearl": [
+     12,
+     6
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     6,
+     3
+    ]
+   }
+  },
+  "Black Gloves": {
+   "prof": "Tailoring",
+   "spell": 1257476,
+   "changes": {
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     4,
+     2
+    ]
+   }
+  },
+  "Black Handwraps": {
+   "prof": "Tailoring",
+   "spell": 1257439,
+   "changes": {
+    "Bolt of Mageweave": [
+     12,
+     6
+    ],
+    "Black Pearl": [
+     4,
+     2
+    ]
+   }
+  },
+  "Black Sandals": {
+   "prof": "Tailoring",
+   "spell": 1257482,
+   "changes": {
+    "Black Pearl": [
+     14,
+     6
+    ],
+    "Bolt of Runecloth": [
+     10,
+     6
+    ],
+    "Cerulean Dye": [
+     6,
+     4
+    ],
+    "Magenta Dye": [
+     10,
+     6
+    ]
+   }
+  },
+  "Black Slippers": {
+   "prof": "Tailoring",
+   "spell": 1257429,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ],
+    "Magenta Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Black Waistcord": {
+   "prof": "Tailoring",
+   "spell": 1257469,
+   "changes": {
+    "Black Pearl": [
+     12,
+     6
+    ],
+    "Bolt of Runecloth": [
+     8,
+     4
+    ],
+    "Cerulean Dye": [
+     5,
+     4
+    ],
+    "Magenta Dye": [
+     8,
+     4
+    ]
+   }
+  },
+  "Bottomless Reagent Bag": {
+   "prof": "Tailoring",
+   "spell": 1257495,
+   "changes": {
+    "Mooncloth": [
+     12,
+     4
+    ]
+   }
+  },
+  "Fiery Cord": {
+   "prof": "Tailoring",
+   "spell": 1257446,
+   "changes": {
+    "Bolt of Mageweave": [
+     28,
+     8
+    ],
+    "Heart of Fire": [
+     12,
+     6
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     6,
+     3
+    ]
+   }
+  },
+  "Fiery Gloves": {
+   "prof": "Tailoring",
+   "spell": 1257475,
+   "changes": {
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     4,
+     2
+    ]
+   }
+  },
+  "Fiery Handwraps": {
+   "prof": "Tailoring",
+   "spell": 1257438,
+   "changes": {
+    "Bolt of Mageweave": [
+     12,
+     6
+    ],
+    "Heart of Fire": [
+     4,
+     2
+    ]
+   }
+  },
+  "Fiery Sandals": {
+   "prof": "Tailoring",
+   "spell": 1257481,
+   "changes": {
+    "Heart of Fire": [
+     14,
+     6
+    ],
+    "Bolt of Runecloth": [
+     10,
+     6
+    ],
+    "Cerulean Dye": [
+     6,
+     4
+    ],
+    "Magenta Dye": [
+     10,
+     6
+    ]
+   }
+  },
+  "Fiery Slippers": {
+   "prof": "Tailoring",
+   "spell": 1257428,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Fiery Waistcord": {
+   "prof": "Tailoring",
+   "spell": 1257468,
+   "changes": {
+    "Heart of Fire": [
+     12,
+     6
+    ],
+    "Bolt of Runecloth": [
+     8,
+     4
+    ],
+    "Cerulean Dye": [
+     5,
+     4
+    ],
+    "Magenta Dye": [
+     8,
+     4
+    ]
+   }
+  },
+  "Filigreed Flame Circlet": {
+   "prof": "Tailoring",
+   "spell": 1257415,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Filigreed Flame Gown": {
+   "prof": "Tailoring",
+   "spell": 1257378,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Filigreed Flame Leggings": {
+   "prof": "Tailoring",
+   "spell": 1257396,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Filigreed Pearly Circlet": {
+   "prof": "Tailoring",
+   "spell": 1257417,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Filigreed Pearly Gown": {
+   "prof": "Tailoring",
+   "spell": 1257380,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Filigreed Pearly Leggings": {
+   "prof": "Tailoring",
+   "spell": 1257398,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Filigreed Pristine Circlet": {
+   "prof": "Tailoring",
+   "spell": 1257413,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Filigreed Pristine Gown": {
+   "prof": "Tailoring",
+   "spell": 1257376,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Filigreed Pristine Leggings": {
+   "prof": "Tailoring",
+   "spell": 1257394,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Filigreed Shadow Circlet": {
+   "prof": "Tailoring",
+   "spell": 1257416,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Filigreed Shadow Gown": {
+   "prof": "Tailoring",
+   "spell": 1257379,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Filigreed Shadow Leggings": {
+   "prof": "Tailoring",
+   "spell": 1257397,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Filigreed Shining Circlet": {
+   "prof": "Tailoring",
+   "spell": 1257418,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Filigreed Shining Gown": {
+   "prof": "Tailoring",
+   "spell": 1257381,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Filigreed Shining Leggings": {
+   "prof": "Tailoring",
+   "spell": 1257399,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Filigreed Silky Circlet": {
+   "prof": "Tailoring",
+   "spell": 1257414,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Filigreed Silky Gown": {
+   "prof": "Tailoring",
+   "spell": 1257377,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Filigreed Silky Leggings": {
+   "prof": "Tailoring",
+   "spell": 1257395,
+   "changes": {
+    "Cerulean Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Flame Circlet": {
+   "prof": "Tailoring",
+   "spell": 1257402,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     10,
+     6
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Greater Astral Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Flame Gloves": {
+   "prof": "Tailoring",
+   "spell": 1257384,
+   "changes": {
+    "Cerulean Dye": [
+     3,
+     2
+    ]
+   }
+  },
+  "Flame Gown": {
+   "prof": "Tailoring",
+   "spell": 1257408,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     12,
+     6
+    ],
+    "Cerulean Dye": [
+     6,
+     4
+    ],
+    "Greater Astral Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Flame Leggings": {
+   "prof": "Tailoring",
+   "spell": 1257421,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     14,
+     8
+    ],
+    "Cerulean Dye": [
+     8,
+     4
+    ],
+    "Greater Astral Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Flame Sash": {
+   "prof": "Tailoring",
+   "spell": 1257390,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     8,
+     4
+    ],
+    "Cerulean Dye": [
+     3,
+     2
+    ]
+   }
+  },
+  "Frothing Cord": {
+   "prof": "Tailoring",
+   "spell": 1257445,
+   "changes": {
+    "Bolt of Mageweave": [
+     28,
+     8
+    ],
+    "Globe of Water": [
+     12,
+     6
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     6,
+     3
+    ]
+   }
+  },
+  "Frothing Gloves": {
+   "prof": "Tailoring",
+   "spell": 1257474,
+   "changes": {
+    "Globe of Water": [
+     4,
+     2
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     4,
+     2
+    ]
+   }
+  },
+  "Frothing Handwraps": {
+   "prof": "Tailoring",
+   "spell": 1257437,
+   "changes": {
+    "Bolt of Mageweave": [
+     12,
+     6
+    ],
+    "Globe of Water": [
+     4,
+     2
+    ]
+   }
+  },
+  "Frothing Sandals": {
+   "prof": "Tailoring",
+   "spell": 1257480,
+   "changes": {
+    "Globe of Water": [
+     14,
+     6
+    ],
+    "Bolt of Runecloth": [
+     10,
+     6
+    ],
+    "Cerulean Dye": [
+     6,
+     4
+    ],
+    "Magenta Dye": [
+     10,
+     6
+    ]
+   }
+  },
+  "Frothing Slippers": {
+   "prof": "Tailoring",
+   "spell": 1257427,
+   "changes": {
+    "Globe of Water": [
+     2,
+     1
+    ],
+    "Cerulean Dye": [
+     2,
+     1
+    ],
+    "Magenta Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Frothing Waistcord": {
+   "prof": "Tailoring",
+   "spell": 1257467,
+   "changes": {
+    "Globe of Water": [
+     12,
+     6
+    ],
+    "Bolt of Runecloth": [
+     8,
+     4
+    ],
+    "Cerulean Dye": [
+     5,
+     4
+    ],
+    "Magenta Dye": [
+     8,
+     4
+    ]
+   }
+  },
+  "Gilded Cord": {
+   "prof": "Tailoring",
+   "spell": 1257444,
+   "changes": {
+    "Gold Bar": [
+     12,
+     6
+    ],
+    "Bolt of Mageweave": [
+     28,
+     8
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     6,
+     3
+    ]
+   }
+  },
+  "Gilded Gloves": {
+   "prof": "Tailoring",
+   "spell": 1257473,
+   "changes": {
+    "Gold Bar": [
+     4,
+     2
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     4,
+     2
+    ]
+   }
+  },
+  "Gilded Handwraps": {
+   "prof": "Tailoring",
+   "spell": 1257436,
+   "changes": {
+    "Bolt of Mageweave": [
+     12,
+     6
+    ]
+   }
+  },
+  "Gilded Sandals": {
+   "prof": "Tailoring",
+   "spell": 1257479,
+   "changes": {
+    "Gold Bar": [
+     14,
+     6
+    ],
+    "Bolt of Runecloth": [
+     10,
+     6
+    ],
+    "Cerulean Dye": [
+     6,
+     4
+    ],
+    "Magenta Dye": [
+     10,
+     6
+    ]
+   }
+  },
+  "Gilded Slippers": {
+   "prof": "Tailoring",
+   "spell": 1257426,
+   "changes": {
+    "Gold Bar": [
+     2,
+     1
+    ],
+    "Cerulean Dye": [
+     2,
+     1
+    ],
+    "Magenta Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Gilded Waistcord": {
+   "prof": "Tailoring",
+   "spell": 1257466,
+   "changes": {
+    "Gold Bar": [
+     12,
+     6
+    ],
+    "Bolt of Runecloth": [
+     8,
+     4
+    ],
+    "Cerulean Dye": [
+     5,
+     4
+    ],
+    "Magenta Dye": [
+     8,
+     4
+    ]
+   }
+  },
+  "Golden Cord": {
+   "prof": "Tailoring",
+   "spell": 1257448,
+   "changes": {
+    "Bolt of Mageweave": [
+     28,
+     8
+    ],
+    "Golden Pearl": [
+     12,
+     1
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     6,
+     3
+    ]
+   }
+  },
+  "Golden Gloves": {
+   "prof": "Tailoring",
+   "spell": 1257477,
+   "changes": {
+    "Golden Pearl": [
+     4,
+     1
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     4,
+     2
+    ]
+   }
+  },
+  "Golden Handwraps": {
+   "prof": "Tailoring",
+   "spell": 1257440,
+   "changes": {
+    "Bolt of Mageweave": [
+     12,
+     6
+    ],
+    "Golden Pearl": [
+     4,
+     1
+    ]
+   }
+  },
+  "Golden Sandals": {
+   "prof": "Tailoring",
+   "spell": 1257483,
+   "changes": {
+    "Golden Pearl": [
+     14,
+     2
+    ],
+    "Bolt of Runecloth": [
+     10,
+     6
+    ],
+    "Cerulean Dye": [
+     6,
+     4
+    ],
+    "Magenta Dye": [
+     10,
+     6
+    ]
+   }
+  },
+  "Golden Slippers": {
+   "prof": "Tailoring",
+   "spell": 1257430,
+   "changes": {
+    "Golden Pearl": [
+     2,
+     1
+    ],
+    "Cerulean Dye": [
+     2,
+     1
+    ],
+    "Magenta Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Golden Waistcord": {
+   "prof": "Tailoring",
+   "spell": 1257470,
+   "changes": {
+    "Golden Pearl": [
+     12,
+     2
+    ],
+    "Bolt of Runecloth": [
+     8,
+     4
+    ],
+    "Cerulean Dye": [
+     5,
+     4
+    ],
+    "Magenta Dye": [
+     8,
+     4
+    ]
+   }
+  },
+  "Mageweave Reagent Bag": {
+   "prof": "Tailoring",
+   "spell": 1257443,
+   "changes": {
+    "Bolt of Mageweave": [
+     4,
+     2
+    ]
+   }
+  },
+  "Netherflame Cuffs": {
+   "prof": "Tailoring",
+   "spell": 1257458,
+   "changes": {
+    "Bolt of Mageweave": [
+     18,
+     10
+    ],
+    "Heart of Fire": [
+     10,
+     6
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     6,
+     4
+    ],
+    "Greater Nether Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Netherflame Shoulders": {
+   "prof": "Tailoring",
+   "spell": 1257452,
+   "changes": {
+    "Bolt of Mageweave": [
+     16,
+     8
+    ],
+    "Heart of Fire": [
+     8,
+     4
+    ],
+    "Cerulean Dye": [
+     3,
+     2
+    ],
+    "Magenta Dye": [
+     4,
+     2
+    ],
+    "Greater Nether Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Netherfroth Cuffs": {
+   "prof": "Tailoring",
+   "spell": 1257457,
+   "changes": {
+    "Bolt of Mageweave": [
+     18,
+     10
+    ],
+    "Globe of Water": [
+     10,
+     6
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     6,
+     4
+    ],
+    "Greater Nether Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Netherfroth Shoulders": {
+   "prof": "Tailoring",
+   "spell": 1257451,
+   "changes": {
+    "Bolt of Mageweave": [
+     16,
+     8
+    ],
+    "Globe of Water": [
+     8,
+     4
+    ],
+    "Cerulean Dye": [
+     3,
+     2
+    ],
+    "Magenta Dye": [
+     4,
+     2
+    ],
+    "Greater Nether Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Nethergeld Cuffs": {
+   "prof": "Tailoring",
+   "spell": 1257456,
+   "changes": {
+    "Gold Bar": [
+     10,
+     6
+    ],
+    "Bolt of Mageweave": [
+     18,
+     10
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     6,
+     4
+    ],
+    "Greater Nether Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Nethergeld Shoulders": {
+   "prof": "Tailoring",
+   "spell": 1257450,
+   "changes": {
+    "Gold Bar": [
+     8,
+     4
+    ],
+    "Bolt of Mageweave": [
+     16,
+     8
+    ],
+    "Cerulean Dye": [
+     3,
+     2
+    ],
+    "Magenta Dye": [
+     4,
+     2
+    ],
+    "Greater Nether Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Netherlight Cuffs": {
+   "prof": "Tailoring",
+   "spell": 1257461,
+   "changes": {
+    "Bolt of Mageweave": [
+     18,
+     10
+    ],
+    "Large Radiant Shard": [
+     10,
+     2
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     6,
+     4
+    ],
+    "Greater Nether Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Netherlight Shoulders": {
+   "prof": "Tailoring",
+   "spell": 1257455,
+   "changes": {
+    "Bolt of Mageweave": [
+     16,
+     8
+    ],
+    "Large Radiant Shard": [
+     8,
+     2
+    ],
+    "Cerulean Dye": [
+     3,
+     2
+    ],
+    "Magenta Dye": [
+     4,
+     2
+    ],
+    "Greater Nether Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Netherpearl Cuffs": {
+   "prof": "Tailoring",
+   "spell": 1257459,
+   "changes": {
+    "Bolt of Mageweave": [
+     18,
+     10
+    ],
+    "Black Pearl": [
+     10,
+     6
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     6,
+     4
+    ],
+    "Greater Nether Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Netherpearl Shoulders": {
+   "prof": "Tailoring",
+   "spell": 1257453,
+   "changes": {
+    "Bolt of Mageweave": [
+     16,
+     8
+    ],
+    "Black Pearl": [
+     8,
+     4
+    ],
+    "Cerulean Dye": [
+     3,
+     2
+    ],
+    "Magenta Dye": [
+     4,
+     2
+    ],
+    "Greater Nether Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Nethershine Cuffs": {
+   "prof": "Tailoring",
+   "spell": 1257460,
+   "changes": {
+    "Bolt of Mageweave": [
+     18,
+     10
+    ],
+    "Golden Pearl": [
+     10,
+     1
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     6,
+     4
+    ],
+    "Greater Nether Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Nethershine Shoulders": {
+   "prof": "Tailoring",
+   "spell": 1257454,
+   "changes": {
+    "Bolt of Mageweave": [
+     16,
+     8
+    ],
+    "Golden Pearl": [
+     8,
+     1
+    ],
+    "Cerulean Dye": [
+     3,
+     2
+    ],
+    "Magenta Dye": [
+     4,
+     2
+    ],
+    "Greater Nether Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Novice Ardent's Sash": {
+   "prof": "Tailoring",
+   "spell": 1257369,
+   "changes": {
+    "Bolt of Linen Cloth": [
+     12,
+     8
+    ]
+   }
+  },
+  "Pearly Circlet": {
+   "prof": "Tailoring",
+   "spell": 1257404,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     10,
+     6
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Greater Astral Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Pearly Gloves": {
+   "prof": "Tailoring",
+   "spell": 1257386,
+   "changes": {
+    "Cerulean Dye": [
+     3,
+     2
+    ]
+   }
+  },
+  "Pearly Gown": {
+   "prof": "Tailoring",
+   "spell": 1257410,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     12,
+     6
+    ],
+    "Cerulean Dye": [
+     6,
+     4
+    ],
+    "Greater Astral Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Pearly Leggings": {
+   "prof": "Tailoring",
+   "spell": 1257423,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     14,
+     8
+    ],
+    "Cerulean Dye": [
+     8,
+     4
+    ],
+    "Greater Astral Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Pearly Sash": {
+   "prof": "Tailoring",
+   "spell": 1257392,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     8,
+     4
+    ],
+    "Cerulean Dye": [
+     3,
+     2
+    ]
+   }
+  },
+  "Pristine Circlet": {
+   "prof": "Tailoring",
+   "spell": 1257400,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     10,
+     6
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Greater Astral Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Pristine Gloves": {
+   "prof": "Tailoring",
+   "spell": 1257382,
+   "changes": {
+    "Cerulean Dye": [
+     3,
+     2
+    ]
+   }
+  },
+  "Pristine Gown": {
+   "prof": "Tailoring",
+   "spell": 1257406,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     12,
+     6
+    ],
+    "Cerulean Dye": [
+     6,
+     4
+    ],
+    "Greater Astral Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Pristine Leggings": {
+   "prof": "Tailoring",
+   "spell": 1257419,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     14,
+     8
+    ],
+    "Cerulean Dye": [
+     8,
+     4
+    ],
+    "Greater Astral Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Pristine Sash": {
+   "prof": "Tailoring",
+   "spell": 1257388,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     8,
+     4
+    ],
+    "Cerulean Dye": [
+     3,
+     2
+    ]
+   }
+  },
+  "Radiant Cord": {
+   "prof": "Tailoring",
+   "spell": 1257449,
+   "changes": {
+    "Bolt of Mageweave": [
+     28,
+     8
+    ],
+    "Large Radiant Shard": [
+     12,
+     2
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     6,
+     3
+    ]
+   }
+  },
+  "Radiant Gloves": {
+   "prof": "Tailoring",
+   "spell": 1257478,
+   "changes": {
+    "Large Radiant Shard": [
+     4,
+     1
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Magenta Dye": [
+     4,
+     2
+    ]
+   }
+  },
+  "Radiant Handwraps": {
+   "prof": "Tailoring",
+   "spell": 1257441,
+   "changes": {
+    "Bolt of Mageweave": [
+     12,
+     6
+    ],
+    "Large Radiant Shard": [
+     4,
+     2
+    ]
+   }
+  },
+  "Radiant Sandals": {
+   "prof": "Tailoring",
+   "spell": 1257484,
+   "changes": {
+    "Large Radiant Shard": [
+     14,
+     2
+    ],
+    "Bolt of Runecloth": [
+     10,
+     6
+    ],
+    "Cerulean Dye": [
+     6,
+     4
+    ],
+    "Magenta Dye": [
+     10,
+     6
+    ]
+   }
+  },
+  "Radiant Slippers": {
+   "prof": "Tailoring",
+   "spell": 1257431,
+   "changes": {
+    "Large Radiant Shard": [
+     2,
+     1
+    ],
+    "Cerulean Dye": [
+     2,
+     1
+    ],
+    "Magenta Dye": [
+     2,
+     1
+    ]
+   }
+  },
+  "Radiant Waistcord": {
+   "prof": "Tailoring",
+   "spell": 1257471,
+   "changes": {
+    "Large Radiant Shard": [
+     12,
+     2
+    ],
+    "Bolt of Runecloth": [
+     8,
+     4
+    ],
+    "Cerulean Dye": [
+     5,
+     4
+    ],
+    "Magenta Dye": [
+     8,
+     4
+    ]
+   }
+  },
+  "Runecloth Bag": {
+   "prof": "Tailoring",
+   "spell": 18405,
+   "changes": {
+    "Cerulean Dye": [
+     null,
+     0
+    ],
+    "Magenta Dye": [
+     null,
+     0
+    ]
+   }
+  },
+  "Runecloth Reagent Bag": {
+   "prof": "Tailoring",
+   "spell": 1257465,
+   "changes": {
+    "Bolt of Runecloth": [
+     5,
+     4
+    ]
+   }
+  },
+  "Shadow Circlet": {
+   "prof": "Tailoring",
+   "spell": 1257403,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     10,
+     6
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Greater Astral Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Shadow Gloves": {
+   "prof": "Tailoring",
+   "spell": 1257385,
+   "changes": {
+    "Cerulean Dye": [
+     3,
+     2
+    ]
+   }
+  },
+  "Shadow Gown": {
+   "prof": "Tailoring",
+   "spell": 1257409,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     12,
+     6
+    ],
+    "Cerulean Dye": [
+     6,
+     4
+    ],
+    "Greater Astral Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Shadow Leggings": {
+   "prof": "Tailoring",
+   "spell": 1257422,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     14,
+     8
+    ],
+    "Cerulean Dye": [
+     8,
+     4
+    ],
+    "Greater Astral Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Shadow Sash": {
+   "prof": "Tailoring",
+   "spell": 1257391,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     8,
+     4
+    ],
+    "Cerulean Dye": [
+     3,
+     2
+    ]
+   }
+  },
+  "Shining Circlet": {
+   "prof": "Tailoring",
+   "spell": 1257405,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     10,
+     6
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Greater Astral Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Shining Gloves": {
+   "prof": "Tailoring",
+   "spell": 1257387,
+   "changes": {
+    "Cerulean Dye": [
+     3,
+     2
+    ]
+   }
+  },
+  "Shining Gown": {
+   "prof": "Tailoring",
+   "spell": 1257411,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     12,
+     6
+    ],
+    "Cerulean Dye": [
+     6,
+     4
+    ],
+    "Greater Astral Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Shining Leggings": {
+   "prof": "Tailoring",
+   "spell": 1257424,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     14,
+     8
+    ],
+    "Cerulean Dye": [
+     8,
+     4
+    ],
+    "Greater Astral Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Shining Sash": {
+   "prof": "Tailoring",
+   "spell": 1257393,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     8,
+     4
+    ],
+    "Cerulean Dye": [
+     3,
+     2
+    ]
+   }
+  },
+  "Silky Circlet": {
+   "prof": "Tailoring",
+   "spell": 1257401,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     10,
+     6
+    ],
+    "Cerulean Dye": [
+     4,
+     2
+    ],
+    "Greater Astral Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Silky Gloves": {
+   "prof": "Tailoring",
+   "spell": 1257383,
+   "changes": {
+    "Cerulean Dye": [
+     3,
+     2
+    ]
+   }
+  },
+  "Silky Gown": {
+   "prof": "Tailoring",
+   "spell": 1257407,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     12,
+     6
+    ],
+    "Cerulean Dye": [
+     6,
+     4
+    ],
+    "Greater Astral Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Silky Leggings": {
+   "prof": "Tailoring",
+   "spell": 1257420,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     14,
+     8
+    ],
+    "Cerulean Dye": [
+     8,
+     4
+    ],
+    "Greater Astral Essence": [
+     null,
+     0
+    ]
+   }
+  },
+  "Silky Sash": {
+   "prof": "Tailoring",
+   "spell": 1257389,
+   "changes": {
+    "Bolt of Silk Cloth": [
+     8,
+     4
+    ],
+    "Cerulean Dye": [
+     3,
+     2
+    ]
+   }
+  }
+ }
+}
