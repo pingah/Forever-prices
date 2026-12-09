@@ -298,21 +298,41 @@ def main():
                 if sp in att and att[sp][2]:
                     row["trainer"] = 1
             say(prof, "cast times:", sorted(__import__("collections").Counter(r.get("cast") for r in rows).items(), key=lambda x: -x[1])[:5], "favor recipes:", sum(1 for r in rows if r.get("fav")), "skill from AllTheThings:", hit, "estimated:", est, "of", len(rows), "trainer:", sum(1 for r in rows if r.get("trainer")))
-    # Wowhead's tooltips carry server hotfixes, which neither the API nor the client tables have yet
-    try:
-        fav_sp = [(prof, row["name"], int(byid[row["id"]]["Spell"])) for prof, rows in out.items() for row in rows if row.get("fav") and row["id"] in byid][:6]
-        other_sp = [(prof, row["name"], int(byid[row["id"]]["Spell"])) for prof, rows in out.items() for row in rows[:1] if row["id"] in byid][:3]
-        for prof, nm_, sp in fav_sp + other_sp:
+    # Wowhead's tooltips carry live server hotfixes (e.g. the 8 Dec crafting cost cuts), which neither the
+    # API nor the client tables have. Where every reagent parses cleanly, Wowhead's list wins.
+    import html as _html
+    def wh_mats(sp):
+        for attempt in range(3):
             try:
-                tt = json.loads(http(f"https://nether.wowhead.com/forever/tooltip/spell/{sp}", 30))
-                say("WH", prof, nm_, sp, json.dumps(tt)[:900])
-            except Exception as e:  # noqa: BLE001
-                say("WH", prof, nm_, sp, "failed", repr(e))
-    except Exception as e:  # noqa: BLE001
-        say("WH probe failed", repr(e))
+                tt = json.loads(http(f"https://nether.wowhead.com/forever/tooltip/spell/{sp}", 30)).get("tooltip") or ""
+                break
+            except Exception:  # noqa: BLE001
+                time.sleep(1 + attempt * 2)
+        else:
+            return None
+        m = re.search(r"Reagents:<br\s*/?>\s*<div[^>]*>(.*?)</div>", tt, re.S)
+        if not m:
+            return None
+        out_ = {}
+        for nm_, cnt in re.findall(r'<a href="/forever/item=\d+[^"]*">([^<]+)</a>(?:&nbsp;\((\d+)\))?', m.group(1)):
+            out_[_html.unescape(nm_)] = out_.get(_html.unescape(nm_), 0) + int(cnt or 1)
+        return out_ or None
+    jobs = [(prof, row, int(byid[row["id"]]["Spell"])) for prof, rows in out.items() for row in rows if row["id"] in byid and str(byid[row["id"]].get("Spell", "")).isdigit()] if sla else []
+    with ThreadPoolExecutor(6) as ex:
+        whs = list(ex.map(lambda j: wh_mats(j[2]), jobs))
+    wh_ok = wh_changed = 0
+    for (prof, row, sp), wm in zip(jobs, whs):
+        if not wm:
+            continue
+        wh_ok += 1
+        if wm != row["mats"]:
+            wh_changed += 1
+            changes.append({"prof": prof, "name": row["name"], "api": row["mats"], "game": wm, "source": "wowhead", "fav": row.get("fav")})
+            row["mats"] = wm
+    say("wowhead tooltips read:", wh_ok, "of", len(jobs), "; reagents differ from API/client:", wh_changed)
     say("reagents corrected from game data:", len(changes), "; changed in the newest build:", sum(1 for c in changes if c["newThisBuild"]))
     for c in changes[:400]:
-        say("  ", c["prof"], "|", c["name"], "| API", c["api"], "| game", c["game"], "| NEW" if c["newThisBuild"] else "")
+        say("  ", c["prof"], "|", c["name"], "| was", c["api"], "| now", c["game"], "|", c.get("source", "client"))
     json.dump({"build": WAGO_BUILD, "prev": WAGO_PREV, "changes": changes}, open(os.path.join(OUT, "reagent-changes.json"), "w"), indent=0)
     for rows in out.values():
         for row in rows:
