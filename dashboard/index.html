@@ -941,7 +941,7 @@ const RECIPES = [
   R("Potion of Poison Cleansing","A",120,{"Large Venom Sac":1,"Bruiseweed":1,[LV]:1},RARE),
   R("Lesser Mana Potion","A",120,{"Mageroyal":1,"Stranglekelp":1,[EV]:1},T),
   R("Magenta Dye","A",120,{"Rosecap":2,[LV]:1},T),
-  R("Lesser Troll's Blood Elixir","A",125,{"Bruiseweed":2,"Briarthorn":1,[LV]:1},T),
+  R("Lesser Troll's Blood Elixir","A",125,{"Bruiseweed":2,"Briarthorn":2,[LV]:1},T),
   R("Mender's Potion","A",130,{"Wintersbite":2,"Firebloom":2,[LV]:1},FAV),
   R("Elixir of Lesser Defense","A",130,{"Wild Steelbloom":1,"Stranglekelp":1,[LV]:1},T),
   R("Fire Oil","A",130,{"Firefin Snapper":2,[EV]:1},T),
@@ -3346,7 +3346,7 @@ function run() {
   $("allNote").hidden = isAF;
   if (view === "guide") { renderGuide(results, minp, ap); $("rowsMore").hidden = true; }
   if (!isAF) $("allNote").textContent = other.full
-    ? "Every recipe for this profession, from Blizzard's game data for Forever. Skill levels come from AllTheThings; a ~ means it's estimated from where the recipe turns yellow. Profit uses live AH prices, and vendor items like thread at their vendor price."
+    ? "Every recipe for this profession, from Blizzard's game data for Forever, with hotfixed materials (like the 8 Dec crafting cost cuts) checked against Wowhead. Skill levels come from AllTheThings; a ~ means it's estimated from where the recipe turns yellow. Profit uses live AH prices, and vendor items like thread at their vendor price."
     : "For now this shows the recipes from the profession guide's 1–300 route. The full list for this profession is being fetched from Blizzard's game data and will fill in by itself.";
   const hideLocked = (isAF || (other && other.full && apSkill)) && $("hideLocked").checked, onlyKnown = $("onlyKnown").checked, hideMissing = $("hideMissing").checked;
   let shown = base.filter(r => !(hideLocked && r.locked) && !(onlyKnown && !r.known) && !(hideMissing && r.profit === null)
