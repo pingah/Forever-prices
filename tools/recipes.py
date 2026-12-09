@@ -298,6 +298,18 @@ def main():
                 if sp in att and att[sp][2]:
                     row["trainer"] = 1
             say(prof, "cast times:", sorted(__import__("collections").Counter(r.get("cast") for r in rows).items(), key=lambda x: -x[1])[:5], "favor recipes:", sum(1 for r in rows if r.get("fav")), "skill from AllTheThings:", hit, "estimated:", est, "of", len(rows), "trainer:", sum(1 for r in rows if r.get("trainer")))
+    # Wowhead's tooltips carry server hotfixes, which neither the API nor the client tables have yet
+    try:
+        fav_sp = [(prof, row["name"], int(byid[row["id"]]["Spell"])) for prof, rows in out.items() for row in rows if row.get("fav") and row["id"] in byid][:6]
+        other_sp = [(prof, row["name"], int(byid[row["id"]]["Spell"])) for prof, rows in out.items() for row in rows[:1] if row["id"] in byid][:3]
+        for prof, nm_, sp in fav_sp + other_sp:
+            try:
+                tt = json.loads(http(f"https://nether.wowhead.com/forever/tooltip/spell/{sp}", 30))
+                say("WH", prof, nm_, sp, json.dumps(tt)[:900])
+            except Exception as e:  # noqa: BLE001
+                say("WH", prof, nm_, sp, "failed", repr(e))
+    except Exception as e:  # noqa: BLE001
+        say("WH probe failed", repr(e))
     say("reagents corrected from game data:", len(changes), "; changed in the newest build:", sum(1 for c in changes if c["newThisBuild"]))
     for c in changes[:400]:
         say("  ", c["prof"], "|", c["name"], "| API", c["api"], "| game", c["game"], "| NEW" if c["newThisBuild"] else "")
