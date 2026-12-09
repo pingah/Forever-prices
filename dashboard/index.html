@@ -558,7 +558,7 @@ details .fine { margin-top: 8px; }
         </div>
         <details>
           <summary>Reputation: Durotar Supply and Logistics</summary>
-          <p class="fine">Your first crate gives a one-off 2,000 reputation and a Shipping Label quest worth 50 Favor. After that, reputation comes from Craftsman's Writs: a daily quest to deliver a crafted item. Journeyman writs give 75, Expert 125 and Artisan 200, and they take 8 to 14 hours to arrive. Friendly is 3,000 and Honored is 9,000. That's about 35 Artisan writs after your first crate. Writs can be bought on the AH, so buy them for items you can craft yourself.</p>
+          <p class="fine">Your first crate gives a one-off 2,000 reputation and a Shipping Label quest worth 50 Favor. Then come two one-off quests: You're Hired! (3 more crates: 3,000 rep and 25 Favor) and Special Deliveries (3 writs: 4,000 rep and 30 Favor). After that, reputation comes from Craftsman's Writs: one-time quests to deliver a crafted item. Journeyman writs give 175, Expert 225 and Artisan 300. Friendly is 3,000 and Honored is 9,000. Writs can be bought on the AH, so buy them for items you can craft yourself.</p>
           <p class="fine">Most Favor recipes need this reputation: the game data marks each one Neutral, Friendly, Honored, Revered or Exalted, and the list above shows it. Set your standing on the Writs tab and recipes you can't buy yet are marked.</p>
         </details>
         <p class="fine">Crate Favor: Apprentice 5 (white) or 10 (green), Journeyman 10 or 20. Expert and Artisan payouts aren't published yet, so those show cost only. White crates take raw herbs, ore, cloth and dust; green take bars, bolts, hides and engineering parts. Linen Cloth only stacks to 20, so fill Apprentice Textiles with Light Leather.</p>
@@ -569,7 +569,8 @@ details .fine { margin-top: 8px; }
           <h2 id="writ-h">Craftsman's Writs</h2>
           <span class="hint" id="writToday"></span>
         </div>
-        <p class="hint" style="margin:0">Writs are how you gain Durotar Supply and Logistics reputation. They drop from any mob (better from chests and dungeons) and sell on the AH. Right-click a Sealed Writ to turn it into a random order, then deliver the item to the customer. Each order counts once a day. You don't need the profession to deliver one, just the item, so any profession's writ works. Ranked by total cost (writ + item) per 100 reputation.</p>
+        <p class="hint" style="margin:0">Writs are how you gain Durotar Supply and Logistics reputation. They drop from any mob (better from chests and dungeons) and sell on the AH. Right-click a Sealed Writ to turn it into a random order, then deliver the item to the customer (the map now marks where, even before you have the item). Since the 8 December hotfixes each order is a one-time quest: Journeyman gives 175 reputation and up to 1g, Expert 225 and up to 2g 50s (level 20+), Artisan 300 and up to 6g (level 35+). You don't need the profession to deliver one, just the item, so any profession's writ works. Ranked by net cost (writ + item, less the gold it pays) per 100 reputation.</p>
+        <p class="fine" style="margin:0"><b>Two big one-off quests:</b> after the Shipping Label, <b>You're Hired!</b> asks for 3 more stocked Waylaid Crates (3,000 rep, 25 Favor and a Sealed Journeyman Writ), then <b>Special Deliveries</b> asks for 3 Craftsman's Writs (4,000 rep, 30 Favor and your pick of a Sealed Journeyman, Expert or Artisan Writ). Do those first: they're worth more than 20 writs.</p>
         <div class="row" style="align-items:flex-end">
           <div class="field" style="width:150px"><label for="repStanding">Your standing</label><select id="repStanding"><option value="0">Neutral</option><option value="3000">Friendly</option><option value="9000">Honored</option><option value="21000">Revered</option></select></div>
           <div class="field" style="width:150px"><label for="repBar">Points on the bar</label><input id="repBar" type="number" min="0" value="0"></div>
@@ -584,7 +585,7 @@ details .fine { margin-top: 8px; }
         <span class="eyebrow">Every order</span>
         <ul class="list" id="writs"></ul>
         <details id="writsMoreBox"><summary class="hint">Show more</summary><ul class="list" id="writsMore"></ul></details>
-        <p class="fine">Orders and customers are from ConquestCapped, Warcraft Maps and wow.gg (19 Nov). For Alchemy orders the item cost is the cheaper of crafting it or buying it; for the rest it's the AH price. Press "Delivered" after you hand one in and it stays ticked until the daily reset (1am Brisbane time on US/Oceanic realms). Scan list 9 for writ prices.</p>
+        <p class="fine">Orders and customers are from ConquestCapped, Warcraft Maps and wow.gg (19 Nov). For Alchemy orders the item cost is the cheaper of crafting it or buying it; for the rest it's the AH price. Press "Delivered" after you hand one in. Writs are one-time now, so it stays ticked (and drops out of the runs) for good. The game doesn't yet show at a glance which writs you've done, so ticking them here is the easy way to keep track. Scan list 9 for writ prices.</p>
       </section>
 
       <section class="panel" aria-labelledby="fpick-h" data-tab="farm">
@@ -1229,6 +1230,8 @@ const CRATES = [
   ["Artisan", "Parts", {"Thorium Widget":5,"Truesilver Transformer":5,"Thorium Tube":2}, null, true]
 ].map(([tier, kind, opts, nameKind, green]) => ({ tier, kind, opts, green: !!green, item: "Waylaid Crate: " + (nameKind || tier + " " + kind),
   favor: CRATE_FAVOR[tier] ? CRATE_FAVOR[tier][green ? 1 : 0] : null, lvl: CRATE_LVL[tier] }));
+// Writ rewards from the 8 Dec 2026 hotfixes: one-time quests now, with more reputation and up to this much gold (copper)
+const WRIT_REP = { Journeyman: 175, Expert: 225, Artisan: 300 }, WRIT_GOLD = { Journeyman: 10000, Expert: 25000, Artisan: 60000 }, WRIT_LVL = { Journeyman: 10, Expert: 20, Artisan: 35 };
 // Alchemy Craftsman's Writs: [item, tier, skill, customer, zone]
 const WRITS = [
   ["Draught of Water Breathing", "Journeyman", 120, "Kixxle", "Wetlands"], ["Elixir of Wisdom", "Journeyman", 120, "Muggol Breezebeard", "Arathi Highlands"],
@@ -1245,7 +1248,7 @@ const WRITS = [
   ["Distilled Firewater", "Artisan", 260, "Bor'dorc", "Winterspring"], ["Limited Invulnerability Potion", "Artisan", 250, null, null],
   ["Draught of Detect Demon", "Artisan", 265, "Hastings", "Deadwind Pass"], ["Potion of Demon Slaying", "Artisan", 265, "Archmage Xylem", "Azshara"],
   ["Greater Fire Protection Potion", "Artisan", 290, null, null], ["Flask of Chromatic Resistance", "Artisan", 300, null, null], ["Major Rejuvenation Potion", "Artisan", 300, null, null]
-].map(([item, tier, req, npc, zone]) => ({ prof: "Alchemy", writ: item === "Potion of Demon Slaying" ? "Potion of Demonslaying" : item, item, qty: 1, tier, req, npc, zone, rep: { Journeyman: 75, Expert: 125, Artisan: 200 }[tier] }));
+].map(([item, tier, req, npc, zone]) => ({ prof: "Alchemy", writ: item === "Potion of Demon Slaying" ? "Potion of Demonslaying" : item, item, qty: 1, tier, req, npc, zone, rep: WRIT_REP[tier], gold: WRIT_GOLD[tier] }));
 // Other professions' writs: you don't need the profession to deliver one, just the item. From wow.gg, 19 Nov.
 // "Writ name|tier|required item (if different)|qty|customer, zone"
 const OTHER_WRITS = {
@@ -1259,7 +1262,7 @@ const TIER = { J: "Journeyman", E: "Expert", A: "Artisan" };
 for (const [prof, txt] of Object.entries(OTHER_WRITS)) for (const row of txt.split(";")) {
   const [writ, t, item, qty, cust] = row.split("|"); const tier = TIER[t];
   const [npc, zone] = cust ? (cust.includes(",") ? cust.split(", ") : [null, cust]) : [null, null];
-  WRITS.push({ prof, writ, item: item || writ, qty: +qty || 1, tier, req: 0, npc, zone, rep: { Journeyman: 75, Expert: 125, Artisan: 200 }[tier] });
+  WRITS.push({ prof, writ, item: item || writ, qty: +qty || 1, tier, req: 0, npc, zone, rep: WRIT_REP[tier], gold: WRIT_GOLD[tier] });
 }
 // Customers from Wowhead's writ list (late Nov) fill the gaps
 for (const w of WRITS) { const c = WRIT_CUST[w.writ]; if (c && !w.zone) { w.npc = c[0]; w.zone = c[1]; } }
@@ -1828,9 +1831,12 @@ function lastReset() { const d = new Date(); const r = Date.UTC(d.getUTCFullYear
 const CONTINENT = { Kalimdor: ["Ashenvale","Stonetalon Mountains","Thousand Needles","Desolace","Moonglade","Felwood","Feralas","Tanaris","Un'Goro Crater","Dustwallow Marsh","Azshara","Riverglades","Winterspring","Silithus"],
   "Eastern Kingdoms": ["Wetlands","Arathi Highlands","Stranglethorn Vale","Duskwood","Hillsbrad Foothills","Alterac Mountains","Swamp of Sorrows","The Hinterlands","Badlands","Searing Gorge","Blasted Lands","Deadwind Pass","Eastern Plaguelands","Burning Steppes","Western Plaguelands"] };
 const continentOf = (z) => Object.keys(CONTINENT).find(c => CONTINENT[c].includes(z)) || "Other";
+// a writ's net cost: green "+X profit" when the gold reward is worth more than writ + item
+const netMoney = (c) => c < 0 ? `<span class="money pos">+${moneyText(-c)}</span> <span class="tag">profit</span>` : money(c);
+const netText = (c) => c < 0 ? `+${moneyText(-c)} profit` : moneyText(c);
 function writDoneMap() { try { return JSON.parse($("writDone").value || "{}"); } catch (e) { return {}; } }
 function renderWrits(results) {
-  const done = writDoneMap(), reset = lastReset(), which = $("writProf").value;
+  const done = writDoneMap(), which = $("writProf").value;
   const price = (m) => lastP[m.toLowerCase()] ? lastP[m.toLowerCase()].price : null;
   const rows = WRITS.filter(w => which === "all" || w.prof === which).map(w => {
     const r = w.prof === "Alchemy" ? results.find(x => x.name === w.item) : null;
@@ -1839,51 +1845,54 @@ function renderWrits(results) {
     const item = craft !== null && buy !== null ? Math.min(craft, buy) : (craft ?? buy);
     const how = item === null ? "" : (buy !== null && (craft === null || buy <= craft) ? "buy it" : "craft it");
     const writAH = price("Craftsman's Writ: " + w.writ);
-    const total = item !== null && writAH !== null ? writAH + item : null;
-    const isDone = done[w.writ] && Date.parse(done[w.writ]) > reset;
+    // net cost: writ + item, less the gold the quest pays back
+    const total = item !== null && writAH !== null ? writAH + item - w.gold : null; // below zero = the quest pays you
+    const isDone = !!done[w.writ]; // one-time quests since 8 Dec, so a tick stays ticked
     return { w, r, item, how, writAH, total, per: total !== null ? total / w.rep * 100 : null, isDone };
   }).sort((a, b) => (a.isDone - b.isDone) || ((a.per ?? 1e12) - (b.per ?? 1e12)) || (b.w.rep - a.w.rep));
   const total = (+$("repStanding").value || 0) + (+$("repBar").value || 0);
   const goal = total < 3000 ? [3000, "Friendly"] : total < 9000 ? [9000, "Honored"] : total < 21000 ? [21000, "Revered"] : [42000, "Exalted"];
   const left = Math.max(0, goal[0] - total);
-  // cheapest way to cover what's left, one of each order per day
+  // cheapest way to cover what's left: each order only counts once, ever
   const priced = rows.filter(x => x.per !== null && !x.isDone);
   let need = left, spend = 0, used = 0;
   for (const x of priced) { if (need <= 0) break; need -= x.w.rep; spend += x.total; used++; }
-  $("writToday").textContent = `${rows.filter(x => x.isDone).length} delivered today`;
+  $("writToday").textContent = `${rows.filter(x => x.isDone).length} of ${rows.length} delivered`;
   const seal = SEALED_WRITS.slice(1).map(n => [n, price(n)]).filter(([, p]) => p !== null);
   $("repSummary").innerHTML = `<div class="summary">
     <div class="stat"><span class="k">To ${goal[1]}</span><span class="v">${left.toLocaleString()}</span><span class="sub">reputation left</span></div>
-    <div class="stat"><span class="k">Cheapest writ</span><span class="v">${priced[0] ? money(Math.round(priced[0].per)) : "–"}</span><span class="sub">per 100 rep today</span></div>
-    <div class="stat"><span class="k">Today's best ${used}</span><span class="v">${used ? money(Math.round(spend)) : "–"}</span><span class="sub">${used ? `for ${Math.min(left, left - need).toLocaleString()} rep${need > 0 ? " (rest tomorrow)" : ""}` : "scan list 9 to price writs"}</span></div>
+    <div class="stat"><span class="k">Cheapest writ</span><span class="v">${priced[0] ? netMoney(Math.round(priced[0].per)) : "–"}</span><span class="sub">per 100 rep, after the gold reward</span></div>
+    <div class="stat"><span class="k">Cheapest ${used} to go</span><span class="v">${used ? netMoney(Math.round(spend)) : "–"}</span><span class="sub">${used ? `for ${Math.min(left, left - need).toLocaleString()} rep${need > 0 ? " (not enough priced orders left)" : ""}` : "scan list 9 to price writs"}</span></div>
     <div class="stat"><span class="k">Writs priced</span><span class="v">${rows.filter(x => x.per !== null).length}</span><span class="sub">of ${rows.length} orders</span></div></div>
     ${seal.length ? `<p class="fine">Sealed writs (a random order of that tier, opened for free): ${seal.map(([n, p]) => `${esc(n.replace("Sealed ", "").replace("'s Writ", ""))} ${moneyText(p)}`).join(" · ")}. Cheap, but you then have to get whatever item it asks for.</p>` : ""}`;
-  // delivery runs: group today's priced orders by zone, then by continent
+  // delivery runs: group the priced orders you haven't done by zone, then by continent
   const open = rows.filter(x => !x.isDone && x.w.zone && x.total !== null);
   const zones = {};
   for (const x of open) { const z = zones[x.w.zone] || (zones[x.w.zone] = { zone: x.w.zone, rep: 0, cost: 0, n: 0, items: [] }); z.rep += x.w.rep; z.cost += x.total; z.n++; z.items.push(x.w.writ); }
-  const zl = Object.values(zones).map(z => ({ ...z, cont: continentOf(z.zone), rpg: z.rep / Math.max(1, z.cost) * 10000 }));
+  const rpgOf = (rep, cost) => cost <= 0 ? Infinity : rep / cost * 10000;
+  const rpgText = (v) => v === Infinity ? "pays you" : `${Math.round(v).toLocaleString()} rep per gold`;
+  const zl = Object.values(zones).map(z => ({ ...z, cont: continentOf(z.zone), rpg: rpgOf(z.rep, z.cost) }));
   const conts = ["Eastern Kingdoms", "Kalimdor", "Other"].map(c => {
-    const list = zl.filter(z => z.cont === c).sort((a, b) => b.rpg - a.rpg);
+    const list = zl.filter(z => z.cont === c).sort((a, b) => a.rpg === b.rpg ? a.cost - b.cost : b.rpg - a.rpg);
     const rep = list.reduce((t, z) => t + z.rep, 0), cost = list.reduce((t, z) => t + z.cost, 0);
-    return { c, list, rep, cost, rpg: rep / Math.max(1, cost) * 10000 };
-  }).filter(x => x.list.length).sort((a, b) => b.rpg - a.rpg);
+    return { c, list, rep, cost, rpg: rpgOf(rep, cost) };
+  }).filter(x => x.list.length).sort((a, b) => a.rpg === b.rpg ? a.cost - b.cost : b.rpg - a.rpg);
   const unknownZone = rows.filter(x => !x.isDone && !x.w.zone && x.total !== null).length;
   $("writRuns").innerHTML = conts.length ? conts.map((k, i) => `<div class="craft">
-      <div class="craft-head"><h3>${i === 0 ? '<span class="pill good">Best run</span> ' : ""}${esc(k.c)}</h3><span class="craft-profit"><span class="label">${Math.round(k.rpg).toLocaleString()} rep per gold</span>${money(Math.round(k.cost))}</span></div>
+      <div class="craft-head"><h3>${i === 0 ? '<span class="pill good">Best run</span> ' : ""}${esc(k.c)}</h3><span class="craft-profit"><span class="label">${rpgText(k.rpg)}</span>${netMoney(Math.round(k.cost))}</span></div>
       <div class="meta"><span><b>${k.rep.toLocaleString()}</b> rep</span><span><b>${k.list.reduce((t, z) => t + z.n, 0)}</b> orders</span><span><b>${k.list.length}</b> zones</span></div>
-      <ul class="list">${k.list.map(z => `<li><span class="left"><span><b>${esc(z.zone)}</b> <span class="tag">· ${z.n} order${z.n > 1 ? "s" : ""}, ${z.rep} rep</span></span><span class="src">${esc(z.items.join(", "))}</span></span><span class="right">${money(Math.round(z.cost))}<div class="tag">${Math.round(z.rpg).toLocaleString()} rep per gold</div></span></li>`).join("")}</ul>
+      <ul class="list">${k.list.map(z => `<li><span class="left"><span><b>${esc(z.zone)}</b> <span class="tag">· ${z.n} order${z.n > 1 ? "s" : ""}, ${z.rep} rep</span></span><span class="src">${esc(z.items.join(", "))}</span></span><span class="right">${netMoney(Math.round(z.cost))}<div class="tag">${rpgText(z.rpg)}</div></span></li>`).join("")}</ul>
     </div>`).join("") + (unknownZone ? `<p class="fine">${unknownZone} more priced orders don't have a known customer yet, so they aren't in a run. The writ itself names who to deliver to.</p>` : "")
     : `<p class="empty">No priced orders with a known customer yet. Scan list 9 so the writs and their items have prices.</p>`;
 
   const html = (x) => {
     const w = x.w, tierPill = w.tier === "Artisan" ? "good" : w.tier === "Expert" ? "fa" : "muted";
     const name = x.r ? howLink(w.item) : esc(w.writ);
-    const parts = [x.writAH !== null ? `writ ${moneyText(x.writAH)}` : "writ not in scan", x.item !== null ? `${w.qty > 1 ? w.qty + " × " : ""}item ${moneyText(Math.round(x.item))} (${x.how})` : "item not in scan"];
-    return `<li${x.isDone ? ' class="dim"' : ""}><span class="left"><span>${name} <span class="pill ${tierPill}">${w.tier} · ${w.rep}</span></span>
+    const parts = [x.writAH !== null ? `writ ${moneyText(x.writAH)}` : "writ not in scan", x.item !== null ? `${w.qty > 1 ? w.qty + " × " : ""}item ${moneyText(Math.round(x.item))} (${x.how})` : "item not in scan", `pays up to ${Math.floor(w.gold / 10000)}g${w.gold % 10000 ? " " + Math.round(w.gold % 10000 / 100) + "s" : ""} back`];
+    return `<li${x.isDone ? ' class="dim"' : ""}><span class="left"><span>${name} <span class="pill ${tierPill}">${w.tier} · ${w.rep} rep</span></span>
       <span class="tag">${esc(w.prof)} · ${parts.join(" + ")}</span>
       <span class="src">Deliver to ${w.npc ? esc(w.npc) + ", " + esc(w.zone) : w.zone ? esc(w.zone) : "customer not known yet (it's on the writ)"}${w.item !== w.writ ? ` · needs ${esc(w.item)}` : ""}</span></span>
-      <span class="right">${x.total !== null ? `${money(Math.round(x.total))}<div class="tag">${moneyText(Math.round(x.per))} per 100 rep</div>` : '<span class="tag">not fully priced</span>'}
+      <span class="right">${x.total !== null ? `${netMoney(Math.round(x.total))}<div class="tag">${x.total < 0 ? "after the gold reward" : `net · ${moneyText(Math.round(x.per))} per 100 rep`}</div>` : '<span class="tag">not fully priced</span>'}
       <div style="margin-top:4px">${x.isDone ? `<button type="button" class="mini" data-writ="${esc(w.writ)}" data-undo="1">Done ✓</button>` : `<button type="button" class="mini" data-writ="${esc(w.writ)}">Delivered</button>`}</div></span></li>`;
   };
   $("writs").innerHTML = rows.slice(0, 12).map(html).join("");
