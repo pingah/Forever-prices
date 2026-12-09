@@ -3953,7 +3953,7 @@
 "277060": "Al'Aketh Legguards",
 "1639": "Grinning Axe",
 "12990": "Razor's Edge",
-"277058": null,
+"277058": "Al'Aketh Gauntlets",
 "6424": "Blackforge Cape",
 "285253": "Skyseer's Gloves",
 "14775": "Ravager's Woolies",
@@ -6591,7 +6591,7 @@
 "4658": "Warrior's Cloak",
 "2035": "Sword of the Night Sky",
 "14591": "Hawkeye's Helm",
-"277077": null,
+"277077": "Al'Aketh Cord",
 "12048": "Prismatic Pendant",
 "283259": "Bearhide Vicegrips",
 "15442": "Supreme Breastplate",
@@ -7521,7 +7521,7 @@
 "277050": "Azure Gustwoven Hood",
 "277048": "Azure Skyforged Helm",
 "4676": "Skeletal Gauntlets",
-"277070": null,
+"277070": "Al'Aketh Mitts",
 "2432": "Russet Boots",
 "254139": "Bottomless Reagent Bag",
 "2160": "Padded Armor",
@@ -7539,6 +7539,6 @@
 "_meta": {
 "retried": 1796840134.0222535,
 "wago": 1796465738.367415,
-"wowhead": 1796825460.1029243
+"wowhead": 1796847332.8290777
 }
 }
