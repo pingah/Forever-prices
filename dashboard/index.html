@@ -397,8 +397,10 @@ details .fine { margin-top: 8px; }
           <div class="fields">
             <div class="field"><label for="prof1">Profession 1</label><select id="prof1"><option value="">None</option><option selected>Alchemy</option><option>Blacksmithing</option><option>Enchanting</option><option>Engineering</option><option>Herbalism</option><option>Leatherworking</option><option>Mining</option><option>Skinning</option><option>Tailoring</option></select></div>
             <div class="field"><label for="prof1Skill">Skill</label><input id="prof1Skill" type="number" min="0" max="300" value="225"></div>
+            <div class="field" id="prof1SpecBox" hidden><label for="prof1Spec">Specialization</label><select id="prof1Spec"><option value="">None yet</option></select></div>
             <div class="field"><label for="prof2">Profession 2</label><select id="prof2"><option value="">None</option><option>Alchemy</option><option>Blacksmithing</option><option>Enchanting</option><option>Engineering</option><option selected>Herbalism</option><option>Leatherworking</option><option>Mining</option><option>Skinning</option><option>Tailoring</option></select></div>
             <div class="field"><label for="prof2Skill">Skill</label><input id="prof2Skill" type="number" min="0" max="300" value="225"></div>
+            <div class="field" id="prof2SpecBox" hidden><label for="prof2Spec">Specialization</label><select id="prof2Spec"><option value="">None yet</option></select></div>
           </div>
           <div class="fields">
             <div class="field"><label for="faskill">First Aid skill</label><input id="faskill" type="number" min="0" max="300" value="0"><small>0 if you don't have it</small></div>
@@ -1094,7 +1096,7 @@ for (const r of RECIPES) if (FAV_COST[r.name]) {
 
 const $ = (id) => document.getElementById(id);
 const KEY = "alch2:";
-const SETTINGS = ["raidNights","raidBag","raidCustom","raidHidden","raidSwap","goldHave","goldPct","t05","tlSkill","gearSpec","gearHave","writProf","writDone","repStanding","repBar","favHave","txAt","rpay","skill","faskill","mins","secs","qty","minp","cut","ev","lv","cv","iv","ms","hs","ss","lvFrom","lvTo","herbSkill","charLevel","charClass","prof1","prof1Skill","prof2","prof2Skill","cookSkill","fishSkill","bags","lvProf","vWater","vWood","vFine","vSilken","vHSilken","vNoir","vAle","vStout","vMead"];
+const SETTINGS = ["prof1Spec","prof2Spec","raidNights","raidBag","raidCustom","raidHidden","raidSwap","goldHave","goldPct","t05","tlSkill","gearSpec","gearHave","writProf","writDone","repStanding","repBar","favHave","txAt","rpay","skill","faskill","mins","secs","qty","minp","cut","ev","lv","cv","iv","ms","hs","ss","lvFrom","lvTo","herbSkill","charLevel","charClass","prof1","prof1Skill","prof2","prof2Skill","cookSkill","fishSkill","bags","lvProf","vWater","vWood","vFine","vSilken","vHSilken","vNoir","vAle","vStout","vMead"];
 const TOGGLES = ["spotsNear","gProfit","gReach","hideLocked","onlyKnown","hideMissing","lvBuffer","lvBuy","lvResale","lvPat"];
 function store(k, v) { try { localStorage.setItem(KEY + k, v); } catch (e) {} }
 function load(k) { try { return localStorage.getItem(KEY + k); } catch (e) { return null; } }
@@ -2293,7 +2295,7 @@ function autoSteps(R, from, to, unit) {
   // Trainer recipes, plus (if ticked) patterns you can buy on the AH right now, counted at their price once
   const usePat = !$("lvPat") || $("lvPat").checked;
   const patOf = (r) => { for (const pre of ["Pattern", "Plans", "Schematic", "Formula", "Recipe", "Manual"]) for (const n of [r.name, r.item]) { if (!n) continue; const a = lastP[(pre + ": " + n).toLowerCase()]; if (a && a.price) return { pat: pre + ": " + n, patCost: a.price }; } return null; };
-  const cands = list.filter(r => r.skill && r.y && r.g && r.mats && Object.keys(r.mats).length && !OTHER_CD.has(r.name))
+  const cands = list.filter(r => r.skill && r.y && r.g && r.mats && Object.keys(r.mats).length && !OTHER_CD.has(r.name) && specOk(R.auto, r))
     .map(r => r.trainer ? { r, ...costOf(r) } : (usePat && !r.fav ? (() => { const p = patOf(r); return p ? { r, ...costOf(r), ...p } : null; })() : null))
     .filter(Boolean);
   const bought = new Set();
@@ -2921,7 +2923,7 @@ function fillAllProf() {
 function otherRecipes(prof) {
   if (EXTRA_RECIPES && EXTRA_RECIPES[prof]) return { full: true, list: EXTRA_RECIPES[prof].map(r => ({
     name: r.name, req: r.skill || null, est: !!r.est, mats: r.mats && Object.keys(r.mats).length ? r.mats : null, yld: r.qty || 1,
-    product: r.item || null, src: (r.cat || "") + (r.trainer ? " · Trainer" : ""), cat: r.cat || "" })) };
+    product: r.item || null, src: (r.cat || "") + (r.trainer ? " · Trainer" : "") + (r.spec ? ` · ${r.spec} only` : ""), cat: r.cat || "", spec: r.spec || null })) };
   const route = Object.values(ROUTES).find(x => x.name === prof);
   if (!route) return { full: false, list: [] };
   const seen = new Map();
@@ -3019,12 +3021,35 @@ function renderSpecClass() {
 }
 // ---- Settings: two primary professions (any), plus First Aid, Cooking and Fishing.
 // The planner's Alchemy and Herbalism numbers come from whichever slot holds them.
+// Profession specializations: some recipes can only be learned and made with one of these
+const SPEC_OPTS = { Engineering: ["Gnomish", "Goblin"], Leatherworking: ["Dragonscale", "Elemental", "Tribal"],
+  Blacksmithing: ["Armorsmith", "Weaponsmith", "Master Swordsmith", "Master Hammersmith", "Master Axesmith"] };
+function mySpecs(prof) {
+  const out = new Set();
+  for (const n of [1, 2]) if ($("prof" + n).value === prof && $("prof" + n + "Spec").value) {
+    const v = $("prof" + n + "Spec").value; out.add(v); if (v.startsWith("Master ")) out.add("Weaponsmith");
+  }
+  return out;
+}
+const specOk = (prof, r) => !r.spec || mySpecs(prof).has(r.spec);
+function fillSpecs() {
+  for (const n of [1, 2]) {
+    const prof = $("prof" + n).value, sel = $("prof" + n + "Spec"), opts = SPEC_OPTS[prof] || [], cur = sel.dataset.want ?? sel.value;
+    if (sel.dataset.prof !== prof) {
+      sel.innerHTML = `<option value="">None yet</option>` + opts.map(o => `<option>${o}</option>`).join("");
+      sel.dataset.prof = prof; sel.value = opts.includes(cur) ? cur : "";
+    }
+    delete sel.dataset.want;
+    $("prof" + n + "SpecBox").hidden = !opts.length;
+  }
+}
 function profSkill(name) {
   for (const n of [1, 2]) if ($("prof" + n).value === name) return Math.max(0, +$("prof" + n + "Skill").value || 0);
   return 0;
 }
 function syncProfs() {
   if ($("prof1").value && $("prof1").value === $("prof2").value) $("prof2").value = "";
+  fillSpecs();
   $("skill").value = profSkill("Alchemy"); $("herbSkill").value = profSkill("Herbalism");
   for (const n of [1, 2]) $("prof" + n + "Skill").disabled = !$("prof" + n).value;
   const alch = profSkill("Alchemy") > 0 || $("prof1").value === "Alchemy" || $("prof2").value === "Alchemy";
@@ -3108,7 +3133,7 @@ function run() {
     const list = EXTRA_RECIPES && EXTRA_RECIPES[pn];
     if (!list || !list.some(r => r.skill)) { noSkillData.push(pn); continue; }
     for (const r of list) {
-      if (!r.skill || r.skill > sk || !r.trainer || OTHER_CD.has(r.name) || r.name.startsWith("Transmute") || !r.item || !r.mats || !Object.keys(r.mats).length) continue;
+      if (!r.skill || r.skill > sk || !r.trainer || !specOk(pn, r) || OTHER_CD.has(r.name) || r.name.startsWith("Transmute") || !r.item || !r.mats || !Object.keys(r.mats).length) continue;
       const sell = P[r.item.toLowerCase()]; if (!sell) continue;
       let cost = 0, ok = true;
       for (const [m, qn] of Object.entries(r.mats)) { const c = costOf(m); if (!c) { ok = false; break; } cost += c.price * qn; }
@@ -3341,7 +3366,7 @@ function run() {
       if (!r.product) missing.push("not sold on the AH"); else if (!sell) missing.push("sell price");
       const net = sell ? sell.price * (1 - cut) * r.yld : null;
       return { ...r, prof: ap, sell, cost, net, matsKnown, missing, profit: missing.length ? null : net - cost,
-        cooldown: OTHER_CD.has(r.name) || r.name.startsWith("Transmute"), trend: sell ? trendFor(r.product.toLowerCase(), sell.price) : null, locked: !!(apSkill && r.req && r.req > apSkill), known: true, other: true };
+        cooldown: OTHER_CD.has(r.name) || r.name.startsWith("Transmute"), trend: sell ? trendFor(r.product.toLowerCase(), sell.price) : null, locked: !!(apSkill && ((r.req && r.req > apSkill) || !specOk(ap, r))), known: true, other: true };
     });
   }
   const view = isAF ? ($("allView").value || "table") : "table"; store("allView", $("allView").value);
@@ -3372,7 +3397,7 @@ function run() {
     const idx = RECIPES.findIndex(x => x.name === r.name);
     const mats = r.mats ? Object.entries(r.mats).map(([m, q]) => `${q}× ${m}`).join(", ") : "Ingredients not published yet";
     let verdict;
-    if (r.locked) verdict = `<span class="pill muted">Needs ${profLabel(r)} ${r.req}</span>`;
+    if (r.locked) verdict = r.other && !specOk(r.prof, r) ? `<span class="pill muted">Needs ${esc(r.spec)} ${esc(r.prof)}</span>` : `<span class="pill muted">Needs ${profLabel(r)} ${r.req}</span>`;
     else if (!r.mats) verdict = `<span class="pill muted">Ingredients unknown</span>`;
     else if (r.other && r.locked) verdict = `<span class="pill muted">Needs ${esc(r.prof)} ${r.req}</span>`;
     else if (r.other && !r.product) verdict = `<span class="pill muted">Not sold on the AH</span>`;
@@ -3404,7 +3429,7 @@ function run() {
 // ---- Init
 const savedCsv = load("csv");
 $("csv").value = savedCsv !== null ? savedCsv : SAMPLE;
-SETTINGS.forEach(k => { const v = load(k); if (v !== null && (v !== "" || k.startsWith("v"))) $(k).value = v; });
+SETTINGS.forEach(k => { const v = load(k); if (v !== null && (v !== "" || k.startsWith("v"))) { $(k).value = v; if (/^prof\dSpec$/.test(k)) $(k).dataset.want = v; } });
 TOGGLES.forEach(k => { const v = load(k); if (v !== null) $(k).checked = v === "1"; });
 if (load("secsV2") === null) {
   // "Seconds per craft" used to be the whole craft; now each recipe's cast time is added on top
