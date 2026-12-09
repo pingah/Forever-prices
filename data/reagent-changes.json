@@ -1,0 +1,25 @@
+{
+"build": "1.60.1.71346",
+"prev": "1.60.1.71309",
+"changes": [
+{
+"prof": "Tailoring",
+"name": "White Wedding Dress",
+"api": {
+"Bolt of Mageweave": 5,
+"Heavy Silken Thread": 3
+},
+"game": {
+"Bolt of Mageweave": 5,
+"Heavy Silken Thread": 3,
+"Bleach": 1
+},
+"prevBuild": {
+"Bolt of Mageweave": 5,
+"Heavy Silken Thread": 3,
+"Bleach": 1
+},
+"newThisBuild": false
+}
+]
+}
