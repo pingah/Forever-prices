@@ -330,7 +330,7 @@ def main():
             changes.append({"prof": prof, "name": row["name"], "api": row["mats"], "game": wm, "source": "wowhead", "fav": row.get("fav")})
             row["mats"] = wm
     say("wowhead tooltips read:", wh_ok, "of", len(jobs), "; reagents differ from API/client:", wh_changed)
-    say("reagents corrected from game data:", len(changes), "; changed in the newest build:", sum(1 for c in changes if c["newThisBuild"]))
+    say("reagents corrected from game data:", len(changes), "; changed in the newest build:", sum(1 for c in changes if c.get("newThisBuild")))
     for c in changes[:400]:
         say("  ", c["prof"], "|", c["name"], "| was", c["api"], "| now", c["game"], "|", c.get("source", "client"))
     json.dump({"build": WAGO_BUILD, "prev": WAGO_PREV, "changes": changes}, open(os.path.join(OUT, "reagent-changes.json"), "w"), indent=0)
