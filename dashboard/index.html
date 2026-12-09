@@ -496,6 +496,7 @@ details .fine { margin-top: 8px; }
           <input type="checkbox" id="lvBuy" hidden>
           <label><input type="checkbox" id="lvResale"> Count what I can sell them for</label>
         </div>
+        <div class="filters" id="lvPatRow" hidden><label><input type="checkbox" id="lvPat" checked> Use recipe patterns from the AH when they're cheaper than trainer recipes</label></div>
         <div id="lvSummary"></div>
         <div class="plan" id="lvSteps"></div>
         <div id="lvShopWrap" class="group">
@@ -1097,7 +1098,7 @@ for (const r of RECIPES) if (FAV_COST[r.name]) {
 const $ = (id) => document.getElementById(id);
 const KEY = "alch2:";
 const SETTINGS = ["raidNights","raidBag","raidCustom","raidHidden","raidSwap","goldHave","goldPct","t05","tlSkill","gearSpec","gearHave","writProf","writDone","repStanding","repBar","favHave","txAt","rpay","skill","faskill","mins","secs","qty","minp","cut","ev","lv","cv","iv","ms","hs","ss","lvFrom","lvTo","herbSkill","charLevel","charClass","prof1","prof1Skill","prof2","prof2Skill","cookSkill","fishSkill","bags","lvProf","vWater","vWood","vFine","vSilken","vHSilken","vNoir","vAle","vStout","vMead"];
-const TOGGLES = ["spotsNear","gProfit","gReach","hideLocked","onlyKnown","hideMissing","lvBuffer","lvBuy","lvResale"];
+const TOGGLES = ["spotsNear","gProfit","gReach","hideLocked","onlyKnown","hideMissing","lvBuffer","lvBuy","lvResale","lvPat"];
 function store(k, v) { try { localStorage.setItem(KEY + k, v); } catch (e) {} }
 function load(k) { try { return localStorage.getItem(KEY + k); } catch (e) { return null; } }
 
@@ -1985,12 +1986,12 @@ function renderLevel(results) {
   const usable = () => true;
   const pv = $("lvProf").value;
   if (GATHER[pv]) {
-    $("lvFilters").hidden = true; $("lvInfo").hidden = true;
+    $("lvFilters").hidden = true; $("lvInfo").hidden = true; $("lvPatRow").hidden = true;
     $("lvHint").textContent = "Where to gather for each skill band. Set From to your current skill.";
     renderGather(pv, from, to); return;
   }
   const routeProf = ROUTES[pv] ? pv : null;
-  $("lvFilters").hidden = !!routeProf; $("lvInfo").hidden = !routeProf;
+  $("lvFilters").hidden = !!routeProf; $("lvInfo").hidden = !routeProf; $("lvPatRow").hidden = !(routeProf && ROUTES[routeProf].auto);
   $("lvHint").textContent = routeProf && ROUTES[routeProf].auto ? "The cheapest route at today's AH prices, worked out live from Forever's recipe data. Set From to your current skill and it shows only what's left." : routeProf ? "A tested 1–300 route from Forever's game data, priced at today's AH prices. Set From to your current skill and it shows only what's left." : "Picks the cheapest recipe for every skill point at today's prices, allowing for yellow and green recipes not always giving a point.";
   if (routeProf) {
     $("lv-h").textContent = `${ROUTES[routeProf].name} leveling route`;
@@ -2286,7 +2287,13 @@ function autoSteps(R, from, to, unit) {
   R.make = {};
   for (const r of list) if (r.item && r.mats && Object.keys(r.mats).length && !R.make[r.item]) R.make[r.item] = Object.fromEntries(Object.entries(r.mats).map(([m, q]) => [m, q / (r.qty || 1)]));
   const costOf = (r) => { let c = 0, ok = true; for (const [m, q] of Object.entries(r.mats)) { const u = unit(m); if (u.cost === null && !u.vendor) ok = false; else c += (u.cost || 0) * q; } return { c, ok }; };
-  const cands = list.filter(r => r.trainer && r.skill && r.y && r.g && r.mats && Object.keys(r.mats).length && !OTHER_CD.has(r.name)).map(r => ({ r, ...costOf(r) }));
+  // Trainer recipes, plus (if ticked) patterns you can buy on the AH right now, counted at their price once
+  const usePat = !$("lvPat") || $("lvPat").checked;
+  const patOf = (r) => { for (const pre of ["Pattern", "Plans", "Schematic", "Formula", "Recipe", "Manual"]) for (const n of [r.name, r.item]) { if (!n) continue; const a = lastP[(pre + ": " + n).toLowerCase()]; if (a && a.price) return { pat: pre + ": " + n, patCost: a.price }; } return null; };
+  const cands = list.filter(r => r.skill && r.y && r.g && r.mats && Object.keys(r.mats).length && !OTHER_CD.has(r.name))
+    .map(r => r.trainer ? { r, ...costOf(r) } : (usePat && !r.fav ? (() => { const p = patOf(r); return p ? { r, ...costOf(r), ...p } : null; })() : null))
+    .filter(Boolean);
+  const bought = new Set();
   const pick = [];
   for (let sk = from; sk < to; sk++) {
     let best = null;
@@ -2295,11 +2302,12 @@ function autoSteps(R, from, to, unit) {
       for (const x of cands) {
         if ((pass && !x.ok) || x.r.skill > sk + slack || sk >= x.r.g) continue;
         const ch = sk < x.r.y ? 1 : (x.r.g - sk) / (x.r.g - x.r.y);
-        const e = x.c / ch;
+        const e = x.c / ch + (x.pat && !bought.has(x.pat) ? x.patCost : 0);
         if (!best || e < best.e) best = { x, ch, e };
       }
       if (best) break;
     }
+    if (best && best.x.pat) bought.add(best.x.pat);
     pick.push(best);
   }
   const steps = []; let cur = null;
@@ -2307,7 +2315,7 @@ function autoSteps(R, from, to, unit) {
     const sk = from + i;
     if (!b) { cur = null; return; }
     if (cur && cur[2] === b.x.r.name && cur[1] === sk) { cur[1] = sk + 1; cur[6] += 1 / b.ch; }
-    else { cur = [sk, sk + 1, b.x.r.name, 0, b.x.r.mats, null, 1 / b.ch]; steps.push(cur); }
+    else { cur = [sk, sk + 1, b.x.r.name, 0, b.x.r.mats, b.x.pat && !steps.some(s => s[5] === b.x.pat) ? b.x.pat : null, 1 / b.ch]; steps.push(cur); }
   });
   for (const st of steps) { st[3] = Math.ceil(st[6]); st.length = 6; }
   R.gap = pick.findIndex(b => !b); R.gap = R.gap < 0 ? null : from + R.gap;
@@ -2394,7 +2402,7 @@ function renderRoute(prof, from, to, results) {
       <div class="stat"><span class="k">Recipes</span><span class="v">${recipes.length ? money(recCost) : "–"}</span><span class="sub">${recipes.length ? `${recipes.length} to learn${recipes.some(r => r.rp === null) ? ", some not on the AH" : ""}` : "all from trainers"}</span></div>
       <div class="stat"><span class="k">Crafting</span><span class="v">${fmtTime(routeSecs)}</span><span class="sub">${crafts} crafts</span></div>
     </div>` : "";
-  $("lvSteps").innerHTML = startRank + (html || `<div class="empty">You're already at ${to}.</div>`) + (R.auto && R.gap ? `<div class="note">No trainer recipe gives skill from ${R.gap}: you'll need a recipe from a vendor or drop to carry on (see the Recipes tab).</div>` : "");
+  $("lvSteps").innerHTML = startRank + (html || `<div class="empty">You're already at ${to}.</div>`) + (R.auto && R.gap ? `<div class="note">No ${$("lvPat").checked ? "trainer recipe or AH pattern" : "trainer recipe"} gives skill from ${R.gap}: you'll need a recipe from a vendor or drop to carry on (see the Recipes tab).</div>` : "");
   const shopRows = Object.entries(shop).sort((a, b) => (a[1].vendor - b[1].vendor) || (b[1].need * b[1].price - a[1].need * a[1].price));
   const lsl = shopListHtml(shopRows.map(([m, s]) => [m, s]), false);
   const recHtml = recipes.map(r => `<li><span class="left"><span>${esc(r.learn)}</span><span class="tag">${r.rp !== null ? `Auction house, ${moneyText(r.rp)} now` : "Not on the AH right now: check vendors or drops"}</span></span><span class="right">${r.rp !== null ? money(r.rp) : ""}</span></li>`).join("");
