@@ -31,6 +31,10 @@ KNOWN_VENDOR = {"Coarse Thread", "Fine Thread", "Silken Thread", "Heavy Silken T
     "Ice Cold Milk", "Rhapsody Malt", "Holiday Spirits", "Holiday Spices", "Fishing Line", "Spool of Light Chartreuse Silk Thread", "Fine Sand", "Coal"}
 WAGO_BUILD = None
 WAGO_PREV = ""
+# Profession specializations, by the skill/spell ID AllTheThings uses for them
+SPEC_IDS = {20219: "Gnomish", 20222: "Goblin", 10656: "Dragonscale", 10658: "Elemental", 10660: "Tribal",
+            9788: "Armorsmith", 9787: "Weaponsmith", 17039: "Master Swordsmith", 17040: "Master Hammersmith", 17041: "Master Axesmith"}
+SPEC = {}  # spell ID -> specialization needed to learn/craft it
 FAVOR = {}  # spell ID -> (Merchant's Favor cost, minimum reputation value)
 
 
@@ -99,11 +103,17 @@ def att_skills():
             if fv:
                 mr = re.search(r"minReputation=\{\d+,(\d+)\}", body)
                 FAVOR[int(sid)] = (int(fv.group(1)), int(mr.group(1)) if mr else 0)
+            if rs and int(rs.group(1)) in SPEC_IDS:
+                SPEC[int(sid)] = SPEC_IDS[int(rs.group(1))]
             if la and rs:
                 k = int(sid)
                 if k not in out or trainer:
                     out[k] = (int(la.group(1)), int(rs.group(1)), trainer)
-    say("ATT recipes with a skill level:", len(out))
+        # crafted items that need a specialization name the spell that makes them
+        for spec_id, spell in re.findall(r"\bi\(\d+,\{[^\n]*?requireSkill=(\d+)[^\n]*?spellID=(\d+)", open(f, encoding="utf-8-sig").read()):
+            if int(spec_id) in SPEC_IDS:
+                SPEC.setdefault(int(spell), SPEC_IDS[int(spec_id)])
+    say("ATT recipes with a skill level:", len(out), "; needing a specialization:", len(SPEC))
     return out
 
 
@@ -275,6 +285,8 @@ def main():
                         row["mats"] = named
                 if sp in cast_of and cast_of[sp] > 0:
                     row["cast"] = cast_of[sp]
+                if sp in SPEC:
+                    row["spec"] = SPEC[sp]
                 try:
                     yl, gr = int(m.get("TrivialSkillLineRankLow") or 0), int(m.get("TrivialSkillLineRankHigh") or 0)
                     if yl > 1 and gr > yl:
@@ -359,6 +371,8 @@ def main():
             if row["mats"] != before:
                 changes.append({"prof": prof, "name": row["name"], "api": before, "game": dict(row["mats"]), "source": "hotfix " + str(json.load(open(os.path.join(OUT, "reagent-hotfixes.json"))).get("hotfix")), "fav": row.get("fav")})
     say("hotfix reagent changes applied:", hf_applied, "already live:", hf_done, "conflicts:", hf_conflict)
+    from collections import Counter
+    say("recipes needing a specialization:", dict(Counter((p_, r_.get("spec")) for p_, rows_ in out.items() for r_ in rows_ if r_.get("spec"))))
     say("reagents corrected from game data:", len(changes), "; changed in the newest build:", sum(1 for c in changes if c.get("newThisBuild")))
     for c in changes[:400]:
         say("  ", c["prof"], "|", c["name"], "| was", c["api"], "| now", c["game"], "|", c.get("source", "client"))
