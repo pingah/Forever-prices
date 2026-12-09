@@ -488,6 +488,7 @@ details .fine { margin-top: 8px; }
             <div class="field" style="grid-column:1/-1"><label for="lvProf">Profession</label><select id="lvProf"><optgroup label="Crafting"><option value="A">Alchemy</option><option value="B">Blacksmithing</option><option value="N">Enchanting</option><option value="E">Engineering</option><option value="L">Leatherworking</option><option value="T">Tailoring</option></optgroup><optgroup label="Secondary"><option value="C">Cooking</option><option value="F">First Aid</option><option value="X">Fishing</option></optgroup><optgroup label="Gathering"><option value="H">Herbalism</option><option value="M">Mining</option><option value="S">Skinning</option></optgroup></select></div>
             <div class="field"><label for="lvFrom">From skill</label><input id="lvFrom" type="number" min="1" max="299" value="225"></div>
             <div class="field"><label for="lvTo">To skill</label><input id="lvTo" type="number" min="2" max="300" value="300"></div>
+            <div class="field" id="lvSpecBox" style="grid-column:1/-1" hidden><label for="lvSpec">Specialization</label><select id="lvSpec"></select><small id="lvSpecNote"></small></div>
           </div>
         </div>
         <div class="filters" id="lvFilters">
@@ -1991,11 +1992,12 @@ function renderLevel(results) {
   const usable = () => true;
   const pv = $("lvProf").value;
   if (GATHER[pv]) {
-    $("lvFilters").hidden = true; $("lvInfo").hidden = true; $("lvPatRow").hidden = true;
+    $("lvFilters").hidden = true; $("lvInfo").hidden = true; $("lvPatRow").hidden = true; $("lvSpecBox").hidden = true;
     $("lvHint").textContent = "Where to gather for each skill band. Set From to your current skill.";
     renderGather(pv, from, to); return;
   }
   const routeProf = ROUTES[pv] ? pv : null;
+  fillGuideSpec(routeProf && ROUTES[routeProf].auto ? ROUTES[routeProf].auto : "");
   $("lvFilters").hidden = !!routeProf; $("lvInfo").hidden = !routeProf; $("lvPatRow").hidden = !(routeProf && ROUTES[routeProf].auto);
   $("lvHint").textContent = routeProf && ROUTES[routeProf].auto ? "The cheapest route at today's AH prices, worked out live from Forever's recipe data. Set From to your current skill and it shows only what's left." : routeProf ? "A tested 1–300 route from Forever's game data, priced at today's AH prices. Set From to your current skill and it shows only what's left." : "Picks the cheapest recipe for every skill point at today's prices, allowing for yellow and green recipes not always giving a point.";
   if (routeProf) {
@@ -2295,7 +2297,7 @@ function autoSteps(R, from, to, unit) {
   // Trainer recipes, plus (if ticked) patterns you can buy on the AH right now, counted at their price once
   const usePat = !$("lvPat") || $("lvPat").checked;
   const patOf = (r) => { for (const pre of ["Pattern", "Plans", "Schematic", "Formula", "Recipe", "Manual"]) for (const n of [r.name, r.item]) { if (!n) continue; const a = lastP[(pre + ": " + n).toLowerCase()]; if (a && a.price) return { pat: pre + ": " + n, patCost: a.price }; } return null; };
-  const cands = list.filter(r => r.skill && r.y && r.g && r.mats && Object.keys(r.mats).length && !OTHER_CD.has(r.name) && specOk(R.auto, r))
+  const cands = list.filter(r => r.skill && r.y && r.g && r.mats && Object.keys(r.mats).length && !OTHER_CD.has(r.name) && (!r.spec || guideSpecs(R.auto).has(r.spec)))
     .map(r => r.trainer ? { r, ...costOf(r) } : (usePat && !r.fav ? (() => { const p = patOf(r); return p ? { r, ...costOf(r), ...p } : null; })() : null))
     .filter(Boolean);
   const bought = new Set();
@@ -3032,6 +3034,31 @@ function mySpecs(prof) {
   return out;
 }
 const specOk = (prof, r) => !r.spec || mySpecs(prof).has(r.spec);
+// Where each specialization is learned (Horde trainers from classic; check in game in case Forever moved one)
+const SPEC_HOW = {
+  Engineering: "Choose at 200 skill (level 30+) with a quest: Gnomish from Oglethorpe Obnoticus in Booty Bay, Goblin from Nixx Sprocketspring in Gadgetzan.",
+  Leatherworking: "Choose at 225 skill (level 40+) with a quest: Dragonscale from Thorkaf Dragoneye in the Badlands, Elemental from Brumn Winterhoof in Arathi Highlands, Tribal from Se'Jib in Stranglethorn Vale.",
+  Blacksmithing: "Choose at 200 skill (level 40+) with a quest in Orgrimmar: Armorsmith from Okothos Ironrager, Weaponsmith from Borgosh Corebender. Master smiths come later at 250: Swords from Lilith the Lithe (Felwood), Axes from Kilram and Hammers from Seril Scourgebane (Winterspring)."
+};
+// The profession guide's own specialization pick (starts from Settings if you have that profession)
+function guideSpecs(prof) {
+  const sel = $("lvSpec");
+  if (!sel || sel.dataset.prof !== prof) return mySpecs(prof);
+  const out = new Set(); if (sel.value) { out.add(sel.value); if (sel.value.startsWith("Master ")) out.add("Weaponsmith"); }
+  return out;
+}
+function fillGuideSpec(prof) {
+  const sel = $("lvSpec"), opts = SPEC_OPTS[prof] || [];
+  $("lvSpecBox").hidden = !opts.length;
+  if (!opts.length) { sel.dataset.prof = ""; return; }
+  if (sel.dataset.prof !== prof) {
+    const n = [1, 2].find(k => $("prof" + k).value === prof);
+    const want = (n && $("prof" + n + "Spec").value) || load("lvSpec_" + prof) || "";
+    sel.innerHTML = `<option value="">None (trainer recipes everyone gets)</option>` + opts.map(o => `<option>${o}</option>`).join("");
+    sel.value = opts.includes(want) ? want : ""; sel.dataset.prof = prof;
+  }
+  $("lvSpecNote").textContent = SPEC_HOW[prof] || "";
+}
 function fillSpecs() {
   for (const n of [1, 2]) {
     const prof = $("prof" + n).value, sel = $("prof" + n + "Spec"), opts = SPEC_OPTS[prof] || [], cur = sel.dataset.want ?? sel.value;
@@ -3524,6 +3551,7 @@ $("rCopy").addEventListener("click", async () => {
     if (r) { $("lvFrom").value = r[0]; $("lvTo").value = r[1]; store("lvFrom", r[0]); store("lvTo", r[1]); }
   });
 })();
+$("lvSpec").addEventListener("change", () => { if ($("lvSpec").dataset.prof) store("lvSpec_" + $("lvSpec").dataset.prof, $("lvSpec").value); run(); });
 $("lvCopy").addEventListener("click", async () => {
   const btn = $("lvCopy");
   try { await navigator.clipboard.writeText(lastLevelText); btn.textContent = "Copied"; } catch (e) { btn.textContent = "Copy isn't allowed here"; }
