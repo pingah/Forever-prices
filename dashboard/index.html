@@ -1201,7 +1201,9 @@ const BLUEPRINTS = [
 ];
 // Waylaid crates: what each accepts (one bundle fills it). method.gg + foreverchanges.pro, 17 Nov.
 // Gathering crates (Herbs, Ore, Textiles, Curiosities) are white; crafted ones (Ingots, Fabrics, Parts) are green.
-const CRATE_FAVOR = { Apprentice: [5, 10], Journeyman: [10, 20] }; // [white, green]; Expert and Artisan not published yet
+// [white, green]. Expert is confirmed by players; Artisan is reported at 20/40 but Blizzard hasn't confirmed it
+const CRATE_FAVOR = { Apprentice: [5, 10], Journeyman: [10, 20], Expert: [15, 30], Artisan: [20, 40] };
+const CRATE_FAVOR_UNSURE = new Set(["Artisan"]);
 const CRATE_LVL = { Apprentice: 10, Journeyman: 10, Expert: 20, Artisan: 35 };
 const CRATES = [
   ["Apprentice", "Herbs", {"Peacebloom":20,"Silverleaf":20,"Earthroot":10,"Mageroyal":10,"Briarthorn":10}],
@@ -1958,7 +1960,7 @@ function renderFavor(results) {
   });
   rows.sort((a, b) => (a.per ?? 1e12) - (b.per ?? 1e12) || (a.best ? a.best.cost : 1e12) - (b.best ? b.best.cost : 1e12));
   const html = (x) => `<li${x.best ? "" : ' class="dim"'}><span class="left"><span><b>${esc(x.c.tier)} ${esc(x.c.kind)}</b> <span class="pill ${x.c.green ? "good" : "muted"}">${x.c.green ? "green" : "white"}</span>${x.crate !== null ? ` <span class="pill good">crate on AH ${moneyText(x.crate)}</span>` : ""}</span>
-    <span class="tag">${x.best ? `Fill with ${x.best.q} ${esc(x.best.m)}` : "No prices for its fills yet"} · ${x.c.favor ? x.c.favor + " Favor" : "Favor not published"} · level ${x.c.lvl}+</span>
+    <span class="tag">${x.best ? `Fill with ${x.best.q} ${esc(x.best.m)}` : "No prices for its fills yet"} · ${x.c.favor ? x.c.favor + " Favor" + (CRATE_FAVOR_UNSURE.has(x.c.tier) ? " (reported, not confirmed)" : "") : "Favor not published"} · level ${x.c.lvl}+</span>
     <span class="src">Takes: ${esc(Object.entries(x.c.opts).map(([m, q]) => q + " " + m).join(", "))}</span></span>
     <span class="right">${x.best ? money(x.best.cost) : ""}${x.per !== null ? `<div class="tag">${moneyText(Math.round(x.per))} per Favor</div>` : ""}</span></li>`;
   $("favCrates").innerHTML = rows.filter(x => x.best).slice(0, 6).map(html).join("") || `<li><span class="left"><span class="empty">Scan list 8 (and list 1 for herbs) to price crate fills.</span></span></li>`;
