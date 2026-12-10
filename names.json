@@ -7558,11 +7558,11 @@
 "274388": "Swiftstrike Shot",
 "274276": "Flask of Natural Swiftness",
 "274274": "Flask of Natural Aggression",
-"279513": null,
+"279513": "Dream's Divide",
 "279250": "Idol of Swiftness",
 "2166": "Foreman's Leggings",
 "4462": "Cloak of Rot",
-"286749": null,
+"286749": "Wrathroot",
 "5529": "Tomb Dust",
 "274275": "Flask of Natural Precision",
 "274273": "Flask of Natural Accuracy",
@@ -7572,9 +7572,10 @@
 "279248": "Libram of Infusion",
 "279249": "Totem of Urgency",
 "279261": "Greenhammer",
+"285088": "Ooze Dripping Robes",
 "_meta": {
 "retried": 1796890532.19024,
 "wago": 1796465738.367415,
-"wowhead": 1796875339.9507053
+"wowhead": 1796897731.553269
 }
 }
