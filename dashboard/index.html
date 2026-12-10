@@ -1323,8 +1323,16 @@ function trendFor(key, cur) {
   const latest = new Date(history[history.length - 1].at).getTime();
   const pts = seriesFor(key).filter(p => p.at.getTime() >= latest - 7 * DAY);
   if (pts.length < 2) return null;
-  const avg = pts.reduce((a, p) => a + p.price, 0) / pts.length;
+  // the 7-day median, so one 99g joke listing doesn't drag the "usual" price up
+  const srt = pts.map(p => p.price).sort((a, b) => a - b), avg = srt[Math.floor(srt.length / 2)];
   return avg ? (cur - avg) / avg : null;
+}
+// What an item usually sells for: the median of the last 7 days' hourly lowest prices
+function usualPrice(key) {
+  if (!history.length) return null;
+  const latest = new Date(history[history.length - 1].at).getTime();
+  const srt = seriesFor(key).filter(p => p.at.getTime() >= latest - 7 * DAY).map(p => p.price).sort((a, b) => a - b);
+  return srt.length >= 12 ? srt[Math.floor(srt.length / 2)] : null;
 }
 function trendHtml(t) {
   if (t === null || t === undefined) return '<span class="trend flat">–</span>';
@@ -3174,7 +3182,17 @@ function run() {
   $("planNote").hidden = !others.length;
   $("planNote").textContent = noSkillData.length ? `${noSkillData.join(" and ")} will join the plan once the recipe list has loaded.`
     : others.length ? `For ${others.join(" and ")}, the plan uses trainer recipes at or under your skill. Recipes learned from patterns, plans or schematics aren't included, since you may not have them.` : "";
-  const mine = results.filter(r => planWhich === "all" ? true : r.prof === planWhich);
+  // If the cheapest listing is more than double what it usually sells for, the market's been bought out or
+  // reset; plan at the usual price instead, since cheap ones tend to come straight back
+  const deflate = (r) => {
+    if (!r.sell || !r.product) return r;
+    const u = usualPrice(r.product.toLowerCase());
+    if (!u || r.sell.price <= u * 2) return r;
+    const net = u * (1 - cut) * (r.yld || 1);
+    return { ...r, inflated: { listed: r.sell.price, usual: u }, net, profit: net - r.cost, trend: null };
+  };
+  const mine = results.filter(r => planWhich === "all" ? true : r.prof === planWhich).map(deflate);
+  otherRows.splice(0, otherRows.length, ...otherRows.map(deflate));
   // best gold per hour first: a 60-second gear craft has to earn far more than a 3-second potion
   const profitable = [...mine, ...otherRows].filter(r => !r.locked && r.known && r.profit !== null && r.profit >= minp).sort((a, b) => b.profit / craftSecs(b) - a.profit / craftSecs(a));
   let timeLeft = budget;
@@ -3256,13 +3274,14 @@ function run() {
     if (r.lab) notes.push("Flasks need an Alchemy Laboratory or the lab in Scholomance.");
     if (r.yld > 1) notes.push(`Each craft makes ${r.yld} ${r.product}.`);
     if (r.trend !== null && r.trend <= -0.15) notes.push(`${r.product} is ${Math.round(-r.trend * 100)}% below your 7-day average, so the price may be falling. Consider making fewer.`);
+    if (r.inflated) notes.push(`${r.product} is listed at ${moneyText(r.inflated.listed)} right now, but it usually sells for about ${moneyText(r.inflated.usual)}. Planned at the usual price, since cheaper ones tend to come back.`);
     if (r.trend !== null && r.trend >= 0.2) notes.push(`${r.product} is ${Math.round(r.trend * 100)}% above your 7-day average. Good time to sell.`);
     return `<article class="craft">
       <div class="craft-head">
         <h3>Craft <span class="count">${count}</span> ${r.other ? esc(r.name) : howLink(r.name)}</h3>
         <div class="craft-profit"><span class="label">profit</span>${money(profit)}</div>
       </div>
-      <div class="meta"><span><b>${fmtTime(t)}</b> to craft</span><span>${money(r.profit)} each</span><span>${money(r.profit * 3600 / craftSecs(r))} per hour</span><span class="tag">${castTime(r.name)}s cast</span><span>sells for ${money(r.sell.price)}</span><span class="pill ${r.prof === "A" ? "muted" : "fa"}">${esc(profLabel(r))} ${r.req}</span></div>
+      <div class="meta"><span><b>${fmtTime(t)}</b> to craft</span><span>${money(r.profit)} each</span><span>${money(r.profit * 3600 / craftSecs(r))} per hour</span><span class="tag">${castTime(r.name)}s cast</span><span>${r.inflated ? `usually sells for ${money(r.inflated.usual)}` : `sells for ${money(r.sell.price)}`}</span><span class="pill ${r.prof === "A" ? "muted" : "fa"}">${esc(profLabel(r))} ${r.req}</span></div>
       <div class="buy">
         <span class="hdr">Buy</span><span class="hdr qty">Qty</span><span class="hdr qty" title="The most you can pay for one and still make your minimum profit">Pay up to</span><span class="hdr qty">Cost</span>
         ${rows.join("")}
