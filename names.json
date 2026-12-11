@@ -7592,8 +7592,8 @@
 "252560": "Tooled Leather Pants",
 "281993": "Gnoll Hide Boots",
 "2018": "Skeletal Longsword",
-"284187": null,
-"284573": null,
+"284187": "Crazed Firecaller's Cloak",
+"284573": "Ursol'lok's Paws",
 "3231": "Cutthroat Pauldrons",
 "252023": "Zaalanarr Sharp",
 "279263": "Depleted Thorium Sabatons",
@@ -7602,9 +7602,11 @@
 "275605": "Venomspew Cord",
 "275608": "Swarmtender's Cord",
 "279264": "Heavy Thorium Gauntlets",
+"5749": "Scythe Axe",
+"279252": "Elderwild Waistcord",
 "_meta": {
 "retried": 1796968775.0334857,
 "wago": 1796465738.367415,
-"wowhead": 1796954811.4449751
+"wowhead": 1796976930.2262223
 }
 }
