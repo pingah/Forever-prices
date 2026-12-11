@@ -6,7 +6,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 from forever_prices import creds, token, get  # noqa: E402
 
-EXTRA_IDS = [22267, 270126, 18681, 19121, 18385, 226929, 226930, 226934, 16687, 11822, 272406, 18314, 274641, 13968, 18353, 276735]
+EXTRA_IDS = [22267, 270126, 18681, 19121, 272415, 18385, 226929, 226930, 226934, 16687, 11822, 272406, 18314, 274641, 18468, 13968, 18353, 276735]
 
 def main():
     names = json.load(open(os.path.join(ROOT, "names.json")))
@@ -24,7 +24,19 @@ def main():
             if d:
                 break
         if not d:
-            return None
+            if i not in EXTRA_IDS:
+                return None
+            # new Forever items Blizzard's API doesn't list: read Wowhead's tooltip instead
+            import urllib.request, html as _h
+            try:
+                req = urllib.request.Request(f"https://nether.wowhead.com/forever/tooltip/item/{i}", headers={"User-Agent": "forever-prices"})
+                tt = json.loads(urllib.request.urlopen(req, timeout=30).read())
+            except Exception:  # noqa: BLE001
+                return None
+            txt = re.sub(r"<[^>]+>", " | ", tt.get("tooltip", ""))
+            lv = re.search(r"Item Level\D*(\d+)", txt)
+            return {"id": i, "name": tt.get("name"), "ilvl": int(lv.group(1)) if lv else None, "source": "wowhead",
+                    "text": re.sub(r"(\s*\|\s*)+", " | ", _h.unescape(txt))[:600], "stats": {}, "sp": 0, "crit": 0, "hit": 0, "mp5": 0, "spells": []}
         cls = (d.get("item_class") or {}).get("name")
         if cls not in ("Armor", "Weapon") and i not in EXTRA_IDS:
             return None
