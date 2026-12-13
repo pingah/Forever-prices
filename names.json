@@ -7307,7 +7307,7 @@
 "3227": "Nightbane Staff",
 "15905": "Right-Handed Brass Knuckles",
 "284697": "Arcane Charged Robes",
-"282653": null,
+"282653": "Dissolved Locket",
 "5362": "Chew Toy",
 "21031": "Cabbage Kimchi",
 "21030": "Darnassus Kimchi Pie",
@@ -7648,9 +7648,11 @@
 "886": "Black Metal Shortsword",
 "23713": "Hippogryph Hatchling",
 "1326": "Sauteed Sunfish",
+"813": "Broken Cog",
+"250485": "Sterling Silver Gauntlet",
 "_meta": {
 "retried": 1797138931.5039735,
 "wago": 1796465738.367415,
-"wowhead": 1797124534.3561728
+"wowhead": 1797155908.4812164
 }
 }
