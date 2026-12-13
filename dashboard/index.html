@@ -146,6 +146,14 @@ a.btn { display: inline-flex; align-items: center; font-size: 0.84rem; font-weig
 .list .left { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .list .right { text-align: right; flex-shrink: 0; }
 .spark { display: block; margin: 4px 0 0 auto; width: 112px; }
+.watchgrid { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 10px; }
+.watchgrid:empty { display: none; }
+.watchgrid li { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; cursor: pointer; background: var(--surface); }
+.watchgrid li:hover, .watchgrid li:focus-visible { border-color: var(--chart); }
+.watchgrid .wtop { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.watchgrid .wname { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.watchgrid .wrow { display: flex; justify-content: space-between; align-items: flex-end; gap: 8px; }
+.watchgrid .spark { margin: 0; }
 .spark svg { display: block; width: 112px; height: 30px; overflow: visible; cursor: crosshair; }
 .spark .ln { fill: none; stroke: var(--chart); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
 .spark .avg { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 3; opacity: .7; }
@@ -635,6 +643,18 @@ details .fine { margin-top: 8px; }
         <div class="row" id="ghRange" hidden style="margin-bottom:10px">
           <label for="ghDays" class="hint" style="margin:0">Show history for</label>
           <select id="ghDays" style="width:auto"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="0">Everything</option></select>
+        </div>
+        <div class="group watch">
+          <div class="row" style="justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px">
+            <span class="eyebrow">My watchlist</span>
+            <span class="hint" style="margin:0">Saved in this browser. Tap a card to see its full chart below.</span>
+          </div>
+          <div class="row" style="flex-wrap:wrap;gap:8px">
+            <div class="suggest-wrap"><input type="search" id="wAdd" placeholder="Add an item, e.g. Flask of Supreme Power" aria-label="Item to add to your watchlist" autocomplete="off"><ul class="suggest" id="wSuggest" role="listbox" hidden></ul></div>
+            <button type="button" id="wAddBtn">Add</button>
+            <button type="button" class="mini" id="wFlasks">Add all flasks</button>
+          </div>
+          <ul class="watchgrid" id="watchList"></ul>
         </div>
         <div class="hist-head">
           <div class="suggest-wrap"><input type="search" id="hItem" placeholder="Type an item, e.g. Elixir of Agility" aria-label="Item to chart" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="hSuggest" aria-expanded="false">
@@ -1558,11 +1578,31 @@ function showSuggest() {
   ul.hidden = !hits.length || (hits.length === 1 && hits[0].toLowerCase() === q);
   $("hItem").setAttribute("aria-expanded", String(!ul.hidden));
 }
+// Watchlist: items you always want to see on the Charts tab, kept in this browser
+function watchItems() { try { return JSON.parse(load("watch") || "[]") || []; } catch (e) { return []; } }
+function watchSave(list) { store("watch", JSON.stringify(list)); renderWatch(); }
+function watchNames() { return typeof raidNames === "function" ? raidNames() : ITEM_NAMES; }
+function watchAdd(raw) {
+  raw = (raw || "").trim(); if (!raw) return;
+  const hit = watchNames().find(([, lo]) => lo === raw.toLowerCase()), nm = hit ? hit[0] : raw;
+  const list = watchItems(); if (!list.some(x => x.toLowerCase() === nm.toLowerCase())) list.push(nm);
+  $("wAdd").value = ""; $("wSuggest").hidden = true; watchSave(list);
+}
+function renderWatch() {
+  const ul = $("watchList"); if (!ul) return;
+  ul.innerHTML = watchItems().map(nm => {
+    const a = lastP[nm.toLowerCase()], t = trendFor(nm.toLowerCase(), a ? a.price : null);
+    const tt = t === null || t === undefined ? "" : `<span class="tag">${t >= 0 ? "+" : "\u2212"}${Math.abs(Math.round(t * 100))}% vs usual</span>`;
+    return `<li tabindex="0" data-wpick="${esc(nm)}"><div class="wtop"><span class="wname" title="${esc(nm)}">${esc(nm)}</span><button type="button" class="mini" data-wdel="${esc(nm)}" aria-label="Remove ${esc(nm)}">Remove</button></div>
+      <div class="wrow"><div>${a ? money(a.price) : '<span class="tag">not listed now</span>'}<div>${a ? `${a.avail ? `<span class="tag">${a.avail} listed</span> ` : ""}` : ""}${tt}</div></div>${sparkline(nm)}</div></li>`;
+  }).join("");
+}
 function pickItem(nm) {
   $("hItem").value = nm; $("hSuggest").hidden = true; $("hItem").setAttribute("aria-expanded", "false");
   store("hItem", nm); renderHistory(); queuePrefs();
 }
 function renderHistory() {
+  try { renderWatch(); } catch (e) {}
   const n = history.length;
   $("histCount").textContent = histMode === "loading" ? "Loading your saved scans…"
     : n ? `${n} ${histMode === "github" ? "snapshot" : "scan"}${n > 1 ? "s" : ""} since ${fmtDate(new Date(history[0].at))}${histMode === "local" ? " · this browser only" : histMode === "github" ? " · from GitHub" : ""}` : "No scans saved yet";
@@ -3646,6 +3686,29 @@ $("raidHiddenNote").addEventListener("click", (e) => {
   if (!e.target.closest("#raidUnhide")) return;
   const m = raidHiddenMap(); delete m[raidKey()]; $("raidHidden").value = JSON.stringify(m); run(); queuePrefs();
 });
+$("wAddBtn").addEventListener("click", () => watchAdd($("wAdd").value));
+$("wAdd").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); const f = $("wSuggest").querySelector("li"); const v = $("wAdd").value.trim().toLowerCase(); watchAdd(!$("wSuggest").hidden && f && !watchNames().some(([, lo]) => lo === v) ? f.textContent : $("wAdd").value); } });
+$("wAdd").addEventListener("input", () => {
+  const q = ($("wAdd").value || "").trim().toLowerCase(), ul = $("wSuggest");
+  if (q.length < 2) { ul.hidden = true; return; }
+  const a = [], b = []; for (const [nm, lo] of watchNames()) { if (lo.startsWith(q)) a.push(nm); else if (lo.includes(q)) b.push(nm); if (a.length >= 8) break; }
+  const hits = [...a, ...b].slice(0, 8); ul.innerHTML = hits.map(nm => `<li role="option">${esc(nm)}</li>`).join(""); ul.hidden = !hits.length;
+});
+$("wSuggest").addEventListener("mousedown", (e) => { const li = e.target.closest("li"); if (li) { e.preventDefault(); watchAdd(li.textContent); } });
+$("wAdd").addEventListener("blur", () => setTimeout(() => { $("wSuggest").hidden = true; }, 150));
+$("wFlasks").addEventListener("click", () => {
+  const fl = watchNames().map(([nm]) => nm).filter(nm => /^Flask of /.test(nm) && !/Mojo|Oil|Tawny/.test(nm)); // raid flasks only, not the drinks and junk named "Flask of"
+  const list = watchItems(); for (const nm of fl) if (!list.includes(nm)) list.push(nm); watchSave(list);
+});
+$("watchList").addEventListener("click", (e) => {
+  const d = e.target.closest("[data-wdel]"); if (d) { e.stopPropagation(); watchSave(watchItems().filter(x => x !== d.dataset.wdel)); return; }
+  if (e.target.closest(".spark")) return;
+  const li = e.target.closest("[data-wpick]"); if (li) { pickItem(li.dataset.wpick); $("hChartWrap").scrollIntoView({ behavior: "smooth", block: "start" }); }
+});
+$("watchList").addEventListener("keydown", (e) => { const li = e.target.closest("[data-wpick]"); if (li && e.target === li && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pickItem(li.dataset.wpick); } });
+$("watchList").addEventListener("pointermove", sparkHover);
+$("watchList").addEventListener("pointerdown", sparkHover);
+$("watchList").addEventListener("pointerout", (e) => { const sp = e.target.closest && e.target.closest(".spark"); if (sp && !sp.contains(e.relatedTarget)) sparkLeave(e); });
 function raidNames() { return ITEM_NAMES.length ? ITEM_NAMES : Object.values(lastP).filter(v => v && v.name).map(v => [v.name, v.name.toLowerCase()]).sort((a, b) => a[0] < b[0] ? -1 : 1); }
 function raidAdd() {
   const raw = ($("raidAddItem").value || "").trim(); if (!raw) return;
