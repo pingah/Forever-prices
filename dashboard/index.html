@@ -143,6 +143,36 @@ a.btn { display: inline-flex; align-items: center; font-size: 0.84rem; font-weig
 .list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 0.86rem; }
 .list li:last-child { border-bottom: 0; }
 .list li.dim { opacity: 0.55; }
+/* Raids tab */
+.rcard { border: 1px solid var(--line); border-radius: 12px; background: var(--raised); }
+.rcard + .rcard { margin-top: 10px; }
+.rcard.next { border-color: var(--accent); }
+.rcard.past { opacity: 0.6; }
+.rcard > summary { list-style: none; cursor: pointer; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.rcard > summary::-webkit-details-marker { display: none; }
+.rtop { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; }
+.rcard > summary h3 { margin: 0; font-size: 1rem; }
+.rcard .when { color: var(--muted); font-size: 0.84rem; }
+.rcard .when b { color: var(--fg); font-weight: 600; }
+.rcard .soon { color: var(--accent); font-weight: 600; }
+.rbody { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 12px; }
+.rcount { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.8rem; }
+.rcount span { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); }
+.rcount span b { font-family: var(--font-mono); }
+.rcount span.need { border-color: var(--warn); color: var(--warn); }
+.rcomp { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.8rem; color: var(--muted); }
+.rcomp span { display: inline-flex; align-items: center; gap: 5px; }
+.rcols { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.rcols h4 { margin: 0 0 4px; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.rcols ul { list-style: none; margin: 0; padding: 0; }
+.rcols li { display: flex; align-items: center; gap: 7px; padding: 3px 0; font-size: 0.86rem; min-width: 0; }
+.rcols li small { color: var(--muted); margin-left: auto; white-space: nowrap; }
+.cdot { width: 9px; height: 9px; border-radius: 50%; flex: none; box-shadow: 0 0 0 1px var(--line); }
+.rextra { font-size: 0.82rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.rextra b { color: var(--fg); font-weight: 600; }
+.rdesc { white-space: pre-line; font-size: 0.84rem; color: var(--muted); margin: 0; }
+.rbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+.rempty { text-align: center; padding: 22px 12px; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 10px; align-items: center; }
 .list .left { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .list .right { text-align: right; flex-shrink: 0; }
 .spark { display: block; margin: 4px 0 0 auto; width: 112px; }
@@ -290,7 +320,7 @@ details .fine { margin-top: 8px; }
     <div class="stamp" id="stamp"><span class="dot"></span><span id="stampText">No prices yet</span></div>
   </header>
 
-  <nav class="tabs" role="tablist" aria-label="Planner sections"><select class="tabpick" id="tabPick" aria-label="Go to section"></select><button type="button" role="tab" id="tab-home" data-go="home" aria-selected="false">Home</button><button type="button" role="tab" id="tab-today" data-go="today" aria-selected="false">Today</button><button type="button" role="tab" id="tab-history" data-go="history" aria-selected="false">Charts</button><button type="button" role="tab" id="tab-level" data-go="level" aria-selected="false">Profession guides</button><button type="button" role="tab" id="tab-recipes" data-go="recipes" aria-selected="false">Recipes</button><button type="button" role="tab" id="tab-ench" data-go="ench" aria-selected="false">Enchants</button><button type="button" role="tab" id="tab-rep" data-go="rep" aria-selected="false">Favor</button><button type="button" role="tab" id="tab-writs" data-go="writs" aria-selected="false">Writs</button><button type="button" role="tab" id="tab-farm" data-go="farm" aria-selected="false">Farming</button><button type="button" role="tab" id="tab-gear" data-go="gear" aria-selected="false">Pre-BiS</button><button type="button" role="tab" id="tab-raid" data-go="raid" aria-selected="false">Raid bag</button><button type="button" role="tab" id="tab-specs" data-go="specs" aria-selected="false">Specs</button><button type="button" role="tab" id="tab-sim" data-go="sim" aria-selected="false">Sim</button><button type="button" role="tab" id="tab-lists" data-go="lists" aria-selected="false">Lists</button><button type="button" role="tab" id="tab-setup" data-go="setup" aria-selected="false">Settings</button><button type="button" role="tab" id="tab-prices" data-go="prices" aria-selected="false">Prices</button></nav>
+  <nav class="tabs" role="tablist" aria-label="Planner sections"><select class="tabpick" id="tabPick" aria-label="Go to section"></select><button type="button" role="tab" id="tab-home" data-go="home" aria-selected="false">Home</button><button type="button" role="tab" id="tab-today" data-go="today" aria-selected="false">Today</button><button type="button" role="tab" id="tab-history" data-go="history" aria-selected="false">Charts</button><button type="button" role="tab" id="tab-level" data-go="level" aria-selected="false">Profession guides</button><button type="button" role="tab" id="tab-recipes" data-go="recipes" aria-selected="false">Recipes</button><button type="button" role="tab" id="tab-ench" data-go="ench" aria-selected="false">Enchants</button><button type="button" role="tab" id="tab-rep" data-go="rep" aria-selected="false">Favor</button><button type="button" role="tab" id="tab-writs" data-go="writs" aria-selected="false">Writs</button><button type="button" role="tab" id="tab-farm" data-go="farm" aria-selected="false">Farming</button><button type="button" role="tab" id="tab-gear" data-go="gear" aria-selected="false">Pre-BiS</button><button type="button" role="tab" id="tab-raid" data-go="raid" aria-selected="false">Raid bag</button><button type="button" role="tab" id="tab-raids" data-go="raids" aria-selected="false">Raids</button><button type="button" role="tab" id="tab-specs" data-go="specs" aria-selected="false">Specs</button><button type="button" role="tab" id="tab-sim" data-go="sim" aria-selected="false">Sim</button><button type="button" role="tab" id="tab-lists" data-go="lists" aria-selected="false">Lists</button><button type="button" role="tab" id="tab-setup" data-go="setup" aria-selected="false">Settings</button><button type="button" role="tab" id="tab-prices" data-go="prices" aria-selected="false">Prices</button></nav>
 
   <div class="grid">
     <div class="col">
@@ -322,6 +352,7 @@ details .fine { margin-top: 8px; }
         </div></div>
         <div class="group"><span class="eyebrow">Get raid ready</span><div class="hgrid">
           <div class="hcard"><h3><span class="ic">🛡️</span><button type="button" class="linkbtn" data-go="gear">Pre-BiS</button></h3><p>Pre-raid gear for your class and spec, with where to get it.</p></div>
+          <div class="hcard"><h3><span class="ic">📅</span><button type="button" class="linkbtn" data-go="raids">Raids</button></h3><p>Upcoming raids, who&#39;s signed up, and where to sign up in Discord.</p></div>
           <div class="hcard"><h3><span class="ic">🎒</span><button type="button" class="linkbtn" data-go="raid">Raid bag</button></h3><p>Consumables for raid night, with prices and when to buy.</p></div>
           <div class="hcard"><h3><span class="ic">🌳</span><button type="button" class="linkbtn" data-go="specs">Specs</button></h3><p>Talent builds for every class.</p></div>
           <div class="hcard"><h3><span class="ic">🎯</span><button type="button" class="linkbtn" data-go="sim">Sim</button></h3><p>Test your gear and talents in a DPS simulator.</p></div>
@@ -784,6 +815,16 @@ details .fine { margin-top: 8px; }
         </div>
         <input type="hidden" id="raidBag" value="">
         <p class="fine" id="raidFoot">Picks from ConquestCapped's Arcane and Frost mage consumables guides and Wowhead's Fire guide (Forever, early Dec). Battle elixirs don't stack with each other: Greater Arcane Elixir is the spell damage one, Elixir of the Owl the crit one. Greater Fire Protection is for Molten Core. Raids open 9 December.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="raids-h" data-tab="raids">
+        <div class="panel-head">
+          <h2 id="raids-h">Raid sign-ups</h2>
+          <div class="row"><a class="btn" id="raidsJoin" href="#" target="_blank" rel="noopener" hidden>Join the Discord</a></div>
+        </div>
+        <p class="hint" style="margin:0">Upcoming raids and who's coming. Sign up in Discord with the Raid-Helper buttons; this page picks up changes about every 30 minutes. Times are in your own time zone.</p>
+        <div id="raidsBox"><div class="rempty">Loading raids…</div></div>
+        <p class="fine" id="raidsFoot"></p>
       </section>
 
       <section class="panel" aria-labelledby="specs-h" data-tab="specs">
@@ -3624,6 +3665,78 @@ try { const v = load("allView"); if (v === "guide" || v === "table") $("allView"
   setTab(ok ? h : load("tab") === "all" ? "recipes" : (load("tab") || "home"), true);
 }
 initHistory();
+
+// ---------- Raids tab: Raid-Helper sign-ups, pulled into data/raids.json by .github/workflows/raids.yml ----------
+const CLASS_COLOR = { Warrior: "#C69B6D", Paladin: "#F48CBA", Hunter: "#AAD372", Rogue: "#FFF468", Priest: "#FFFFFF", Shaman: "#0070DD", Mage: "#3FC7EB", Warlock: "#8788EE", Druid: "#FF7C0A" };
+const RAID_ROLES = [["tank", "Tanks", "🛡️"], ["heal", "Healers", "✚"], ["dps", "DPS", "⚔️"]];
+let RAIDS = null;
+function raidWhen(ev, now) {
+  const s = ev.start * 1000, e = (ev.end || ev.start + 10800) * 1000;
+  const day = new Date(s).toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+  const time = new Date(s).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  let rel;
+  if (now >= e) rel = "finished";
+  else if (now >= s) rel = `<span class="soon">on now</span>`;
+  else {
+    const m = Math.round((s - now) / 60000), h = Math.floor(m / 60), d = Math.floor(h / 24);
+    rel = d >= 2 ? `in ${d} days` : h >= 1 ? `<span class="soon">in ${h}h ${m % 60}m</span>` : `<span class="soon">in ${m} min</span>`;
+  }
+  return `<b>${esc(day)}, ${esc(time)}</b> · ${rel}`;
+}
+function raidPerson(s) {
+  const col = CLASS_COLOR[s.class] || "var(--muted)";
+  const what = [s.spec, s.class].filter(Boolean).join(" ");
+  return `<li><span class="cdot" style="background:${col}" aria-hidden="true"></span><span>${esc(s.name)}</span>${what ? `<small>${esc(what)}</small>` : ""}</li>`;
+}
+function renderRaids() {
+  const box = $("raidsBox"); if (!box) return;
+  if (!RAIDS) return;
+  const join = $("raidsJoin");
+  if (RAIDS.invite) { join.href = RAIDS.invite; join.hidden = false; } else join.hidden = true;
+  const now = Date.now(), evs = RAIDS.events || [];
+  if (!evs.length) {
+    box.innerHTML = `<div class="rempty"><span>No raids posted yet. When a raid leader posts one in Discord it shows up here.</span>${RAIDS.invite ? `<a class="btn" href="${esc(RAIDS.invite)}" target="_blank" rel="noopener">Join the Discord</a>` : ""}</div>`;
+  } else {
+    const nextIdx = evs.findIndex(ev => (ev.end || ev.start + 10800) * 1000 > now);
+    box.innerHTML = evs.map((ev, i) => {
+      const ups = ev.signups || [], inn = ups.filter(s => s.state === "in");
+      const by = (r) => inn.filter(s => s.role === r);
+      const past = (ev.end || ev.start + 10800) * 1000 <= now;
+      const counts = RAID_ROLES.map(([r, label, ic]) => `<span title="${label}">${ic} <b>${by(r).length}</b> ${label}</span>`).join("")
+        + `<span><b>${inn.length}</b> signed</span>`
+        + ["late", "tentative", "bench", "absent"].map(st => { const n = ups.filter(s => s.state === st).length; return n ? `<span><b>${n}</b> ${st}</span>` : ""; }).join("");
+      const comp = Object.entries(inn.reduce((m, s) => { if (s.class) m[s.class] = (m[s.class] || 0) + 1; return m; }, {}))
+        .sort((a, b) => b[1] - a[1])
+        .map(([c, n]) => `<span><span class="cdot" style="background:${CLASS_COLOR[c] || "var(--muted)"}" aria-hidden="true"></span>${esc(c)} ${n}</span>`).join("");
+      const cols = RAID_ROLES.map(([r, label]) => { const l = by(r); return `<div><h4>${label} (${l.length})</h4>${l.length ? `<ul>${l.map(raidPerson).join("")}</ul>` : `<span class="hint">Nobody yet</span>`}</div>`; }).join("");
+      const extra = [["late", "Late"], ["tentative", "Tentative"], ["bench", "Bench"], ["absent", "Can't make it"]]
+        .map(([st, label]) => { const l = ups.filter(s => s.state === st); return l.length ? `<span><b>${label}:</b> ${l.map(s => esc(s.name)).join(", ")}</span>` : ""; }).join("");
+      const link = ev.url || ev.web;
+      return `<details class="rcard${i === nextIdx ? " next" : ""}${past ? " past" : ""}"${i === nextIdx ? " open" : ""}>
+        <summary><div class="rtop"><h3>${esc(ev.title)}</h3><span class="when">${raidWhen(ev, now)}</span></div><div class="rcount">${counts}</div></summary>
+        <div class="rbody">
+          ${ev.leader ? `<span class="hint">Led by <b>${esc(ev.leader)}</b></span>` : ""}
+          ${ev.desc ? `<p class="rdesc">${esc(ev.desc)}</p>` : ""}
+          ${comp ? `<div class="rcomp">${comp}</div>` : ""}
+          <div class="rcols">${cols}</div>
+          ${extra ? `<p class="rextra">${extra}</p>` : ""}
+          <div class="rbtns">${link && !past ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Sign up in Discord</a>` : ""}<button type="button" data-go="raid">Pack my raid bag</button></div>
+        </div>
+      </details>`;
+    }).join("");
+  }
+  $("raidsFoot").textContent = RAIDS.changed ? `Sign-ups last changed ${fmtDateTime(new Date(RAIDS.changed * 1000))}.` : "";
+}
+async function loadRaids() {
+  if (!GH) { $("raidsBox").innerHTML = `<div class="rempty">Raid sign-ups only load on the GitHub version of the dashboard.</div>`; return; }
+  try {
+    const r = await fetch(GH + "data/raids.json?t=" + Date.now(), { cache: "no-store" });
+    RAIDS = r.ok ? await r.json() : { events: [] };
+  } catch (e) { RAIDS = { events: [] }; }
+  renderRaids();
+}
+loadRaids();
+setInterval(renderRaids, 60000);
 
 $("run").addEventListener("click", () => { store("pastedAt", new Date().toISOString()); run(); saveScan(); setTab("today"); });
 let rsz; window.addEventListener("resize", () => { clearTimeout(rsz); rsz = setTimeout(renderHistory, 150); });

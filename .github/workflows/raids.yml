@@ -1,0 +1,34 @@
+name: Raid sign-ups
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: raids
+  cancel-in-progress: false
+jobs:
+  raids:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull Raid-Helper events
+        env:
+          RAIDHELPER_SERVER_ID: ${{ secrets.RAIDHELPER_SERVER_ID || vars.RAIDHELPER_SERVER_ID }}
+          RAIDHELPER_API_KEY: ${{ secrets.RAIDHELPER_API_KEY }}
+          RAID_DISCORD_INVITE: ${{ vars.RAID_DISCORD_INVITE }}
+        run: python tools/raids.py
+      - name: Save
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add data/raids.json 2>/dev/null || true
+          git commit -m "Raid sign-ups $(date -u +%H:%M)" || { echo "No changes"; exit 0; }
+          # the price job pushes too; retry a few times if it got there first
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1
