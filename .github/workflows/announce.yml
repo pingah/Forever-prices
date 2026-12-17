@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths: ["dashboard/**"]
+  workflow_dispatch: {}   # run by hand to re-announce the latest dashboard change
 permissions:
   contents: read
 jobs:
@@ -10,6 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 30
       - name: Post to Discord #announcements
         env:
           HOOK: ${{ secrets.DISCORD_WEBHOOK_ANNOUNCE }}
@@ -21,6 +25,10 @@ jobs:
               print("DISCORD_WEBHOOK_ANNOUNCE not set; skipping."); raise SystemExit(0)
           ev = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
           lines = []
+          if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+              import subprocess
+              msg = subprocess.run(["git", "log", "-1", "--format=%s", "--", "dashboard"], capture_output=True, text=True).stdout.strip()
+              if msg: lines.append("• " + msg)
           for c in ev.get("commits", []):
               if not any(f.startswith("dashboard/") for f in c.get("added", []) + c.get("modified", [])):
                   continue
