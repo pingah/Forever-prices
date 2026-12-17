@@ -6,9 +6,12 @@ Scheduled posts for the Discord server's #gold-making channel.
                                          reads the same pick its Farming tab makes (level 60, any professions)
   python tools/discord_daily.py weekly   Weekly market recap: the biggest risers and fallers among mats and
                                          consumables over the last 7 days
+  python tools/discord_daily.py craft    "Cost to level today": each crafting profession 1-300 at today's AH
+                                         prices, read from the dashboard's Leveling tab (posts to #crafting-orders)
   add --dry-run to print the card instead of posting it
 
-Needs DISCORD_WEBHOOK_GOLD (the #gold-making webhook URL). "farm" also needs Playwright:
+Needs DISCORD_WEBHOOK_GOLD (the #gold-making webhook URL), or DISCORD_WEBHOOK_CRAFT for "craft".
+"farm" and "craft" also need Playwright:
   pip install playwright && python -m playwright install --with-deps chromium
 """
 import json, os, statistics, sys, threading, urllib.parse, urllib.request
@@ -58,7 +61,36 @@ def pct(t):
     return f"{'+' if t > 0 else ''}{round(t * 100)}%"
 
 
-def farm_data():
+CRAFT_JS = r"""() => {
+  const names = {A: "Alchemy", B: "Blacksmithing", N: "Enchanting", E: "Engineering", L: "Leatherworking",
+                 T: "Tailoring", C: "Cooking", F: "First Aid"};
+  const out = [];
+  for (const [v, name] of Object.entries(names)) {
+    const set = (id, x) => { const e = document.getElementById(id); e.value = x; };
+    set("lvProf", v); set("lvFrom", 1); set("lvTo", 300);
+    for (const id of ["lvProf", "lvFrom", "lvTo"]) document.getElementById(id).dispatchEvent(new Event("change", {bubbles: true}));
+    const lines = document.getElementById("lvSummary").innerText.split("\n").map(x => x.trim()).filter(Boolean);
+    const after = (re) => { const i = lines.findIndex(x => re.test(x)); return i >= 0 ? lines[i + 1] : null; };
+    const steps = (lines.find(x => /steps$/.test(x)) || "").replace(/ steps$/, "");
+    const crafting = lines.findIndex(x => /^CRAFTING$/i.test(x));
+    out.push({name, mats: after(/^(MATS )?COST$/i), recipes: after(/^RECIPES$/i), steps,
+              time: crafting >= 0 ? lines[crafting + 1] : null, crafts: crafting >= 0 ? lines[crafting + 2] : null});
+  }
+  return {profs: out, stamp: document.getElementById("stampText").textContent};
+}"""
+
+# copper from "1g 2s 3c" text
+def copper(t):
+    if not t: return 0
+    n = 0
+    for part in t.split():
+        if part.endswith("g"): n += int(part[:-1].replace(",", "")) * 10000
+        elif part.endswith("s"): n += int(part[:-1]) * 100
+        elif part.endswith("c"): n += int(part[:-1])
+    return n
+
+
+def farm_data(js=None, tab="farm"):
     from playwright.sync_api import sync_playwright
     srv = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=ROOT))
     SimpleHTTPRequestHandler.log_message = lambda *a: None
@@ -69,10 +101,10 @@ def farm_data():
             pg = b.new_page()
             pg.route("**/fonts.googleapis.com/**", lambda r: r.abort())
             pg.route("**/fonts.gstatic.com/**", lambda r: r.abort())
-            pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/dashboard/#farm", wait_until="domcontentloaded")
+            pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/dashboard/#{tab}", wait_until="domcontentloaded")
             # wait for live prices and the 7-day history to load, the same as a visitor's browser
             pg.wait_for_function("() => Object.keys(lastP).length > 100 && history.length > 10", timeout=90000)
-            data = pg.evaluate(FARM_JS)
+            data = pg.evaluate(js or FARM_JS)
             b.close()
             return data
     finally:
@@ -150,10 +182,29 @@ def weekly_card():
         "timestamp": snaps[-1]["at"]}]}
 
 
-def post(body):
-    hook = (os.environ.get("DISCORD_WEBHOOK_GOLD") or "").strip()
+def craft_card(d):
+    rows = []
+    for x in d["profs"]:
+        cost = copper(x["mats"]) + (copper(x["recipes"]) if x["recipes"] and x["recipes"] != "–" else 0)
+        if cost: rows.append((cost, x))
+    if not rows: return None
+    rows.sort(key=lambda r: r[0])
+    lines = []
+    for i, (cost, x) in enumerate(rows):
+        medal = ["🥇", "🥈", "🥉"][i] if i < 3 else "▫️"
+        bits = [b for b in (x["time"], x["crafts"]) if b]
+        lines.append(f"{medal} **{x['name']}**: {money(cost)}\n{' · '.join(bits)}")
+    return {"username": "Crafting Bot", "embeds": [{
+        "title": "⚒️ Cost to level 1–300 today", "url": DASH + "#level", "color": 0xE6B84A,
+        "description": "\n\n".join(lines) + f"\n\nCheapest route at today's AH prices, mats and recipes included, "
+                       f"plus small vendor items. [Open the step-by-step route]({DASH}#level).",
+        "footer": {"text": d["stamp"]}}]}
+
+
+def post(body, env="DISCORD_WEBHOOK_GOLD"):
+    hook = (os.environ.get(env) or "").strip()
     if not hook:
-        print("DISCORD_WEBHOOK_GOLD not set; skipping."); return
+        print(env, "not set; skipping."); return
     req = urllib.request.Request(hook + "?wait=true", data=json.dumps(body).encode(), method="POST",
                                  headers={"Content-Type": "application/json", "User-Agent": "ping-ah-dashboard/1.0"})
     with urllib.request.urlopen(req, timeout=30) as r: print("Posted:", r.status)
@@ -162,13 +213,16 @@ def post(body):
 def main():
     what = next((a for a in sys.argv[1:] if not a.startswith("--")), "farm")
     dry = "--dry-run" in sys.argv
-    if not dry and not (os.environ.get("DISCORD_WEBHOOK_GOLD") or "").strip():
-        print("DISCORD_WEBHOOK_GOLD not set; skipping."); return 0
-    body = farm_card(farm_data()) if what == "farm" else weekly_card()
+    env = "DISCORD_WEBHOOK_CRAFT" if what == "craft" else "DISCORD_WEBHOOK_GOLD"
+    if not dry and not (os.environ.get(env) or "").strip():
+        print(env, "not set; skipping."); return 0
+    if what == "farm": body = farm_card(farm_data())
+    elif what == "craft": body = craft_card(farm_data(CRAFT_JS, "level"))
+    else: body = weekly_card()
     if not body:
         print("Nothing worth posting."); return 0
     if dry: print(json.dumps(body, indent=1, ensure_ascii=False))
-    else: post(body)
+    else: post(body, env)
     return 0
 
 
