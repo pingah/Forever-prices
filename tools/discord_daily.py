@@ -8,6 +8,8 @@ Scheduled posts for the Discord server's #gold-making channel.
                                          consumables over the last 7 days
   python tools/discord_daily.py craft    "Cost to level today": each crafting profession 1-300 at today's AH
                                          prices, read from the dashboard's Leveling tab (posts to #crafting-orders)
+  python tools/discord_daily.py top      Most profitable crafts today (#crafting-orders)
+  python tools/discord_daily.py raid     Raid bag cost per role today, with cheaper swaps (#raid-prep, DISCORD_WEBHOOK_RAID)
   add --dry-run to print the card instead of posting it
 
 Needs DISCORD_WEBHOOK_GOLD (the #gold-making webhook URL), or DISCORD_WEBHOOK_CRAFT for "craft".
@@ -78,6 +80,52 @@ CRAFT_JS = r"""() => {
   }
   return {profs: out, stamp: document.getElementById("stampText").textContent};
 }"""
+
+# Runs inside the dashboard page: captures the recipe results that run() works out (by briefly
+# wrapping renderRaid), then prices each role's raid bag and picks today's best crafts.
+RESULTS_JS = r"""() => {
+  const orig = renderRaid; let R = null;
+  renderRaid = function (r) { R = r; return orig.apply(this, arguments); };
+  try { run(); } finally { renderRaid = orig; }
+  return R;
+}"""
+
+RAID_JS = r"""() => {
+  const R = (""" + RESULTS_JS + r""")();
+  const roles = [["tank", "🛡️"], ["heal", "💚"], ["caster", "🔮"], ["str", "⚔️"], ["agi", "🗡️"], ["hunter", "🏹"]];
+  const bags = roles.map(([k, icon]) => {
+    let cost = 0, unpriced = 0, top = null;
+    for (const [item, per, slot, note, core] of ROLE_BAGS[k].items) {
+      if (!core) continue;
+      const { unit, how } = raidUnit(item, R);
+      if (unit === null) { if (how !== "vendor") unpriced++; continue; }
+      const c = unit * per; cost += c;
+      if (!top || c > top.c) top = { item, per, c };
+    }
+    return { label: ROLE_BAGS[k].label, icon, cost: Math.round(cost), unpriced, top };
+  });
+  const seen = new Set(), swaps = [];
+  for (const k of Object.keys(ROLE_BAGS)) for (const [item, per, slot, note, core] of ROLE_BAGS[k].items) {
+    if (!core || seen.has(item)) continue; seen.add(item);
+    const u = raidUnit(item, R).unit; if (u === null) continue;
+    for (const [n, kind] of RAID_STEP[item] || []) {
+      const v = raidUnit(n, R).unit;
+      if (v !== null && v < u * 0.8) { swaps.push({ item, n, kind, save: Math.round(u - v), u: Math.round(u), v: Math.round(v) }); break; }
+    }
+  }
+  swaps.sort((a, b) => b.save - a.save);
+  return { bags, swaps: swaps.slice(0, 4), stamp: document.getElementById("stampText").textContent };
+}"""
+
+TOP_JS = r"""() => {
+  const R = (""" + RESULTS_JS + r""")();
+  const top = R.filter(r => r.profit !== null && r.profit > 0 && r.mats && r.matsKnown && r.sell && !/not announced/i.test(r.src || ""))
+    .sort((a, b) => b.profit - a.profit).slice(0, 6)
+    .map(r => ({ name: r.name, prof: r.prof === "F" ? "First Aid" : "Alchemy", profit: Math.round(r.profit), cost: Math.round(r.cost),
+                 sell: r.sell.name, price: r.sell.price, avail: r.sell.avail || 0, cd: !!r.cooldown, req: r.req, src: r.src }));
+  return { top, stamp: document.getElementById("stampText").textContent };
+}"""
+
 
 # copper from "1g 2s 3c" text
 def copper(t):
@@ -201,6 +249,40 @@ def craft_card(d):
         "footer": {"text": d["stamp"]}}]}
 
 
+def raid_card(d):
+    bags = [b for b in d["bags"] if b["cost"]]
+    if not bags: return None
+    lines = []
+    for b in sorted(bags, key=lambda b: b["cost"]):
+        extra = ""
+        miss = f" · {b['unpriced']} not on the AH" if b["unpriced"] else ""
+        lines.append(f"{b['icon']} **{b['label']}**: {money(b['cost'])}{miss}{extra}")
+    desc = "\n".join(lines)
+    if d["swaps"]:
+        desc += "\n\n💸 **Cheaper swaps today**\n" + "\n".join(
+            f"{s['item']} → {s['n']} ({'same buff' if s['kind'] == 'same' else 'weaker'}, saves {money(s['save'])} each)" for s in d["swaps"])
+    desc += (f"\n\nThe essentials for one 3-hour raid night, at the cheaper of buying or crafting. "
+             f"[Tick off your own bag]({DASH}#raid).")
+    return {"username": "Raid Prep", "embeds": [{"title": "🎒 Raid bag cost today", "url": DASH + "#raid", "color": 0xE74C3C,
+                                                "description": desc, "footer": {"text": d["stamp"]}}]}
+
+
+def top_card(d):
+    if not d["top"]: return None
+    lines = []
+    for i, x in enumerate(d["top"]):
+        medal = ["🥇", "🥈", "🥉"][i] if i < 3 else "▫️"
+        bits = [f"costs {money(x['cost'])}", f"{x['avail']} on the AH"]
+        if x["cd"]: bits.append("daily cooldown")
+        name = f"[{x['name']}]({DASH}?item={urllib.parse.quote(x['sell'])}#history)"
+        lines.append(f"{medal} {name}: **+{money(x['profit'])}** each\n{x['prof']} {x['req']} · " + " · ".join(bits))
+    return {"username": "Crafting Bot", "embeds": [{
+        "title": "💰 Most profitable crafts today", "url": DASH + "#today", "color": 0x4CC27F,
+        "description": "\n\n".join(lines) + "\n\nProfit per craft, with mats at today's prices. A high AH count means "
+                       f"more competition. [Plan your own crafts]({DASH}#today).",
+        "footer": {"text": d["stamp"]}}]}
+
+
 def post(body, env="DISCORD_WEBHOOK_GOLD"):
     hook = (os.environ.get(env) or "").strip()
     if not hook:
@@ -213,11 +295,13 @@ def post(body, env="DISCORD_WEBHOOK_GOLD"):
 def main():
     what = next((a for a in sys.argv[1:] if not a.startswith("--")), "farm")
     dry = "--dry-run" in sys.argv
-    env = "DISCORD_WEBHOOK_CRAFT" if what == "craft" else "DISCORD_WEBHOOK_GOLD"
+    env = {"craft": "DISCORD_WEBHOOK_CRAFT", "top": "DISCORD_WEBHOOK_CRAFT", "raid": "DISCORD_WEBHOOK_RAID"}.get(what, "DISCORD_WEBHOOK_GOLD")
     if not dry and not (os.environ.get(env) or "").strip():
         print(env, "not set; skipping."); return 0
     if what == "farm": body = farm_card(farm_data())
     elif what == "craft": body = craft_card(farm_data(CRAFT_JS, "level"))
+    elif what == "top": body = top_card(farm_data(TOP_JS, "today"))
+    elif what == "raid": body = raid_card(farm_data(RAID_JS, "raid"))
     else: body = weekly_card()
     if not body:
         print("Nothing worth posting."); return 0

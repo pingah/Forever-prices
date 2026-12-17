@@ -4,12 +4,14 @@ on:
     - cron: "13 21 * * *"   # What to farm today: 7:13 am Brisbane, every day
     - cron: "43 22 * * 6"   # Weekly market recap: 8:43 am Brisbane, Sundays
     - cron: "28 21 * * *"   # Cost to level 1-300: 7:28 am Brisbane, every day
+    - cron: "38 21 * * *"   # Most profitable crafts: 7:38 am Brisbane, every day
+    - cron: "17 5 * * *"    # Raid bag cost: 3:17 pm Brisbane, every day
   workflow_dispatch:
     inputs:
       post:
         description: "Which post"
         type: choice
-        options: [farm, weekly, craft]
+        options: [farm, weekly, craft, top, raid]
         default: farm
 permissions:
   contents: read
@@ -28,6 +30,8 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "post=${{ inputs.post }}" >> "$GITHUB_OUTPUT";
           elif [ "${{ github.event.schedule }}" = "43 22 * * 6" ]; then echo "post=weekly" >> "$GITHUB_OUTPUT";
           elif [ "${{ github.event.schedule }}" = "28 21 * * *" ]; then echo "post=craft" >> "$GITHUB_OUTPUT";
+          elif [ "${{ github.event.schedule }}" = "38 21 * * *" ]; then echo "post=top" >> "$GITHUB_OUTPUT";
+          elif [ "${{ github.event.schedule }}" = "17 5 * * *" ]; then echo "post=raid" >> "$GITHUB_OUTPUT";
           else echo "post=farm" >> "$GITHUB_OUTPUT"; fi
       - name: Browser for the dashboard posts
         if: steps.which.outputs.post != 'weekly'
@@ -38,4 +42,5 @@ jobs:
         env:
           DISCORD_WEBHOOK_GOLD: ${{ secrets.DISCORD_WEBHOOK_GOLD }}
           DISCORD_WEBHOOK_CRAFT: ${{ secrets.DISCORD_WEBHOOK_CRAFT }}
+          DISCORD_WEBHOOK_RAID: ${{ secrets.DISCORD_WEBHOOK_RAID }}
         run: python tools/discord_daily.py ${{ steps.which.outputs.post }}
