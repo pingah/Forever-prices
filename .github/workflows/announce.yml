@@ -1,0 +1,41 @@
+name: Announce dashboard updates
+on:
+  push:
+    branches: [main]
+    paths: ["dashboard/**"]
+permissions:
+  contents: read
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Post to Discord #announcements
+        env:
+          HOOK: ${{ secrets.DISCORD_WEBHOOK_ANNOUNCE }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          hook = os.environ.get("HOOK", "").strip()
+          if not hook:
+              print("DISCORD_WEBHOOK_ANNOUNCE not set; skipping."); raise SystemExit(0)
+          ev = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
+          lines = []
+          for c in ev.get("commits", []):
+              if not any(f.startswith("dashboard/") for f in c.get("added", []) + c.get("modified", [])):
+                  continue
+              msg = c["message"].split("\n")[0].strip()
+              if "[quiet]" in c["message"] or not msg:
+                  continue
+              lines.append("• " + msg)
+          if not lines:
+              print("Nothing to announce."); raise SystemExit(0)
+          dash = "https://pingah.github.io/Forever-prices/dashboard/"
+          body = {"username": "PingAh and Pals", "embeds": [{
+              "title": "🛠️ Dashboard updated", "url": dash, "color": 0x69CCF0,
+              "description": "\n".join(lines)[:3800] + f"\n\n**[→ Open the dashboard]({dash})**",
+              "footer": {"text": "Refresh the page to get the new version."}}]}
+          req = urllib.request.Request(hook, data=json.dumps(body).encode(), method="POST",
+                                       headers={"Content-Type": "application/json", "User-Agent": "ping-ah-dashboard/1.0"})
+          print(urllib.request.urlopen(req, timeout=30).status)
+          PY

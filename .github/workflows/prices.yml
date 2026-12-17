@@ -22,6 +22,12 @@ jobs:
           BNET_ID: ${{ secrets.BNET_ID }}
           BNET_SECRET: ${{ secrets.BNET_SECRET }}
         run: python forever_prices.py
+      - name: Discord deal alerts (every ~6h)
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          DISCORD_WEBHOOK_DEALS: ${{ secrets.DISCORD_WEBHOOK_DEALS }}
+        run: python tools/discord_deals.py
       - name: Recipe list (only when missing)
         if: ${{ hashFiles('data/recipes.json') == '' }}
         continue-on-error: true
