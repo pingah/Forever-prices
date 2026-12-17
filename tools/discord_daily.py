@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""
+Scheduled posts for the Discord server's #gold-making channel.
+
+  python tools/discord_daily.py farm     "What to farm today": opens the dashboard in a hidden browser and
+                                         reads the same pick its Farming tab makes (level 60, any professions)
+  python tools/discord_daily.py weekly   Weekly market recap: the biggest risers and fallers among mats and
+                                         consumables over the last 7 days
+  add --dry-run to print the card instead of posting it
+
+Needs DISCORD_WEBHOOK_GOLD (the #gold-making webhook URL). "farm" also needs Playwright:
+  pip install playwright && python -m playwright install --with-deps chromium
+"""
+import json, os, statistics, sys, threading, urllib.parse, urllib.request
+from datetime import datetime, timedelta, timezone
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, ".."))
+DASH = "https://pingah.github.io/Forever-prices/dashboard/"
+sys.path.insert(0, HERE)
+from discord_deals import money, relevant  # noqa: E402
+
+# Runs inside the dashboard page: the same maths as its farmPick(), for a level 60 with no
+# Skinning or Mining assumed and 300 Herbalism, returned as data instead of HTML.
+FARM_JS = r"""() => {
+  const lvl = 60, herb = 300;
+  const pr = (m) => lastP[m.toLowerCase()];
+  const tr = (m) => { const p = pr(m); return p ? trendFor(m.toLowerCase(), p.price) : null; };
+  const spots = SPOTS.filter(s => s.gph && !s.risky && !s.needSkin && lvl >= s.lv[0] - 1).map(s => {
+    let [lo, hi] = s.gphNoSkin || s.gph;
+    const ts = s.key.map(tr).filter(t => t !== null);
+    const t = ts.length ? Math.max(-0.5, Math.min(1, ts.reduce((a, b) => a + b, 0) / ts.length)) : 0;
+    const k = 1 + t;
+    return { name: s.name, zone: s.zone, kind: s.kind, lv: s.lv, lo: lo * k, hi: hi * k, mid: (lo + hi) / 2 * k, t, hasTrend: ts.length > 0,
+             key: s.key.map(m => ({ m, price: pr(m) ? pr(m).price : null, t: tr(m) })) };
+  }).sort((a, b) => b.mid - a.mid);
+  const herbs = FARM.filter(f => f.skill && herb >= f.skill && f.item !== "Black Lotus").map(f => ({ f, p: pr(f.item), t: tr(f.item) })).filter(x => x.p);
+  const zones = {};
+  for (const x of herbs) for (const z of x.f.where.split(",").map(z => z.replace(/^and /, "").trim())) {
+    (zones[z] = zones[z] || { z, v: 0, herbs: [] }).v += x.p.price; zones[z].herbs.push({ m: x.f.item, price: x.p.price, t: x.t });
+  }
+  const best = Object.values(zones).sort((a, b) => b.v - a.v)[0] || null;
+  if (best) best.herbs.sort((a, b) => b.price - a.price);
+  const watch = [...new Set([...SPOTS.flatMap(s => s.key || []), ...FARM.map(f => f.item)])].map(m => ({ m, p: pr(m), t: tr(m) })).filter(x => x.p && x.t !== null);
+  const up = watch.filter(x => x.t >= 0.15).sort((a, b) => b.t - a.t).slice(0, 4).map(x => ({ m: x.m, t: x.t }));
+  const down = watch.filter(x => x.t <= -0.15).sort((a, b) => a.t - b.t).slice(0, 4).map(x => ({ m: x.m, t: x.t }));
+  return { spots: spots.slice(0, 4), herb: best, up, down, history: history.length, stamp: document.getElementById("stampText").textContent };
+}"""
+
+
+def chart(name):
+    return DASH + "?item=" + urllib.parse.quote(name) + "#history"
+
+
+def pct(t):
+    return f"{'+' if t > 0 else ''}{round(t * 100)}%"
+
+
+def farm_data():
+    from playwright.sync_api import sync_playwright
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=ROOT))
+    SimpleHTTPRequestHandler.log_message = lambda *a: None
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        with sync_playwright() as p:
+            b = p.chromium.launch()
+            pg = b.new_page()
+            pg.route("**/fonts.googleapis.com/**", lambda r: r.abort())
+            pg.route("**/fonts.gstatic.com/**", lambda r: r.abort())
+            pg.goto(f"http://127.0.0.1:{srv.server_address[1]}/dashboard/#farm", wait_until="domcontentloaded")
+            # wait for live prices and the 7-day history to load, the same as a visitor's browser
+            pg.wait_for_function("() => Object.keys(lastP).length > 100 && history.length > 10", timeout=90000)
+            data = pg.evaluate(FARM_JS)
+            b.close()
+            return data
+    finally:
+        srv.shutdown()
+
+
+def farm_card(d):
+    fields = []
+    if d["spots"]:
+        top = d["spots"][0]
+        g = lambda x: round(x)
+        drops = ", ".join(f"[{k['m']}]({chart(k['m'])}) {money(k['price'])}" + (f" ({pct(k['t'])} on the week)" if k["t"] is not None else "")
+                          for k in top["key"] if k["price"])
+        trend = ""
+        if top["hasTrend"]:
+            trend = ("\nIts drops are up this week, which pushes it ahead." if top["t"] >= 0.05 else
+                     "\nIts drops are down this week, but it still comes out on top." if top["t"] <= -0.05 else "")
+        fields.append({"name": f"🏆 {top['name']}",
+                       "value": f"**About {g(top['lo'])}–{g(top['hi'])}g an hour** at today's prices · {top['zone']}, levels {top['lv'][0]}–{top['lv'][1]} · {top['kind']}"
+                                + (f"\nMoney drops: {drops}" if drops else "") + trend})
+        rest = d["spots"][1:4]
+        if rest:
+            fields.append({"name": "Also good today",
+                           "value": "\n".join(f"**{x['name']}** · {x['zone']} · about {round(x['mid'])}g/h" for x in rest)})
+    if d.get("herb"):
+        h = d["herb"]
+        fields.append({"name": f"🌿 Best herb run: {h['z']}",
+                       "value": ", ".join(f"[{x['m']}]({chart(x['m'])}) {money(x['price'])}" + (f" ({pct(x['t'])})" if x["t"] is not None else "") for x in h["herbs"][:5])})
+    if d["up"]:
+        fields.append({"name": "📈 Sell now", "value": ", ".join(f"[{x['m']}]({chart(x['m'])}) {pct(x['t'])}" for x in d["up"]) + "\nAbove their usual price, so list what you have."})
+    if d["down"]:
+        fields.append({"name": "📉 Hold", "value": ", ".join(f"[{x['m']}]({chart(x['m'])}) {pct(x['t'])}" for x in d["down"]) + "\nCheaper than usual, so bank them or craft with them."})
+    return {"username": "PingAh and Pals", "embeds": [{
+        "title": "🌾 What to farm today", "url": DASH + "#farm", "color": 0x4CC27F,
+        "description": "For a level 60 at today's US Horde PvP prices, adjusted by how the drops sold this week. "
+                       "Set your level and professions on the dashboard's Farming tab for your own pick.",
+        "fields": [{"name": f["name"][:256], "value": f["value"][:1024]} for f in fields],
+        "footer": {"text": d["stamp"]}}]}
+
+
+def weekly_card():
+    hist = os.path.join(ROOT, "history")
+    snaps = json.load(open(os.path.join(hist, "index.json"), encoding="utf-8"))["snaps"]
+    end = datetime.fromisoformat(snaps[-1]["at"].replace("Z", "+00:00"))
+    def window(a, b):  # median price per item across snapshots between a and b days ago
+        lo, hi = (end - timedelta(days=a)).strftime("%Y-%m-%dT%H:%M:%SZ"), (end - timedelta(days=b)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        vals, qty = {}, {}
+        for s in snaps:
+            if lo <= s["at"] <= hi:
+                try: p = json.load(open(os.path.join(hist, s["f"]), encoding="utf-8"))["p"]
+                except Exception: continue
+                for n, (price, q) in p.items():
+                    if price: vals.setdefault(n, []).append(price); qty.setdefault(n, []).append(q or 0)
+        return {n: (statistics.median(v), statistics.median(qty[n]), len(v)) for n, v in vals.items()}
+    then, now = window(8, 6), window(1, 0)   # a day either side of a week ago vs the last day
+    keep = relevant()
+    moves = []
+    for n, (p1, q1, c1) in now.items():
+        if keep is not None and n not in keep or n not in then: continue
+        p0, q0, c0 = then[n]
+        if c0 < 3 or c1 < 3 or max(p0, p1) < 5000 or min(q0, q1) < 5: continue
+        r = p1 / p0
+        if 0.2 <= r <= 5: moves.append((r, n, p0, p1))
+    up = sorted([m for m in moves if m[0] >= 1.1], reverse=True)[:6]
+    down = sorted([m for m in moves if m[0] <= 0.9])[:6]
+    line = lambda m: f"[{m[1]}]({chart(m[1])}) {money(m[2])} → **{money(m[3])}** ({pct(m[0] - 1)})"
+    fields = []
+    if up: fields.append({"name": "📈 Biggest risers", "value": "\n".join(map(line, up))[:1024]})
+    if down: fields.append({"name": "📉 Biggest fallers", "value": "\n".join(map(line, down))[:1024]})
+    if not fields: return None
+    return {"username": "PingAh and Pals", "embeds": [{
+        "title": "📊 Weekly market recap", "url": DASH + "#history", "color": 0x69CCF0,
+        "description": f"Mats and consumables on the US Horde PvP auction house: last day's typical price against the same time last week ({len(moves)} items compared).",
+        "fields": fields, "footer": {"text": "Risers are worth selling into; fallers are cheap to stock up on."},
+        "timestamp": snaps[-1]["at"]}]}
+
+
+def post(body):
+    hook = (os.environ.get("DISCORD_WEBHOOK_GOLD") or "").strip()
+    if not hook:
+        print("DISCORD_WEBHOOK_GOLD not set; skipping."); return
+    req = urllib.request.Request(hook + "?wait=true", data=json.dumps(body).encode(), method="POST",
+                                 headers={"Content-Type": "application/json", "User-Agent": "ping-ah-dashboard/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as r: print("Posted:", r.status)
+
+
+def main():
+    what = next((a for a in sys.argv[1:] if not a.startswith("--")), "farm")
+    dry = "--dry-run" in sys.argv
+    if not dry and not (os.environ.get("DISCORD_WEBHOOK_GOLD") or "").strip():
+        print("DISCORD_WEBHOOK_GOLD not set; skipping."); return 0
+    body = farm_card(farm_data()) if what == "farm" else weekly_card()
+    if not body:
+        print("Nothing worth posting."); return 0
+    if dry: print(json.dumps(body, indent=1, ensure_ascii=False))
+    else: post(body)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
