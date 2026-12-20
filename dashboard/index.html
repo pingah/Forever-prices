@@ -611,9 +611,19 @@ details .fine { margin-top: 8px; }
           <h2 id="fpick-h">What to farm today</h2>
           <button type="button" id="fpickGo">Work it out</button>
         </div>
-        <p class="hint" style="margin:0" id="fpickLede">Checks today's auction house prices against your 7-day history, your level and professions, and picks the best farm, the best herb and mining runs and what to sell or hold.</p>
+        <p class="hint" style="margin:0" id="fpickLede">Checks every farm for your class and level against today's auction house prices and your 7-day history, then picks the best one, says which farms are paying more or less than usual, and adds the best herb and mining runs and what to sell or hold.</p>
         <div class="note">Farming results depend on your layer and the time of day. Busy layers and peak hours mean more competition for mobs and nodes, so your gold per hour may vary.</div>
         <div id="fpick"></div>
+      </section>
+
+      <section class="panel" aria-labelledby="cfarm-h" data-tab="farm">
+        <div class="panel-head">
+          <h2 id="cfarm-h">Farms for your class</h2>
+          <span class="hint" id="cfarmHint"></span>
+        </div>
+        <p class="hint" style="margin:0">Solo dungeon runs and open-world farms players have timed in Forever, for the class in Settings. Gold an hour is the source's coin and vendor part plus the AH drops at today's prices, so farms that pay in materials move up and down with the market.</p>
+        <ul class="list" id="cfarms"></ul>
+        <p class="fine">Dungeons are limited to 5 entries an hour (since 20 Nov). Sources: <a href="https://wowforever.vi.ki/best-solo-dungeon-gold-farms" target="_blank" rel="noopener">vi.ki solo dungeon table</a>, <a href="https://wowbis.app/guides/wow-forever-gold-farming/" target="_blank" rel="noopener">wowbis.app</a>, <a href="https://conquestcapped.com/guides/wow-forever/solo-dungeon-farming/" target="_blank" rel="noopener">ConquestCapped solo dungeon guides</a>, <a href="https://foreverstacks.com/blog/wow-forever-dungeon-gold-farming/" target="_blank" rel="noopener">ForeverStacks</a> and Blizzard's hotfix notes.</p>
       </section>
 
       <section class="panel" aria-labelledby="spots-h" data-tab="farm">
@@ -2275,6 +2285,67 @@ const SPOTS = [
   { key: ["Living Essence"], name: "Decaying Horrors, The Weeping Cave", zone: "Western Plaguelands (63, 35)", lv: [55, 57], kind: "Single", drops: ["Living Essence", "Recipe: Greater Nature Protection Potion"], note: "About 7% Living Essence from Decaying Horrors and 4.7% from Rotting Behemoths, plus The Husk rare. A backup if Felwood is busy." }
 ];
 
+
+// Farms for every class, reviewed 21 Dec 2026. Each has a fixed part (coin, vendor items, boss blues, as timed
+// by the source) and an AH part: drops per hour, valued at today's prices, so the ranking moves with the market.
+// Drops per hour are modelled from published drop rates and kill speed, so treat them as a guide.
+// classes: [] = any class. need: a profession the farm requires. extra: what a profession adds.
+// Sources: vi.ki solo dungeon table (13 Dec), wowbis.app gold farming (14 Dec), ConquestCapped solo dungeon,
+// Maraudon, Zul'Farrak and class guides (Dec), ForeverStacks dungeon guide (19 Dec), BattlePost (1 Dec),
+// Blizzard hotfixes (5 entries an hour from 20 Nov; +10% dungeon / +20% open-world enemy damage from 1 Dec;
+// Shaper's Terrace boss loot fixed 15 and 18 Dec).
+const FARMS = [
+  // dungeons
+  { name: "Blackrock Depths bosses and pickpocketing", zone: "Blackrock Mountain", lv: 60, kind: "Dungeon", classes: ["Rogue"], fixed: [90, 105], ah: {}, src: "112g in a timed hour (7 Dec) and 106g with disenchanting (9 Dec), keyless route", note: "Pre-raid gear helps. Five resets an hour, about 12 minutes a run." },
+  { name: "Blackrock Depths pickpocket route", zone: "Blackrock Mountain", lv: 58, kind: "Dungeon", classes: ["Rogue"], fixed: [44, 50], ah: { "Star Ruby": 1 }, src: "45 to 55g an hour, no gear needed (KonradWoW, 23 Nov)", note: "Dark Iron Highway, Ring of Law and the Grim Guzzler." },
+  { name: "Blackrock Depths, five resets", zone: "Blackrock Mountain", lv: 60, kind: "Dungeon", classes: ["Druid"], fixed: [80, 95], ah: {}, src: "86g on seven bosses (9 Dec); \"almost 100\" with good luck (27 Nov)", note: "Feral: stealth past packs to the bosses." },
+  { name: "Zul'Farrak boss loop", zone: "Tanaris", lv: 60, kind: "Dungeon", classes: ["Warrior", "Paladin", "Druid", "Rogue"], fixed: [55, 65], ah: {}, de: { "Large Radiant Shard": 10 }, src: "Warrior 85g average over 8 hours with disenchanting (7 Dec); Paladin 55 to 65g, best hour 83g (11 Dec)", note: "Disenchant the blues if you have Enchanting. The graveyard zombie farm no longer drops loot." },
+  { name: "Dire Maul North tribute run", zone: "Feralas", lv: 60, kind: "Dungeon", classes: ["Hunter"], fixed: [70, 85], ah: {}, de: { "Large Brilliant Shard": 3 }, src: "About 85g timed, 92g with disenchanting (9 Dec)", note: "Leave the guards alive, kill King Gordok, open the tribute chest. Needs the Crescent Key; guides use invisibility potions." },
+  { name: "Uldaman AoE pulls", zone: "Badlands", lv: 50, kind: "Dungeon", classes: ["Hunter", "Mage"], fixed: [40, 52], ah: {}, src: "40 to 52g an hour, best for Hunters and Mages (ForeverStacks, 19 Dec)", note: "Back door entrance. The Obsidian Sentinel loop was nerfed on 20 Nov." },
+  { name: "Uldaman extended route", zone: "Badlands", lv: 55, kind: "Dungeon", classes: ["Druid"], fixed: [55, 62], ah: {}, src: "About 60g an hour, consistent (Lederen, 27 Nov)" },
+  { name: "Dire Maul East books and bosses", zone: "Feralas", lv: 60, kind: "Dungeon", classes: ["Priest"], fixed: [55, 65], ah: { "Essence of Water": 2 }, src: "60g floor, up to 90g with a rare drop (5 and 14 Dec)", note: "Shadow Priest; other casters can do it too." },
+  { name: "Dire Maul East books and herbs", zone: "Feralas", lv: 60, kind: "Dungeon", classes: ["Warlock"], fixed: [42, 48], ah: {}, extra: { Herbalism: { "Dreamfoil": 12, "Gromsblood": 12 } }, src: "54 to 59g an hour with Herbalism (Grapemint, 12 Dec)" },
+  { name: "Maraudon: Princess, Rotgrip and Gizlock", zone: "Desolace", lv: 58, kind: "Dungeon", classes: ["Priest", "Warlock", "Hunter", "Shaman", "Paladin", "Druid"], fixed: [42, 48], ah: {}, extra: { Mining: { "Thorium Ore": 15 } }, src: "About 45g an hour at five runs; 50 to 55 with Landslide or gathering (ConquestCapped, Dec)", note: "Needs the Scepter of Celebras. Mostly vendor gold." },
+  { name: "Maraudon bosses", zone: "Desolace", lv: 60, kind: "Dungeon", classes: ["Warrior"], fixed: [50, 55], ah: {}, src: "50g average over 5.5 hours, 70g peak (ATD, 28 Nov)", note: "Fury or Protection. Vendor weapons." },
+  { name: "Blackmaw Hold elites and druids", zone: "Blackmaw Hold", lv: 60, kind: "Dungeon", classes: ["Warrior"], fixed: [50, 55], ah: {}, src: "50 to 55g average over about 10 runs, 80 to 90g peak (2 and 3 Dec)", note: "The Devotee room was nerfed. Furbolg Berserker Boots are a bonus." },
+  { name: "Scarlet Monastery Armory and Cathedral", zone: "Tirisfal Glades", lv: 60, kind: "Dungeon", classes: ["Paladin"], fixed: [30, 45], ah: { "Mageweave Cloth": 60, "Silk Cloth": 60 }, src: "35 to 70g depending on gear (14 Dec)", note: "Protection with a reflection setup and the Scarlet Key." },
+  { name: "Shadowfang Keep big pull", zone: "Silverpine Forest", lv: 60, kind: "Dungeon", classes: ["Warrior"], fixed: [25, 30], ah: {}, src: "25 to 30g, up to 50g with a Tanning Rack (KallTorak, 29 Nov)" },
+  { name: "Shaper's Terrace trash", zone: "Shaper's Terrace", lv: 60, kind: "Dungeon", classes: ["Mage"], fixed: [85, 100], ah: {}, src: "About 100g an hour, 2.5 runs (29 Nov)", note: "Since the 15 and 18 Dec hotfixes, Vitrix, Snowtalon and Cinder drop loot, higher-level skinning materials and Tarnished Undermine Reals, so it may pay more now. Crystal pathing may get patched." },
+  { name: "Sunken Temple ledge pull", zone: "Swamp of Sorrows", lv: 52, kind: "Dungeon", classes: ["Mage"], fixed: [40, 50], ah: {}, extra: { Skinning: { "Rugged Leather": 60, "Green Dragonscale": 30 } }, src: "40 to 50g raw, 60 to 80g with Skinning (Broog, 16 Nov)" },
+  { name: "Zul'Farrak AoE pulls", zone: "Tanaris", lv: 40, kind: "Dungeon", classes: ["Mage"], fixed: [35, 45], ah: { "Mageweave Cloth": 40 }, src: "40 to 50g an hour plus experience while levelling (ConquestCapped, 2 Dec)" },
+  { name: "Lashers, Dire Maul East", zone: "Feralas", lv: 56, kind: "Dungeon", classes: ["Mage", "Paladin", "Warlock"], fixed: [8, 12], ah: { "Living Essence": 5 }, extra: { Herbalism: { "Dreamfoil": 10, "Gromsblood": 10 } }, src: "Living Essence drop rates (about 25% of pulls); modelled", note: "Pays with Living Essence, so it swings with its price." },
+  // open world: mostly AH drops, so these change most from day to day
+  { name: "Mossflayer trolls, Zul'Mashar", zone: "Eastern Plaguelands", lv: 57, kind: "Open world", classes: [], fixed: [25, 32], ah: { "Powerful Mojo": 9, "Runecloth": 55 }, src: "94g in a clean buffed hour (2 Dec), about 50g while learning; Powerful Mojo about 5 to 6% a kill", note: "Powerful Mojo has crashed since early December." },
+  { name: "Fungal Vale and Noxious Glade", zone: "Eastern Plaguelands", lv: 57, kind: "Open world", classes: [], fixed: [28, 34], ah: { "Runecloth": 40 }, extra: { Mining: { "Thorium Ore": 40, "Arcane Crystal": 1.5 } }, src: "86g over two hours with Mining (28 Nov), 67 to 75g on retests, about 40g without" },
+  { name: "Toxic Horrors, Irontree Woods", zone: "Felwood", lv: 53, kind: "Open world", classes: [], fixed: [10, 15], ah: { "Essence of Water": 15, "Elemental Water": 10, "Globe of Water": 5 }, src: "About 70g reported on an empty spot; Essence of Water about 15 to 16% a kill (14 Dec)" },
+  { name: "Water elementals", zone: "Eastern Plaguelands: Infectis Scar, Pestilent Scar, Lake Mereldar", lv: 56, kind: "Open world", classes: [], fixed: [8, 12], ah: { "Essence of Water": 9, "Elemental Water": 12 }, src: "25 to 60g an hour (Timesaver); modelled" },
+  { name: "Dark Casters", zone: "Eastern Plaguelands (60, 69)", lv: 55, kind: "Open world", classes: [], fixed: [15, 20], ah: { "Dark Rune": 12, "Runecloth": 60 }, src: "Modelled from drop rates (WowGoldFarms' live-price model)" },
+  { name: "Blasted Lands beasts", zone: "Blasted Lands", lv: 50, kind: "Open world", classes: [], fixed: [15, 20], ah: { "Vulture Gizzard": 12, "Scorpok Pincer": 10, "Basilisk Brain": 8 }, src: "About 43g over a long sample, 75g creator average (14 Dec)", note: "Quest items other players buy for the Blasted Lands buffs." },
+  { name: "Hyjal stags", zone: "Mount Hyjal", lv: 57, kind: "Open world", classes: [], need: "Skinning", fixed: [24, 30], ah: { "Fel Hide": 3.5, "Rugged Leather": 80 }, src: "About 48g in an ordinary timed hour; Fel Hide about 2.4% a skin (14 Dec)" },
+  { name: "Black dragonkin, eastern loop", zone: "Burning Steppes", lv: 52, kind: "Open world", classes: [], need: "Skinning", fixed: [24, 30], ah: { "Black Dragonscale": 10, "Rugged Leather": 40 }, src: "40 to 45g timed before the scale price fell; about 15% Black Dragonscale per skin" },
+  { name: "Devilsaurs", zone: "Un'Goro Crater", lv: 55, kind: "Open world", classes: ["Hunter", "Warlock", "Druid"], need: "Skinning", fixed: [3, 5], ah: { "Devilsaur Leather": 20 }, src: "Modelled 24 to 40g uncontested, 10 to 16g when busy (14 Dec)", note: "Competition decides this one." },
+  { name: "Felguard Sentries and Azshara satyrs", zone: "Blasted Lands / Azshara", lv: 52, kind: "Open world", classes: [], fixed: [15, 25], ah: { "Felcloth": 6, "Runecloth": 60 }, src: "Azshara timed 26 to 63g; Felguard cloth model 20 to 33g (14 Dec)", note: "Demonic Runes bind on pickup, so they're worth nothing on the AH." },
+  { name: "Desert Rumblers and Dust Stormers", zone: "Silithus, Crystal Vale", lv: 58, kind: "Open world", classes: [], fixed: [10, 14], ah: { "Essence of Earth": 8, "Essence of Air": 6 }, src: "22 to 30g an hour; modelled" },
+  { name: "Warpwood Shredders, Irontree Cavern", zone: "Felwood (57, 19)", lv: 53, kind: "Open world", classes: [], fixed: [12, 18], ah: { "Living Essence": 4 }, extra: { Mining: { "Thorium Ore": 20 } }, src: "30 to 35g from Living Essence at early-December prices" }
+];
+// Today's gold an hour for a farm: fixed part + AH drops at today's prices (after the cut), with your professions
+function farmValue(f, have, cutR) {
+  const pr = (m) => lastP[m.toLowerCase()];
+  const items = { ...f.ah };
+  for (const [prof, add] of Object.entries(f.extra || {})) if (have(prof)) for (const [m, q] of Object.entries(add)) items[m] = (items[m] || 0) + q;
+  if (f.de && have("Enchanting")) for (const [m, q] of Object.entries(f.de)) items[m] = (items[m] || 0) + q;
+  let ahNow = 0, ahUsual = 0; const parts = [];
+  for (const [m, q] of Object.entries(items)) {
+    const p = pr(m); if (!p) continue;
+    const u = usualPrice(m.toLowerCase()) || p.price;
+    ahNow += q * p.price * (1 - cutR); ahUsual += q * u * (1 - cutR);
+    parts.push({ m, q, price: p.price, usual: u, val: q * p.price * (1 - cutR) });
+  }
+  parts.sort((a, b) => b.val - a.val);
+  const g = (c) => c / 10000;
+  return { lo: f.fixed[0] + g(ahNow), hi: f.fixed[1] + g(ahNow), mid: (f.fixed[0] + f.fixed[1]) / 2 + g(ahNow), ah: g(ahNow), change: g(ahNow - ahUsual), parts };
+}
+
 // Pre-raid BiS (Horde), reviewed 20 Dec 2026 against ConquestCapped's Arcane, Fire and Frost pre-raid BiS guides (15 Dec)
 // (1 Dec; all three share the same list) and MythicSim's alternatives. [slot]: [BiS, backup, BiS source, backup source]
 const PREBIS_COMMON = {
@@ -2313,7 +2384,24 @@ const PREBIS_ALSO = {
 const prebisFor = (spec) => Object.keys(PREBIS_COMMON).map(slot => { const [bis, alt, src, altSrc] = (PREBIS_SPEC[spec] || {})[slot] || PREBIS_COMMON[slot]; return { slot, bis, alt, src, altSrc, also: PREBIS_ALSO[slot] || [] }; });
 const ALL_GEAR = () => [...new Set(["Frost", "Fire", "Arcane"].flatMap(sp => prebisFor(sp).flatMap(g => [g.bis, g.alt, ...g.also])).filter(Boolean))];
 
+function renderClassFarms() {
+  const ul = $("cfarms"); if (!ul) return;
+  const cls = $("charClass").value || "Mage", lvl = +$("charLevel").value || 1, cutR = (+$("cut").value || 5) / 100;
+  const profs = [$("prof1").value, $("prof2").value], have = (x) => profs.includes(x);
+  $("cfarmHint").textContent = `${cls}, level ${lvl}`;
+  if (!Object.keys(lastP).length) { ul.innerHTML = ""; return; }
+  const rows = FARMS.filter(f => !f.classes.length || f.classes.includes(cls)).map(f => ({ f, v: farmValue(f, have, cutR), ok: lvl >= f.lv - 1 && (!f.need || have(f.need)) }))
+    .sort((a, b) => (b.ok - a.ok) || (b.v.mid - a.v.mid));
+  const g = Math.round;
+  ul.innerHTML = rows.map(({ f, v, ok }) => `<li${ok ? "" : ' class="dim"'}><span class="left">
+      <span><b>${esc(f.name)}</b> <span class="pill ${f.kind === "Dungeon" ? "fa" : "muted"}">${f.kind}</span>${f.classes.length ? "" : ' <span class="pill muted">any class</span>'}</span>
+      <span class="tag">${esc(f.zone)} · level ${f.lv}+${f.need ? ` · needs ${esc(f.need)}${have(f.need) ? "" : " (you don't have it)"}` : ""}${!ok && lvl < f.lv - 1 ? " · a bit high for you" : ""}</span>
+      ${v.parts.length ? `<span class="tag">AH drops an hour: ${v.parts.slice(0, 4).map(x => `${esc(x.m)} ×${x.q} ${moneyText(Math.round(x.price))}`).join(", ")}</span>` : `<span class="tag">Mostly coin, vendor items and boss drops</span>`}
+      <span class="src">${esc(f.src)}${f.note ? ". " + esc(f.note) : ""}</span></span>
+      <span class="right">${g(v.lo)}${g(v.hi) !== g(v.lo) ? `–${g(v.hi)}` : ""}g<div class="tag">an hour today</div>${Math.abs(v.change) >= 1 ? `<div class="tag">${v.change > 0 ? "+" : "\u2212"}${g(Math.abs(v.change))}g vs usual</div>` : ""}</span></li>`).join("");
+}
 function renderSpots() {
+  try { renderClassFarms(); } catch (e) {}
   const lvl = +$("charLevel").value || 1, near = $("spotsNear").checked;
   const pr = (m) => lastP[m.toLowerCase()];
   const rows = SPOTS.filter(s => !near || (s.lv[1] >= lvl - 3 && s.lv[0] <= lvl + 6)).map(s => ({ ...s, ok: lvl >= s.lv[0] - 2, best: Math.max(0, ...s.drops.map(d => pr(d) ? pr(d).price : 0)) }));
@@ -2940,31 +3028,35 @@ function farmPick() {
   const tr = (m) => { const p = pr(m); return p ? trendFor(m.toLowerCase(), p.price) : null; };
   const pct = (t) => t === null ? "" : `${t > 0 ? "up" : "down"} ${Math.abs(Math.round(t * 100))}% on the week`;
   if (!Object.keys(lastP).length) { $("fpick").innerHTML = `<p class="empty">No prices loaded yet.</p>`; return; }
-  const spots = SPOTS.filter(s => s.gph && !s.risky && lvl >= s.lv[0] - 1).map(s => {
-    let [lo, hi] = s.gph, note = [];
-    if (s.gphMining && mine) { [lo, hi] = s.gphMining; note.push("with your Mining"); }
-    if (s.gphNoSkin && !skin) { [lo, hi] = s.gphNoSkin; note.push("without Skinning"); }
-    if (s.needSkin && !skin) return null;
-    const ts = s.key.map(tr).filter(t => t !== null);
-    const t = ts.length ? Math.max(-0.5, Math.min(1, ts.reduce((a, b) => a + b, 0) / ts.length)) : 0;
-    const k = 1 + t;
-    return { s, lo: lo * k, hi: hi * k, mid: (lo + hi) / 2 * k, t, hasTrend: ts.length > 0, note };
-  }).filter(Boolean).sort((a, b) => b.mid - a.mid);
-  const keyLine = (s) => s.key.map(m => { const p = pr(m), t = tr(m);
-    return p ? `${esc(m)} <b>${moneyText(p.price)}</b>${t !== null ? ` ${trendHtml(t)}` : ""}${p.avail != null ? ` <span class="tag">${p.avail} listed</span>` : ""}` : `${esc(m)} <span class="tag">no price</span>`; }).join(", ");
+  // every farm your class and level can do, valued at today's prices
+  const cls = $("charClass").value || "Mage";
+  const cutR = (+$("cut").value || 5) / 100;
+  const have = (prof) => profs.includes(prof);
+  const spots = FARMS.filter(f => lvl >= f.lv - 1 && (!f.classes.length || f.classes.includes(cls)) && (!f.need || have(f.need)))
+    .map(f => ({ f, v: farmValue(f, have, cutR) })).sort((a, b) => b.v.mid - a.v.mid);
   const g = (x) => Math.round(x);
+  const range = (v) => `${g(v.lo)}${g(v.hi) !== g(v.lo) ? `–${g(v.hi)}` : ""}g`;
+  const pill = (f) => `<span class="pill ${f.kind === "Dungeon" ? "fa" : "muted"}">${f.kind}</span>`;
+  const partsLine = (v) => v.parts.slice(0, 4).map(x => `${esc(x.m)} ×${x.q} <b>${moneyText(Math.round(x.price))}</b>${Math.abs(x.price - x.usual) / x.usual >= 0.1 ? ` ${trendHtml((x.price - x.usual) / x.usual)}` : ""}`).join(", ");
+  const moveLine = (v) => Math.abs(v.change) >= 1 ? ` <span class="tag">${v.change > 0 ? "+" : "\u2212"}${g(Math.abs(v.change))}g an hour vs its usual week</span>` : "";
   let html = "";
   if (spots.length) {
-    const top = spots[0];
-    html += `<div class="group"><span class="eyebrow">Best farm for you today</span>
-      <h3 style="margin:4px 0">${esc(top.s.name)} <span class="pill ${top.s.kind === "AoE" ? "good" : top.s.kind === "Dungeon" ? "fa" : "muted"}">${top.s.kind}</span></h3>
-      <p class="fine" style="margin:0"><b>About ${g(top.lo)}${g(top.hi) !== g(top.lo) ? `–${g(top.hi)}` : ""}g an hour at today's prices</b>${top.note.length ? ` (${top.note.join(", ")})` : ""}. ${esc(top.s.zone)}, levels ${top.s.lv[0]}–${top.s.lv[1]}.</p>
-      ${top.s.key.length ? `<p class="fine" style="margin:4px 0 0">Money drops: ${keyLine(top.s)}</p>` : ""}
-      <p class="fine" style="margin:4px 0 0">${top.hasTrend ? (top.t >= 0.05 ? `Its drops are ${pct(top.t)}, which pushes it up today.` : top.t <= -0.05 ? `Its drops are ${pct(top.t)}, so it's paying less than usual, but it still comes out on top.` : "Its drop prices are steady this week.") : "Not enough price history yet to adjust it, so this is the source's estimate."}${top.s.modelled ? " The source's figure is modelled, not measured." : ""}${top.s.kind === "Dungeon" ? " Dungeons allow 5 entries an hour." : ""}</p>
+    const top = spots[0], f = top.f, v = top.v;
+    html += `<div class="group"><span class="eyebrow">Best farm for a ${esc(cls)} today</span>
+      <h3 style="margin:4px 0">${esc(f.name)} ${pill(f)}</h3>
+      <p class="fine" style="margin:0"><b>About ${range(v)} an hour at today's prices</b>${moveLine(v)}. ${esc(f.zone)}, level ${f.lv}+.</p>
+      ${v.parts.length ? `<p class="fine" style="margin:4px 0 0">AH drops: ${partsLine(v)} (about ${g(v.ah)}g of the hour).</p>` : `<p class="fine" style="margin:4px 0 0">Mostly coin, vendor items and boss drops, so it pays about the same every day.</p>`}
+      <p class="fine" style="margin:4px 0 0">${esc(f.note || "")} <span class="src">Source: ${esc(f.src)}.</span></p>
     </div>`;
-    const rest = spots.slice(1, 4);
-    if (rest.length) html += `<div class="group"><span class="eyebrow">Also good today</span><ul class="list">${rest.map(x => `<li><span class="left"><span><b>${esc(x.s.name)}</b> <span class="tag">${esc(x.s.zone)}</span></span>${x.s.key.length ? `<span class="tag">${keyLine(x.s)}</span>` : ""}${x.note.length ? `<span class="src">${esc(x.note.join(", "))}</span>` : ""}</span><span class="right">${g(x.lo)}${g(x.hi) !== g(x.lo) ? `–${g(x.hi)}` : ""}g<div class="tag">an hour</div></span></li>`).join("")}</ul></div>`;
-  } else html += `<p class="fine">None of the measured farming spots fit level ${lvl} yet. The spot list below has more.</p>`;
+    const rest = spots.slice(1, 6);
+    if (rest.length) html += `<div class="group"><span class="eyebrow">Also good for you today</span><ul class="list">${rest.map(x => `<li><span class="left"><span><b>${esc(x.f.name)}</b> ${pill(x.f)}</span><span class="tag">${esc(x.f.zone)} · level ${x.f.lv}+${x.f.need ? ` · needs ${esc(x.f.need)}` : ""}</span>${x.v.parts.length ? `<span class="tag">${partsLine(x.v)}</span>` : ""}<span class="src">${esc(x.f.src)}</span></span><span class="right">${range(x.v)}<div class="tag">an hour</div>${moveLine(x.v)}</span></li>`).join("")}</ul></div>`;
+    // what changed today: AH-driven farms paying well above or below their usual week
+    const movers = spots.filter(x => Math.abs(x.v.change) >= 3).sort((a, b) => b.v.change - a.v.change);
+    const upM = movers.filter(x => x.v.change > 0).slice(0, 3), downM = movers.filter(x => x.v.change < 0).slice(-3).reverse();
+    if (upM.length || downM.length) html += `<div class="group"><span class="eyebrow">What changed today</span>
+      ${upM.length ? `<p class="fine" style="margin:0"><b>Paying more than usual:</b> ${upM.map(x => `${esc(x.f.name)} (+${g(x.v.change)}g an hour, ${esc(x.v.parts[0].m)} ${moneyText(Math.round(x.v.parts[0].price))})`).join("; ")}.</p>` : ""}
+      ${downM.length ? `<p class="fine" style="margin:4px 0 0"><b>Paying less than usual:</b> ${downM.map(x => `${esc(x.f.name)} (\u2212${g(-x.v.change)}g an hour)`).join("; ")}.</p>` : ""}</div>`;
+  } else html += `<p class="fine">No farms in the list fit a level ${lvl} ${esc(cls)} yet. The spot list below has more.</p>`;
   // herb run: best zone for the herbs you can pick, weighted by today's price
   if (herb > 0) {
     const herbs = FARM.filter(f => f.skill && herb >= f.skill && lvl >= f.lv[0] - 2 && f.item !== "Black Lotus").map(f => ({ f, p: pr(f.item), t: tr(f.item) })).filter(x => x.p);
@@ -3000,7 +3092,6 @@ function farmPick() {
         ${ores.length > 1 ? `<p class="fine" style="margin:4px 0 0">Next best: ${ores.slice(1, 3).map(x => `${esc(x.ore)} ${moneyText(x.val)}`).join(", ")}.</p>` : ""}</div>`;
     }
   }
-  if (spots.length && !/mage/i.test($("charClass").value || "")) html += `<p class="fine">The farming spots above were measured for mages, so other classes may get less from the AoE pulls.</p>`;
   // market watch: farmable items moving a lot this week
   const watch = [...new Set([...SPOTS.flatMap(s => s.key || []), ...FARM.map(f => f.item)])].map(m => ({ m, p: pr(m), t: tr(m) })).filter(x => x.p && x.t !== null);
   const up = watch.filter(x => x.t >= 0.15).sort((a, b) => b.t - a.t).slice(0, 4), down = watch.filter(x => x.t <= -0.15).sort((a, b) => a.t - b.t).slice(0, 4);
