@@ -33,14 +33,19 @@ FARM_JS = r"""() => {
   const lvl = 60, herb = 300;
   const pr = (m) => lastP[m.toLowerCase()];
   const tr = (m) => { const p = pr(m); return p ? trendFor(m.toLowerCase(), p.price) : null; };
-  const spots = SPOTS.filter(s => s.gph && !s.risky && !s.needSkin && lvl >= s.lv[0] - 1).map(s => {
-    let [lo, hi] = s.gphNoSkin || s.gph;
-    const ts = s.key.map(tr).filter(t => t !== null);
-    const t = ts.length ? Math.max(-0.5, Math.min(1, ts.reduce((a, b) => a + b, 0) / ts.length)) : 0;
-    const k = 1 + t;
-    return { name: s.name, zone: s.zone, kind: s.kind, lv: s.lv, lo: lo * k, hi: hi * k, mid: (lo + hi) / 2 * k, t, hasTrend: ts.length > 0,
-             key: s.key.map(m => ({ m, price: pr(m) ? pr(m).price : null, t: tr(m) })) };
-  }).sort((a, b) => b.mid - a.mid);
+  // every class's best farm, from the same FARMS list and farmValue() maths as the Farming tab (level 60, no
+  // profession extras assumed), plus the open-world farms and which farms are paying more or less than usual
+  const CLASSES = ["Druid", "Hunter", "Mage", "Paladin", "Priest", "Rogue", "Shaman", "Warlock", "Warrior"];
+  const none = () => false, cutR = 0.05;
+  const val = FARMS.filter(f => lvl >= f.lv - 1 && !f.need).map(f => {
+    const v = farmValue(f, none, cutR);
+    return { name: f.name, zone: f.zone, kind: f.kind, lv: [f.lv, 60], classes: f.classes, lo: v.lo, hi: v.hi, mid: v.mid, change: v.change, ah: v.ah,
+             key: v.parts.slice(0, 3).map(x => ({ m: x.m, price: x.price, t: x.usual ? (x.price - x.usual) / x.usual : null })) };
+  });
+  const byClass = CLASSES.map(c => { const best = val.filter(x => !x.classes.length || x.classes.includes(c)).sort((a, b) => b.mid - a.mid)[0]; return best ? { c, name: best.name, mid: best.mid, kind: best.kind } : null; }).filter(Boolean);
+  const open = val.filter(x => !x.classes.length).sort((a, b) => b.mid - a.mid);
+  const movers = val.filter(x => Math.abs(x.change) >= 3).sort((a, b) => b.change - a.change);
+  const spots = open;
   const herbs = FARM.filter(f => f.skill && herb >= f.skill && f.item !== "Black Lotus").map(f => ({ f, p: pr(f.item), t: tr(f.item) })).filter(x => x.p);
   const zones = {};
   for (const x of herbs) for (const z of x.f.where.split(",").map(z => z.replace(/^and /, "").trim())) {
@@ -56,7 +61,7 @@ FARM_JS = r"""() => {
     const po = pr(ore), pb = bar ? pr(bar) : null;
     return { ore, bar, where, ore_p: po ? po.price : null, bar_p: pb ? pb.price : null, val: Math.max(po ? po.price : 0, pb ? pb.price : 0), t: tr(ore) };
   }).filter(x => x.val > 0).sort((a, b) => b.val - a.val);
-  return { spots: spots.slice(0, 4), herb: best, ore: ores[0] || null, up, down, history: history.length, stamp: document.getElementById("stampText").textContent };
+  return { spots: spots.slice(0, 4), byClass, moreM: movers.filter(x => x.change > 0).slice(0, 3), lessM: movers.filter(x => x.change < 0).slice(-3).reverse(), herb: best, ore: ores[0] || null, up, down, history: history.length, stamp: document.getElementById("stampText").textContent };
 }"""
 
 
@@ -175,22 +180,22 @@ def farm_data(js=None, tab="farm"):
 
 def farm_card(d):
     fields = []
+    if d.get("byClass"):
+        fields.append({"name": "⚔️ Best farm for each class",
+                       "value": "\n".join(f"**{x['c']}**: {x['name']} · about {round(x['mid'])}g/h" for x in d["byClass"])})
     if d["spots"]:
         top = d["spots"][0]
         g = lambda x: round(x)
-        drops = ", ".join(f"[{k['m']}]({chart(k['m'])}) {money(k['price'])}" + (f" ({pct(k['t'])} on the week)" if k["t"] is not None else "")
+        drops = ", ".join(f"[{k['m']}]({chart(k['m'])}) {money(k['price'])}" + (f" ({pct(k['t'])} vs usual)" if k["t"] is not None and abs(k["t"]) >= 0.1 else "")
                           for k in top["key"] if k["price"])
-        trend = ""
-        if top["hasTrend"]:
-            trend = ("\nIts drops are up this week, which pushes it ahead." if top["t"] >= 0.05 else
-                     "\nIts drops are down this week, but it still comes out on top." if top["t"] <= -0.05 else "")
-        fields.append({"name": f"🏆 {top['name']}",
-                       "value": f"**About {g(top['lo'])}–{g(top['hi'])}g an hour** at today's prices · {top['zone']}, levels {top['lv'][0]}–{top['lv'][1]} · {top['kind']}"
-                                + (f"\nMoney drops: {drops}" if drops else "") + trend})
-        rest = d["spots"][1:4]
-        if rest:
-            fields.append({"name": "Also good today",
-                           "value": "\n".join(f"**{x['name']}** · {x['zone']} · about {round(x['mid'])}g/h" for x in rest)})
+        fields.append({"name": f"🏆 Best open-world farm (any class): {top['name']}",
+                       "value": f"**About {g(top['lo'])}–{g(top['hi'])}g an hour** at today's prices · {top['zone']}, level {top['lv'][0]}+"
+                                + (f"\nPays in: {drops}" if drops else "")})
+    if d.get("moreM") or d.get("lessM"):
+        lines = []
+        if d.get("moreM"): lines.append("📈 Paying more than usual: " + "; ".join(f"**{x['name']}** (+{round(x['change'])}g/h)" for x in d["moreM"]))
+        if d.get("lessM"): lines.append("📉 Paying less than usual: " + "; ".join(f"**{x['name']}** (−{round(-x['change'])}g/h)" for x in d["lessM"]))
+        fields.append({"name": "What changed today", "value": "\n".join(lines)})
     if d.get("herb"):
         h = d["herb"]
         fields.append({"name": f"🌿 Best herb run: {h['z']}",
@@ -209,8 +214,8 @@ def farm_card(d):
         fields.append({"name": "📉 Hold", "value": ", ".join(f"[{x['m']}]({chart(x['m'])}) {pct(x['t'])}" for x in d["down"]) + "\nCheaper than usual, so bank them or craft with them."})
     return {"username": "PingAh and Pals", "embeds": [{
         "title": "🌾 What to farm today", "url": DASH + "#farm", "color": 0x4CC27F,
-        "description": "For a level 60 at today's US Horde PvP prices, adjusted by how the drops sold this week. "
-                       "Set your level and professions on the dashboard's Farming tab for your own pick.",
+        "description": "For a level 60 at today's US Horde PvP prices: each farm's timed coin and vendor gold plus its AH drops at today's prices. "
+                       "Set your class, level and professions on the dashboard's Farming tab for your own pick.",
         "fields": [{"name": f["name"][:256], "value": f["value"][:1024]} for f in fields],
         "footer": {"text": d["stamp"]}}]}
 
