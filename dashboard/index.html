@@ -410,10 +410,10 @@ details .fine { margin-top: 8px; }
         <div class="group">
           <span class="eyebrow">Your professions</span>
           <div class="fields">
-            <div class="field"><label for="prof1">Profession 1</label><select id="prof1"><option value="">None</option><option selected>Alchemy</option><option>Blacksmithing</option><option>Enchanting</option><option>Engineering</option><option>Herbalism</option><option>Leatherworking</option><option>Mining</option><option>Skinning</option><option>Tailoring</option></select></div>
+            <div class="field"><label for="prof1">Profession 1</label><select id="prof1"><option value="" selected>None</option><option>Alchemy</option><option>Blacksmithing</option><option>Enchanting</option><option>Engineering</option><option>Herbalism</option><option>Leatherworking</option><option>Mining</option><option>Skinning</option><option>Tailoring</option></select></div>
             <div class="field"><label for="prof1Skill">Skill</label><input id="prof1Skill" type="number" min="0" max="300" value="225"></div>
             <div class="field" id="prof1SpecBox" hidden><label for="prof1Spec">Specialization</label><select id="prof1Spec"><option value="">None yet</option></select></div>
-            <div class="field"><label for="prof2">Profession 2</label><select id="prof2"><option value="">None</option><option>Alchemy</option><option>Blacksmithing</option><option>Enchanting</option><option>Engineering</option><option selected>Herbalism</option><option>Leatherworking</option><option>Mining</option><option>Skinning</option><option>Tailoring</option></select></div>
+            <div class="field"><label for="prof2">Profession 2</label><select id="prof2"><option value="">None</option><option>Alchemy</option><option>Blacksmithing</option><option>Enchanting</option><option>Engineering</option><option>Herbalism</option><option>Leatherworking</option><option>Mining</option><option>Skinning</option><option>Tailoring</option></select></div>
             <div class="field"><label for="prof2Skill">Skill</label><input id="prof2Skill" type="number" min="0" max="300" value="225"></div>
             <div class="field" id="prof2SpecBox" hidden><label for="prof2Spec">Specialization</label><select id="prof2Spec"><option value="">None yet</option></select></div>
           </div>
@@ -530,6 +530,7 @@ details .fine { margin-top: 8px; }
           <div class="row"><select id="planProf" aria-label="Professions to plan" style="width:auto"><option value="all">All my professions</option></select><button id="copy" type="button">Copy plan</button></div>
         </div>
         <p class="fine" id="planNote" hidden></p>
+        <label class="fine" style="display:block;margin:2px 0 8px"><input type="checkbox" id="planAll"> Also plan Tailoring, Leatherworking, Blacksmithing, Engineering, Enchanting and Cooking recipes from patterns, plans, schematics and drops (tick if you've collected them; Alchemy and First Aid always plan every recipe)</label>
         <div class="row" style="align-items:flex-end">
           <div class="field" style="width:130px"><label for="goldHave">Gold I have</label><input id="goldHave" type="number" min="0" step="1" placeholder="e.g. 150"></div>
           <div class="field" style="width:130px"><label for="goldPct">Spend up to</label><select id="goldPct"><option value="25">25% of it</option><option value="50" selected>50% of it</option><option value="75">75% of it</option><option value="100">All of it</option></select></div>
@@ -548,10 +549,10 @@ details .fine { margin-top: 8px; }
         <ul class="list" id="shop"></ul>
       </section>
 
-      <section class="panel" aria-labelledby="learn-h" hidden id="learnPanel">
+      <section class="panel" aria-labelledby="learn-h" hidden id="learnPanel" data-tab="today">
         <div class="panel-head">
           <h2 id="learn-h">Worth learning</h2>
-          <span class="hint">Profitable today, but you haven't ticked them as known</span>
+          <span class="hint">Profitable today in your professions, but not taught by a trainer, or a little above your skill</span>
         </div>
         <ul class="list" id="learn"></ul>
       </section>
@@ -591,7 +592,7 @@ details .fine { margin-top: 8px; }
         <div class="row" style="align-items:flex-end">
           <div class="field" style="width:150px"><label for="repStanding">Your standing</label><select id="repStanding"><option value="0">Neutral</option><option value="3000">Friendly</option><option value="9000">Honored</option><option value="21000">Revered</option></select></div>
           <div class="field" style="width:150px"><label for="repBar">Points on the bar</label><input id="repBar" type="number" min="0" value="0"></div>
-          <div class="field" style="width:170px"><label for="writProf">Writs to show</label><select id="writProf"><option value="all">All professions</option><option value="Alchemy">Alchemy only</option><option value="Blacksmithing">Blacksmithing</option><option value="Engineering">Engineering</option><option value="Leatherworking">Leatherworking</option><option value="Tailoring">Tailoring</option></select></div>
+          <div class="field" style="width:170px"><label for="writProf">Writs to show</label><select id="writProf"><option value="all">All professions</option><option value="Alchemy">Alchemy</option><option value="Blacksmithing">Blacksmithing</option><option value="Engineering">Engineering</option><option value="Leatherworking">Leatherworking</option><option value="Tailoring">Tailoring</option></select></div>
           <input type="hidden" id="writDone" value="">
         </div>
         <div id="repSummary"></div>
@@ -602,7 +603,7 @@ details .fine { margin-top: 8px; }
         <span class="eyebrow">Every order</span>
         <ul class="list" id="writs"></ul>
         <details id="writsMoreBox"><summary class="hint">Show more</summary><ul class="list" id="writsMore"></ul></details>
-        <p class="fine">Orders and customers are from ConquestCapped, Warcraft Maps and wow.gg (19 Nov). For Alchemy orders the item cost is the cheaper of crafting it or buying it; for the rest it's the AH price. Press "Delivered" after you hand one in. Writs are one-time now, so it stays ticked (and drops out of the runs) for good. The game doesn't yet show at a glance which writs you've done, so ticking them here is the easy way to keep track. Scan list 9 for writ prices.</p>
+        <p class="fine">Orders and customers are from ConquestCapped, Warcraft Maps and wow.gg (19 Nov). If the order is something you can craft with your professions (Settings), the item cost is the cheaper of crafting it or buying it; otherwise it's the AH price. Press "Delivered" after you hand one in. Writs are one-time now, so it stays ticked (and drops out of the runs) for good. The game doesn't yet show at a glance which writs you've done, so ticking them here is the easy way to keep track. Scan list 9 for writ prices.</p>
       </section>
 
       <section class="panel" aria-labelledby="fpick-h" data-tab="farm">
@@ -610,7 +611,7 @@ details .fine { margin-top: 8px; }
           <h2 id="fpick-h">What to farm today</h2>
           <button type="button" id="fpickGo">Work it out</button>
         </div>
-        <p class="hint" style="margin:0" id="fpickLede">Checks today's auction house prices against your 7-day history, your level and professions, and picks the best farm, the best herb run and what to sell or hold.</p>
+        <p class="hint" style="margin:0" id="fpickLede">Checks today's auction house prices against your 7-day history, your level and professions, and picks the best farm, the best herb and mining runs and what to sell or hold.</p>
         <div class="note">Farming results depend on your layer and the time of day. Busy layers and peak hours mean more competition for mobs and nodes, so your gold per hour may vary.</div>
         <div id="fpick"></div>
       </section>
@@ -626,8 +627,8 @@ details .fine { margin-top: 8px; }
 
       <section class="panel" aria-labelledby="sell-h" data-tab="farm">
         <div class="panel-head">
-          <h2 id="sell-h">Herbs worth selling raw</h2>
-          <span class="hint">Your most valuable herbs right now</span>
+          <h2 id="sell-h">Mats worth selling raw</h2>
+          <span class="hint">The most valuable herbs, ore, leather, cloth and enchanting mats right now</span>
         </div>
         <div class="herbs" id="herbs"></div>
       </section>
@@ -635,7 +636,7 @@ details .fine { margin-top: 8px; }
       <section class="panel" aria-labelledby="farm-h" data-tab="farm">
         <div class="panel-head">
           <h2 id="farm-h">Worth farming</h2>
-          <span class="hint">Mage-friendly spots for alchemy mats and cloth, at today's prices</span>
+          <span class="hint">Herbs, ore, leather, cloth and elementals worth gathering, at today's prices</span>
         </div>
         <ul class="list" id="farm"></ul>
         <p class="fine">Spots are for Horde, from community farming guides. Wowhead's Forever drop rates are still filling in, so check your first few kills.</p>
@@ -661,6 +662,7 @@ details .fine { margin-top: 8px; }
             <div class="suggest-wrap"><input type="search" id="wAdd" placeholder="Add an item, e.g. Flask of Supreme Power" aria-label="Item to add to your watchlist" autocomplete="off"><ul class="suggest" id="wSuggest" role="listbox" hidden></ul></div>
             <button type="button" id="wAddBtn">Add</button>
             <button type="button" class="mini" id="wFlasks">Add all flasks</button>
+            <select id="wGroup" aria-label="Add a group of items" style="width:auto"><option value="">Add a group…</option><option value="cloth">Cloth, bolts and Mooncloth</option><option value="ore">Ore and bars</option><option value="leather">Leather and hides</option><option value="ench">Enchanting mats</option><option value="herbs">Top herbs</option><option value="elem">Elementals and essences</option></select>
           </div>
           <ul class="watchgrid" id="watchList"></ul>
         </div>
@@ -714,7 +716,7 @@ details .fine { margin-top: 8px; }
           <h2 id="rbuy-h">Recipes to buy</h2>
           <button id="rCopy" type="button">Copy Auctionator list</button>
         </div>
-        <p class="hint" style="margin:0">Recipe patterns and camp blueprints worth grabbing: ones that would be profitable to craft (even if your skill isn't there yet), ones that make leveling cheaper, and ones listed well under their usual price that you could buy and relist. "Worth up to" is the most it's worth to you: profit over your payback number of crafts, or what it saves you leveling. "Usually" needs a few days of scans with list 6.</p>
+        <p class="hint" style="margin:0">Recipes, patterns, plans, schematics, formulas and camp blueprints worth grabbing, for every profession: ones that would be profitable to craft with your professions (even if your skill isn't there yet), ones that make leveling cheaper, and ones listed well under their usual price that anyone could buy and relist. "Worth up to" is the most it's worth to you: profit over your payback number of crafts, or what it saves you leveling. "Usually" needs a few days of price history; scan lists 6 and 17 to help fill it in.</p>
         <ul class="list" id="rbuy"></ul>
         <details id="rMoreBox" hidden><summary class="hint">Show the rest</summary><ul class="list" id="rMore"></ul></details>
       </section>
@@ -807,9 +809,9 @@ details .fine { margin-top: 8px; }
       <section class="panel" aria-labelledby="lists-h" data-tab="lists">
         <div class="panel-head">
           <h2 id="lists-h">Auctionator lists</h2>
-          <span class="hint">One big list, or your eleven smaller ones, kept up to date with the recipes in this planner</span>
+          <span class="hint">One big list, or smaller ones per profession, kept up to date with every profession's recipes</span>
         </div>
-        <p class="fine">To import one: Auctionator's Shopping tab, then Import, paste, OK. If a list with the same name is already there, delete it first so you don't end up with two.</p>
+        <p class="fine">To import one: Auctionator's Shopping tab, then Import, paste, OK. If a list with the same name is already there, delete it first so you don't end up with two. The lists were renamed from "Alch" to "PingAh" on 20 Dec when they grew to cover every profession, so you can delete the old Alch ones.</p>
         <ul class="list" id="aLists"></ul>
       </section>
     </div>
@@ -1126,7 +1128,7 @@ for (const r of RECIPES) if (FAV_COST[r.name]) {
 const $ = (id) => document.getElementById(id);
 const KEY = "alch2:";
 const SETTINGS = ["prof1Spec","prof2Spec","raidNights","raidBag","raidCustom","raidHidden","raidSwap","goldHave","goldPct","t05","tlSkill","gearSpec","gearHave","writProf","writDone","repStanding","repBar","favHave","txAt","rpay","skill","faskill","mins","secs","qty","minp","cut","ev","lv","cv","iv","ms","hs","ss","lvFrom","lvTo","herbSkill","charLevel","charClass","prof1","prof1Skill","prof2","prof2Skill","cookSkill","fishSkill","bags","lvProf","vWater","vWood","vFine","vSilken","vHSilken","vNoir","vAle","vStout","vMead"];
-const TOGGLES = ["txShared","spotsNear","gProfit","gReach","hideLocked","onlyKnown","hideMissing","lvBuffer","lvBuy","lvResale","lvPat"];
+const TOGGLES = ["planAll","txShared","spotsNear","gProfit","gReach","hideLocked","onlyKnown","hideMissing","lvBuffer","lvBuy","lvResale","lvPat"];
 function store(k, v) { try { localStorage.setItem(KEY + k, v); } catch (e) {} }
 function load(k) { try { return localStorage.getItem(KEY + k); } catch (e) { return null; } }
 
@@ -1305,6 +1307,30 @@ const SEALED_WRITS = ["Sealed Apprentice's Writ", "Sealed Journeyman's Writ", "S
 // Every profession's camp blueprint, for flipping on the AH
 const ALL_BLUEPRINTS = ["Fermenter","Anvil","Tanning Rack","Toxin Study","Repair Bot","Greenhouse","Field Guide","Rock Garden","Arcane Salvager","Cookie's Feast","Spinning Wheel","Fishing Rack","Journeyman Campfire","Expert Campfire","Trapper's Workbench","Alchemy Laboratory","Master Forge","Arcane Forge","Anarchist's Workbench","Seed Hybridizer","Sewing Machine","Molten Foundry","Loom","Plague Doctor's Laboratory","Fishing Hut","Iron Oven"].map(n => "Blueprint: " + n);
 // The six Auctionator shopping lists, built from the recipe data so they never go stale
+// items a profession uses and makes, from Blizzard's recipe data (empty until it loads); vendor-bought mats left out
+function profItems(prof) {
+  const list = (typeof EXTRA_RECIPES !== "undefined" && EXTRA_RECIPES && EXTRA_RECIPES[prof]) || [];
+  const out = new Set();
+  for (const r of list) { if (r.name.startsWith("Transmute")) continue; for (const m of Object.keys(r.mats || {})) if (vendorPrice(m) === null) out.add(m); if (r.item) out.add(r.item); }
+  return [...out];
+}
+function otherPatterns() {
+  const out = new Set();
+  if (typeof EXTRA_RECIPES !== "undefined" && EXTRA_RECIPES) for (const [pn, list] of Object.entries(EXTRA_RECIPES)) {
+    const pre = RECIPE_ITEM_PREFIX[pn]; if (!pre || pn === "Alchemy" || pn === "First Aid") continue;
+    for (const r of list) if (!r.trainer && !r.fav && r.item) out.add(pre + r.name);
+  }
+  return [...out];
+}
+// raw gathered mats by kind: the raw-sell panel and the watchlist groups use these
+const RAW_GROUPS = [
+  ["herbs", "Herb", []],
+  ["ore", "Ore", ["Copper Ore", "Tin Ore", "Iron Ore", "Mithril Ore", "Thorium Ore", "Gold Ore", "Truesilver Ore", "Dark Iron Ore", "Copper Bar", "Bronze Bar", "Iron Bar", "Steel Bar", "Mithril Bar", "Thorium Bar", "Truesilver Bar", "Gold Bar", "Arcanite Bar", "Dense Stone", "Solid Stone", "Elementium Ore"]],
+  ["leather", "Leather", ["Light Leather", "Medium Leather", "Heavy Leather", "Thick Leather", "Rugged Leather", "Rugged Hide", "Thick Hide", "Heavy Hide", "Cured Rugged Hide", "Devilsaur Leather", "Black Dragonscale", "Red Dragonscale", "Green Dragonscale", "Blue Dragonscale", "Worn Dragonscale", "Core Leather", "Enchanted Leather", "Warbear Leather", "Chimera Leather", "Frostsaber Leather", "Scorpid Scale", "Heavy Scorpid Scale", "Turtle Scale", "Thick Wolfhide"]],
+  ["cloth", "Cloth", ["Linen Cloth", "Wool Cloth", "Silk Cloth", "Mageweave Cloth", "Runecloth", "Felcloth", "Mooncloth", "Bolt of Linen Cloth", "Bolt of Woolen Cloth", "Bolt of Silk Cloth", "Bolt of Mageweave", "Bolt of Runecloth", "Ironweb Spider Silk", "Shadowsilk Spider Silk", "Spider's Silk", "Thick Spider's Silk"]],
+  ["ench", "Enchanting", ["Strange Dust", "Soul Dust", "Vision Dust", "Dream Dust", "Illusion Dust", "Lesser Magic Essence", "Greater Magic Essence", "Lesser Astral Essence", "Greater Astral Essence", "Lesser Mystic Essence", "Greater Mystic Essence", "Lesser Nether Essence", "Greater Nether Essence", "Lesser Eternal Essence", "Greater Eternal Essence", "Small Glimmering Shard", "Large Glimmering Shard", "Small Glowing Shard", "Large Glowing Shard", "Small Radiant Shard", "Large Radiant Shard", "Small Brilliant Shard", "Large Brilliant Shard", "Nexus Crystal"]],
+  ["elem", "Elemental", ["Elemental Fire", "Elemental Earth", "Elemental Water", "Elemental Air", "Heart of Fire", "Core of Earth", "Globe of Water", "Breath of Wind", "Essence of Fire", "Essence of Earth", "Essence of Water", "Essence of Air", "Essence of Undeath", "Living Essence", "Ichor of Undeath", "Heart of the Wild", "Fiery Core", "Lava Core"]],
+];
 function buildLists() {
   const alchVendor = new Set(["Empty Vial","Leaded Vial","Crystal Vial","Imbued Vial","Mild Spices","Hot Spices","Soothing Spices"]);
   const A = RECIPES.filter(r => r.prof === "A"), F = RECIPES.filter(r => r.prof === "F");
@@ -1317,20 +1343,26 @@ function buildLists() {
   const taken = new Set([...herbs, ...farm, ...mats, ...prods]);
   const fa = uniq(F.flatMap(r => [...Object.keys(r.mats || {}), r.product])).filter(x => !taken.has(x) && !alchVendor.has(x));
   const lists = [
-    ["Alch 1 Herbs & Farm", "Every herb and farmable mat", [...herbs, ...farm]],
-    ["Alch 2 Reagents", "Non-herb ingredients: oils, fish, bars, essences", mats],
-    ["Alch 3 Potions & Oils", "Everything alchemy makes that isn't an elixir", pots],
-    ["Alch 4 Elixirs & Flasks", "Elixirs and flasks", elix],
-    ["Alch 5 First Aid", "Cloth, bandages, healing potions and other First Aid items", fa],
-    ["Alch 6 Recipes", "Recipes, manuals and camp blueprints other players can sell", [...RECIPES.map(recipeItem).filter(Boolean), ...BLUEPRINTS.map(b => b.item), "Lich's Index Finger"]],
-    ["Alch 7 Blueprints", "Every profession's camp blueprint and the camp item it makes", [...ALL_BLUEPRINTS, ...ALL_BLUEPRINTS.map(b => b.replace("Blueprint: ", ""))]],
-    ["Alch 8 Crates", "Waylaid crates, Craftsman's Writs and everything that fills a crate (herbs are in list 1)", uniq([...CRATES.map(c => c.item), "Sealed Craftsman's Writ", ...CRATES.flatMap(c => Object.keys(c.opts)).filter(x => !HERBS.includes(x))])],
-    ["Alch 9 Writs", "Sealed writs, every writ order from every profession, and the items they ask for", uniq([...SEALED_WRITS, ...WRITS.map(w => "Craftsman's Writ: " + w.writ), ...WRITS.filter(w => w.prof !== "Alchemy").map(w => w.item)])],
-    ["Alch 10 Farming & Gear", "Mage farming spot drops and every pre-BiS item (plus backups)", uniq([...SPOTS.flatMap(s => s.drops), ...FARM.map(f => f.item), ...ALL_GEAR(), ...T05_PIECES.map(p => p[1]), ...T05_STEPS.flatMap(x => Object.keys(x.mats || {})), ...RAID_BAG.map(r => r[0]).filter(x => x !== "Arcane Powder"), "Wizard Oil", "Dark Rune"])],
-    ["Alch 11 Tailoring", "Cloth, bolts and everything the Tailoring route uses", uniq(TAILOR.flatMap(t => Object.keys(t[4])).concat(Object.values(BOLT_FROM).map(b => b[0]), ["Felcloth", "Mooncloth", "Ironweb Spider Silk", "Rugged Leather", "Gold Bar"]).filter(m => !TAILOR_VENDOR.has(m)))]
-  ].map(([name, what, items]) => ({ name, what, items, text: name + "^" + items.map(x => '"' + x + '"').join("^") }));
+    ["PingAh 1 Herbs & Farm", "Every herb and farmable mat", [...herbs, ...farm]],
+    ["PingAh 2 Reagents", "Non-herb ingredients: oils, fish, bars, essences", mats],
+    ["PingAh 3 Potions & Oils", "Alchemy potions, oils and transmutes (everything that isn't an elixir)", pots],
+    ["PingAh 4 Elixirs & Flasks", "Alchemy elixirs and flasks", elix],
+    ["PingAh 5 First Aid", "Cloth, bandages, healing potions and other First Aid items", fa],
+    ["PingAh 6 Recipes", "Recipes, manuals and camp blueprints other players can sell", [...RECIPES.map(recipeItem).filter(Boolean), ...BLUEPRINTS.map(b => b.item), "Lich's Index Finger"]],
+    ["PingAh 7 Blueprints", "Every profession's camp blueprint and the camp item it makes", [...ALL_BLUEPRINTS, ...ALL_BLUEPRINTS.map(b => b.replace("Blueprint: ", ""))]],
+    ["PingAh 8 Crates", "Waylaid crates, Craftsman's Writs and everything that fills a crate (herbs are in list 1)", uniq([...CRATES.map(c => c.item), "Sealed Craftsman's Writ", ...CRATES.flatMap(c => Object.keys(c.opts)).filter(x => !HERBS.includes(x))])],
+    ["PingAh 9 Writs", "Sealed writs, every writ order from every profession, and the items they ask for", uniq([...SEALED_WRITS, ...WRITS.map(w => "Craftsman's Writ: " + w.writ), ...WRITS.filter(w => w.prof !== "Alchemy").map(w => w.item)])],
+    ["PingAh 10 Farming & Gear", "Farming spot drops and every pre-BiS item (plus backups)", uniq([...SPOTS.flatMap(s => s.drops), ...FARM.map(f => f.item), ...ALL_GEAR(), ...T05_PIECES.map(p => p[1]), ...T05_STEPS.flatMap(x => Object.keys(x.mats || {})), ...RAID_BAG.map(r => r[0]).filter(x => x !== "Arcane Powder"), "Wizard Oil", "Dark Rune"])],
+    ["PingAh 11 Tailoring", "Cloth, bolts, Mooncloth and everything the Tailoring route uses", uniq(TAILOR.flatMap(t => Object.keys(t[4])).concat(Object.values(BOLT_FROM).map(b => b[0]), ["Felcloth", "Mooncloth", "Ironweb Spider Silk", "Rugged Leather", "Gold Bar"], profItems("Tailoring")).filter(m => !TAILOR_VENDOR.has(m)))],
+    ["PingAh 12 Leatherworking", "Leather, hides, scales and what Leatherworking makes", profItems("Leatherworking")],
+    ["PingAh 13 Blacksmithing & Mining", "Ore, bars, stone and what Blacksmithing makes", uniq([...profItems("Mining"), ...profItems("Blacksmithing")])],
+    ["PingAh 14 Engineering", "Parts, explosives, gadgets and their mats", profItems("Engineering")],
+    ["PingAh 15 Enchanting", "Dusts, essences, shards, rods and oils", profItems("Enchanting")],
+    ["PingAh 16 Cooking & Fishing", "Meat, fish and the food they make", profItems("Cooking")],
+    ["PingAh 17 Patterns & Plans", "Patterns, plans, schematics, formulas and recipes for the other professions", otherPatterns()]
+  ].filter(l => l[2].length).map(([name, what, items]) => ({ name, what, items, text: name + "^" + items.map(x => '"' + x + '"').join("^") }));
   const all = uniq(lists.flatMap(l => l.items));
-  lists.unshift({ name: "Alch Everything", what: "Every list in one: one search, one export, one paste", items: all, text: "Alch Everything^" + all.map(x => '"' + x + '"').join("^") });
+  lists.unshift({ name: "PingAh Everything", what: "Every list in one: one search, one export, one paste (big, so it takes a while to scan)", items: all, text: "PingAh Everything^" + all.map(x => '"' + x + '"').join("^") });
   return lists;
 }
 
@@ -1859,7 +1891,7 @@ let lastLevelText = "", mode = "gold";
 // Expected cost of leveling one profession from a skill to 300 (cheapest recipe per point). extra(r) says which unknown recipes to allow.
 const GUIDE_GROUPS = [
   ["fav", "Merchant's Favor", "Apothecary Durelle, just outside the Crossroads west gate. Favor comes from filling crates and Craftsman's Writs."],
-  ["drop", "Drops", "Farm these mobs or watch the AH. Tradable drops show up in your Alch 6 list."],
+  ["drop", "Drops", "Farm these mobs or watch the AH. Tradable drops show up in your PingAh 6 list."],
   ["vendor", "Vendors", "Limited-stock vendors restock over time, so check back if one is sold out."],
   ["quest", "Quests", "Quest rewards bind to you, so you can't buy these on the AH."],
   ["other", "Other", "Sources that aren't confirmed yet, reputation rewards and special items."]
@@ -1902,8 +1934,10 @@ function renderWrits(results) {
   const done = writDoneMap(), which = $("writProf").value;
   const price = (m) => lastP[m.toLowerCase()] ? lastP[m.toLowerCase()].price : null;
   const rows = WRITS.filter(w => which === "all" || w.prof === which).map(w => {
+    // craft cost for every profession: Alchemy from the planner's list, the rest from Blizzard's recipes, but only if you can make it
     const r = w.prof === "Alchemy" ? results.find(x => x.name === w.item) : null;
-    const craft = r && r.mats && r.matsKnown && !r.locked ? r.cost / (r.yld || 1) : null;
+    const oc = w.prof !== "Alchemy" ? lastCraftable[w.item.toLowerCase()] : null;
+    const craft = r && r.mats && r.matsKnown && !r.locked ? r.cost / (r.yld || 1) * w.qty : oc ? oc.per * w.qty : null;
     const buyOne = price(w.item), buy = buyOne !== null ? buyOne * w.qty : null;
     const item = craft !== null && buy !== null ? Math.min(craft, buy) : (craft ?? buy);
     const how = item === null ? "" : (buy !== null && (craft === null || buy <= craft) ? "buy it" : "craft it");
@@ -2391,6 +2425,14 @@ function autoSteps(R, from, to, unit) {
   return steps;
 }
 // Gathering and fishing: where to go for each skill band (usual Classic zones for Horde; Forever's new zones can add more)
+// ore you can mine: [ore, Mining skill, bar it smelts into, where (Horde, Classic zones), rough character level]
+const ORES = [
+  ["Copper Ore", 1, "Copper Bar", "Durotar, The Barrens", 1], ["Tin Ore", 65, "Tin Bar", "The Barrens, Stonetalon, Hillsbrad", 15],
+  ["Silver Ore", 75, "Silver Bar", "The Barrens, Hillsbrad (rare)", 15], ["Iron Ore", 125, "Iron Bar", "Arathi Highlands, Desolace, Stranglethorn", 30],
+  ["Gold Ore", 155, "Gold Bar", "Arathi Highlands, Stranglethorn, Badlands (rare)", 30], ["Mithril Ore", 175, "Mithril Bar", "Tanaris, Badlands, Searing Gorge, Feralas", 40],
+  ["Truesilver Ore", 230, "Truesilver Bar", "Tanaris, Un'Goro, Searing Gorge (rare)", 45], ["Dark Iron Ore", 230, "Dark Iron Bar", "Blackrock Depths, Burning Steppes", 50],
+  ["Thorium Ore", 245, "Thorium Bar", "Un'Goro, Winterspring, Eastern Plaguelands, Silithus", 50],
+];
 const GATHER = {
   H: { name: "Herbalism", bands: [[1, 50, "Peacebloom, Silverleaf, Earthroot", "Durotar, Mulgore, Tirisfal Glades"], [50, 100, "Mageroyal, Briarthorn", "The Barrens, Silverpine Forest"], [100, 150, "Bruiseweed, Wild Steelbloom, Kingsblood", "Stonetalon, Ashenvale, Hillsbrad, Thousand Needles"], [150, 205, "Liferoot, Fadeleaf, Goldthorn, Khadgar's Whisker", "Arathi Highlands, Stranglethorn Vale, Dustwallow Marsh"], [205, 230, "Firebloom, Purple Lotus, Arthas' Tears", "Tanaris, Badlands, Feralas, Western Plaguelands"], [230, 270, "Sungrass, Blindweed, Gromsblood, Golden Sansam", "Hinterlands, Feralas, Felwood, Un'Goro Crater"], [270, 300, "Dreamfoil, Mountain Silversage, Plaguebloom, Icecap", "Un'Goro Crater, Eastern Plaguelands, Winterspring, Silithus"]],
     note: "Pick everything that isn't grey. Each band's herbs are priced on the Farming tab, and the What to farm today pick shows the best herb run for your skill." },
@@ -2910,6 +2952,24 @@ function farmPick() {
         <p class="fine" style="margin:4px 0 0">Herb zones are the usual Classic ones; Forever's new zones may have more. Since 17 Dec each node gives about twice as many herbs, and high-level herbs have a 1 to 3% chance of a bonus Black Lotus.</p></div>`;
     }
   }
+  // mining run: the most valuable ore your Mining skill can gather (smelted bars too, if they sell for more)
+  const mineSk = profSkill("Mining");
+  if (mineSk > 0) {
+    const ores = ORES.filter(o => mineSk >= o[1] && lvl >= o[4] - 5).map(([ore, req, bar, where]) => {
+      const po = pr(ore), pb = bar ? pr(bar) : null;
+      const val = Math.max(po ? po.price : 0, pb ? pb.price : 0);
+      return { ore, req, bar, where, po, pb, val, t: tr(ore) };
+    }).filter(x => x.val > 0).sort((a, b) => b.val - a.val);
+    const best = ores[0];
+    if (best) {
+      const sellBar = best.pb && (!best.po || best.pb.price > best.po.price * 1.05);
+      html += `<div class="group"><span class="eyebrow">Best mining run</span>
+        <h3 style="margin:4px 0">${esc(best.ore)} <span class="tag">${esc(best.where)}</span></h3>
+        <p class="fine" style="margin:0">${best.po ? `${esc(best.ore)} <b>${moneyText(best.po.price)}</b>${best.t !== null ? ` ${trendHtml(best.t)}` : ""}` : `${esc(best.ore)} <span class="tag">no price</span>`}${best.pb ? `, ${esc(best.bar)} <b>${moneyText(best.pb.price)}</b>` : ""}. ${sellBar ? "Smelt it first: the bars sell for more." : best.pb ? "Sell it as ore: the bars don't pay extra right now." : ""}</p>
+        ${ores.length > 1 ? `<p class="fine" style="margin:4px 0 0">Next best: ${ores.slice(1, 3).map(x => `${esc(x.ore)} ${moneyText(x.val)}`).join(", ")}.</p>` : ""}</div>`;
+    }
+  }
+  if (spots.length && !/mage/i.test($("charClass").value || "")) html += `<p class="fine">The farming spots above were measured for mages, so other classes may get less from the AoE pulls.</p>`;
   // market watch: farmable items moving a lot this week
   const watch = [...new Set([...SPOTS.flatMap(s => s.key || []), ...FARM.map(f => f.item)])].map(m => ({ m, p: pr(m), t: tr(m) })).filter(x => x.p && x.t !== null);
   const up = watch.filter(x => x.t >= 0.15).sort((a, b) => b.t - a.t).slice(0, 4), down = watch.filter(x => x.t <= -0.15).sort((a, b) => a.t - b.t).slice(0, 4);
@@ -2996,8 +3056,8 @@ function cdMark(name) {
 }
 function hoursText(h) { return h >= 1 ? Math.ceil(h) + "h" : Math.max(1, Math.ceil(h * 60)) + "m"; }
 function renderTx() {
-  const waiting = Object.entries(cdMap()).filter(([k, e]) => k.startsWith("Transmute: ") && cdEntryLeft(e) > 0);
-  $("txStatus").textContent = waiting.length ? "On cooldown: " + waiting.map(([k, e]) => `${k.replace("Transmute: ", "")} ${hoursText(cdEntryLeft(e))}`).join(", ") : "Transmutes: all ready";
+  const waiting = Object.entries(cdMap()).filter(([k, e]) => cdEntryLeft(e) > 0);
+  $("txStatus").textContent = waiting.length ? "On cooldown: " + waiting.map(([k, e]) => `${k.replace("Transmute: ", "")} ${hoursText(cdEntryLeft(e))}`).join(", ") : "Cooldown crafts: all ready";
 }
 // ---- All recipes: other professions. Full lists come from data/recipes.json (Blizzard API) when the
 // GitHub copy has it; until then, the profession guide's route recipes stand in.
@@ -3037,8 +3097,31 @@ async function loadExtraRecipes() {
     EXTRA_RECIPES = d.professions;
     for (const list of Object.values(EXTRA_RECIPES)) for (const r of list) if (r.cast && !CAST[r.name]) CAST[r.name] = r.cast;
     fillAllProf(); run();
+    try { LISTS = buildLists(); renderLists(); } catch (e) {}
   } catch (e) {}
 }
+// ---- Every profession priced the same way. Alchemy and First Aid come from the planner's own lists, the rest from
+// Blizzard's recipe data (data/recipes.json). Recipe items are found by name: Pattern:, Plans:, Schematic:, Formula:, Recipe:
+const RECIPE_ITEM_PREFIX = { Tailoring: "Pattern: ", Leatherworking: "Pattern: ", Blacksmithing: "Plans: ", Engineering: "Schematic: ", Enchanting: "Formula: ", Cooking: "Recipe: ", Alchemy: "Recipe: ", "First Aid": "Manual: " };
+// recipe items that have ever been listed (current prices plus saved snapshots), so we never guess a name that doesn't exist
+let SEEN_ITEMS = new Set(), SEEN_KEY = "";
+function seenItems() {
+  const k = history.length + "|" + Object.keys(lastP).length;
+  if (k !== SEEN_KEY) {
+    SEEN_ITEMS = new Set(Object.keys(lastP));
+    history.forEach(h => Object.keys(h.prices || {}).forEach(x => SEEN_ITEMS.add((NAME_OF[x] || x).toLowerCase())));
+    SEEN_KEY = k;
+  }
+  return SEEN_ITEMS;
+}
+function otherRecipeItem(prof, name) {
+  const pre = RECIPE_ITEM_PREFIX[prof]; if (!pre) return null;
+  const n = pre + name, seen = seenItems();
+  if (seen.has(n.toLowerCase())) return n;
+  return null;
+}
+function extraSrc(r) { return r.trainer ? "Trainer" : r.fav ? `Merchant's Favor (${r.fav})` : `${r.cat ? r.cat + ": " : ""}pattern, plans, schematic or drop`; }
+let lastAllCrafts = [], lastCraftable = {};
 // ---- Specs for every class. Point splits and key talents from RankedBoost's WoW Forever builds (updated 22 Nov 2026; Mage splits match ConquestCapped, 20 Dec).
 // [build, role, {tree: points} in the class's tree order, key talents]
 const CLASS_TREES = {
@@ -3178,8 +3261,8 @@ function syncProfs() {
   const alch = profSkill("Alchemy") > 0 || $("prof1").value === "Alchemy" || $("prof2").value === "Alchemy";
   const fa = (+$("faskill").value || 0) > 0, cook = (+$("cookSkill").value || 0) > 0;
   document.querySelectorAll("[data-need]").forEach(el => { const k = el.dataset.need; el.hidden = !(k === "alch" ? alch : k === "fa" ? fa : fa || cook); });
-  $("txRow").hidden = !alch;
-  $("profNote").textContent = "Today's plan and the Recipes tab use these skills. Recipe deals and the transmute timer are for Alchemy and First Aid.";
+  $("txRow").hidden = !alch && !["Tailoring", "Leatherworking"].some(p => profSkill(p) >= 230);
+  $("profNote").textContent = "Today's plan, the Recipes tab, recipe deals, writs and the cooldown timers (transmutes, Mooncloth, Salt Shaker) all use these skills.";
   const gn = $("gearClassNote"); if (gn) gn.hidden = $("charClass").value === "Mage";
 }
 function run() {
@@ -3250,26 +3333,47 @@ function run() {
   }
   const planWhich = pp.value; store("planProf", planWhich);
   pp.hidden = myProfs.length < 2;
-  const otherRows = [], noSkillData = [];
+  const otherRows = [], noSkillData = [], otherLearn = [];
+  const planAll = $("planAll").checked;
+  // price one of Blizzard's recipes, or null if a material or the product has no price
+  const priceExtra = (r, pn) => {
+    if (!r.item || !r.mats || !Object.keys(r.mats).length || r.name.startsWith("Transmute")) return null;
+    const sell = P[r.item.toLowerCase()]; if (!sell) return null;
+    let cost = 0;
+    for (const [m, qn] of Object.entries(r.mats)) { const c = costOf(m); if (!c) return null; cost += c.price * qn; }
+    const yld = r.qty || 1, net = sell.price * (1 - cut) * yld;
+    return { name: r.name, prof: pn, req: r.skill, mats: r.mats, yld, product: r.item, src: extraSrc(r), learnable: !!r.trainer, spec: r.spec || null,
+      sell, cost, net, profit: net - cost, missing: [], matsKnown: true, trend: trendFor(r.item.toLowerCase(), sell.price), locked: false, known: true, other: true,
+      cooldown: OTHER_CD.has(r.name) };
+  };
+  // every profession's crafts at today's prices, whoever you are (the Discord post and the recipe deals use this)
+  lastAllCrafts = [...results.filter(r => r.profit !== null).map(r => ({ ...r, profName: r.prof === "F" ? "First Aid" : "Alchemy" }))];
+  if (EXTRA_RECIPES) for (const [pn, list] of Object.entries(EXTRA_RECIPES)) {
+    if (ALL_SKIP.has(pn)) continue;
+    for (const r of list) { const x = priceExtra(r, pn); if (x) lastAllCrafts.push({ ...x, profName: pn }); }
+  }
+  lastCraftable = {};
   for (const [pn, sk] of Object.entries(otherSkill)) {
-    if (planWhich !== "all" && planWhich !== pn) continue;
     const list = EXTRA_RECIPES && EXTRA_RECIPES[pn];
-    if (!list || !list.some(r => r.skill)) { noSkillData.push(pn); continue; }
+    if (!list || !list.some(r => r.skill)) { if (planWhich === "all" || planWhich === pn) noSkillData.push(pn); continue; }
     for (const r of list) {
-      if (!r.skill || r.skill > sk || !r.trainer || !specOk(pn, r) || OTHER_CD.has(r.name) || r.name.startsWith("Transmute") || !r.item || !r.mats || !Object.keys(r.mats).length) continue;
-      const sell = P[r.item.toLowerCase()]; if (!sell) continue;
-      let cost = 0, ok = true;
-      for (const [m, qn] of Object.entries(r.mats)) { const c = costOf(m); if (!c) { ok = false; break; } cost += c.price * qn; }
-      if (!ok) continue;
-      const yld = r.qty || 1, net = sell.price * (1 - cut) * yld;
-      otherRows.push({ name: r.name, prof: pn, req: r.skill, mats: r.mats, yld, product: r.item, src: "Trainer", sell, cost, net, profit: net - cost,
-        missing: [], matsKnown: true, trend: trendFor(r.item.toLowerCase(), sell.price), locked: false, known: true, other: true });
+      if (!r.skill || !specOk(pn, r)) continue;
+      const x = priceExtra(r, pn); if (!x) continue;
+      if (r.skill <= sk && (r.trainer || planAll)) {
+        const k = r.item.toLowerCase(), per = x.cost / x.yld;
+        if (!lastCraftable[k] || per < lastCraftable[k].per) lastCraftable[k] = { per, prof: pn, name: r.name };
+      }
+      if (planWhich !== "all" && planWhich !== pn) continue;
+      if (r.skill <= sk && (r.trainer || planAll || x.cooldown)) otherRows.push(x);
+      else if (x.profit >= minp && r.skill <= sk + 25 && !x.cooldown) otherLearn.push({ ...x, locked: r.skill > sk });
     }
   }
   const others = Object.keys(otherSkill).filter(pn => planWhich === "all" || planWhich === pn);
-  $("planNote").hidden = !others.length;
-  $("planNote").textContent = noSkillData.length ? `${noSkillData.join(" and ")} will join the plan once the recipe list has loaded.`
-    : others.length ? `For ${others.join(" and ")}, the plan uses trainer recipes at or under your skill. Recipes learned from patterns, plans or schematics aren't included, since you may not have them.` : "";
+  const noProfs = !$("prof1").value && !$("prof2").value;
+  $("planNote").hidden = !others.length && !noProfs;
+  $("planNote").textContent = noProfs ? "Set your professions and skill in Settings (top of the page) and this plan, the cooldown timers, writs and recipe deals all fit what you can craft. Works for every crafting profession."
+    : noSkillData.length ? `${noSkillData.join(" and ")} will join the plan once the recipe list has loaded.`
+    : others.length ? `For ${others.join(" and ")}, the plan uses ${planAll ? "every recipe" : "the trainer recipes"} at or under your skill${planAll ? ", including ones from patterns, plans and schematics (marked so you know to get them)" : ""}.` : "";
   // If the cheapest listing is more than double what it usually sells for, the market's been bought out or
   // reset; plan at the usual price instead, since cheap ones tend to come straight back
   const deflate = (r) => {
@@ -3279,7 +3383,7 @@ function run() {
     const net = u * (1 - cut) * (r.yld || 1);
     return { ...r, inflated: { listed: r.sell.price, usual: u }, net, profit: net - r.cost, trend: null };
   };
-  const mine = results.filter(r => planWhich === "all" ? true : r.prof === planWhich).map(deflate);
+  const mine = results.filter(r => planWhich === "all" ? (r.prof !== "A" || profSkill("Alchemy") > 0) : r.prof === planWhich).map(deflate);
   otherRows.splice(0, otherRows.length, ...otherRows.map(deflate));
   // best gold per hour first: a 60-second gear craft has to earn far more than a 3-second potion
   const profitable = [...mine, ...otherRows].filter(r => !r.locked && r.known && r.profit !== null && r.profit >= minp).sort((a, b) => b.profit / craftSecs(b) - a.profit / craftSecs(a));
@@ -3321,11 +3425,12 @@ function run() {
     }
     for (const [mat, q] of Object.entries(r.mats)) usedMats[mat] = (usedMats[mat] || 0) + q * cap;
     timeLeft -= cap * craftSecs(r);
+    if (r.other && !r.learnable && !r.cooldown) why = why ? `${why}. Not from a trainer: you need the recipe` : "Not from a trainer: you need the pattern, plans, schematic or drop";
     picked.push({ r, count: cap, why });
   }
 
   // ---- Transmute status: which are ready, which pay, and when the rest come back
-  const txs = results.filter(r => r.cooldown && r.known && !r.locked && r.name.startsWith("Transmute: "));
+  const txs = [...results.filter(r => r.cooldown && r.known && !r.locked && r.name.startsWith("Transmute: ") && profSkill("Alchemy") > 0), ...otherRows.filter(r => r.cooldown)];
   const txNoPrice = txs.filter(r => r.profit === null);
   let txHtml = "";
   if (txs.length) {
@@ -3333,14 +3438,14 @@ function run() {
     const whenText = (h) => new Date(Date.now() + h * 36e5).toLocaleString(undefined, { weekday: "short", hour: "numeric", minute: "2-digit" });
     const priced = txs.filter(r => r.profit !== null).sort((a, b) => b.profit - a.profit);
     const readyPaying = priced.filter(r => r.profit > 0 && cdLeft(r.name) <= 0);
-    const groupsShown = new Set(), show = shared ? readyPaying.slice(0, 1) : readyPaying.filter(r => { const g = cdGroup(r.name); if (groupsShown.has(g)) return false; groupsShown.add(g); return true; });
+    const groupsShown = new Set(), show = readyPaying.filter(r => { const g = shared && r.name.startsWith("Transmute: ") ? "Transmute" : cdGroup(r.name); if (groupsShown.has(g)) return false; groupsShown.add(g); return true; });
     const seen = new Set(), waiting = [];
-    for (const r of txs) { const g = cdGroup(r.name), h = cdLeft(r.name); if (h > 0 && !seen.has(g) && !(shared && seen.size)) { seen.add(shared ? "all" : g); waiting.push([shared ? "Transmutes" : g.replace("Transmute: ", ""), h]); } }
-    const lines = show.map(r => `<li><b>${esc(r.name.replace("Transmute: ", ""))}</b>: ${money(r.profit)} profit (buy ${esc(Object.entries(r.mats).map(([m, q]) => q + " " + m).join(" + "))}, sell the ${esc(r.product)}) · ${cdLabel(cdHours(r.name))} cooldown <button type="button" class="mini" data-txdid="${esc(r.name)}">Done</button></li>`).join("");
+    for (const r of txs) { const tx = r.name.startsWith("Transmute: "), g = cdGroup(r.name), h = cdLeft(r.name); if (h > 0 && !seen.has(shared && tx ? "all" : g)) { seen.add(shared && tx ? "all" : g); waiting.push([shared && tx ? "Transmutes" : g.replace("Transmute: ", ""), h]); } }
+    const lines = show.map(r => `<li><b>${esc(r.name.replace("Transmute: ", ""))}</b>${r.other ? ` <span class="tag">${esc(r.prof)}</span>` : ""}: ${money(r.profit)} profit (buy ${esc(Object.entries(r.mats).map(([m, q]) => q + " " + m).join(" + "))}, sell the ${esc(r.product)}) · ${cdLabel(cdHours(r.name))} cooldown <button type="button" class="mini" data-txdid="${esc(r.name)}">Done</button></li>`).join("");
     const loss = priced.filter(r => r.profit <= 0 && cdLeft(r.name) <= 0).map(r => r.name.replace("Transmute: ", ""));
     const miss = txNoPrice.length && !priced.length ? ` Scan ${esc([...new Set(txNoPrice.flatMap(r => r.missing))].filter(m => !/not published/.test(m)).map(m => m === "sell price" ? "the bars or essences they make" : m).join(", "))} to price them.` : "";
     const wait = waiting.length ? `<p class="fine" style="margin:4px 0 0">On cooldown: ${waiting.map(([n, h]) => `${esc(n)} (ready ${esc(whenText(h))})`).join(", ")}.</p>` : "";
-    txHtml = `<div class="note" style="background:${show.length ? "var(--good-soft)" : "var(--accent-soft)"};color:var(--fg)"><b>${show.length ? (show.length > 1 ? `${show.length} transmutes are ready and pay today` : "A transmute is ready and pays today") : "No transmute to do right now"}</b>${shared ? " (sharing one cooldown, per your setting)" : ""}.${lines ? `<ul style="margin:6px 0 0;padding-left:18px">${lines}</ul>` : ""}${loss.length && !show.length ? ` Ready but losing gold today: ${esc(loss.slice(0, 6).join(", "))}.` : ""}${miss}${wait}</div>`;
+    txHtml = `<div class="note" style="background:${show.length ? "var(--good-soft)" : "var(--accent-soft)"};color:var(--fg)"><b>${show.length ? (show.length > 1 ? `${show.length} cooldowns are ready and pay today` : "A cooldown craft is ready and pays today") : "No cooldown craft to do right now"}</b>${shared ? " (transmutes sharing one cooldown, per your setting)" : ""}.${lines ? `<ul style="margin:6px 0 0;padding-left:18px">${lines}</ul>` : ""}${loss.length && !show.length ? ` Ready but losing gold today: ${esc(loss.slice(0, 6).join(", "))}.` : ""}${miss}${wait}</div>`;
   }
   $("txCard").innerHTML = txHtml;
 
@@ -3410,10 +3515,13 @@ function run() {
   if (extra.length) lastPlanText += "\n\nAlso profitable if you have more time: " + extra.slice(0, 6).map(r => r.name).join(", ");
 
   // ---- Worth learning
-  const learn = results.filter(r => !r.known && r.profit !== null && r.profit >= minp && r.req <= skill[r.prof] + 25).sort((a, b) => b.profit - a.profit).slice(0, 6);
+  const learn = [...results.filter(r => (r.prof !== "A" || profSkill("Alchemy") > 0) && (planWhich === "all" || planWhich === r.prof) && !r.cooldown && r.profit !== null && r.profit >= minp && skill[r.prof] > 0 && r.req > skill[r.prof] && r.req <= skill[r.prof] + 25),
+    ...otherLearn].sort((a, b) => b.profit - a.profit).slice(0, 8);
   const extraHtml = extra.slice(0, 4).map(r => `<li><span class="left"><span>${esc(r.name)}</span><span class="tag">You know it, but it didn't fit in your time</span></span><span class="right">${money(r.profit)} each</span></li>`).join("");
-  $("learn").innerHTML = (learn.length || extraHtml) ? extraHtml + learn.map(r => `<li><span class="left"><span>${esc(r.name)} <span class="tag">· ${profLabel(r)} ${r.req}${r.locked ? ", not yet" : ""}</span></span><span class="src">${esc(r.src)}</span></span><span class="right">${money(r.profit)} each</span></li>`).join("")
+  $("learn").innerHTML = (learn.length || extraHtml) ? extraHtml + learn.map(r => { const ri = r.other ? otherRecipeItem(r.prof, r.name) : recipeItem(r), rp = ri ? P[ri.toLowerCase()] : null;
+      return `<li><span class="left"><span>${esc(r.name)} <span class="tag">· ${r.other ? esc(r.prof) : profLabel(r)} ${r.req}${r.locked ? ", a little above your skill" : ""}</span></span><span class="src">${esc(r.src)}${ri ? ` · ${esc(ri)} ${rp ? "on the AH for " + moneyText(rp.price) : "not listed right now"}` : ""}</span></span><span class="right">${money(r.profit)} each</span></li>`; }).join("")
     : `<li><span class="left"><span class="empty">Nothing extra worth learning at today's prices.</span></span></li>`;
+  $("learnPanel").hidden = !(learn.length || extraHtml);
 
   // ---- Recipes to buy: worth it to craft with, to level with, or to flip because it's cheap today
   const rpay = Math.max(1, +$("rpay").value || 40);
@@ -3428,11 +3536,25 @@ function run() {
       if (save > 0) levelSave[r.name] = { save, gap: base.cost === Infinity };
     }
   }
-  const rRows = results.map(r => ({ r, item: recipeItem(r) })).filter(x => x.item).map(({ r, item }) => {
+  // other professions: leveling saves from their routes, and recipe items found by name
+  for (const [pn, sk] of Object.entries(otherSkill)) {
+    if (sk >= 300 || !EXTRA_RECIPES || !EXTRA_RECIPES[pn]) continue;
+    try {
+      const pool = lastAllCrafts.filter(x => x.profName === pn && specOk(pn, x)), from = Math.max(1, sk);
+      const base = routeCost(pool, pn, from, null), withAll = routeCost(pool, pn, from, () => true);
+      for (const r of (withAll.used || [])) if (!r.learnable && !r.trainer) {
+        const one = routeCost(pool, pn, from, (x) => x === r);
+        const save = base.cost === Infinity ? (one.cost === Infinity ? 0 : one.cost) : base.cost - one.cost;
+        if (save > 0) levelSave[pn + ":" + r.name] = { save, gap: base.cost === Infinity };
+      }
+    } catch (e) {}
+  }
+  const otherBuy = lastAllCrafts.filter(r => r.other && !r.learnable && !r.cooldown && !/Merchant's Favor/.test(r.src)).map(r => ({ r: { ...r, notMine: !(r.prof in otherSkill), locked: (otherSkill[r.prof] || 0) < r.req }, item: otherRecipeItem(r.prof, r.name) })).filter(x => x.item);
+  const rRows = [...results.map(r => ({ r, item: recipeItem(r) })).filter(x => x.item), ...otherBuy].map(({ r, item }) => {
     const ah = P[item.toLowerCase()];
-    const ok = !r.learnable && r.profit !== null && r.profit >= minp;
+    const ok = !r.learnable && !r.notMine && r.profit !== null && r.profit >= minp;
     const craftWorth = ok ? r.profit * rpay : 0;
-    const lv = !r.learnable ? levelSave[r.name] : null;
+    const lv = !r.learnable ? levelSave[r.other ? r.prof + ":" + r.name : r.name] : null;
     const worth = Math.max(craftWorth, lv ? lv.save : 0);
     const pts = seriesFor(item.toLowerCase()).map(x => x.price).sort((x, y) => x - y);
     const usual = pts.length >= 3 ? pts[Math.floor(pts.length / 2)] : null;
@@ -3449,7 +3571,7 @@ function run() {
     else if (ah && worth) { rank = 3; pill = `<span class="pill warn">Too dear</span>`; right = `${money(ah.price)}<div class="tag">worth up to ${moneyText(worth)}</div>`; }
     else if (ah && !r.learnable && r.profit === null) { rank = 4; pill = `<span class="pill muted">Listed</span>`; right = `${money(ah.price)}<div class="tag">no potion price yet</div>`; }
     else return null;
-    const info = [`${profLabel(r)} ${r.req}${r.locked ? ", too high for you now" : ""}`, ...why].join(" · ");
+    const info = [`${r.other ? esc(r.prof) : profLabel(r)} ${r.req}${r.notMine ? ", not one of your professions" : r.locked ? ", too high for you now" : ""}`, ...why].join(" · ");
     return { rank, p: Math.max(worth, flip), html: `<li${rank === 4 ? ' class="dim"' : ""}><span class="left"><span>${pill} ${esc(item)}</span><span class="tag">${info}</span><span class="src">Source: ${esc(r.src)}</span></span><span class="right">${right}</span></li>` };
   }).filter(Boolean);
   for (const b of BLUEPRINTS) {
@@ -3477,9 +3599,13 @@ function run() {
   renderFavor(results);
   renderWrits(results);
 
-  // ---- Herbs to sell raw
-  const herbs = HERBS.map(h => P[h.toLowerCase()]).filter(Boolean).sort((a, b) => b.price - a.price).slice(0, 8);
-  $("herbs").innerHTML = herbs.length ? herbs.map(h => `<div class="herb"><span class="n">${esc(h.name)}</span>${money(h.price)}<span class="a">${h.avail ?? "?"} listed</span></div>`).join("") : `<div class="empty">No herb prices yet.</div>`;
+  // ---- Raw mats to sell: the best few of each kind, so every gatherer sees theirs (herbs get a few more)
+  const rawTop = [];
+  for (const [g, label, names] of RAW_GROUPS) {
+    const top = (g === "herbs" ? HERBS : names).map(h => P[h.toLowerCase()]).filter(Boolean).sort((a, b) => b.price - a.price).slice(0, g === "herbs" ? 4 : 2);
+    for (const h of top) rawTop.push({ ...h, label });
+  }
+  $("herbs").innerHTML = rawTop.length ? rawTop.map(h => `<div class="herb"><span class="n">${esc(h.name)}</span>${money(h.price)}<span class="a">${esc(h.label)} · ${h.avail ?? "?"} listed</span></div>`).join("") : `<div class="empty">No prices yet.</div>`;
 
   // ---- Table
   const q = $("q").value.trim().toLowerCase();
@@ -3576,8 +3702,8 @@ if (load("secsV2") === null) {
   if ($("secs").value === "6" || +$("secs").value > 3) $("secs").value = "1";
   store("secsV2", "1");
 }
-if (load("prof1") === null) {
-  // older settings: Alchemy and Herbalism had their own boxes
+if (load("prof1") === null && load("skill") !== null) {
+  // older settings: Alchemy and Herbalism had their own boxes (new visitors start with no professions)
   const a = load("skill"), h = load("herbSkill");
   $("prof1").value = "Alchemy"; $("prof1Skill").value = a !== null ? a : 225;
   $("prof2").value = "Herbalism"; $("prof2Skill").value = h !== null ? h : 225;
@@ -3623,10 +3749,13 @@ $("tabPick").addEventListener("change", () => setTab($("tabPick").value));
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-go]"); if (b) setTab(b.dataset.go);
 });
-const LISTS = buildLists();
+let LISTS = buildLists();
+function renderLists() {
 $("aLists").innerHTML = LISTS.map((l, i) => `<li><span class="left"><b>${esc(l.name)}</b><span class="tag">${esc(l.what)} · ${l.items.length} items</span>
   <details><summary class="hint">Show the text</summary><textarea readonly rows="4" aria-label="${esc(l.name)} import text" style="min-height:0;margin-top:6px">${esc(l.text)}</textarea></details></span>
   <span class="right"><button type="button" class="mini" data-list="${i}">Copy</button></span></li>`).join("");
+}
+renderLists();
 $("aLists").addEventListener("click", async (e) => {
   const btn = e.target.closest("button[data-list]"); if (!btn) return;
   const l = LISTS[+btn.dataset.list];
@@ -3651,7 +3780,7 @@ $("txDid").addEventListener("click", () => { $("txAt").value = ""; run(); queueP
 setInterval(renderTx, 60000);
 $("rCopy").addEventListener("click", async () => {
   const btn = $("rCopy");
-  try { await navigator.clipboard.writeText(LISTS.find(l => l.name === "Alch 6 Recipes").text); btn.textContent = "Copied"; } catch (e) { btn.textContent = "Copy isn't allowed here"; }
+  try { await navigator.clipboard.writeText(LISTS.find(l => l.name === "PingAh 6 Recipes").text); btn.textContent = "Copied"; } catch (e) { btn.textContent = "Copy isn't allowed here"; }
   setTimeout(() => btn.textContent = "Copy Auctionator list", 2500);
 });
 // Each profession remembers its own From / To skill
@@ -3752,6 +3881,13 @@ $("wAdd").addEventListener("input", () => {
 });
 $("wSuggest").addEventListener("mousedown", (e) => { const li = e.target.closest("li"); if (li) { e.preventDefault(); watchAdd(li.textContent); } });
 $("wAdd").addEventListener("blur", () => setTimeout(() => { $("wSuggest").hidden = true; }, 150));
+$("wGroup").addEventListener("change", () => {
+  const g = $("wGroup").value; $("wGroup").value = ""; if (!g) return;
+  const grp = RAW_GROUPS.find(x => x[0] === g); if (!grp) return;
+  let names = g === "herbs" ? HERBS.filter(h => lastP[h.toLowerCase()]).sort((a, b) => lastP[b.toLowerCase()].price - lastP[a.toLowerCase()].price).slice(0, 12) : grp[2];
+  names = names.map(n => (lastP[n.toLowerCase()] || {}).name || n);
+  const list = watchItems(); for (const nm of names) if (!list.includes(nm)) list.push(nm); watchSave(list);
+});
 $("wFlasks").addEventListener("click", () => {
   const fl = watchNames().map(([nm]) => nm).filter(nm => /^Flask of /.test(nm) && !/Mojo|Oil|Tawny/.test(nm)); // raid flasks only, not the drinks and junk named "Flask of"
   const list = watchItems(); for (const nm of fl) if (!list.includes(nm)) list.push(nm); watchSave(list);

@@ -51,7 +51,12 @@ FARM_JS = r"""() => {
   const watch = [...new Set([...SPOTS.flatMap(s => s.key || []), ...FARM.map(f => f.item)])].map(m => ({ m, p: pr(m), t: tr(m) })).filter(x => x.p && x.t !== null);
   const up = watch.filter(x => x.t >= 0.15).sort((a, b) => b.t - a.t).slice(0, 4).map(x => ({ m: x.m, t: x.t }));
   const down = watch.filter(x => x.t <= -0.15).sort((a, b) => a.t - b.t).slice(0, 4).map(x => ({ m: x.m, t: x.t }));
-  return { spots: spots.slice(0, 4), herb: best, up, down, history: history.length, stamp: document.getElementById("stampText").textContent };
+  // best ore at 300 Mining: whichever sells for more, the ore or its bar
+  const ores = (typeof ORES !== "undefined" ? ORES : []).map(([ore, req, bar, where]) => {
+    const po = pr(ore), pb = bar ? pr(bar) : null;
+    return { ore, bar, where, ore_p: po ? po.price : null, bar_p: pb ? pb.price : null, val: Math.max(po ? po.price : 0, pb ? pb.price : 0), t: tr(ore) };
+  }).filter(x => x.val > 0).sort((a, b) => b.val - a.val);
+  return { spots: spots.slice(0, 4), herb: best, ore: ores[0] || null, up, down, history: history.length, stamp: document.getElementById("stampText").textContent };
 }"""
 
 
@@ -117,12 +122,21 @@ RAID_JS = r"""() => {
   return { bags, swaps: swaps.slice(0, 4), stamp: document.getElementById("stampText").textContent };
 }"""
 
-TOP_JS = r"""() => {
-  const R = (""" + RESULTS_JS + r""")();
-  const top = R.filter(r => r.profit !== null && r.profit > 0 && r.mats && r.matsKnown && r.sell && !/not announced/i.test(r.src || ""))
-    .sort((a, b) => b.profit - a.profit).slice(0, 6)
-    .map(r => ({ name: r.name, prof: r.prof === "F" ? "First Aid" : "Alchemy", profit: Math.round(r.profit), cost: Math.round(r.cost),
-                 sell: r.sell.name, price: r.sell.price, avail: r.sell.avail || 0, cd: !!r.cooldown, req: r.req, src: r.src }));
+TOP_JS = r"""async () => {
+  // every profession: wait for Blizzard's recipe data so Tailoring, Leatherworking and the rest are priced too
+  for (let i = 0; i < 60 && !(typeof lastAllCrafts !== "undefined" && lastAllCrafts.some(r => r.other)); i++) await new Promise(r => setTimeout(r, 500));
+  const pool = (typeof lastAllCrafts !== "undefined" && lastAllCrafts.length) ? lastAllCrafts : (""" + RESULTS_JS + r""")().map(r => ({ ...r, profName: r.prof === "F" ? "First Aid" : "Alchemy" }));
+  const perProf = {}, top = [];
+  // at most two per profession so one profession can't fill the post; thin markets (under 5 listed) left out
+  for (const r of pool.filter(r => r.profit !== null && r.profit > 0 && r.mats && r.matsKnown && r.sell && (r.sell.avail || 0) >= 5 && !/not announced/i.test(r.src || ""))
+      .sort((a, b) => b.profit - a.profit)) {
+    const pn = r.profName || (r.prof === "F" ? "First Aid" : "Alchemy");
+    if ((perProf[pn] = (perProf[pn] || 0) + 1) > 2) continue;
+    top.push({ name: r.name, prof: pn, profit: Math.round(r.profit), cost: Math.round(r.cost),
+               sell: r.sell.name, price: r.sell.price, avail: r.sell.avail || 0, cd: !!r.cooldown, req: r.req, src: r.src,
+               pattern: !!(r.other && !r.learnable) });
+    if (top.length >= 8) break;
+  }
   return { top, stamp: document.getElementById("stampText").textContent };
 }"""
 
@@ -181,6 +195,14 @@ def farm_card(d):
         h = d["herb"]
         fields.append({"name": f"🌿 Best herb run: {h['z']}",
                        "value": ", ".join(f"[{x['m']}]({chart(x['m'])}) {money(x['price'])}" + (f" ({pct(x['t'])})" if x["t"] is not None else "") for x in h["herbs"][:5])})
+    o = d.get("ore")
+    if o:
+        bar = o["bar_p"] and (not o["ore_p"] or o["bar_p"] > o["ore_p"] * 1.05)
+        fields.append({"name": f"⛏️ Best mining run: {o['ore']}",
+                       "value": f"[{o['ore']}]({chart(o['ore'])}) {money(o['ore_p']) if o['ore_p'] else 'no price'}"
+                                + (f" ({pct(o['t'])})" if o["t"] is not None else "")
+                                + (f", [{o['bar']}]({chart(o['bar'])}) {money(o['bar_p'])}" if o["bar_p"] else "")
+                                + f"\n{o['where']}. " + ("Smelt it first: the bars sell for more." if bar else "Sell it as ore.")})
     if d["up"]:
         fields.append({"name": "📈 Sell now", "value": ", ".join(f"[{x['m']}]({chart(x['m'])}) {pct(x['t'])}" for x in d["up"]) + "\nAbove their usual price, so list what you have."})
     if d["down"]:
@@ -274,11 +296,12 @@ def top_card(d):
         medal = ["🥇", "🥈", "🥉"][i] if i < 3 else "▫️"
         bits = [f"costs {money(x['cost'])}", f"{x['avail']} on the AH"]
         if x["cd"]: bits.append("on a cooldown")
+        if x.get("pattern"): bits.append("needs a pattern or drop")
         name = f"[{x['name']}]({DASH}?item={urllib.parse.quote(x['sell'])}#history)"
         lines.append(f"{medal} {name}: **+{money(x['profit'])}** each\n{x['prof']} {x['req']} · " + " · ".join(bits))
     return {"username": "Crafting Bot", "embeds": [{
         "title": "💰 Most profitable crafts today", "url": DASH + "#today", "color": 0x4CC27F,
-        "description": "\n\n".join(lines) + "\n\nProfit per craft, with mats at today's prices. A high AH count means "
+        "description": "\n\n".join(lines) + "\n\nProfit per craft across every profession, with mats at today's prices. A high AH count means "
                        f"more competition. [Plan your own crafts]({DASH}#today).",
         "footer": {"text": d["stamp"]}}]}
 
