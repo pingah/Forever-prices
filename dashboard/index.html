@@ -1374,25 +1374,45 @@ const NAME_OF = {};
 [...HERBS, ...RECIPES.map(r => r.product), ...RECIPES.flatMap(r => Object.keys(r.mats || {}))].forEach(n => { NAME_OF[n.toLowerCase()] = n; });
 
 function hashText(t) { let h = 5381; const s = t.replace(/\s+/g, " ").trim(); for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+const SNAP_DATE = new WeakMap(); // parsed snapshot times, so charts don't re-parse every date on every redraw
 function seriesFor(key) {
-  return history.filter(h => h.prices && h.prices[key]).map(h => ({ at: new Date(h.at), price: h.prices[key][0], avail: h.prices[key][1] }));
+  const out = [];
+  for (const h of history) { const v = h.prices && h.prices[key]; if (v) { let d = SNAP_DATE.get(h); if (!d) SNAP_DATE.set(h, d = new Date(h.at)); out.push({ at: d, price: v[0], avail: v[1] }); } }
+  return out;
 }
-// Current price vs the average of your scans in the last 7 days
+// 7-day median per item, worked out once per history update instead of rescanning every snapshot for every
+// recipe on every redraw (that was the lag once every profession got priced)
+let MED_CACHE = new Map(), MED_HLEN = -1, MED_LAST = null, MED_FROM = 0, MED_ARR = null, MED_FIRST = null;
+function median7(key) {
+  if (!history.length) return { med: null, n: 0 };
+  if (history !== MED_ARR || history.length !== MED_HLEN || history[history.length - 1] !== MED_LAST || history[0] !== MED_FIRST) {
+    MED_CACHE = new Map(); MED_ARR = history; MED_HLEN = history.length; MED_LAST = history[history.length - 1]; MED_FIRST = history[0];
+    const cutoff = new Date(MED_LAST.at).getTime() - 7 * DAY;
+    MED_FROM = history.findIndex(h => new Date(h.at).getTime() >= cutoff);
+    if (MED_FROM < 0) MED_FROM = history.length;
+  }
+  let m = MED_CACHE.get(key);
+  if (m === undefined) {
+    const srt = [];
+    for (let i = MED_FROM; i < history.length; i++) { const v = history[i].prices && history[i].prices[key]; if (v) srt.push(v[0]); }
+    srt.sort((a, b) => a - b);
+    m = { med: srt.length ? srt[Math.floor(srt.length / 2)] : null, n: srt.length };
+    MED_CACHE.set(key, m);
+  }
+  return m;
+}
+// Current price vs the 7-day median (so one 99g joke listing doesn't drag the "usual" price up)
 function trendFor(key, cur) {
   if (!history.length) return null;
-  const latest = new Date(history[history.length - 1].at).getTime();
-  const pts = seriesFor(key).filter(p => p.at.getTime() >= latest - 7 * DAY);
-  if (pts.length < 2) return null;
-  // the 7-day median, so one 99g joke listing doesn't drag the "usual" price up
-  const srt = pts.map(p => p.price).sort((a, b) => a - b), avg = srt[Math.floor(srt.length / 2)];
-  return avg ? (cur - avg) / avg : null;
+  const m = median7(key);
+  if (m.n < 2 || !m.med) return null;
+  return (cur - m.med) / m.med;
 }
 // What an item usually sells for: the median of the last 7 days' hourly lowest prices
 function usualPrice(key) {
   if (!history.length) return null;
-  const latest = new Date(history[history.length - 1].at).getTime();
-  const srt = seriesFor(key).filter(p => p.at.getTime() >= latest - 7 * DAY).map(p => p.price).sort((a, b) => a - b);
-  return srt.length >= 12 ? srt[Math.floor(srt.length / 2)] : null;
+  const m = median7(key);
+  return m.n >= 12 ? m.med : null;
 }
 function trendHtml(t) {
   if (t === null || t === undefined) return '<span class="trend flat">–</span>';
@@ -1400,8 +1420,10 @@ function trendHtml(t) {
   const cls = pct >= 5 ? "up" : pct <= -5 ? "down" : "flat";
   return `<span class="trend ${cls}" title="vs your 7-day average">${pct > 0 ? "+" : pct < 0 ? "−" : ""}${Math.abs(pct)}%</span>`;
 }
-const fmtDate = (d) => d.toLocaleDateString(undefined, { day: "numeric", month: "short" });
-const fmtDateTime = (d) => `${fmtDate(d)}, ${d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })}`;
+// one formatter each, reused: toLocaleString() builds a new one per call, which added up on the charts
+const FMT_D = new Intl.DateTimeFormat(undefined, { day: "numeric", month: "short" }), FMT_T = new Intl.DateTimeFormat(undefined, { hour: "numeric", minute: "2-digit" });
+const fmtDate = (d) => FMT_D.format(d);
+const fmtDateTime = (d) => `${FMT_D.format(d)}, ${FMT_T.format(d)}`;
 function shortMoney(c) { const f = (v) => (Math.round(v * 10) / 10).toString(); if (c >= 10000) return f(c / 10000) + "g"; if (c >= 100) return f(c / 100) + "s"; return Math.round(c) + "c"; }
 function setHistMsg(t) { $("histMsg").textContent = t; }
 
@@ -3104,20 +3126,19 @@ async function loadExtraRecipes() {
 // Blizzard's recipe data (data/recipes.json). Recipe items are found by name: Pattern:, Plans:, Schematic:, Formula:, Recipe:
 const RECIPE_ITEM_PREFIX = { Tailoring: "Pattern: ", Leatherworking: "Pattern: ", Blacksmithing: "Plans: ", Engineering: "Schematic: ", Enchanting: "Formula: ", Cooking: "Recipe: ", Alchemy: "Recipe: ", "First Aid": "Manual: " };
 // recipe items that have ever been listed (current prices plus saved snapshots), so we never guess a name that doesn't exist
-let SEEN_ITEMS = new Set(), SEEN_KEY = "";
+let SEEN_ITEMS = new Set(), SEEN_HLEN = -1, SEEN_ARR = null;
 function seenItems() {
-  const k = history.length + "|" + Object.keys(lastP).length;
-  if (k !== SEEN_KEY) {
-    SEEN_ITEMS = new Set(Object.keys(lastP));
+  // names from saved snapshots, rebuilt only when the history grows (current prices are checked separately)
+  if (history.length !== SEEN_HLEN || history !== SEEN_ARR) {
+    SEEN_HLEN = history.length; SEEN_ARR = history; SEEN_ITEMS = new Set();
     history.forEach(h => Object.keys(h.prices || {}).forEach(x => SEEN_ITEMS.add((NAME_OF[x] || x).toLowerCase())));
-    SEEN_KEY = k;
   }
   return SEEN_ITEMS;
 }
 function otherRecipeItem(prof, name) {
   const pre = RECIPE_ITEM_PREFIX[prof]; if (!pre) return null;
-  const n = pre + name, seen = seenItems();
-  if (seen.has(n.toLowerCase())) return n;
+  const n = pre + name, lo = n.toLowerCase();
+  if (lastP[lo] || seenItems().has(lo)) return n;
   return null;
 }
 function extraSrc(r) { return r.trainer ? "Trainer" : r.fav ? `Merchant's Favor (${r.fav})` : `${r.cat ? r.cat + ": " : ""}pattern, plans, schematic or drop`; }
@@ -3556,8 +3577,7 @@ function run() {
     const craftWorth = ok ? r.profit * rpay : 0;
     const lv = !r.learnable ? levelSave[r.other ? r.prof + ":" + r.name : r.name] : null;
     const worth = Math.max(craftWorth, lv ? lv.save : 0);
-    const pts = seriesFor(item.toLowerCase()).map(x => x.price).sort((x, y) => x - y);
-    const usual = pts.length >= 3 ? pts[Math.floor(pts.length / 2)] : null;
+    const m7 = median7(item.toLowerCase()), usual = m7.n >= 3 ? m7.med : null;
     const flip = ah && usual ? Math.round(usual * (1 - cut) - ah.price) : 0;
     const cheap = ah && usual && ah.price <= usual * 0.75 && flip >= Math.max(2000, ah.price * 0.2);
     const why = [];
@@ -3576,8 +3596,7 @@ function run() {
   }).filter(Boolean);
   for (const b of BLUEPRINTS) {
     const ah = P[b.item.toLowerCase()];
-    const pts = seriesFor(b.item.toLowerCase()).map(x => x.price).sort((x, y) => x - y);
-    const usual = pts.length >= 3 ? pts[Math.floor(pts.length / 2)] : null;
+    const m7 = median7(b.item.toLowerCase()), usual = m7.n >= 3 ? m7.med : null;
     const flip = ah && usual ? Math.round(usual * (1 - cut) - ah.price) : 0;
     const cheap = ah && usual && ah.price <= usual * 0.75 && flip >= Math.max(2000, ah.price * 0.2);
     const sk = skill[b.prof] || 0;
