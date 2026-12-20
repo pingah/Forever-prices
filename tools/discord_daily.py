@@ -215,7 +215,8 @@ def farm_card(d):
     return {"username": "PingAh and Pals", "embeds": [{
         "title": "🌾 What to farm today", "url": DASH + "#farm", "color": 0x4CC27F,
         "description": "For a level 60 at today's US Horde PvP prices: each farm's timed coin and vendor gold plus its AH drops at today's prices. "
-                       "Set your class, level and professions on the dashboard's Farming tab for your own pick.",
+                       "Set your class, level and professions on the dashboard's Farming tab for your own pick.\n\n"
+                       "💡 This post assumes no Skinning, Mining or Enchanting. Check the dashboard's Farming tab for profession-specific farms, like Hyjal stags or Devilsaurs with Skinning.",
         "fields": [{"name": f["name"][:256], "value": f["value"][:1024]} for f in fields],
         "footer": {"text": d["stamp"]}}]}
 
