@@ -64,7 +64,8 @@ def get(region, path, ns, tok, tries=3):
                 return json.loads(raw)
         except urllib.error.HTTPError as e:
             if e.code == 404: return None
-            if e.code == 429 or e.code >= 500: time.sleep(2 * (i + 1)); continue
+            # 403 shows up now and then for a moment on Blizzard's side (19 Dec), so retry it like 429 and 5xx
+            if e.code in (403, 429) or e.code >= 500: time.sleep(2 * (i + 1)); continue
             raise
         except urllib.error.URLError:
             time.sleep(2 * (i + 1))

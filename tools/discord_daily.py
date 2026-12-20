@@ -273,7 +273,7 @@ def top_card(d):
     for i, x in enumerate(d["top"]):
         medal = ["🥇", "🥈", "🥉"][i] if i < 3 else "▫️"
         bits = [f"costs {money(x['cost'])}", f"{x['avail']} on the AH"]
-        if x["cd"]: bits.append("daily cooldown")
+        if x["cd"]: bits.append("on a cooldown")
         name = f"[{x['name']}]({DASH}?item={urllib.parse.quote(x['sell'])}#history)"
         lines.append(f"{medal} {name}: **+{money(x['profit'])}** each\n{x['prof']} {x['req']} · " + " · ".join(bits))
     return {"username": "Crafting Bot", "embeds": [{
