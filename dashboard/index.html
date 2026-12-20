@@ -651,7 +651,8 @@ details .fine { margin-top: 8px; }
         <p class="histmsg" id="histMsg"></p>
         <div class="row" id="ghRange" hidden style="margin-bottom:10px">
           <label for="ghDays" class="hint" style="margin:0">Show history for</label>
-          <select id="ghDays" style="width:auto"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="0">Everything</option></select>
+          <select id="ghDays" style="width:auto"><option value="0" selected>All time</option><option value="90">Last 90 days</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option></select>
+          <span class="hint" style="margin:0">Hourly prices for the last week, one price per day before that</span>
         </div>
         <div class="group watch">
           <div class="row" style="justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px">
@@ -1377,7 +1378,7 @@ function hashText(t) { let h = 5381; const s = t.replace(/\s+/g, " ").trim(); fo
 const SNAP_DATE = new WeakMap(); // parsed snapshot times, so charts don't re-parse every date on every redraw
 function seriesFor(key) {
   const out = [];
-  for (const h of history) { const v = h.prices && h.prices[key]; if (v) { let d = SNAP_DATE.get(h); if (!d) SNAP_DATE.set(h, d = new Date(h.at)); out.push({ at: d, price: v[0], avail: v[1] }); } }
+  for (const h of history) { const v = h.prices && h.prices[key]; if (v) { let d = SNAP_DATE.get(h); if (!d) SNAP_DATE.set(h, d = new Date(h.at)); out.push({ at: d, price: v[0], avail: v[1], daily: !!h.daily }); } }
   return out;
 }
 // 7-day median per item, worked out once per history update instead of rescanning every snapshot for every
@@ -1792,7 +1793,7 @@ $("histExport").addEventListener("click", async () => {
   try { await dl.save({ filename: "ping-ah-history.json", data: JSON.stringify({ pingah: "history", exported: new Date().toISOString(), scans }) }); msg(`Saved ${scans.length} scans. Attach ping-ah-history.json in your Claude chat.`); }
   catch (e) { msg("The download didn't go through. Try again."); }
 });
-$("ghDays").addEventListener("change", () => { ghDays = parseInt($("ghDays").value, 10) || 0; store("ghDays", String(ghDays)); ghLoadRange(); });
+$("ghDays").addEventListener("change", () => { ghDays = parseInt($("ghDays").value, 10) || 0; store("ghDays2", String(ghDays)); ghLoadRange(); });
 
 // Live prices: a scheduled task publishes latest.json ({at, csv}) beside this page every 3 hours
 let autoChecked = false;
@@ -1816,30 +1817,36 @@ async function checkAutoPrices() {
 
 // ---------- GitHub-hosted version: prices and history come from the repo ----------
 const GH = (typeof window !== "undefined" && window.GH_DATA) || null;
-let ghIndex = [], ghLoaded = new Map(), ghDays = 7;
+let ghIndex = [], ghDaily = [], ghLoaded = new Map(), ghDays = 0;
 function ghDoc(f, snap) {
   const prices = {};
   for (const [nm, v] of Object.entries(snap.p || {})) { const k = nm.toLowerCase(); prices[k] = v; if (!NAME_OF[k]) NAME_OF[k] = nm; }
-  return { id: "gh:" + f, at: snap.at, items: Object.keys(prices).length, prices, plan: null, gh: true };
+  return { id: "gh:" + f, at: snap.at, items: Object.keys(prices).length, prices, plan: null, gh: true, daily: !!snap.daily };
 }
 async function ghFetch(f) {
   if (ghLoaded.has(f)) return ghLoaded.get(f);
   const r = await fetch(GH + "history/" + f); if (!r.ok) throw new Error("http " + r.status);
   const d = ghDoc(f, await r.json()); ghLoaded.set(f, d); return d;
 }
+// The last 7 days load as hourly snapshots; anything older loads as one summary per day (the day's median
+// price), since months of hourly files would be hundreds of megabytes
 async function ghLoadRange() {
   if (!ghIndex.length) return;
-  const last = Date.parse(ghIndex[ghIndex.length - 1].at);
-  const want = ghIndex.filter(s => !ghDays || Date.parse(s.at) >= last - ghDays * DAY);
-  setHistMsg(`Loading ${want.length} price snapshot${want.length > 1 ? "s" : ""} from GitHub…`);
-  const queue = want.map(s => s.f); let done = 0;
-  await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) { const f = queue.shift(); try { await ghFetch(f); } catch (e) {} done++; } }));
-  const keep = new Set(want.map(s => "gh:" + s.f));
+  const last = Date.parse(ghIndex[ghIndex.length - 1].at), hourlyFrom = last - 7 * DAY;
+  const from = ghDays ? last - ghDays * DAY : -Infinity;
+  const want = ghIndex.filter(s => Date.parse(s.at) >= Math.max(from, hourlyFrom));
+  const firstHourly = want.length ? Date.parse(want[0].at) : last;
+  const days = ghDays === 7 ? [] : ghDaily.filter(d => Date.parse(d.d + "T23:59:59Z") < firstHourly && Date.parse(d.d + "T23:59:59Z") >= from);
+  const all = [...days, ...want];
+  setHistMsg(`Loading ${want.length} hourly snapshot${want.length === 1 ? "" : "s"}${days.length ? ` and ${days.length} daily summar${days.length === 1 ? "y" : "ies"}` : ""} from GitHub…`);
+  const queue = all.map(s => s.f);
+  await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) { const f = queue.shift(); try { await ghFetch(f); } catch (e) {} } }));
+  const keep = new Set(all.map(s => "gh:" + s.f));
   history = history.filter(h => !h.gh || keep.has(h.id));
-  for (const s of want) { const d = ghLoaded.get(s.f); if (d && !history.some(h => h.id === d.id)) history.push(d); }
+  for (const s of all) { const d = ghLoaded.get(s.f); if (d && !history.some(h => h.id === d.id)) history.push(d); }
   history.sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   const lastAt = new Date(last);
-  setHistMsg(`Prices from ${fmtDateTime(lastAt)} · ${want.length} snapshot${want.length > 1 ? "s" : ""} loaded. New prices arrive about every hour.`);
+  setHistMsg(`Prices from ${fmtDateTime(lastAt)} · hourly for the last 7 days${days.length ? `, daily back to ${fmtDate(new Date(days[0].d + "T12:00:00Z"))}` : ""}. New prices arrive about every hour.`);
   run();
 }
 async function initGitHub() {
@@ -1851,11 +1858,13 @@ async function initGitHub() {
   $("latestLink").href = GH; $("latestLink").textContent = "Open the price page ↗";
   $("pricesNote").innerHTML = "Live auction house prices load automatically each time you open the dashboard, with new prices about every hour.";
   $("pasteBox").open = false;
-  try { const d = parseInt(load("ghDays") || "7", 10); if ([0, 7, 30, 90].includes(d)) { ghDays = d; $("ghDays").value = String(d); } } catch (e) {}
+  // all time by default (older days are small daily summaries); a saved choice still wins
+  try { const d = parseInt(load("ghDays2") ?? "0", 10); if ([0, 7, 30, 90].includes(d)) { ghDays = d; $("ghDays").value = String(d); } } catch (e) {}
   try {
     const r = await fetch(GH + "history/index.json", { cache: "no-cache" });
     ghIndex = ((await r.json()).snaps || []).sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
   } catch (e) { ghIndex = []; }
+  try { const r = await fetch(GH + "history/daily/index.json", { cache: "no-cache" }); if (r.ok) ghDaily = ((await r.json()).days || []).sort((a, b) => a.d < b.d ? -1 : 1); } catch (e) { ghDaily = []; }
   if (!ghIndex.length) { setHistMsg("Couldn't reach the price history on GitHub. Paste prices to use the planner."); run(); return; }
   // Show today's plan first from the newest snapshot, then fill in the history behind it
   try { const d = await ghFetch(ghIndex[ghIndex.length - 1].f); history = [d]; adoptLatestScan(); } catch (e) {}
@@ -2803,7 +2812,7 @@ function buyTiming(item) {
   if (!cur || !history.length) return null;
   const t = trendFor(key, cur.price);
   const latest = new Date(history[history.length - 1].at).getTime();
-  const pts = seriesFor(key).filter(p => p.at.getTime() >= latest - 14 * DAY);
+  const pts = seriesFor(key).filter(p => !p.daily && p.at.getTime() >= latest - 14 * DAY); // hourly only: daily summaries have no time of day
   let hint = "";
   const days = new Set(pts.map(p => p.at.toDateString())).size;
   if (pts.length >= 24 && days >= 4) {

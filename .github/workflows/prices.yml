@@ -22,6 +22,10 @@ jobs:
           BNET_ID: ${{ secrets.BNET_ID }}
           BNET_SECRET: ${{ secrets.BNET_SECRET }}
         run: python forever_prices.py
+      - name: Daily price summaries (for the all-time charts)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python tools/history_daily.py
       - name: Discord deal alerts (every ~6h)
         continue-on-error: true
         timeout-minutes: 3
