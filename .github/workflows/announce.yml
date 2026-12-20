@@ -3,7 +3,12 @@ on:
   push:
     branches: [main]
     paths: ["dashboard/**"]
-  workflow_dispatch: {}   # run by hand to re-announce the latest dashboard change
+  workflow_dispatch:      # run by hand to re-announce the latest dashboard change
+    inputs:
+      since:
+        description: "Optional commit to announce from (exclusive); blank = just the latest dashboard change"
+        required: false
+        default: ""
 permissions:
   contents: read
 jobs:
@@ -13,29 +18,38 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 30
+          fetch-depth: 60
       - name: Post to Discord #announcements
         env:
           HOOK: ${{ secrets.DISCORD_WEBHOOK_ANNOUNCE }}
+          SINCE: ${{ github.event.inputs.since }}
         run: |
           python3 - <<'PY'
           import json, os, urllib.request
           hook = os.environ.get("HOOK", "").strip()
           if not hook:
               print("DISCORD_WEBHOOK_ANNOUNCE not set; skipping."); raise SystemExit(0)
+          import subprocess
           ev = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
+          git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True).stdout
+          # GitHub's push payload no longer reliably lists changed files, so ask git which commits touched dashboard/
+          before, after = ev.get("before", ""), ev.get("after", "") or "HEAD"
+          since = os.environ.get("SINCE", "").strip()
+          if since:
+              shas = git("log", "--reverse", "--format=%H", f"{since}..HEAD", "--", "dashboard").split()
+          elif os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" or not before or set(before) == {"0"}:
+              shas = git("log", "-1", "--format=%H", "--", "dashboard").split()
+          else:
+              shas = git("log", "--reverse", "--format=%H", f"{before}..{after}", "--", "dashboard").split()
           lines = []
-          if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
-              import subprocess
-              msg = subprocess.run(["git", "log", "-1", "--format=%s", "--", "dashboard"], capture_output=True, text=True).stdout.strip()
-              if msg: lines.append("• " + msg)
-          for c in ev.get("commits", []):
-              if not any(f.startswith("dashboard/") for f in c.get("added", []) + c.get("modified", [])):
+          for sha in shas:
+              body = git("log", "-1", "--format=%B", sha).strip()
+              if not body or "[quiet]" in body:
                   continue
-              msg = c["message"].split("\n")[0].strip()
-              if "[quiet]" in c["message"] or not msg:
-                  continue
-              lines.append("• " + msg)
+              head, *rest = body.split("\n")
+              lines.append("• **" + head.strip() + "**")
+              # the commit's own bullet list, if it has one, as the details
+              lines += ["  ◦ " + l.strip()[2:] for l in rest if l.strip().startswith("- ")]
           if not lines:
               print("Nothing to announce."); raise SystemExit(0)
           dash = "https://pingah.github.io/Forever-prices/dashboard/"
