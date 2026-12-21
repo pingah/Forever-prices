@@ -226,8 +226,31 @@ def gear_names():
     return out
 
 
+INTRO = {"username": "PingAh and Pals", "allowed_mentions": {"parse": []}, "embeds": [{
+    "title": "🆕 #ah-deals has been upgraded", "url": DASH, "color": 0xE6B84A,
+    "description": "Deals now post at **7am, 12pm and 5pm** (Brisbane time), and only when there's something new. "
+                   "Items won't repeat within 24 hours unless the price moves another 10%.\n\n"
+                   "🔥 **Fresh dips**: cheap against both its week and its last day, so it's a real drop, not a falling market\n"
+                   "💰 **Selling high**: time to list what you have\n"
+                   "🛒 **Sold out**: normally well stocked, now one or none listed\n"
+                   "⚗️ **Craft flips**: crafting it pays far more than usual right now\n"
+                   "🛡️ **Gear bargains**: BoE gear well under its usual price\n"
+                   "📊 **Market shifts**: a whole market that moved, mentioned once\n\n"
+                   "Big ones will soon ping a **@deals** role you can opt into. Click any item for its price chart."}]}
+
+
+def post(hook, body):
+    req = urllib.request.Request(hook + "?wait=true", data=json.dumps(body).encode(), method="POST",
+                                 headers={"Content-Type": "application/json", "User-Agent": "ping-ah-dashboard/1.0"})
+    with urllib.request.urlopen(req, timeout=30) as r: return r.status
+
+
 def main():
     dry, force = "--dry-run" in sys.argv, "--force" in sys.argv
+    if "--intro" in sys.argv:
+        hook = (os.environ.get("DISCORD_WEBHOOK_DEALS") or "").strip()
+        if dry or not hook: print(json.dumps(INTRO, indent=1, ensure_ascii=False))
+        else: print("Posted intro:", post(hook, INTRO)); time.sleep(2)
     hook = (os.environ.get("DISCORD_WEBHOOK_DEALS") or "").strip()
     if not hook and not dry:
         print("DISCORD_WEBHOOK_DEALS not set; skipping deal alerts."); return 0
@@ -244,9 +267,7 @@ def main():
     if dry:
         print(json.dumps(body, indent=1, ensure_ascii=False) if body else "Nothing new worth posting."); return 0
     if body:
-        req = urllib.request.Request(hook + "?wait=true", data=json.dumps(body).encode(), method="POST",
-                                     headers={"Content-Type": "application/json", "User-Agent": "ping-ah-dashboard/1.0"})
-        with urllib.request.urlopen(req, timeout=30) as r: print("Posted deals card:", r.status)
+        print("Posted deals card:", post(hook, body))
         seen = state.setdefault("seen", {})
         for k, p in posted: seen[k] = [int(time.time()), p]
         cutoff = time.time() - 7 * 86400
