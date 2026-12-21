@@ -127,6 +127,25 @@ def main():
         if x.get("buyout"): add(x["item"]["id"], x["buyout"] / q, q)
     print(f"  {sum(qty.values()):,} items listed across {len(best):,} different items")
 
+    # every listing, kept out of git (GitHub's cache carries it to the next run) so tools/sales.py can
+    # compare hour to hour and estimate what sold: {auction id: [item id, quantity, unit price, time left]}
+    try:
+        TL = {"SHORT": 1, "MEDIUM": 2, "LONG": 3, "VERY_LONG": 4}
+        lst = {}
+        for x in comm.get("auctions", []) or []:
+            if x.get("id") and x.get("unit_price"):
+                lst[x["id"]] = [x["item"]["id"], x.get("quantity") or 1, int(x["unit_price"]), TL.get(x.get("time_left"), 0)]
+        for x in house.get("auctions", []) or []:
+            q = x.get("quantity") or 1
+            if x.get("id") and x.get("buyout"):
+                lst[x["id"]] = [x["item"]["id"], q, int(x["buyout"] / q), TL.get(x.get("time_left"), 0)]
+        os.makedirs(os.path.join(HERE, "listings"), exist_ok=True)
+        json.dump({"at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "l": lst},
+                  open(os.path.join(HERE, "listings", "now.json"), "w"), separators=(",", ":"))
+        print(f"  saved {len(lst):,} listings for the sales estimate")
+    except Exception as e:  # noqa: BLE001
+        print("  couldn't save listings:", e)
+
     # names: cached, then Forever static data, then Classic Era static data (covers most old items Forever's API misses)
     cache_p = os.path.join(HERE, "names.json")
     names = json.load(open(cache_p, encoding="utf-8")) if os.path.exists(cache_p) else {}

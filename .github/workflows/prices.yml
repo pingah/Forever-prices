@@ -17,16 +17,33 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      - name: Last run's listings (for the sales estimate)
+        uses: actions/cache/restore@v4
+        with:
+          path: listings
+          key: listings-${{ github.run_id }}
+          restore-keys: listings-
       - name: Fetch prices
         env:
           BNET_ID: ${{ secrets.BNET_ID }}
           BNET_SECRET: ${{ secrets.BNET_SECRET }}
         run: python forever_prices.py
+      - name: Sales estimate
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python tools/sales.py
+      - name: Keep this run's listings for next time
+        if: always()
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: listings
+          key: listings-${{ github.run_id }}
       - name: Daily price summaries (for the all-time charts)
         continue-on-error: true
         timeout-minutes: 5
         run: python tools/history_daily.py
-      - name: Discord deal alerts (every ~6h)
+      - name: Discord deal alerts (7am, 12pm, 5pm Brisbane)
         continue-on-error: true
         timeout-minutes: 3
         env:

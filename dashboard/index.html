@@ -1419,6 +1419,24 @@ function trendFor(key, cur) {
   if (m.n < 2 || !m.med) return null;
   return (cur - m.med) / m.med;
 }
+// Estimated sales, from tools/sales.py comparing listings hour to hour (sold, cancelled and expired
+// are guessed from price position, reposts and time left, so treat it as a rough rate)
+let SALES = null;
+function salesRate(name) {
+  if (!SALES || !name) return null;
+  const days = Object.keys(SALES.days || {}).sort().slice(-7);
+  let units = 0, hours = 0;
+  for (const d of days) { hours += (SALES.hours || {})[d] || 0; const x = SALES.days[d][name]; if (x) units += x[0]; }
+  if (hours < 6) return null;
+  return { perDay: units / hours * 24, hours, early: hours < 48 };
+}
+function salesText(name, short) {
+  const r = salesRate(name);
+  if (!r) return "";
+  const n = r.perDay, v = n >= 100 ? Math.round(n / 10) * 10 : n >= 10 ? Math.round(n) : n >= 1 ? Math.round(n * 10) / 10 : null;
+  const txt = v === null ? (n > 0 ? "under 1 sold a day" : "no sales seen") : `about ${v.toLocaleString()} sold a day`;
+  return short ? txt.replace("about ", "~").replace(" sold a day", "/day") : txt + (r.early ? " (early estimate)" : "");
+}
 // What an item usually sells for: the median of the last 7 days' hourly lowest prices
 function usualPrice(key) {
   if (!history.length) return null;
@@ -1667,7 +1685,7 @@ function renderWatch() {
     const a = lastP[nm.toLowerCase()], t = trendFor(nm.toLowerCase(), a ? a.price : null);
     const tt = t === null || t === undefined ? "" : `<span class="tag">${t >= 0 ? "+" : "\u2212"}${Math.abs(Math.round(t * 100))}% vs usual</span>`;
     return `<li tabindex="0" data-wpick="${esc(nm)}"><div class="wtop"><span class="wname" title="${esc(nm)}">${esc(nm)}</span><button type="button" class="mini" data-wdel="${esc(nm)}" aria-label="Remove ${esc(nm)}">Remove</button></div>
-      <div class="wrow"><div>${a ? money(a.price) : '<span class="tag">not listed now</span>'}<div>${a ? `${a.avail ? `<span class="tag">${a.avail} listed</span> ` : ""}` : ""}${tt}</div></div>${sparkline(nm)}</div></li>`;
+      <div class="wrow"><div>${a ? money(a.price) : '<span class="tag">not listed now</span>'}<div>${a ? `${a.avail ? `<span class="tag">${a.avail} listed</span> ` : ""}` : ""}${salesText(nm, true) ? `<span class="tag">${esc(salesText(nm, true))}</span> ` : ""}${tt}</div></div>${sparkline(nm)}</div></li>`;
   }).join("");
 }
 function pickItem(nm) {
@@ -1704,6 +1722,7 @@ function renderHistory() {
       <div class="stat"><span class="k">vs 7-day avg</span><span class="v">${trendHtml(t)}</span><span class="sub">${t === null ? "needs 2+ scans" : "of your scans"}</span></div>
       <div class="stat"><span class="k">Low</span><span class="v">${money(lo)}</span><span class="sub">over ${pts.length} scan${pts.length > 1 ? "s" : ""}</span></div>
       <div class="stat"><span class="k">High</span><span class="v">${money(hi)}</span><span class="sub">average ${moneyText(avg)}</span></div>
+      ${(() => { const r = salesRate(NAME_OF[key] || sel); return r ? `<div class="stat"><span class="k">Sells</span><span class="v">${esc(salesText(NAME_OF[key] || sel, true))}</span><span class="sub">estimate from ${r.hours >= 48 ? Math.round(r.hours / 24) + " days" : Math.round(r.hours) + " hours"} of listings</span></div>` : ""; })()}
     </div>`;
     if (pts.length < 2) wrap.innerHTML = `<div class="hist-empty">Only one scan has ${esc(NAME_OF[key] || sel)} so far. The chart starts after your next paste.</div>`;
     else { if (key !== chartKey) { chartKey = key; chartView = null; } drawChart(pts); }
@@ -3214,6 +3233,7 @@ async function loadExtraRecipes() {
   if (typeof GH === "undefined" || !GH) return;
   try {
     try { const v = await fetch(GH + "data/vendor.json", { cache: "no-cache" }); if (v.ok) VENDOR_DATA = await v.json(); } catch (e) {}
+    try { const sv = await fetch(GH + "data/sales.json", { cache: "no-cache" }); if (sv.ok) { SALES = await sv.json(); try { renderWatch(); renderHistory(); } catch (e) {} } } catch (e) {}
     const r = await fetch(GH + "data/recipes.json", { cache: "no-cache" }); if (!r.ok) return;
     const d = await r.json(); if (!d || !d.professions) return;
     EXTRA_RECIPES = d.professions;
@@ -3601,7 +3621,7 @@ function run() {
         <h3>Craft <span class="count">${count}</span> ${r.other ? esc(r.name) : howLink(r.name)}</h3>
         <div class="craft-profit"><span class="label">profit</span>${money(profit)}</div>
       </div>
-      <div class="meta"><span><b>${fmtTime(t)}</b> to craft</span><span>${money(r.profit)} each</span><span>${money(r.profit * 3600 / craftSecs(r))} per hour</span><span class="tag">${castTime(r.name)}s cast</span><span>${r.inflated ? `usually sells for ${money(r.inflated.usual)}` : `sells for ${money(r.sell.price)}`}</span><span class="pill ${r.prof === "A" ? "muted" : "fa"}">${esc(profLabel(r))} ${r.req}</span></div>
+      <div class="meta"><span><b>${fmtTime(t)}</b> to craft</span><span>${money(r.profit)} each</span><span>${money(r.profit * 3600 / craftSecs(r))} per hour</span><span class="tag">${castTime(r.name)}s cast</span><span>${r.inflated ? `usually sells for ${money(r.inflated.usual)}` : `sells for ${money(r.sell.price)}`}</span>${salesText(r.product, true) ? `<span>${esc(salesText(r.product, true))}</span>` : ""}<span class="pill ${r.prof === "A" ? "muted" : "fa"}">${esc(profLabel(r))} ${r.req}</span></div>
       <div class="buy">
         <span class="hdr">Buy</span><span class="hdr qty">Qty</span><span class="hdr qty" title="The most you can pay for one and still make your minimum profit">Pay up to</span><span class="hdr qty">Cost</span>
         ${rows.join("")}
