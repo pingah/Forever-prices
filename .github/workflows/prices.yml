@@ -31,6 +31,7 @@ jobs:
         timeout-minutes: 3
         env:
           DISCORD_WEBHOOK_DEALS: ${{ secrets.DISCORD_WEBHOOK_DEALS }}
+          DISCORD_DEALS_ROLE: ${{ vars.DISCORD_DEALS_ROLE }}
         run: python tools/discord_deals.py
       - name: Recipe list (only when missing)
         if: ${{ hashFiles('data/recipes.json') == '' }}
