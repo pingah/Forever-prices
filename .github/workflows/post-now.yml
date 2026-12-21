@@ -1,0 +1,39 @@
+name: Post a message to Discord
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "JSON body in tools/posts/"
+        required: true
+      channel:
+        description: "Which channel"
+        type: choice
+        options: [announce, deals, gold, craft, raid]
+        default: announce
+permissions:
+  contents: read
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+      - name: Post
+        env:
+          ANNOUNCE: ${{ secrets.DISCORD_WEBHOOK_ANNOUNCE }}
+          DEALS: ${{ secrets.DISCORD_WEBHOOK_DEALS }}
+          GOLD: ${{ secrets.DISCORD_WEBHOOK_GOLD }}
+          CRAFT: ${{ secrets.DISCORD_WEBHOOK_CRAFT }}
+          RAID: ${{ secrets.DISCORD_WEBHOOK_RAID }}
+          FILE: ${{ inputs.file }}
+          CH: ${{ inputs.channel }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          hook = os.environ.get(os.environ["CH"].upper(), "").strip()
+          if not hook: raise SystemExit("No webhook for " + os.environ["CH"])
+          name = os.path.basename(os.environ["FILE"])
+          body = open(os.path.join("tools/posts", name), encoding="utf-8").read().encode()
+          req = urllib.request.Request(hook + "?wait=true", data=body, method="POST", headers={"Content-Type": "application/json", "User-Agent": "ping-ah-dashboard/1.0"})
+          with urllib.request.urlopen(req, timeout=30) as r: print("Posted:", r.status)
+          PY
