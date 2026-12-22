@@ -1,4 +1,4 @@
-<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ping Ah Dashboard</title><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><script>window.GH_DATA="../";try{var q=new URLSearchParams(location.search).get("theme");if(q)localStorage.setItem("pingTheme",q);if((q||localStorage.getItem("pingTheme"))==="azeroth")document.documentElement.classList.add("az")}catch(e){}</script></head><body>
+<!doctype html><html lang="en" data-theme="dark" class="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Ping Ah Dashboard</title><style>:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style><script>window.GH_DATA="../";</script></head><body>
 <title>Ping Ah Dashboard</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -413,8 +413,6 @@ details .fine { margin-top: 8px; }
 /* scrollbars */
 .az * { scrollbar-color: #6b5026 transparent; scrollbar-width: thin; }
 
-/* the theme switch in Settings */
-.themeswitch { display: inline-flex; gap: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
   .az *, .az *::before, .az *::after { animation: none !important; }
@@ -543,10 +541,6 @@ details .fine { margin-top: 8px; }
 
       <section class="panel" aria-labelledby="set-h" data-tab="setup">
         <h2 id="set-h">Settings</h2>
-        <div class="group">
-          <span class="eyebrow">Look</span>
-          <div class="row"><label for="themePick" style="font-weight:500">Dashboard style</label><select id="themePick" style="width:auto"><option value="classic">Classic</option><option value="azeroth">Azeroth (gold and embers)</option></select></div>
-        </div>
         <div class="group">
           <span class="eyebrow">Your character</span>
           <div class="fields">
@@ -4290,8 +4284,6 @@ $("gear").addEventListener("change", (e) => {
   if (c.checked) h[c.dataset.gslot] = c.dataset.gitem; else if (c.dataset.gslot.startsWith("raid|")) h[c.dataset.gslot] = ""; else if (h[c.dataset.gslot] === c.dataset.gitem) delete h[c.dataset.gslot];
   $("gearHave").value = JSON.stringify(h); run(); queuePrefs();
 });
-try { $("themePick").value = document.documentElement.classList.contains("az") ? "azeroth" : "classic"; } catch (e) {}
-$("themePick").addEventListener("change", () => { try { localStorage.setItem("pingTheme", $("themePick").value); } catch (e) {} location.href = location.pathname + "?theme=" + $("themePick").value + location.hash; });
 $("rowsMore").addEventListener("click", () => { window.__rowsAll = true; run(); });
 $("howClose").addEventListener("click", () => $("howDlg").close());
 $("howDlg").addEventListener("click", (e) => { if (e.target === $("howDlg")) $("howDlg").close(); });
