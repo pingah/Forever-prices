@@ -65,6 +65,14 @@ def main():
     if "--dry-run" not in args:
         state["announce_at"] = now.isoformat()
         json.dump(state, open(STATE, "w"), indent=1, sort_keys=True)
+        if os.environ.get("GITHUB_ACTIONS"):
+            # save the time straight away, so a later step that fails to push can't make tomorrow repeat today
+            git("-c", "user.name=price-bot", "-c", "user.email=price-bot@users.noreply.github.com", "commit", "-q", "-m", "Roundup posted [quiet]", "--", STATE)
+            for _ in range(3):
+                if subprocess.run(["git", "pull", "--rebase", "-q", "origin", "main"]).returncode != 0:
+                    git("rebase", "--abort"); break
+                if subprocess.run(["git", "push", "-q", "origin", "HEAD:main"]).returncode == 0:
+                    break
 
 
 if __name__ == "__main__":
