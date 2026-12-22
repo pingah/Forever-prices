@@ -3972,7 +3972,7 @@ function run() {
   $("guide").hidden = view !== "guide";
   $("allTable").hidden = view === "guide";
   $("allLede").textContent = view === "guide" ? "Every recipe that isn't taught by a trainer, grouped by how you get it. Tap a name for the full details."
-    : "Every recipe with live material costs, sell price and profit. Switch to Where to get them to see how to learn the ones a trainer doesn't teach.";
+    : isAF ? "Every recipe with live material costs, sell price and profit. Switch to Where to get them to see how to learn the ones a trainer doesn't teach." : "Every recipe with live material costs, sell price and profit.";
   $("allCat").hidden = isAF || !(other && other.full);
   $("allNote").hidden = isAF;
   if (view === "guide") { renderGuide(results, minp, ap); $("rowsMore").hidden = true; }
