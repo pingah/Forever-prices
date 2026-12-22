@@ -28,7 +28,7 @@
   color-scheme: dark; }
 
 * { box-sizing: border-box; }
-[hidden] { display: none !important; }
+[hidden], .notmine { display: none !important; }
 body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.5; }
 .wrap { max-width: 1040px; margin: 0 auto; padding-block: 28px 56px;
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
@@ -767,7 +767,7 @@ details .fine { margin-top: 8px; }
         <p class="fine">Dungeons are limited to 5 entries an hour (since 20 Nov). Sources: <a href="https://wowforever.vi.ki/best-solo-dungeon-gold-farms" target="_blank" rel="noopener">vi.ki solo dungeon table</a>, <a href="https://wowbis.app/guides/wow-forever-gold-farming/" target="_blank" rel="noopener">wowbis.app</a>, <a href="https://conquestcapped.com/guides/wow-forever/solo-dungeon-farming/" target="_blank" rel="noopener">ConquestCapped solo dungeon guides</a>, <a href="https://foreverstacks.com/blog/wow-forever-dungeon-gold-farming/" target="_blank" rel="noopener">ForeverStacks</a> and Blizzard's hotfix notes.</p>
       </section>
 
-      <section class="panel" aria-labelledby="spots-h" data-tab="farm">
+      <section class="panel" aria-labelledby="spots-h" data-tab="farm" id="spotsPanel">
         <div class="panel-head">
           <h2 id="spots-h">Mage farming spots</h2>
           <label class="hint" style="display:flex;gap:6px;align-items:center;font-weight:500"><input type="checkbox" id="spotsNear" checked> Near my level</label>
@@ -814,7 +814,7 @@ details .fine { margin-top: 8px; }
             <div class="suggest-wrap"><input type="search" id="wAdd" placeholder="Add an item, e.g. Flask of Supreme Power" aria-label="Item to add to your watchlist" autocomplete="off"><ul class="suggest" id="wSuggest" role="listbox" hidden></ul></div>
             <button type="button" id="wAddBtn">Add</button>
             <button type="button" class="mini" id="wFlasks">Add all flasks</button>
-            <select id="wGroup" aria-label="Add a group of items" style="width:auto"><option value="">Add a group…</option><option value="cloth">Cloth, bolts and Mooncloth</option><option value="ore">Ore and bars</option><option value="leather">Leather and hides</option><option value="ench">Enchanting mats</option><option value="herbs">Top herbs</option><option value="elem">Elementals and essences</option></select>
+            <select id="wGroup" aria-label="Add a group of items" style="width:auto"><option value="">Add a group…</option><option value="flasks">Raid flasks</option><option value="cloth">Cloth, bolts and Mooncloth</option><option value="ore">Ore and bars</option><option value="leather">Leather and hides</option><option value="ench">Enchanting mats</option><option value="herbs">Top herbs</option><option value="elem">Elementals and essences</option></select>
           </div>
           <ul class="watchgrid" id="watchList"></ul>
         </div>
@@ -2224,7 +2224,7 @@ function renderFavor(results) {
   const mine = [$("prof1").value, $("prof2").value, (+$("cookSkill").value || 0) > 0 ? "Cooking" : ""].filter(x => FAV_PROFS.includes(x));
   const fp = $("favProf"), key = mine.join("|");
   if (fp.dataset.key !== key) {
-    const want = fp.dataset.key ? fp.value : (load("favProf") || (mine.length ? "mine" : "all"));
+    const want = fp.dataset.key === "" && mine.length ? "mine" : fp.dataset.key ? fp.value : (load("favProf") || (mine.length ? "mine" : "all"));
     fp.innerHTML = (mine.length ? `<option value="mine">My professions</option>` : "") + `<option value="all">Every profession</option>` + FAV_PROFS.map(x => `<option>${x}</option>`).join("");
     fp.value = [...fp.options].some(o => o.value === want) ? want : (mine.length ? "mine" : "all"); fp.dataset.key = key;
   }
@@ -2580,6 +2580,7 @@ function renderClassFarms() {
       <span class="right">${g(v.lo)}${g(v.hi) !== g(v.lo) ? `–${g(v.hi)}` : ""}g<div class="tag">an hour today</div>${Math.abs(v.change) >= 1 ? `<div class="tag">${v.change > 0 ? "+" : "\u2212"}${g(Math.abs(v.change))}g vs usual</div>` : ""}</span></li>`).join("");
 }
 function renderSpots() {
+  $("spotsPanel").classList.toggle("notmine", $("charClass").value !== "Mage");
   try { renderClassFarms(); } catch (e) {}
   const lvl = +$("charLevel").value || 1, near = $("spotsNear").checked;
   const pr = (m) => lastP[m.toLowerCase()];
@@ -3412,7 +3413,7 @@ function allProfList() {
   return [["A", "Alchemy"], ["F", "First Aid"], ...extra.sort().map(n => [n, n])];
 }
 function fillAllProf() {
-  const sel = $("allProf"), want = sel.value || load("allProf") || "A";
+  const sel = $("allProf"), want = sel.dataset.filled ? sel.value : (load("allProf") || sel.value || "A"); sel.dataset.filled = "1";
   sel.innerHTML = allProfList().map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join("");
   sel.value = [...sel.options].some(o => o.value === want) ? want : "A";
 }
@@ -3628,7 +3629,25 @@ function syncProfs() {
   $("profNote").textContent = "Today's plan, the Recipes tab, recipe deals, writs and the cooldown timers (transmutes, Mooncloth, Salt Shaker) all use these skills.";
   const gn = $("gearClassNote"); if (gn) gn.hidden = $("charClass").value === "Mage";
 }
+// Until someone picks a profession in the guides or the recipe list themselves, both follow Profession 1/2 from
+// Settings (crafting first), so nobody lands on Alchemy unless that's their profession.
+const PROF_CODE = { Alchemy: "A", Blacksmithing: "B", Enchanting: "N", Engineering: "E", Leatherworking: "L", Tailoring: "T", Cooking: "C", "First Aid": "F", Fishing: "X", Herbalism: "H", Mining: "M", Skinning: "S" };
+const CRAFTS = ["Alchemy", "Blacksmithing", "Enchanting", "Engineering", "Leatherworking", "Tailoring"];
+function followProf() {
+  const ps = [$("prof1").value, $("prof2").value].filter(Boolean);
+  const main = ps.find(p => CRAFTS.includes(p)) || ps[0];
+  if (!main) return;
+  if (!load("lvPicked") && PROF_CODE[main] && $("lvProf").value !== PROF_CODE[main]) { $("lvProf").value = PROF_CODE[main]; $("lvProf").dispatchEvent(new Event("input")); }
+  const ap = main === "Alchemy" ? "A" : main;
+  if (!load("allPicked") && [...$("allProf").options].some(o => o.value === ap) && $("allProf").value !== ap) $("allProf").value = ap;
+  const w = WATCH_FOR[main] || WATCH_FOR.Alchemy;
+  $("wFlasks").textContent = w[1]; $("wFlasks").dataset.group = w[0];
+}
+// the watchlist's one-tap button: the thing your profession buys or sells most
+const WATCH_FOR = { Alchemy: ["flasks", "Add all flasks"], Herbalism: ["herbs", "Add top herbs"], Tailoring: ["cloth", "Add cloth and bolts"], Leatherworking: ["leather", "Add leather and hides"],
+  Skinning: ["leather", "Add leather and hides"], Blacksmithing: ["ore", "Add ore and bars"], Mining: ["ore", "Add ore and bars"], Engineering: ["ore", "Add ore and bars"], Enchanting: ["ench", "Add enchanting mats"] };
 function run() {
+  try { followProf(); } catch (e) {}
   syncProfs();
   try { renderEnchants(); } catch (e) { console.error(e); }
   renderTx();
@@ -3970,7 +3989,7 @@ function run() {
 
   // ---- Table
   const q = $("q").value.trim().toLowerCase();
-  const ap = $("allProf").value || "A"; store("allProf", ap);
+  const ap = $("allProf").value || "A"; if ($("allProf").dataset.filled) store("allProf", ap);
   const isAF = ap === "A" || ap === "F";
   let base = results.filter(r => r.prof === ap), other = null;
   if (!isAF) {
@@ -4203,7 +4222,8 @@ $("clear").addEventListener("click", () => { $("csv").value = ""; sessionScan = 
 SETTINGS.forEach(k => $(k).addEventListener("change", () => { run(); queuePrefs(); }));
 TOGGLES.forEach(k => $(k).addEventListener("change", () => { run(); queuePrefs(); }));
 $("q").addEventListener("input", run);
-$("allProf").addEventListener("change", () => { window.__rowsAll = false; run(); });
+$("allProf").addEventListener("change", () => { store("allPicked", "1"); window.__rowsAll = false; run(); });
+$("lvProf").addEventListener("change", () => store("lvPicked", "1"));
 $("allView").addEventListener("change", run);
 ["enchQ", "enchSlot", "enchSort"].forEach(id => $(id).addEventListener(id === "enchQ" ? "input" : "change", renderEnchants));
 $("favProf").addEventListener("change", run);
@@ -4246,12 +4266,15 @@ $("wSuggest").addEventListener("mousedown", (e) => { const li = e.target.closest
 $("wAdd").addEventListener("blur", () => setTimeout(() => { $("wSuggest").hidden = true; }, 150));
 $("wGroup").addEventListener("change", () => {
   const g = $("wGroup").value; $("wGroup").value = ""; if (!g) return;
+  if (g === "flasks") { $("wFlasks").dataset.group = "flasks"; $("wFlasks").click(); followProf(); return; }
   const grp = RAW_GROUPS.find(x => x[0] === g); if (!grp) return;
   let names = g === "herbs" ? HERBS.filter(h => lastP[h.toLowerCase()]).sort((a, b) => lastP[b.toLowerCase()].price - lastP[a.toLowerCase()].price).slice(0, 12) : grp[2];
   names = names.map(n => (lastP[n.toLowerCase()] || {}).name || n);
   const list = watchItems(); for (const nm of names) if (!list.includes(nm)) list.push(nm); watchSave(list);
 });
 $("wFlasks").addEventListener("click", () => {
+  const g = $("wFlasks").dataset.group;
+  if (g && g !== "flasks") { $("wGroup").value = g; $("wGroup").dispatchEvent(new Event("change")); return; }
   const fl = watchNames().map(([nm]) => nm).filter(nm => /^Flask of /.test(nm) && !/Mojo|Oil|Tawny/.test(nm)); // raid flasks only, not the drinks and junk named "Flask of"
   const list = watchItems(); for (const nm of fl) if (!list.includes(nm)) list.push(nm); watchSave(list);
 });
