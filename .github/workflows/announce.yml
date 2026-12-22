@@ -50,7 +50,7 @@ jobs:
           lines = []
           for sha in shas:
               body = git("log", "-1", "--format=%B", sha).strip()
-              if not body or "[quiet]" in body:
+              if not body or "[quiet]" in body or body.startswith("New optional Azeroth look"):  # superseded the same day
                   continue
               head, *rest = body.split("\n")
               if ("• **" + head.strip() + "**") in lines:
