@@ -14,8 +14,10 @@ PREFIX = {"Enchanting": ["Formula: "], "Tailoring": ["Pattern: "], "Leatherworki
 KIND = {1: "crafted", 2: "drop", 3: "pvp", 4: "quest", 5: "vendor", 6: "trainer", 7: "discovery", 11: "event", 15: "disenchant", 16: "fishing", 17: "gathered", 21: "pickpocket", 23: "skinning"}
 
 
-def get(url, tries=4):
+def get(url, tries=6):
+    # Wowhead's CDN answers 403 when asked too fast, so go slowly and back off hard when it does
     for a in range(tries):
+        time.sleep(0.6)
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
                 return r.read().decode("utf-8", "replace")
@@ -23,7 +25,7 @@ def get(url, tries=4):
             if a == tries - 1:
                 print("fail", url, e, file=sys.stderr)
                 return ""
-            time.sleep(1.5 * (a + 1))
+            time.sleep((20 if "403" in str(e) else 2) * (a + 1))
 
 
 def item_xml(name):
@@ -71,49 +73,42 @@ def main():
                 return job, got
         return job, None
 
-    out, miss = {}, []
-    with ThreadPoolExecutor(6) as ex:
+    # keep what earlier runs found; only look up the rest (a full refresh: delete the file)
+    try:
+        out = json.load(open("data/recipe_sources.json")).get("sources", {})
+    except (OSError, ValueError):
+        out = {}
+    have = {(p, n) for p, v in out.items() for n in v}
+    jobs = [j for j in jobs if j not in have]
+    print(len(jobs), "still to look up")
+    miss = []
+    with ThreadPoolExecutor(2) as ex:
         for (prof, name), got in ex.map(one, jobs):
             if got:
                 out.setdefault(prof, {})[name] = got
             else:
                 miss.append((prof, name))
-    zones = sorted({m.get("z") for p in out.values() for v in p.values() for m in v["more"] if m.get("z")})
-    zname = {}
+    zname = {m["z"]: m["zone"] for p in out.values() for v in p.values() for m in v["more"] if m.get("zone")}
+    zones = sorted({m.get("z") for p in out.values() for v in p.values() for m in v["more"] if m.get("z") and m["z"] not in zname})
     def zone(z):
         try:
             return z, json.loads(get(f"https://nether.wowhead.com/forever/tooltip/zone/{z}") or "{}").get("name")
         except ValueError:
             return z, None
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(2) as ex:
         for z, n in ex.map(zone, zones):
             if n:
                 zname[z] = n
-    # faction of vendor NPCs: the tooltip's reaction colours (react [alliance, horde]; -1 hostile)
-    vend = sorted({m["ti"] for p in out.values() for v in p.values() for m in v["more"] if m.get("t") == 1 and "vendor" in v["kinds"] and m.get("ti")})
-    react = {}
-    def npc(i):
-        try:
-            return i, json.loads(get(f"https://nether.wowhead.com/forever/tooltip/npc/{i}") or "{}")
-        except ValueError:
-            return i, {}
-    with ThreadPoolExecutor(6) as ex:
-        for i, j in ex.map(npc, vend):
-            react[i] = j
-    if vend:
-        print("sample npc tooltip keys:", list(react[vend[0]].keys()), json.dumps(react[vend[0]])[:400])
+    ALLIANCE, HORDE = {1519, 1537, 1657, 3557}, {1637, 1638, 1497, 3487}  # capital cities
     for p in out.values():
         for v in p.values():
             for m in v["more"]:
                 if m.get("z") in zname:
                     m["zone"] = zname[m["z"]]
-                j = react.get(m.get("ti"))
-                if j and "tooltip" in j:
-                    tt = j["tooltip"]
-                    if re.search(r"Alliance", tt) and not re.search(r"Horde", tt):
-                        m["side"] = "A"
-                    elif re.search(r"Horde", tt) and not re.search(r"Alliance", tt):
-                        m["side"] = "H"
+                if m.get("z") in ALLIANCE:
+                    m["side"] = "A"
+                elif m.get("z") in HORDE:
+                    m["side"] = "H"
     json.dump({"updated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "sources": out, "missing": miss},
               open("data/recipe_sources.json", "w"), ensure_ascii=False, indent=0, sort_keys=True)
     from collections import Counter
