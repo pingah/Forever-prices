@@ -1,5 +1,0 @@
-1 https://www.wowhead.com/forever/spell=20034 919
-2 https://www.wowhead.com/forever/item=16252 919
-3 https://www.wowhead.com/forever/item=16252&xml 2392
-4 https://nether.wowhead.com/forever/tooltip/zone/139 267
-5 https://www.wowhead.com/forever/spell=13661 919
