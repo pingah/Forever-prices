@@ -1,71 +1,35 @@
 name: Announce dashboard updates
-# One roundup a day: every dashboard change from the last 24 hours, posted at about 5pm Brisbane.
-# The window is fixed (06:30 UTC yesterday to 06:30 UTC today, i.e. 4:30pm to 4:30pm Brisbane), so a late-running schedule never
-# double-posts or skips a change.
+# The daily roundup itself runs inside prices.yml (hourly, posts once at 5pm Brisbane) via tools/announce.py.
+# This is the by-hand version: post the roundup now.
 on:
-  schedule:
-    - cron: "47 6 * * *"   # 4:47pm Brisbane; GitHub usually starts it a few minutes late
   workflow_dispatch:
     inputs:
       since:
-        description: "Optional commit to announce from (exclusive); blank = the normal last-24-hours roundup"
+        description: "Optional start time (ISO, UTC); blank = since the last roundup"
         required: false
         default: ""
 concurrency:
-  group: announce
+  group: prices
   cancel-in-progress: false
 permissions:
-  contents: read
+  contents: write
 jobs:
   announce:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
-        with:
-          fetch-depth: 300
       - name: Post to Discord #announcements
         env:
           HOOK: ${{ secrets.DISCORD_WEBHOOK_ANNOUNCE }}
           SINCE: ${{ github.event.inputs.since }}
         run: |
-          python3 - <<'PY'
-          import json, os, urllib.request
-          hook = os.environ.get("HOOK", "").strip()
-          if not hook:
-              print("DISCORD_WEBHOOK_ANNOUNCE not set; skipping."); raise SystemExit(0)
-          import subprocess
-          git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True).stdout
-          import datetime as dt
-          since = os.environ.get("SINCE", "").strip()
-          if since:
-              shas = git("log", "--reverse", "--format=%H", f"{since}..HEAD", "--", "dashboard").split()
-          else:
-              now = dt.datetime.now(dt.timezone.utc)
-              end = now.replace(hour=6, minute=30, second=0, microsecond=0)
-              if now < end: end -= dt.timedelta(days=1)
-              start = end - dt.timedelta(days=1)
-              shas = git("log", "--reverse", "--format=%H", f"--since={start.isoformat()}", f"--until={end.isoformat()}", "--", "dashboard").split()
-          print(len(shas), "dashboard commits")
-          lines = []
-          for sha in shas:
-              body = git("log", "-1", "--format=%B", sha).strip()
-              if not body or "[quiet]" in body or body.startswith("New optional Azeroth look"):  # superseded the same day
-                  continue
-              head, *rest = body.split("\n")
-              if ("• **" + head.strip() + "**") in lines:
-                  continue
-              lines.append("• **" + head.strip() + "**")
-              # the commit's own bullet list, if it has one, as the details
-              lines += ["  ◦ " + l.strip()[2:] for l in rest if l.strip().startswith("- ")]
-          if not lines:
-              print("Nothing to announce."); raise SystemExit(0)
-          dash = "https://pingah.github.io/Forever-prices/dashboard/"
-          body = {"username": "PingAh and Pals", "embeds": [{
-              "title": "🛠️ Today's dashboard updates", "url": dash, "color": 0x69CCF0,
-              "description": "\n".join(lines)[:3800] + f"\n\n**[→ Open the dashboard]({dash})**",
-              "footer": {"text": "Refresh the page to get the new version."}}]}
-          req = urllib.request.Request(hook, data=json.dumps(body).encode(), method="POST",
-                                       headers={"Content-Type": "application/json", "User-Agent": "ping-ah-dashboard/1.0"})
-          print(urllib.request.urlopen(req, timeout=30).status)
-          PY
+          if [ -n "$SINCE" ]; then python tools/announce.py --now --since "$SINCE"; else python tools/announce.py --now; fi
+      - name: Save when it posted
+        run: |
+          git config user.name "price-bot"
+          git config user.email "price-bot@users.noreply.github.com"
+          git add data/discord.json
+          git commit -m "Roundup posted [quiet]" || echo "No changes"
+          git pull --rebase -q || true
+          git push

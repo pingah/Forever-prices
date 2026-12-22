@@ -50,6 +50,12 @@ jobs:
           DISCORD_WEBHOOK_DEALS: ${{ secrets.DISCORD_WEBHOOK_DEALS }}
           DISCORD_DEALS_ROLE: ${{ vars.DISCORD_DEALS_ROLE }}
         run: python tools/discord_deals.py
+      - name: Daily dashboard roundup (once, at 5pm Brisbane)
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          HOOK: ${{ secrets.DISCORD_WEBHOOK_ANNOUNCE }}
+        run: python tools/announce.py
       - name: Recipe list (only when missing)
         if: ${{ hashFiles('data/recipes.json') == '' }}
         continue-on-error: true
