@@ -1383,6 +1383,7 @@ const profLabel = (r) => r.other ? r.prof : r.prof === "F" ? "First Aid" : "Alch
 // Recipes that are items other players can sell (drops and vendor recipes). Rep, quest and Merchant's Favor recipes can't be bought from players.
 function recipeItem(r) {
   if (r.learnable) return null;
+  if (r.other) { const si = srcInfo(r.prof, r.name); return si && si.boe && /^(Drop|World drop|Vendor)/.test(r.src || "") ? si.item : null; }
   const s = r.src || "";
   if (/Rin'wosho|Merchant's Favor|Renferrel|Quest|Argent|Lokhtos|not announced|not confirmed|Package|Blueprint/i.test(s)) return null;
   if (s === "Goblin Rocket Fuel Recipe") return s;
@@ -1575,6 +1576,7 @@ function trendFor(key, cur) {
 // Estimated sales, from tools/sales.py comparing listings hour to hour (sold, cancelled and expired
 // are guessed from price position, reposts and time left, so treat it as a rough rate)
 let SALES = null;
+let RSRC = null; // data/recipe_sources.json: where each non-trainer recipe comes from (Wowhead)
 function salesRate(name) {
   if (!SALES || !name) return null;
   const days = Object.keys(SALES.days || {}).sort().slice(-7);
@@ -2103,7 +2105,7 @@ let lastLevelText = "", mode = "gold";
 
 // Expected cost of leveling one profession from a skill to 300 (cheapest recipe per point). extra(r) says which unknown recipes to allow.
 const GUIDE_GROUPS = [
-  ["fav", "Merchant's Favor", "Apothecary Durelle, just outside the Crossroads west gate. Favor comes from filling crates and Craftsman's Writs."],
+  ["fav", "Merchant's Favor", "Favor comes from filling crates and Craftsman's Writs."],
   ["drop", "Drops", "Farm these mobs or watch the AH. Tradable drops show up in your PingAh 6 list."],
   ["vendor", "Vendors", "Limited-stock vendors restock over time, so check back if one is sold out."],
   ["quest", "Quests", "Quest rewards bind to you, so you can't buy these on the AH."],
@@ -2111,25 +2113,30 @@ const GUIDE_GROUPS = [
 ];
 function guideGroup(r) {
   const s = r.src || "";
-  if (r.favor) return "fav";
+  if (r.favor || /^Merchant's Favor/.test(s)) return "fav";
   if (/^Quest/i.test(s)) return "quest";
   if (/drop|Manual, rare drop/i.test(s)) return "drop";
   if (/^Vendor|^Manual:|limited|Rin'wosho|Pestlezugg/i.test(s)) return "vendor";
+  if (/^World drop/i.test(s)) return "drop";
   return "other";
 }
 function renderGuide(results, minp, ap) {
   const q = ($("q").value || "").trim().toLowerCase(), onlyProfit = $("gProfit").checked, reach = $("gReach").checked;
+  window.__guideRows = results.filter(r => r.prof === ap);
   const rows = results.filter(r => r.prof === ap && !r.learnable && !(onlyProfit && !(r.profit !== null && r.profit >= minp)) && !(reach && r.locked)
     && (!q || (r.name + " " + r.src).toLowerCase().includes(q)));
   $("count").textContent = `${rows.length} recipes not from a trainer`;
   $("guide").innerHTML = GUIDE_GROUPS.map(([k, title, note]) => {
     const g = rows.filter(r => guideGroup(r) === k).sort((a, b) => a.req - b.req || a.name.localeCompare(b.name));
     if (!g.length) return "";
+    const n = k === "fav" ? (ap === "A" ? "Apothecary Durelle, just outside the Crossroads west gate. " : "Spend it at your profession's Favor quartermaster. ") + note
+      : k === "vendor" && ap !== "A" && ap !== "F" ? "Recipes only sold in Alliance cities are marked Alliance only. Limited-stock recipes restock over time." : note;
     return `<details class="ggroup"${q || onlyProfit ? " open" : ""}><summary>${esc(title)} <span class="tag">${g.length}</span></summary>
-      <p class="fine">${esc(note)}</p>
+      <p class="fine">${esc(n)}</p>
       <ul class="list">${g.map(r => {
         const item = recipeItem(r), ah = item ? lastP[item.toLowerCase()] : null;
-        const right = r.profit === null ? `<span class="tag">needs prices</span>` : `${money(r.profit)}<div class="tag">profit each</div>`;
+        const right = r.profit !== null ? `${money(r.profit)}<div class="tag">profit each</div>`
+          : r.matsKnown && r.cost ? `${money(r.cost)}<div class="tag">mats${r.product ? " (no sell price)" : ""}</div>` : `<span class="tag">needs prices</span>`;
         return `<li${r.locked ? ' class="dim"' : ""}><span class="left"><span>${howLink(r.name)} <span class="tag">· ${profLabel(r)} ${r.req}</span>${ah ? ` <span class="pill good">on AH ${moneyText(ah.price)}</span>` : ""}</span><span class="src">${esc(r.src)}</span></span><span class="right">${right}</span></li>`;
       }).join("")}</ul></details>`;
   }).join("") || `<p class="empty">No recipes match.</p>`;
@@ -3335,15 +3342,15 @@ function renderFarm() {
 let lastPlanText = "", lastResults = [], tab = "today";
 const howLink = (name) => `<button type="button" class="howlink" data-how="${esc(name)}">${esc(name)}</button>`;
 function showHow(name) {
-  const r = lastResults.find(x => x.name === name); if (!r) return;
+  const r = lastResults.find(x => x.name === name) || (window.__guideRows || []).find(x => x.name === name); if (!r) return;
   const item = recipeItem(r), ah = item ? lastP[item.toLowerCase()] : null;
   const how = r.learnable ? `${r.src}${r.prof === "A" && r.req > 225 ? " (Artisan recipes: Rogvar in Stonard, Swamp of Sorrows)" : ""}` : r.src;
   const rows = [
     ["Get it", esc(how)],
     ["Skill", `${profLabel(r)} ${r.req}${r.locked ? " (too high for you right now)" : ""}`],
-    ["Makes", esc(r.yld > 1 ? `${r.yld} ${r.product}` : r.product)],
+    ["Makes", r.product ? esc(r.yld > 1 ? `${r.yld} ${r.product}` : r.product) : "An enchant (no item)"],
     ["Needs", r.mats ? esc(Object.entries(r.mats).map(([m, q]) => q + " " + m).join(", ")) : "Ingredients not published yet"],
-    ["Profit", r.profit === null ? "Needs prices" : `${money(r.profit)} each`]
+    r.profit !== null ? ["Profit", `${money(r.profit)} each`] : ["Mats cost", r.matsKnown && r.cost ? money(r.cost) : "Needs prices"]
   ];
   if (item) rows.push(["On the AH", ah ? `${esc(item)} listed at ${money(ah.price)}` : `${esc(item)} isn't listed in your last scan`]);
   $("howTitle").textContent = r.name;
@@ -3412,7 +3419,7 @@ function fillAllProf() {
 function otherRecipes(prof) {
   if (EXTRA_RECIPES && EXTRA_RECIPES[prof]) return { full: true, list: EXTRA_RECIPES[prof].map(r => ({
     name: r.name, req: r.skill || null, est: !!r.est, mats: r.mats && Object.keys(r.mats).length ? r.mats : null, yld: r.qty || 1,
-    product: r.item || null, src: (r.cat || "") + (r.trainer ? " · Trainer" : "") + (r.spec ? ` · ${r.spec} only` : ""), cat: r.cat || "", spec: r.spec || null })) };
+    product: r.item || null, src: extraSrc(r, prof) + (r.spec ? ` · ${r.spec} only` : ""), learnable: !!r.trainer, favor: r.fav || 0, cat: r.cat || "", spec: r.spec || null })) };
   const route = Object.values(ROUTES).find(x => x.name === prof);
   if (!route) return { full: false, list: [] };
   const seen = new Map();
@@ -3424,6 +3431,7 @@ async function loadExtraRecipes() {
   try {
     try { const v = await fetch(GH + "data/vendor.json", { cache: "no-cache" }); if (v.ok) VENDOR_DATA = await v.json(); } catch (e) {}
     try { const sv = await fetch(GH + "data/sales.json", { cache: "no-cache" }); if (sv.ok) { SALES = await sv.json(); try { renderWatch(); renderHistory(); } catch (e) {} } } catch (e) {}
+    try { const rs = await fetch(GH + "data/recipe_sources.json", { cache: "no-cache" }); if (rs.ok) RSRC = (await rs.json()).sources || null; } catch (e) {}
     const r = await fetch(GH + "data/recipes.json", { cache: "no-cache" }); if (!r.ok) return;
     const d = await r.json(); if (!d || !d.professions) return;
     EXTRA_RECIPES = d.professions;
@@ -3451,7 +3459,31 @@ function otherRecipeItem(prof, name) {
   if (lastP[lo] || seenItems().has(lo)) return n;
   return null;
 }
-function extraSrc(r) { return r.trainer ? "Trainer" : r.fav ? `Merchant's Favor (${r.fav})` : `${r.cat ? r.cat + ": " : ""}pattern, plans, schematic or drop`; }
+function srcInfo(prof, name) { return RSRC && RSRC[prof] ? RSRC[prof][name] || null : null; }
+// one line on how to get a recipe, worded so guideGroup() can sort it: "Drop: …", "Vendor: …", "Quest: …"
+function extraSrc(r, prof) {
+  if (r.trainer) return "Trainer";
+  if (r.fav) return `Merchant's Favor (${r.fav})`;
+  const s = prof ? srcInfo(prof, r.name) : null;
+  if (!s) return RSRC ? "Source not listed on Wowhead yet" : `${r.cat ? r.cat + ": " : ""}pattern, plans, schematic or drop`;
+  const where = (m) => m.n + (m.zone ? ` (${m.zone})` : "");
+  const list = (ms, n) => ms.slice(0, n).map(where).join(", ") + (ms.length > n ? ` and ${ms.length - n} more` : "");
+  const more = s.more || [], k = s.kinds || [];
+  if (k.includes("vendor")) {
+    const v = more.filter(m => m.t === 1), horde = v.filter(m => m.side !== "A");
+    if (v.length && !horde.length) return `Vendor (Alliance only): ${list(v, 2)}`;
+    return `Vendor: ${v.length ? list(horde, 3) : "a recipe vendor"}${s.boe ? "" : ""}`;
+  }
+  if (k.includes("quest")) { const q = more.filter(m => m.t === 5); return `Quest: ${q.length ? list(q, 2) : "quest reward"}`; }
+  if (k.includes("drop")) {
+    const mobs = more.filter(m => m.t === 1 || m.t === 2);
+    if (!mobs.length && !s.by) return "World drop: random mobs in its level range";
+    const txt = mobs.length ? list(mobs, 3) : s.by;
+    return `Drop: ${txt}${s.chance ? ` (${s.chance})` : ""}`;
+  }
+  if (k.length) return `${k[0][0].toUpperCase() + k[0].slice(1)}${more.length ? ": " + list(more, 2) : ""}`;
+  return "Source not listed on Wowhead yet";
+}
 let lastAllCrafts = [], lastCraftable = {};
 // ---- Specs for every class. Point splits and key talents from RankedBoost's WoW Forever builds (updated 22 Nov 2026; Mage splits match ConquestCapped, 20 Dec).
 // [build, role, {tree: points} in the class's tree order, key talents]
@@ -3673,7 +3705,7 @@ function run() {
     let cost = 0;
     for (const [m, qn] of Object.entries(r.mats)) { const c = costOf(m); if (!c) return null; cost += c.price * qn; }
     const yld = r.qty || 1, net = sell.price * (1 - cut) * yld;
-    return { name: r.name, prof: pn, req: r.skill, mats: r.mats, yld, product: r.item, src: extraSrc(r), learnable: !!r.trainer, spec: r.spec || null,
+    return { name: r.name, prof: pn, req: r.skill, mats: r.mats, yld, product: r.item, src: extraSrc(r, pn), learnable: !!r.trainer, spec: r.spec || null,
       sell, cost, net, profit: net - cost, missing: [], matsKnown: true, trend: trendFor(r.item.toLowerCase(), sell.price), locked: false, known: true, other: true,
       cooldown: OTHER_CD.has(r.name) };
   };
@@ -3964,18 +3996,18 @@ function run() {
         cooldown: OTHER_CD.has(r.name) || r.name.startsWith("Transmute"), trend: sell ? trendFor(r.product.toLowerCase(), sell.price) : null, locked: !!(apSkill && ((r.req && r.req > apSkill) || !specOk(ap, r))), known: true, other: true };
     });
   }
-  const view = isAF ? ($("allView").value || "table") : "table"; store("allView", $("allView").value);
-  $("allView").hidden = !isAF;
+  const view = isAF || RSRC ? ($("allView").value || "table") : "table"; store("allView", $("allView").value);
+  $("allView").hidden = !(isAF || RSRC);
   $("hideLockedLbl").hidden = view === "guide" || (!isAF && !(other && other.full && apSkill));
   $("hideMissingLbl").hidden = view === "guide";
   $("gProfitLbl").hidden = $("gReachLbl").hidden = view !== "guide";
   $("guide").hidden = view !== "guide";
   $("allTable").hidden = view === "guide";
   $("allLede").textContent = view === "guide" ? "Every recipe that isn't taught by a trainer, grouped by how you get it. Tap a name for the full details."
-    : isAF ? "Every recipe with live material costs, sell price and profit. Switch to Where to get them to see how to learn the ones a trainer doesn't teach." : "Every recipe with live material costs, sell price and profit.";
+    : isAF || RSRC ? "Every recipe with live material costs, sell price and profit. Switch to Where to get them to see how to learn the ones a trainer doesn't teach." : "Every recipe with live material costs, sell price and profit.";
   $("allCat").hidden = isAF || !(other && other.full);
   $("allNote").hidden = isAF;
-  if (view === "guide") { renderGuide(results, minp, ap); $("rowsMore").hidden = true; }
+  if (view === "guide") { renderGuide(isAF ? results : base, minp, ap); $("rowsMore").hidden = true; }
   if (!isAF) $("allNote").textContent = other.full
     ? "Every recipe for this profession, from Blizzard's game data for Forever, with hotfixed materials (like the 8 Dec crafting cost cuts) checked against Wowhead. Skill levels come from AllTheThings; a ~ means it's estimated from where the recipe turns yellow. Profit uses live AH prices, and vendor items like thread at their vendor price."
     : "For now this shows the recipes from the profession guide's 1–300 route. The full list for this profession is being fetched from Blizzard's game data and will fill in by itself.";
