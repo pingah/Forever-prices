@@ -1,14 +1,19 @@
 name: Announce dashboard updates
+# One roundup a day: every dashboard change from the last 24 hours, posted at about 5pm Brisbane.
+# The window is fixed (06:30 UTC yesterday to 06:30 UTC today, i.e. 4:30pm to 4:30pm Brisbane), so a late-running schedule never
+# double-posts or skips a change.
 on:
-  push:
-    branches: [main]
-    paths: ["dashboard/**"]
-  workflow_dispatch:      # run by hand to re-announce the latest dashboard change
+  schedule:
+    - cron: "47 6 * * *"   # 4:47pm Brisbane; GitHub usually starts it a few minutes late
+  workflow_dispatch:
     inputs:
       since:
-        description: "Optional commit to announce from (exclusive); blank = just the latest dashboard change"
+        description: "Optional commit to announce from (exclusive); blank = the normal last-24-hours roundup"
         required: false
         default: ""
+concurrency:
+  group: announce
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -18,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 60
+          fetch-depth: 300
       - name: Post to Discord #announcements
         env:
           HOOK: ${{ secrets.DISCORD_WEBHOOK_ANNOUNCE }}
@@ -30,23 +35,26 @@ jobs:
           if not hook:
               print("DISCORD_WEBHOOK_ANNOUNCE not set; skipping."); raise SystemExit(0)
           import subprocess
-          ev = json.load(open(os.environ["GITHUB_EVENT_PATH"]))
           git = lambda *a: subprocess.run(["git", *a], capture_output=True, text=True).stdout
-          # GitHub's push payload no longer reliably lists changed files, so ask git which commits touched dashboard/
-          before, after = ev.get("before", ""), ev.get("after", "") or "HEAD"
+          import datetime as dt
           since = os.environ.get("SINCE", "").strip()
           if since:
               shas = git("log", "--reverse", "--format=%H", f"{since}..HEAD", "--", "dashboard").split()
-          elif os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" or not before or set(before) == {"0"}:
-              shas = git("log", "-1", "--format=%H", "--", "dashboard").split()
           else:
-              shas = git("log", "--reverse", "--format=%H", f"{before}..{after}", "--", "dashboard").split()
+              now = dt.datetime.now(dt.timezone.utc)
+              end = now.replace(hour=6, minute=30, second=0, microsecond=0)
+              if now < end: end -= dt.timedelta(days=1)
+              start = end - dt.timedelta(days=1)
+              shas = git("log", "--reverse", "--format=%H", f"--since={start.isoformat()}", f"--until={end.isoformat()}", "--", "dashboard").split()
+          print(len(shas), "dashboard commits")
           lines = []
           for sha in shas:
               body = git("log", "-1", "--format=%B", sha).strip()
               if not body or "[quiet]" in body:
                   continue
               head, *rest = body.split("\n")
+              if ("• **" + head.strip() + "**") in lines:
+                  continue
               lines.append("• **" + head.strip() + "**")
               # the commit's own bullet list, if it has one, as the details
               lines += ["  ◦ " + l.strip()[2:] for l in rest if l.strip().startswith("- ")]
@@ -54,7 +62,7 @@ jobs:
               print("Nothing to announce."); raise SystemExit(0)
           dash = "https://pingah.github.io/Forever-prices/dashboard/"
           body = {"username": "PingAh and Pals", "embeds": [{
-              "title": "🛠️ Dashboard updated", "url": dash, "color": 0x69CCF0,
+              "title": "🛠️ Today's dashboard updates", "url": dash, "color": 0x69CCF0,
               "description": "\n".join(lines)[:3800] + f"\n\n**[→ Open the dashboard]({dash})**",
               "footer": {"text": "Refresh the page to get the new version."}}]}
           req = urllib.request.Request(hook, data=json.dumps(body).encode(), method="POST",
