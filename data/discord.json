@@ -1,1 +1,299 @@
-{"deals_at": 1797905745, "seen": {"dip:Scale of Onyxia": [1797827177, 49999], "dip:Caustic Smog Potion": [1797827177, 10594], "high:Blood of the Mountain": [1797827177, 29999], "high:Fused Wiring": [1797827177, 44000], "high:Ornate Spyglass": [1797827177, 9898], "high:Small Brilliant Shard": [1797827177, 11119], "flip:Idol of Swiftness": [1797827177, 2450000], "flip:Blessed Plate Helm": [1797827177, 533822], "flip:Darkrune Gauntlets": [1797827177, 359799], "gear:Red Dragonscale Leggings": [1797827177, 737777], "gear:Mongoose Boots": [1797886802, 309997], "gear:Living Leggings": [1797827177, 395000], "shift:Flask of Distilled Wisdom": [1797827177, 190854], "shift:Flask of Supreme Power": [1797827177, 194973], "shift:Flask of the Titans": [1797827177, 180407], "dip:Spellpower Goggles Xtreme": [1797836746, 10070], "high:Golden Pearl": [1797836746, 17487], "high:Mender's Potion": [1797836746, 9000], "high:Essence of Fire": [1797836746, 8400], "high:Heart of Fire": [1797836746, 9475], "flip:Chromatic Cloak": [1797836746, 1299440], "flip:Blue Dragonscale Shoulders": [1797836746, 299993], "flip:Goblin Jumper Cables XL": [1797836746, 337798], "gear:Exalted Shield": [1797836746, 100000], "gear:Ragehammer": [1797836746, 139900], "gear:Marksman Bands": [1797836746, 119988], "shift:Flask of Chromatic Resistance": [1797836746, 105048], "shift:Black Lotus": [1797836746, 69883], "shift:Flask of Petrification": [1797836746, 82098], "dip:Elixir of Sages": [1797886802, 15511], "dip:Elixir of the Whale": [1797886802, 12488], "dip:Elixir of Brute Force": [1797886802, 14300], "dip:Fel Hide": [1797886802, 12079], "dip:Elixir of Wicked Regeneration": [1797905745, 9057], "high:Truesilver Transformer": [1797886802, 94999], "high:Torbernite": [1797886802, 28999], "high:Dusky Belt": [1797886802, 14000], "high:Thorium Tube": [1797886802, 16594], "flip:Grimstitch Spaulders": [1797886802, 4888888], "flip:Dimensional Transporter - Mt. Hyjal": [1797886802, 1499998], "flip:Living Shoulders": [1797886802, 455000], "gear:Heavy Scorpid Shoulders": [1797886802, 50099], "gear:Charged Scorpid Shoulders": [1797886802, 49996], "shift:Blue Sapphire": [1797886802, 149861], "shift:Blood of the Mountain": [1797905745, 22000], "shift:Death Lotus": [1797905745, 8000], "dip:Green Leather Armor": [1797905745, 5050], "dip:Greater Fire Protection Potion": [1797905745, 7001], "high:Flask of Natural Accuracy": [1797905745, 499999], "high:Fel Crystal": [1797905745, 217491], "high:Blue Sapphire": [1797905745, 139894], "high:Arcane Crystal": [1797905745, 98997], "sold:Ultrasafe Transporter: Gadgetzan": [1797905745, 190069], "flip:Pristine Scorpid Leggings": [1797905745, 1159999], "flip:Flask of Natural Accuracy": [1797905745, 499999], "flip:Whitesoul Helm": [1797905745, 300000], "gear:Lightforge Bracers": [1797905745, 140999], "gear:Blisterbane Wrap": [1797905745, 150000], "gear:Malefic Bracers": [1797905745, 67000], "shift:Scale of Onyxia": [1797905745, 42968]}, "deals_slot": "2026-12-22-12", "announce_at": "2026-12-21T08:00:00+00:00"}
+{
+ "announce_at": "2026-12-22T07:15:37.677258+00:00",
+ "deals_at": 1797923737,
+ "deals_slot": "2026-12-22-17",
+ "seen": {
+  "dip:Caustic Smog Potion": [
+   1797827177,
+   10594
+  ],
+  "dip:Dark Iron Bomb": [
+   1797923737,
+   15947
+  ],
+  "dip:Elixir of Brute Force": [
+   1797886802,
+   14300
+  ],
+  "dip:Elixir of Sages": [
+   1797886802,
+   15511
+  ],
+  "dip:Elixir of Wicked Regeneration": [
+   1797905745,
+   9057
+  ],
+  "dip:Elixir of the Whale": [
+   1797886802,
+   12488
+  ],
+  "dip:Fel Hide": [
+   1797886802,
+   12079
+  ],
+  "dip:Fire Goggles": [
+   1797923737,
+   10000
+  ],
+  "dip:Flask of Chromatic Resistance": [
+   1797923737,
+   59500
+  ],
+  "dip:Ghost Dye": [
+   1797923737,
+   3690
+  ],
+  "dip:Greater Fire Protection Potion": [
+   1797905745,
+   7001
+  ],
+  "dip:Green Leather Armor": [
+   1797905745,
+   5050
+  ],
+  "dip:Major Mender's Potion": [
+   1797923737,
+   9900
+  ],
+  "dip:Scale of Onyxia": [
+   1797827177,
+   49999
+  ],
+  "dip:Spellpower Goggles Xtreme": [
+   1797836746,
+   10070
+  ],
+  "flip:Blessed Plate Helm": [
+   1797827177,
+   533822
+  ],
+  "flip:Blue Dragonscale Shoulders": [
+   1797836746,
+   299993
+  ],
+  "flip:Chromatic Cloak": [
+   1797836746,
+   1299440
+  ],
+  "flip:Cloudy Skyforged Pauldrons": [
+   1797923737,
+   49900
+  ],
+  "flip:Darkrune Gauntlets": [
+   1797923737,
+   355097
+  ],
+  "flip:Dimensional Transporter - Mt. Hyjal": [
+   1797886802,
+   1499998
+  ],
+  "flip:Flask of Natural Accuracy": [
+   1797905745,
+   499999
+  ],
+  "flip:Goblin Jumper Cables XL": [
+   1797836746,
+   337798
+  ],
+  "flip:Greater Eternal Wand": [
+   1797923737,
+   130000
+  ],
+  "flip:Grimstitch Spaulders": [
+   1797886802,
+   4888888
+  ],
+  "flip:Idol of Swiftness": [
+   1797827177,
+   2450000
+  ],
+  "flip:Living Shoulders": [
+   1797886802,
+   455000
+  ],
+  "flip:Pristine Scorpid Leggings": [
+   1797905745,
+   1159999
+  ],
+  "flip:Whitesoul Helm": [
+   1797905745,
+   300000
+  ],
+  "gear:Blisterbane Wrap": [
+   1797905745,
+   150000
+  ],
+  "gear:Charged Scorpid Shoulders": [
+   1797923737,
+   30000
+  ],
+  "gear:Doomforged Straightedge": [
+   1797923737,
+   149900
+  ],
+  "gear:Exalted Shield": [
+   1797836746,
+   100000
+  ],
+  "gear:Heavy Scorpid Shoulders": [
+   1797886802,
+   50099
+  ],
+  "gear:Lightforge Bracers": [
+   1797905745,
+   140999
+  ],
+  "gear:Living Leggings": [
+   1797827177,
+   395000
+  ],
+  "gear:Malefic Bracers": [
+   1797905745,
+   67000
+  ],
+  "gear:Marksman Bands": [
+   1797836746,
+   119988
+  ],
+  "gear:Mongoose Boots": [
+   1797886802,
+   309997
+  ],
+  "gear:Ragehammer": [
+   1797836746,
+   139900
+  ],
+  "gear:Red Dragonscale Leggings": [
+   1797827177,
+   737777
+  ],
+  "gear:Stoneshield Cloak": [
+   1797923737,
+   340000
+  ],
+  "high:Arcane Crystal": [
+   1797905745,
+   98997
+  ],
+  "high:Azerothian Diamond": [
+   1797923737,
+   24797
+  ],
+  "high:Blood of the Mountain": [
+   1797827177,
+   29999
+  ],
+  "high:Blue Sapphire": [
+   1797905745,
+   139894
+  ],
+  "high:Cleric's Elixir": [
+   1797923737,
+   17376
+  ],
+  "high:Dark Rune": [
+   1797923737,
+   29597
+  ],
+  "high:Dusky Belt": [
+   1797886802,
+   14000
+  ],
+  "high:Essence of Fire": [
+   1797836746,
+   8400
+  ],
+  "high:Fel Crystal": [
+   1797905745,
+   217491
+  ],
+  "high:Flask of Natural Accuracy": [
+   1797905745,
+   499999
+  ],
+  "high:Fused Wiring": [
+   1797827177,
+   44000
+  ],
+  "high:Golden Pearl": [
+   1797836746,
+   17487
+  ],
+  "high:Heart of Fire": [
+   1797836746,
+   9475
+  ],
+  "high:Mender's Potion": [
+   1797836746,
+   9000
+  ],
+  "high:Ornate Spyglass": [
+   1797827177,
+   9898
+  ],
+  "high:Small Brilliant Shard": [
+   1797827177,
+   11119
+  ],
+  "high:Small Radiant Shard": [
+   1797923737,
+   20997
+  ],
+  "high:Thorium Tube": [
+   1797886802,
+   16594
+  ],
+  "high:Torbernite": [
+   1797886802,
+   28999
+  ],
+  "high:Truesilver Transformer": [
+   1797886802,
+   94999
+  ],
+  "shift:Black Lotus": [
+   1797836746,
+   69883
+  ],
+  "shift:Blood of the Mountain": [
+   1797923737,
+   18497
+  ],
+  "shift:Blue Sapphire": [
+   1797886802,
+   149861
+  ],
+  "shift:Death Lotus": [
+   1797923737,
+   6974
+  ],
+  "shift:Flask of Chromatic Resistance": [
+   1797836746,
+   105048
+  ],
+  "shift:Flask of Distilled Wisdom": [
+   1797827177,
+   190854
+  ],
+  "shift:Flask of Petrification": [
+   1797836746,
+   82098
+  ],
+  "shift:Flask of Supreme Power": [
+   1797827177,
+   194973
+  ],
+  "shift:Flask of the Titans": [
+   1797827177,
+   180407
+  ],
+  "shift:Scale of Onyxia": [
+   1797923737,
+   38099
+  ],
+  "sold:Ultrasafe Transporter: Gadgetzan": [
+   1797905745,
+   190069
+  ]
+ }
+}
