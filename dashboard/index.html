@@ -484,12 +484,12 @@ details .fine { margin-top: 8px; }
 
       <section class="panel" aria-labelledby="ench-h" data-tab="ench">
         <div class="panel-head">
-          <h2 id="ench-h">Enchant costs</h2>
+          <h2 id="ench-h">Enchanting costs</h2>
           <span class="hint" id="enchCount"></span>
         </div>
-        <p class="hint" style="margin:0">Look up any enchant and see what its materials cost on the auction house right now. Handy for pricing an enchant you're asked for, or checking a tip.</p>
+        <p class="hint" style="margin:0">Look up any enchant, rod, wand, oil or relic and see what it costs to make from the auction house right now. Rods count the cheaper of buying the metal rod or having a blacksmith make it from bars. Handy for pricing an enchant you're asked for, or checking a tip.</p>
         <div class="table-tools">
-          <select id="enchSlot" aria-label="Slot"><option value="">All slots</option></select>
+          <select id="enchSlot" aria-label="Slot"><option value="">Everything</option></select>
           <input type="search" id="enchQ" placeholder="Search enchants or materials, e.g. crusader, agility, bracer" aria-label="Search enchants">
           <select id="enchSort" aria-label="Sort"><option value="name">A to Z</option><option value="cost">Cheapest first</option><option value="costd">Dearest first</option><option value="skill">By skill</option></select>
         </div>
@@ -3209,12 +3209,12 @@ function renderGearOther(c, spec) {
 
 
 // ---- Enchant costs: every enchant with its live material cost
-const ENCH_CATS = ["Bracer Enchants", "Boots Enchants", "Chest Enchants", "Cloak Enchants", "Glove Enchants", "Shield Enchants", "Weapon Enchants", "Two-Handed Weapon Enchants", "Amulet Enchants", "Off-Hand Enchants", "Wizard Oils"];
+const ENCH_CATS = ["Bracer Enchants", "Boots Enchants", "Chest Enchants", "Cloak Enchants", "Glove Enchants", "Shield Enchants", "Weapon Enchants", "Two-Handed Weapon Enchants", "Amulet Enchants", "Off-Hand Enchants", "Wizard Oils", "Runed Enchanting Rods", "Wands", "Staves", "Off-Hands", "Relics", "Curios", "Reagents"];
 function renderEnchants() {
   const list = (EXTRA_RECIPES && EXTRA_RECIPES.Enchanting || []).filter(r => ENCH_CATS.includes(r.cat) && r.mats && Object.keys(r.mats).length);
   const ss = $("enchSlot");
   if (ss.options.length < 2 && list.length) {
-    ss.innerHTML = `<option value="">All slots</option>` + ENCH_CATS.filter(c => list.some(r => r.cat === c)).map(c => `<option value="${esc(c)}">${esc(c.replace(" Enchants", ""))}</option>`).join("");
+    ss.innerHTML = `<option value="">Everything</option>` + ENCH_CATS.filter(c => list.some(r => r.cat === c)).map(c => `<option value="${esc(c)}">${esc(c.replace(" Enchants", ""))}</option>`).join("");
     const w = load("enchSlot"); if (w && [...ss.options].some(o => o.value === w)) ss.value = w;
     const so = load("enchSort"); if (so) $("enchSort").value = so;
   }
@@ -3223,17 +3223,32 @@ function renderEnchants() {
   const q = ($("enchQ").value || "").trim().toLowerCase(), slot = ss.value;
   const unit = (m) => { const v = vendorPrice(m); if (v !== null) return { p: v, v: true }; const a = lastP[m.toLowerCase()]; return a ? { p: a.price, avail: a.avail } : null; };
   let rows = list.filter(r => (!slot || r.cat === slot) && (!q || r.name.toLowerCase().includes(q) || Object.keys(r.mats).some(m => m.toLowerCase().includes(q)))).map(r => {
-    let cost = 0, missing = [];
-    const mats = Object.entries(r.mats).map(([m, n]) => { const u = unit(m); if (u) cost += u.p * n; else missing.push(m); return { m, n, u }; });
-    return { r, cost, missing, mats };
+    let cost = 0, made = 0, missing = [];
+    const mats = Object.entries(r.mats).map(([m, n]) => {
+      const u = unit(m), mk = u && u.v ? null : makeCost(m);
+      const cheaper = mk && (!u || mk.cost <= u.p * 0.9) ? mk : null;
+      if (u) cost += u.p * n; else if (!cheaper) missing.push(m);
+      made += (cheaper ? cheaper.cost : u ? u.p : 0) * n;
+      return { m, n, u, mk: cheaper };
+    });
+    const sell = r.item ? lastP[r.item.toLowerCase()] || null : null;
+    return { r, cost, made, missing, mats, sell };
   });
   const sort = $("enchSort").value;
   rows.sort((a, b) => sort === "cost" ? (a.missing.length - b.missing.length || a.cost - b.cost) : sort === "costd" ? (a.missing.length - b.missing.length || b.cost - a.cost) : sort === "skill" ? ((a.r.skill || 0) - (b.r.skill || 0)) : a.r.name.localeCompare(b.r.name));
-  $("enchCount").textContent = `${rows.length} enchants`;
-  $("enchList").innerHTML = rows.map(({ r, cost, missing, mats }) => `<li><span class="left">
+  $("enchCount").textContent = `${rows.length} ${slot && !/Enchants$/.test(slot) ? "crafts" : "enchants and crafts"}`;
+  const cut = (+$("cut").value || 5) / 100;
+  $("enchList").innerHTML = rows.map(({ r, cost, made, missing, mats, sell }) => {
+    const rod = r.cat === "Runed Enchanting Rods";
+    const total = missing.length ? made : cost, cheaper = !missing.length && mats.some(x => x.mk) && made < cost * 0.97;
+    const madeBy = [...new Set(mats.filter(x => x.mk).map(x => x.mk.prof))].join(" and ");
+    const extra = rod ? "A tool you keep, not sold" : sell && !missing.length ? `Sells for ${moneyText(sell.price)} · ${sell.price * (1 - cut) - total >= 0 ? "profit" : "loss"} ${moneyText(Math.round(Math.abs(sell.price * (1 - cut) - total)))} after the AH cut` : "";
+    return `<li><span class="left">
       <span><b>${esc(r.name.replace(/^Enchant /, ""))}</b> <span class="tag">${esc(r.cat.replace(" Enchants", ""))}${r.skill ? ` · Enchanting ${r.skill}` : ""}</span></span>
-      <span class="tag">${mats.map(({ m, n, u }) => `${n} × ${esc(m)}${u ? ` <span class="src">${moneyText(u.p)}${u.v ? " vendor" : ""}</span>` : ' <span class="src">no price</span>'}`).join(" · ")}</span>
-    </span><span class="right">${missing.length ? `${money(Math.round(cost))}<div class="tag">+ ${missing.length} unpriced</div>` : `${money(Math.round(cost))}<div class="tag">materials</div>`}</span></li>`).join("") || `<li><span class="left"><span class="empty">No enchant matches that.</span></span></li>`;
+      <span class="tag">${mats.map(({ m, n, u, mk }) => `${n} × ${esc(m)}${u ? ` <span class="src">${moneyText(u.p)}${u.v ? " vendor" : ""}</span>` : mk ? "" : ' <span class="src">no price</span>'}${mk ? ` <span class="src">or ${moneyText(Math.round(mk.cost))} made by ${esc(mk.prof)} (${esc(Object.entries(mk.mats).map(([x, k]) => `${k} ${x}`).join(", "))})</span>` : ""}`).join(" · ")}</span>
+      ${extra ? `<span class="src">${extra}</span>` : ""}
+    </span><span class="right">${money(Math.round(total))}<div class="tag">${missing.length ? `+ ${missing.length} unpriced` : cheaper ? `or ${moneyText(Math.round(made))} with ${rod ? "the rod" : "parts"} made by ${esc(madeBy)}` : "materials"}</div></span></li>`;
+  }).join("") || `<li><span class="left"><span class="empty">Nothing matches that.</span></span></li>`;
 }
 // ---- What to farm today: source gold-per-hour estimates, scaled by how today's prices for each spot's money
 // drops compare with the 7-day average, filtered by level and professions
@@ -3401,6 +3416,54 @@ function renderTx() {
 // ---- All recipes: other professions. Full lists come from data/recipes.json (Blizzard API) when the
 // GitHub copy has it; until then, the profession guide's route recipes stand in.
 let EXTRA_RECIPES = null;
+// ---- Make or buy: the cheapest recipe (any profession) that makes an item, priced from the AH and vendors,
+// one level deep (so a Runed Arcanite Rod counts the Arcanite Rod a blacksmith makes from bars)
+let MAKERS = null;
+function makersIndex() {
+  if (MAKERS) return MAKERS;
+  if (!EXTRA_RECIPES) return {};
+  const idx = {};
+  for (const [pn, list] of Object.entries(EXTRA_RECIPES)) for (const r of list)
+    if (r.item && r.mats && Object.keys(r.mats).length && !OTHER_CD.has(r.name) && !r.name.startsWith("Transmute")) (idx[r.item] = idx[r.item] || []).push({ prof: pn, r });
+  for (const r of RECIPES) if (r.mats && r.product && !/^Transmute/.test(r.name)) (idx[r.product] = idx[r.product] || []).push({ prof: r.prof === "F" ? "First Aid" : "Alchemy", r: { name: r.name, mats: r.mats, qty: r.yld || 1 } });
+  return (MAKERS = idx);
+}
+function buyPrice(m) { const v = vendorPrice(m); if (v !== null) return { p: v, how: "vendor" }; const a = lastP[m.toLowerCase()]; return a ? { p: a.price, how: "AH" } : null; }
+function makeCost(item, depth = 0) {
+  const ms = makersIndex()[item]; if (!ms || depth > 1) return null;
+  let best = null;
+  for (const { prof, r } of ms) {
+    let c = 0, ok = true;
+    for (const [m, q] of Object.entries(r.mats)) {
+      const b = buyPrice(m), mk = makeCost(m, depth + 1);
+      const u = b && mk ? Math.min(b.p, mk.cost) : b ? b.p : mk ? mk.cost : null;
+      if (u === null) { ok = false; break; } c += u * q;
+    }
+    if (!ok) continue; c /= (r.qty || 1);
+    if (!best || c < best.cost) best = { cost: c, prof, mats: r.mats, name: r.name };
+  }
+  return best;
+}
+// a material's price for a crafter of prof: their own cheaper make if they can (bars for engineers' parts,
+// grinding stones for blacksmiths, bolts for tailors), else the AH or vendor price
+function myMake(mk, prof) { return mk && (mk.prof === prof || [$("prof1").value, $("prof2").value].includes(mk.prof)); }
+function matCost(m, prof) {
+  const b = buyPrice(m), mk = makeCost(m);
+  if (myMake(mk, prof) && (!b || (b.how !== "vendor" && mk.cost < b.p))) return { price: mk.cost, made: true };
+  return b ? { price: b.p, vendor: b.how === "vendor" } : null;
+}
+// "cheaper if someone makes it" notes for a recipe's materials (10% or more under the AH price)
+function makeHints(mats, prof) {
+  const out = [];
+  for (const m of Object.keys(mats || {})) {
+    const b = buyPrice(m), mk = makeCost(m);
+    if (!mk || !b || b.how === "vendor" || mk.cost > b.p * 0.9) continue;
+    const mine = myMake(mk, prof);
+    if (!mine && ["Mining", "Cooking"].includes(mk.prof)) continue; // smelting your own bars isn't news to a crafter
+    out.push({ m, made: mk.cost, buy: b.p, prof: mk.prof, mine, from: mk.mats });
+  }
+  return out;
+}
 // Cast time (seconds) of each recipe, from Forever's spell data via data/recipes.json; 3s until it loads
 let CAST = {};
 function castTime(name) { return CAST[name] || 3; }
@@ -3435,7 +3498,7 @@ async function loadExtraRecipes() {
     try { const rs = await fetch(GH + "data/recipe_sources.json", { cache: "no-cache" }); if (rs.ok) RSRC = (await rs.json()).sources || null; } catch (e) {}
     const r = await fetch(GH + "data/recipes.json", { cache: "no-cache" }); if (!r.ok) return;
     const d = await r.json(); if (!d || !d.professions) return;
-    EXTRA_RECIPES = d.professions;
+    EXTRA_RECIPES = d.professions; MAKERS = null;
     for (const list of Object.values(EXTRA_RECIPES)) for (const r of list) if (r.cast && !CAST[r.name]) CAST[r.name] = r.cast;
     fillAllProf(); run();
     try { LISTS = buildLists(); renderLists(); } catch (e) {}
@@ -3722,7 +3785,7 @@ function run() {
     if (!r.item || !r.mats || !Object.keys(r.mats).length || r.name.startsWith("Transmute")) return null;
     const sell = P[r.item.toLowerCase()]; if (!sell) return null;
     let cost = 0;
-    for (const [m, qn] of Object.entries(r.mats)) { const c = costOf(m); if (!c) return null; cost += c.price * qn; }
+    for (const [m, qn] of Object.entries(r.mats)) { const c = matCost(m, pn) || costOf(m); if (!c) return null; cost += c.price * qn; }
     const yld = r.qty || 1, net = sell.price * (1 - cut) * yld;
     return { name: r.name, prof: pn, req: r.skill, mats: r.mats, yld, product: r.item, src: extraSrc(r, pn), learnable: !!r.trainer, spec: r.spec || null,
       sell, cost, net, profit: net - cost, missing: [], matsKnown: true, trend: trendFor(r.item.toLowerCase(), sell.price), locked: false, known: true, other: true,
@@ -4007,8 +4070,9 @@ function run() {
       const sell = r.product ? P[r.product.toLowerCase()] : null;
       const missing = []; let cost = 0;
       if (!r.mats) missing.push("ingredients not listed");
-      for (const [m, qn] of Object.entries(r.mats || {})) { const c = costOf(m); if (!c) missing.push(m); else cost += c.price * qn; }
+      for (const [m, qn] of Object.entries(r.mats || {})) { const c = matCost(m, ap) || costOf(m); if (!c) missing.push(m); else cost += c.price * qn; }
       const matsKnown = !!r.mats && missing.length === 0;
+      r.hints = makeHints(r.mats, ap);
       if (!r.product) missing.push("not sold on the AH"); else if (!sell) missing.push("sell price");
       const net = sell ? sell.price * (1 - cut) * r.yld : null;
       return { ...r, prof: ap, sell, cost, net, matsKnown, missing, profit: missing.length ? null : net - cost,
@@ -4047,12 +4111,13 @@ function run() {
     else if (!r.mats) verdict = `<span class="pill muted">Ingredients unknown</span>`;
     else if (r.other && r.locked) verdict = `<span class="pill muted">Needs ${esc(r.prof)} ${r.req}</span>`;
     else if (r.other && !r.product) verdict = `<span class="pill muted">Not sold on the AH</span>`;
+    else if (r.other && r.matsKnown && r.missing.length === 1 && r.missing[0] === "sell price") verdict = `<span class="pill muted">${/Rod$/.test(r.product || "") ? "A tool you keep" : "Not on the AH"}</span><div class="tag">${money(Math.round(r.cost))} to make</div>`;
     else if (r.missing.length) verdict = `<span class="pill muted">Needs price: ${esc(r.missing.join(", "))}</span>`;
     else if (r.profit >= minp) verdict = `<span class="pill good">Craft</span>`;
     else if (r.profit >= 0) verdict = `<span class="pill warn">Barely worth it</span>`;
     else verdict = `<span class="pill bad">Loses money</span>`;
     return `<tr class="${r.locked ? "locked" : ""}">
-      <td><div><b>${r.other ? esc(r.name) : howLink(r.name)}</b>${r.other && r.product && r.product !== r.name ? ` <span class="src">makes ${esc(r.product)}</span>` : ""}</div><div class="mats">${esc(mats)}${r.yld > 1 ? ` · makes ${r.yld}` : ""}</div><div class="src">${esc(r.src)}</div></td>
+      <td><div><b>${r.other ? esc(r.name) : howLink(r.name)}</b>${r.other && r.product && r.product !== r.name ? ` <span class="src">makes ${esc(r.product)}</span>` : ""}</div><div class="mats">${esc(mats)}${r.yld > 1 ? ` · makes ${r.yld}` : ""}</div>${(r.hints || []).map(h => `<div class="src">${esc(h.m)}: ${h.mine ? "you make it" : `cheaper made by ${esc(h.prof)}`} for ${moneyText(Math.round(h.made))} (AH ${moneyText(h.buy)})</div>`).join("")}<div class="src">${esc(r.src)}</div></td>
       <td class="num money">${r.req ? (r.est ? "~" : "") + r.req : "–"}</td>
       <td class="num">${r.matsKnown ? money(r.cost) : "–"}</td>
       <td class="num">${r.sell ? money(r.net) : "–"}</td>
