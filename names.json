@@ -7403,7 +7403,7 @@
 "821": "Riverpaw Leather Vest",
 "247824": "Thunder Applejack",
 "1394": "Driftwood Club",
-"286751": null,
+"286751": "Ghostfang's Steps",
 "14336": "Eternal Wraps",
 "6137": "Thug Pants",
 "6526": "Battle Harness",
@@ -7849,14 +7849,14 @@
 "273923": "Treads of Conviction",
 "273915": "Justice Treads",
 "273925": "Handguards of Conviction",
-"268606": null,
-"268605": null,
-"268608": null,
-"268610": null,
+"268606": "Letter of Recommendation: Blacksmithing",
+"268605": "Letter of Recommendation: Alchemy",
+"268608": "Letter of Recommendation: Engineering",
+"268610": "Letter of Recommendation: Tailoring",
 "276538": "Spiritcaller Kilt",
 "_meta": {
-"retried": 1798074941.0548658,
+"retried": 1798097638.5799828,
 "wago": 1796465738.367415,
-"wowhead": 1798074941.0574229
+"wowhead": 1798097638.5825436
 }
 }
