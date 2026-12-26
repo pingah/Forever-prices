@@ -418,6 +418,30 @@ details .fine { margin-top: 8px; }
   .az *, .az *::before, .az *::after { animation: none !important; }
   .az .spark .ln { stroke-dashoffset: 0; }
 }
+
+/* ===== Audit pass (27 Dec): one type scale, readable small print, calmer phone chrome ===== */
+:root { --fs-xs: 0.78rem; --fs-sm: 0.86rem; --fs-base: 0.95rem; --r-ctl: 8px; --r-card: 12px; }
+.tag, .src, .eyebrow, .stat .k, .stat .sub, .hstat span, .count, .pill { font-size: var(--fs-xs); }
+.src { font-style: normal; }
+.hint, .fine, .stamp, a.discord-chip { font-size: var(--fs-sm); }
+.az .src { color: #b5a487; }
+.az .hint, .az .fine { color: #b8a789; line-height: 1.55; }
+.panel > .hint:first-of-type, .panel-head + .hint { max-width: 72ch; }
+details.howto { margin: 6px 0 4px; }
+details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(--fs-sm); font-weight: 600; width: fit-content; }
+.stat .v { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.az a.discord-btn { background: linear-gradient(180deg, #2a1e12, #1d150c); color: #efdfbd; border: 1px solid #6b5026; }
+.az a.discord-btn svg { color: #8f99ff; }
+.az a.discord-btn:hover { background: linear-gradient(180deg, #33251a, #22180e); border-color: #c8952f; }
+@media (max-width: 700px) {
+  header .row { flex-wrap: nowrap !important; gap: 6px !important; }
+  header .stamp, header a.discord-chip { padding: 5px 10px; font-size: var(--fs-xs); white-space: nowrap; }
+  .az .tabpick { background: linear-gradient(180deg, #241a10, #18110b); color: #f6e3b4; border: 1px solid #a77b2c; box-shadow: 0 0 0 1px rgba(244,210,122,.08) inset; }
+  #allTable th:nth-child(2), #allTable td:nth-child(2), #allTable th:nth-child(5), #allTable td:nth-child(5),
+  #allTable th:nth-child(7), #allTable td:nth-child(7), #allTable th:nth-child(8), #allTable td:nth-child(8) { display: none; }
+  .home .hero { text-align: left; }
+  .hide-sm { display: none; }
+}
 </style>
 
 <div class="wrap">
@@ -426,14 +450,8 @@ details .fine { margin-top: 8px; }
       <div class="eyebrow">WoW: Forever · Horde</div>
       <h1>Ping Ah’s All-In-One</h1>
       <p class="lede" id="lede">Paste your Auctionator exports and it plans what to buy and craft before work: the most profitable recipes you know, sized to your time, the market and the herbs on the auction house.</p>
-      <ol class="steps" id="steps" aria-label="Daily routine">
-        <li>Search your lists at the AH</li>
-        <li>Export Results on each</li>
-        <li>Paste them all here</li>
-        <li>Buy, craft, post</li>
-      </ol>
     </div>
-    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><a class="discord-chip" href="https://discord.gg/tdK94jQSw8" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.5-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Join our Discord</a>
+    <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center"><a class="discord-chip" href="https://discord.gg/tdK94jQSw8" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.5-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg><span class="hide-sm">Join our </span>Discord</a>
     <div class="stamp" id="stamp"><span class="dot"></span><span id="stampText">No prices yet</span></div></div>
   </header>
 
@@ -443,8 +461,7 @@ details .fine { margin-top: 8px; }
     <div class="col">
       <section class="panel home" aria-labelledby="home-h" data-tab="home">
         <div class="hero">
-          <div class="eyebrow">WoW Forever · US Horde PvP auction house</div>
-          <h2 id="home-h">Welcome to Ping Ah’s All-In-One</h2>
+          <h2 id="home-h">Start here</h2>
           <p>Hourly auction house updates to help you make better decisions on what to craft, farm and buy, whatever your profession or class.</p>
           <a class="discord-btn" href="https://discord.gg/tdK94jQSw8" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18 18 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.8 19.8 0 0 0 6 3l1.3-2a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2a19.7 19.7 0 0 0 6-3c.5-5.1-.8-9.5-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Join the Discord: deal alerts, raids and help</a>
         </div>
@@ -494,6 +511,7 @@ details .fine { margin-top: 8px; }
           <select id="enchSort" aria-label="Sort"><option value="name">A to Z</option><option value="cost">Cheapest first</option><option value="costd">Dearest first</option><option value="skill">By skill</option></select>
         </div>
         <ul class="list" id="enchList"></ul>
+        <button type="button" id="enchMore" hidden style="margin-top:10px">Show all</button>
         <p class="fine">Costs use the cheapest listing on the AH for each material and vendor prices for vendor items, updated about every hour. The enchanter also needs the right rod (Runed Copper to Runed Arcanite), which isn't used up. Recipes from Blizzard's game data for Forever.</p>
       </section>
 
@@ -671,7 +689,7 @@ details .fine { margin-top: 8px; }
           <div class="row"><select id="planProf" aria-label="Professions to plan" style="width:auto"><option value="all">All my professions</option></select><button id="copy" type="button">Copy plan</button></div>
         </div>
         <p class="fine" id="planNote" hidden></p>
-        <label class="fine" style="display:block;margin:2px 0 8px"><input type="checkbox" id="planAll"> Also plan Tailoring, Leatherworking, Blacksmithing, Engineering, Enchanting and Cooking recipes from patterns, plans, schematics and drops (tick if you've collected them; Alchemy and First Aid always plan every recipe)</label>
+        <label class="fine" style="display:block;margin:2px 0 8px" title="Alchemy and First Aid always plan every recipe"><input type="checkbox" id="planAll"> Also plan recipes from patterns, plans, schematics and drops (tick if you've collected yours)</label>
         <div class="row" style="align-items:flex-end">
           <div class="field" style="width:130px"><label for="goldHave">Gold I have</label><input id="goldHave" type="number" min="0" step="1" placeholder="e.g. 150"></div>
           <div class="field" style="width:130px"><label for="goldPct">Spend up to</label><select id="goldPct"><option value="25">25% of it</option><option value="50" selected>50% of it</option><option value="75">75% of it</option><option value="100">All of it</option></select></div>
@@ -728,7 +746,8 @@ details .fine { margin-top: 8px; }
           <h2 id="writ-h">Craftsman's Writs</h2>
           <span class="hint" id="writToday"></span>
         </div>
-        <p class="hint" style="margin:0">Writs are how you gain Durotar Supply and Logistics reputation. They drop from any mob (better from chests and dungeons) and sell on the AH. Right-click a Sealed Writ to turn it into a random order, then deliver the item to the customer (the map now marks where, even before you have the item). Since the 8 December hotfixes each order is a one-time quest: Journeyman gives 175 reputation, Expert 225 (level 20+) and Artisan 300 (level 35+). The gold comes in a Coin Pouch with a random amount: up to 1g, 2g 50s or 6g. Pouches have paid about 70% of the top amount on average, so that's what's counted here. You don't need the profession to deliver one, just the item, so any profession's writ works. Ranked by net cost (writ + item, less an average pouch) per 100 reputation.</p>
+        <p class="hint" style="margin:0">The cheapest Craftsman's Writs to deliver for Durotar Supply and Logistics reputation, ranked by gold per 100 rep after the Coin Pouch.</p>
+        <details class="howto"><summary>How writs work</summary><p class="hint" style="margin:6px 0 0">Writs are how you gain Durotar Supply and Logistics reputation. They drop from any mob (better from chests and dungeons) and sell on the AH. Right-click a Sealed Writ to turn it into a random order, then deliver the item to the customer (the map now marks where, even before you have the item). Since the 8 December hotfixes each order is a one-time quest: Journeyman gives 175 reputation, Expert 225 (level 20+) and Artisan 300 (level 35+). The gold comes in a Coin Pouch with a random amount: up to 1g, 2g 50s or 6g. Pouches have paid about 70% of the top amount on average, so that's what's counted here. You don't need the profession to deliver one, just the item, so any profession's writ works. Ranked by net cost (writ + item, less an average pouch) per 100 reputation.</p></details>
         <p class="fine" style="margin:0"><b>Two big one-off quests:</b> after the Shipping Label, <b>You're Hired!</b> asks for 3 more stocked Waylaid Crates (3,000 rep, 25 Favor and a Sealed Journeyman Writ), then <b>Special Deliveries</b> asks for 3 Craftsman's Writs (4,000 rep, 30 Favor and your pick of a Sealed Journeyman, Expert or Artisan Writ). Do those first: they're worth more than 20 writs.</p>
         <div class="row" style="align-items:flex-end">
           <div class="field" style="width:150px"><label for="repStanding">Your standing</label><select id="repStanding"><option value="0">Neutral</option><option value="3000">Friendly</option><option value="9000">Honored</option><option value="21000">Revered</option></select></div>
@@ -1368,15 +1387,18 @@ function parse(text) {
 }
 
 function split(c) { c = Math.round(Math.abs(c)); return [Math.floor(c / 10000), Math.floor((c % 10000) / 100), c % 100]; }
+// Prices read the way players say them: copper only under 1g, silver only under 100g
+function roundCoins(c) { const a = Math.abs(c); return a >= 1e6 ? Math.round(c / 1e4) * 1e4 : a >= 1e4 ? Math.round(c / 100) * 100 : Math.round(c); }
 function money(c) {
+  c = roundCoins(c);
   const neg = c < 0; const [g, s, cc] = split(c);
   let h = "";
   if (g) h += `<span class="g">${g.toLocaleString()}<i class="u">g</i></span> `;
-  if (g || s) h += `<span class="s">${s}<i class="u">s</i></span> `;
-  h += `<span class="c">${cc}<i class="u">c</i></span>`;
+  if ((g || s) && g < 100) h += `<span class="s">${s}<i class="u">s</i></span> `;
+  if (!g) h += `<span class="c">${cc}<i class="u">c</i></span>`;
   return `<span class="money${neg ? " neg" : ""}">${neg ? "−" : ""}${h.trim()}</span>`;
 }
-function moneyText(c) { const neg = c < 0; const [g, s, cc] = split(c); return (neg ? "-" : "") + [g ? g + "g" : "", (g || s) ? s + "s" : "", cc + "c"].filter(Boolean).join(" "); }
+function moneyText(c) { c = roundCoins(c); const neg = c < 0; const [g, s, cc] = split(c); return (neg ? "-" : "") + [g ? g.toLocaleString() + "g" : "", (g || s) && g < 100 ? s + "s" : "", !g ? cc + "c" : ""].filter(Boolean).join(" "); }
 const esc = (s) => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 const fmtTime = (s) => s < 60 ? `${Math.round(s)} sec` : s < 3600 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} hr ${Math.round((s % 3600) / 60)} min`;
 const profLabel = (r) => r.other ? r.prof : r.prof === "F" ? "First Aid" : "Alchemy";
@@ -2038,7 +2060,7 @@ async function initGitHub() {
   loadExtraRecipes();
   $("ghRange").hidden = false;
   $("lede").textContent = "Set your professions in Settings and it does the rest: live Horde AH prices every hour, today's most profitable crafts, what to buy and what to farm.";
-  $("steps").innerHTML = "<li>Open the dashboard</li><li>Check Today's plan</li><li>Buy, craft, post</li>";
+
   $("latestLink").href = GH; $("latestLink").textContent = "Open the price page ↗";
   $("pricesNote").innerHTML = "Live auction house prices load automatically each time you open the dashboard, with new prices about every hour.";
   $("pasteBox").open = false;
@@ -3238,6 +3260,8 @@ function renderEnchants() {
   rows.sort((a, b) => sort === "cost" ? (a.missing.length - b.missing.length || a.cost - b.cost) : sort === "costd" ? (a.missing.length - b.missing.length || b.cost - a.cost) : sort === "skill" ? ((a.r.skill || 0) - (b.r.skill || 0)) : a.r.name.localeCompare(b.r.name));
   $("enchCount").textContent = `${rows.length} ${slot && !/Enchants$/.test(slot) ? "crafts" : "enchants and crafts"}`;
   const cut = (+$("cut").value || 5) / 100;
+  const allRows = rows.length; if (!window.__enchAll && !q) rows = rows.slice(0, 40);
+  $("enchMore").hidden = !!window.__enchAll || !!q || allRows <= 40; $("enchMore").textContent = `Show all ${allRows}`;
   $("enchList").innerHTML = rows.map(({ r, cost, made, missing, mats, sell }) => {
     const rod = r.cat === "Runed Enchanting Rods";
     const total = missing.length ? made : cost, cheaper = !missing.length && mats.some(x => x.mk) && made < cost * 0.97;
@@ -4291,6 +4315,7 @@ $("allProf").addEventListener("change", () => { store("allPicked", "1"); window.
 $("lvProf").addEventListener("change", () => store("lvPicked", "1"));
 $("allView").addEventListener("change", run);
 ["enchQ", "enchSlot", "enchSort"].forEach(id => $(id).addEventListener(id === "enchQ" ? "input" : "change", renderEnchants));
+$("enchMore").addEventListener("click", () => { window.__enchAll = true; renderEnchants(); });
 $("favProf").addEventListener("change", run);
 $("fpickGo").addEventListener("click", farmPick);
 $("planProf").addEventListener("change", run);
