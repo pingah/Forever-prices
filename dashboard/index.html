@@ -277,6 +277,9 @@ summary { cursor: pointer; font-weight: 600; }
 .fine { color: var(--muted); font-size: 0.78rem; }
 details .fine { margin-top: 8px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* small layout helpers, used instead of one-off inline styles */
+.m0 { margin: 0 !important; } .w-auto { width: auto !important; } .items-end { align-items: flex-end !important; } .mt10 { margin-top: 10px !important; } .span-all { grid-column: 1 / -1 !important; } .fw6 { font-weight: 600 !important; }
 /* ===== Azeroth theme: warm dark, gold trim, Cinzel headings, embers. Everything is scoped to html.az ===== */
 .u { font-style: normal; }
 :root.az {
@@ -287,6 +290,32 @@ details .fine { margin-top: 8px; }
   --epic: #c98bff; --rare: #62acff; --uncommon: #4fd36a;
   --trim: linear-gradient(90deg, transparent, #b98a2e 18%, #f4d27a 50%, #b98a2e 82%, transparent);
   --font-display: "Cinzel", Georgia, "Times New Roman", serif;
+  /* palette: every theme colour below comes from these */
+  --az-ink: #1b1207;
+  --az-gold-hi: #f6d987;
+  --az-gold-lo: #c8952f;
+  --az-gold: #e9c46a;
+  --az-gold-deep: #b98a2e;
+  --az-gold-pale: #f4d27a;
+  --az-label: #c9a660;
+  --az-text-hi: #f6e3b4;
+  --az-text-soft: #efdfbd;
+  --az-text-gold: #f0d58f;
+  --az-text-dim: #bfae8e;
+  --az-text-note: #b5a487;
+  --az-edge-1: #2e2215;
+  --az-edge-2: #3b2c1b;
+  --az-edge-3: #47351e;
+  --az-edge-4: #5a4322;
+  --az-edge-5: #6b5026;
+  --az-edge-hot: #8f6a28;
+  --az-bronze: #a77b2c;
+  --az-s0: #140e08;
+  --az-s1: #18110b;
+  --az-s2: #1d150c;
+  --az-s3: #221810;
+  --az-s4: #2a1e12;
+  --az-warm: #2f2112;
   color-scheme: dark;
 }
 .az body { background:
@@ -307,36 +336,36 @@ details .fine { margin-top: 8px; }
   animation: az-shimmer 7s ease-in-out infinite; text-shadow: none; filter: drop-shadow(0 2px 10px rgba(233,170,60,.25)); }
 @keyframes az-shimmer { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
 .az .panel h2, .az .hero h2 { color: var(--accent); }
-.az .panel-head h2::before { content: "◆"; font-size: .6em; color: #b98a2e; margin-right: 10px; vertical-align: .25em; }
-.az .eyebrow { color: #c9a660; letter-spacing: .14em; }
+.az .panel-head h2::before { content: "◆"; font-size: .6em; color: var(--az-gold-deep); margin-right: 10px; vertical-align: .25em; }
+.az .eyebrow { color: var(--az-label); letter-spacing: .14em; }
 
 /* header */
 .az header { padding-bottom: 14px; border-bottom: 1px solid transparent; border-image: var(--trim) 1; }
-.az .stamp { background: rgba(24,17,11,.85); border-color: #5a4322; box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.35); }
+.az .stamp { background: rgba(24,17,11,.85); border-color: var(--az-edge-4); box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 4px 14px rgba(0,0,0,.35); }
 .az .stamp .dot { box-shadow: 0 0 0 0 rgba(146,211,110,.6); animation: az-pulse 2.2s infinite; }
 .az .stamp.old .dot { animation: none; }
 @keyframes az-pulse { 0% { box-shadow: 0 0 0 0 rgba(146,211,110,.55); } 70% { box-shadow: 0 0 0 8px rgba(146,211,110,0); } 100% { box-shadow: 0 0 0 0 rgba(146,211,110,0); } }
-.az .steps li { background: rgba(24,17,11,.8); border-color: #4a3720; }
-.az .steps li::before { background: linear-gradient(180deg, #f4d27a, #b5832a); color: #1b1207; }
+.az .steps li { background: rgba(24,17,11,.8); border-color: var(--az-edge-3); }
+.az .steps li::before { background: linear-gradient(180deg, var(--az-gold-pale), var(--az-gold-deep)); color: var(--az-ink); }
 
 /* panels: dark leather with a gold top trim and soft depth */
-.az .panel { position: relative; background: linear-gradient(180deg, rgba(34,25,15,.96), rgba(20,14,9,.96)); border: 1px solid #3f2f1b;
+.az .panel { position: relative; background: linear-gradient(180deg, rgba(34,25,15,.96), rgba(20,14,9,.96)); border: 1px solid var(--az-edge-2);
   border-radius: 14px; box-shadow: inset 0 1px 0 rgba(244,210,122,.07), 0 18px 40px -18px rgba(0,0,0,.75); }
 .az .panel::before { content: ""; position: absolute; left: 22px; right: 22px; top: -1px; height: 1px; background: var(--trim); opacity: .9; }
 .az .panel::after { content: ""; position: absolute; left: 50%; top: -4px; width: 7px; height: 7px; transform: translateX(-50%) rotate(45deg);
-  background: linear-gradient(135deg, #fff0b8, #c8952f); box-shadow: 0 0 10px rgba(244,200,90,.6); }
+  background: linear-gradient(135deg, #fff0b8, var(--az-gold-lo)); box-shadow: 0 0 10px rgba(244,200,90,.6); }
 .az [data-tab]:not([hidden]) { animation: az-rise .45s cubic-bezier(.2,.7,.2,1) both; }
 .az .col > [data-tab]:not([hidden]):nth-child(2) { animation-delay: .06s; }
 .az .col > [data-tab]:not([hidden]):nth-child(3) { animation-delay: .12s; }
 @keyframes az-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 /* navigation: a gilded sidebar with icons */
-.az .tabs { background: linear-gradient(180deg, rgba(30,22,13,.95), rgba(18,13,8,.95)); border-color: #4a3720; border-radius: 14px;
+.az .tabs { background: linear-gradient(180deg, rgba(30,22,13,.95), rgba(18,13,8,.95)); border-color: var(--az-edge-3); border-radius: 14px;
   box-shadow: inset 0 1px 0 rgba(244,210,122,.08), 0 14px 30px -16px rgba(0,0,0,.8); backdrop-filter: blur(6px); }
-.az .tabs button { position: relative; color: #bfae8e; transition: color .15s, background .15s, transform .15s; }
+.az .tabs button { position: relative; color: var(--az-text-dim); transition: color .15s, background .15s, transform .15s; }
 .az .tabs button::before { display: inline-block; width: 1.5em; text-align: center; margin-right: 6px; filter: saturate(.9); }
-.az .tabs button:hover { color: #f6e3b4; background: rgba(233,196,106,.07); transform: translateX(2px); }
-.az .tabs button[aria-selected="true"] { color: #1b1207; background: linear-gradient(180deg, #f6d987, #c8952f);
+.az .tabs button:hover { color: var(--az-text-hi); background: rgba(233,196,106,.07); transform: translateX(2px); }
+.az .tabs button[aria-selected="true"] { color: var(--az-ink); background: linear-gradient(180deg, var(--az-gold-hi), var(--az-gold-lo));
   box-shadow: 0 0 0 1px rgba(255,230,160,.35) inset, 0 6px 18px -6px rgba(233,170,60,.65); }
 .az #tab-home::before { content: "🏰"; } .az #tab-today::before { content: "📜"; } .az #tab-history::before { content: "📈"; }
 .az #tab-level::before { content: "📘"; } .az #tab-recipes::before { content: "⚗️"; } .az #tab-ench::before { content: "✨"; }
@@ -344,16 +373,16 @@ details .fine { margin-top: 8px; }
 .az #tab-gear::before { content: "🛡️"; } .az #tab-raid::before { content: "🎒"; } .az #tab-specs::before { content: "🌳"; }
 .az #tab-sim::before { content: "🧪"; } .az #tab-lists::before { content: "📋"; } .az #tab-setup::before { content: "⚙️"; } .az #tab-prices::before { content: "💰"; }
 @media (max-width: 700px) {
-  .az .tabpick { background: linear-gradient(180deg, #f6d987, #c8952f); color: #1b1207; font-family: var(--font-display); letter-spacing: .04em; }
+  .az .tabpick { background: linear-gradient(180deg, var(--az-gold-hi), var(--az-gold-lo)); color: var(--az-ink); font-family: var(--font-display); letter-spacing: .04em; }
 }
 
 /* stats */
-.az .summary { background: #3b2c1b; border-color: #4a3720; border-radius: 12px; }
-.az .stat { background: linear-gradient(180deg, #221810, #1a120b); transition: background .2s; }
-.az .stat:hover { background: linear-gradient(180deg, #2a1e12, #1e150d); }
-.az .stat .k { color: #c9a660; }
+.az .summary { background: var(--az-edge-2); border-color: var(--az-edge-3); border-radius: 12px; }
+.az .stat { background: linear-gradient(180deg, var(--az-s3), var(--az-s1)); transition: background .2s; }
+.az .stat:hover { background: linear-gradient(180deg, var(--az-s4), var(--az-s2)); }
+.az .stat .k { color: var(--az-label); }
 .az .stat .v { font-family: var(--font-display); font-size: 1.3rem; letter-spacing: .02em; }
-.az .hstat { background: linear-gradient(180deg, #241a10, #1a120b); border-color: #4a3720; position: relative; overflow: hidden; }
+.az .hstat { background: linear-gradient(180deg, var(--az-s3), var(--az-s1)); border-color: var(--az-edge-3); position: relative; overflow: hidden; }
 .az .hstat b { font-family: var(--font-display); color: var(--gold); text-shadow: 0 0 18px rgba(244,200,90,.35); }
 .az .hstat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,230,160,.09) 50%, transparent 65%);
   transform: translateX(-100%); animation: az-sweep 6s ease-in-out infinite; }
@@ -361,20 +390,20 @@ details .fine { margin-top: 8px; }
 @keyframes az-sweep { 0%, 60% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
 
 /* home cards */
-.az .hcard { background: linear-gradient(180deg, #231910, #19110a); border-color: #44331d; transition: transform .2s, border-color .2s, box-shadow .2s; }
-.az .hcard:hover { transform: translateY(-3px); border-color: #a77b2c; box-shadow: 0 12px 28px -12px rgba(233,170,60,.35); }
-.az .hcard h3 .ic { background: radial-gradient(circle at 35% 30%, #4a3720, #24190e); border: 1px solid #6b5026; border-radius: 50%; box-shadow: 0 0 12px rgba(233,170,60,.18); }
-.az .hcard.feat { border-color: #c8952f; box-shadow: 0 0 0 1px rgba(244,210,122,.15), 0 0 24px -6px rgba(233,170,60,.4); }
-.az .chip { background: #2a1f11; color: #f0d58f; border-color: #5a4322; }
+.az .hcard { background: linear-gradient(180deg, var(--az-s3), var(--az-s1)); border-color: var(--az-edge-2); transition: transform .2s, border-color .2s, box-shadow .2s; }
+.az .hcard:hover { transform: translateY(-3px); border-color: var(--az-bronze); box-shadow: 0 12px 28px -12px rgba(233,170,60,.35); }
+.az .hcard h3 .ic { background: radial-gradient(circle at 35% 30%, var(--az-edge-3), var(--az-s3)); border: 1px solid var(--az-edge-5); border-radius: 50%; box-shadow: 0 0 12px rgba(233,170,60,.18); }
+.az .hcard.feat { border-color: var(--az-gold-lo); box-shadow: 0 0 0 1px rgba(244,210,122,.15), 0 0 24px -6px rgba(233,170,60,.4); }
+.az .chip { background: var(--az-s4); color: var(--az-text-gold); border-color: var(--az-edge-4); }
 
 /* craft cards and lists */
-.az .craft, .az .herb, .az .watchgrid li { background: linear-gradient(180deg, rgba(36,26,15,.9), rgba(24,17,10,.9)); border-color: #42311c; transition: border-color .2s, transform .2s, box-shadow .2s; }
-.az .craft:hover, .az .watchgrid li:hover { border-color: #8f6a28; box-shadow: 0 10px 24px -14px rgba(233,170,60,.45); }
+.az .craft, .az .herb, .az .watchgrid li { background: linear-gradient(180deg, rgba(36,26,15,.9), rgba(24,17,10,.9)); border-color: var(--az-edge-2); transition: border-color .2s, transform .2s, box-shadow .2s; }
+.az .craft:hover, .az .watchgrid li:hover { border-color: var(--az-edge-hot); box-shadow: 0 10px 24px -14px rgba(233,170,60,.45); }
 .az .watchgrid li:hover { transform: translateY(-2px); }
-.az .list li { border-bottom-color: #2e2215; transition: background .15s; }
+.az .list li { border-bottom-color: var(--az-edge-1); transition: background .15s; }
 .az .list li:hover { background: linear-gradient(90deg, transparent, rgba(233,196,106,.05), transparent); }
 .az .count { color: var(--gold); font-family: var(--font-display); }
-.az .note { background: #2f2112; border: 1px solid #5c3f1a; }
+.az .note { background: var(--az-warm); border: 1px solid var(--az-edge-4); }
 .az .q-epic { color: var(--epic); } .az .q-rare { color: var(--rare); } .az .q-uncommon { color: var(--uncommon); }
 .az .tag { color: #d9b866; }
 
@@ -386,32 +415,32 @@ details .fine { margin-top: 8px; }
 .az .money .c::after { background: radial-gradient(circle at 35% 30%, #ffd2b0, #c8733f 45%, #6d3414); }
 
 /* controls */
-.az button { background: linear-gradient(180deg, #2a1e12, #1d150c); border-color: #4e3a20; color: #efdfbd; transition: border-color .15s, box-shadow .15s, transform .1s; }
-.az button:hover { border-color: #c8952f; box-shadow: 0 0 0 1px rgba(244,210,122,.15), 0 0 16px -4px rgba(233,170,60,.45); }
+.az button { background: linear-gradient(180deg, var(--az-s4), var(--az-s2)); border-color: var(--az-edge-3); color: var(--az-text-soft); transition: border-color .15s, box-shadow .15s, transform .1s; }
+.az button:hover { border-color: var(--az-gold-lo); box-shadow: 0 0 0 1px rgba(244,210,122,.15), 0 0 16px -4px rgba(233,170,60,.45); }
 .az button:active { transform: translateY(1px); }
 .az button.primary, .az a.btn, .az .modes button[aria-pressed="true"], .az .chart-tools button[aria-pressed="true"] {
-  background: linear-gradient(180deg, #f6d987, #c8952f); border-color: #e3b453; color: #1b1207; }
+  background: linear-gradient(180deg, var(--az-gold-hi), var(--az-gold-lo)); border-color: #e3b453; color: var(--az-ink); }
 .az .tabs button, .az .modes button, .az .linkbtn, .az .howlink { background-color: transparent; background-image: none; box-shadow: none; }
-.az .tabs button[aria-selected="true"] { background-image: linear-gradient(180deg, #f6d987, #c8952f); }
-.az .linkbtn { color: #f0cf7a; }
-.az input[type=number], .az input[type=search], .az input[type=text], .az select, .az textarea { background: #140e08; border-color: #47351e; color: var(--fg); }
-.az input:focus-visible, .az select:focus-visible, .az textarea:focus-visible, .az button:focus-visible { outline: 2px solid #e9c46a; outline-offset: 2px; box-shadow: 0 0 0 5px rgba(233,196,106,.15); }
+.az .tabs button[aria-selected="true"] { background-image: linear-gradient(180deg, var(--az-gold-hi), var(--az-gold-lo)); }
+.az .linkbtn { color: var(--az-text-gold); }
+.az input[type=number], .az input[type=search], .az input[type=text], .az select, .az textarea { background: var(--az-s0); border-color: var(--az-edge-3); color: var(--fg); }
+.az input:focus-visible, .az select:focus-visible, .az textarea:focus-visible, .az button:focus-visible { outline: 2px solid var(--az-gold); outline-offset: 2px; box-shadow: 0 0 0 5px rgba(233,196,106,.15); }
 .az .pill.good { background: #1e2c14; color: #a6e27f; box-shadow: inset 0 0 0 1px rgba(146,211,110,.25); }
-.az .suggest, .az dialog.how { background: #1a120b; border-color: #5a4322; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+.az .suggest, .az dialog.how { background: var(--az-s1); border-color: var(--az-edge-4); box-shadow: 0 20px 50px rgba(0,0,0,.6); }
 
 /* charts and sparklines: gold lines that draw themselves in */
 .az .spark .ln { stroke: var(--chart); stroke-width: 1.8; stroke-dasharray: 320; stroke-dashoffset: 320; animation: az-draw 1.1s ease-out forwards; filter: drop-shadow(0 0 3px rgba(244,200,90,.45)); }
 .az .chart .ln { stroke-width: 2.2; filter: drop-shadow(0 0 4px rgba(244,200,90,.35)); }
 .az .chart .area { opacity: .16; }
 @keyframes az-draw { to { stroke-dashoffset: 0; } }
-.az .tip { background: #120c07; color: #f1e6d0; border: 1px solid #8f6a28; box-shadow: 0 10px 30px rgba(0,0,0,.6); }
-.az table th { color: #c9a660; border-bottom-color: #5a4322; }
-.az table td { border-bottom-color: #2e2215; }
+.az .tip { background: var(--az-s0); color: #f1e6d0; border: 1px solid var(--az-edge-hot); box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+.az table th { color: var(--az-label); border-bottom-color: var(--az-edge-4); }
+.az table td { border-bottom-color: var(--az-edge-1); }
 .az tbody tr { transition: background .15s; }
 .az tbody tr:hover td { background: rgba(233,196,106,.04); }
 
 /* scrollbars */
-.az * { scrollbar-color: #6b5026 transparent; scrollbar-width: thin; }
+.az * { scrollbar-color: var(--az-edge-5) transparent; scrollbar-width: thin; }
 
 
 @media (prefers-reduced-motion: reduce) {
@@ -419,24 +448,31 @@ details .fine { margin-top: 8px; }
   .az .spark .ln { stroke-dashoffset: 0; }
 }
 
+
+/* Sim tab: loading message until MythicSim answers */
+.simframe { position: relative; }
+.simload { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; text-align: center; padding: 24px; color: var(--muted); background: var(--surface); border-radius: inherit; z-index: 1; }
+.simspin { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); animation: simspin 0.9s linear infinite; }
+@keyframes simspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .simspin { animation: none; } }
 /* ===== Audit pass (27 Dec): one type scale, readable small print, calmer phone chrome ===== */
 :root { --fs-xs: 0.78rem; --fs-sm: 0.86rem; --fs-base: 0.95rem; --r-ctl: 8px; --r-card: 12px; }
 .tag, .src, .eyebrow, .stat .k, .stat .sub, .hstat span, .count, .pill { font-size: var(--fs-xs); }
 .src { font-style: normal; }
 .hint, .fine, .stamp, a.discord-chip { font-size: var(--fs-sm); }
-.az .src { color: #b5a487; }
-.az .hint, .az .fine { color: #b8a789; line-height: 1.55; }
+.az .src { color: var(--az-text-note); }
+.az .hint, .az .fine { color: var(--az-text-note); line-height: 1.55; }
 .panel > .hint:first-of-type, .panel-head + .hint { max-width: 72ch; }
 details.howto { margin: 6px 0 4px; }
 details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(--fs-sm); font-weight: 600; width: fit-content; }
 .stat .v { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.az a.discord-btn { background: linear-gradient(180deg, #2a1e12, #1d150c); color: #efdfbd; border: 1px solid #6b5026; }
+.az a.discord-btn { background: linear-gradient(180deg, var(--az-s4), var(--az-s2)); color: var(--az-text-soft); border: 1px solid var(--az-edge-5); }
 .az a.discord-btn svg { color: #8f99ff; }
-.az a.discord-btn:hover { background: linear-gradient(180deg, #33251a, #22180e); border-color: #c8952f; }
+.az a.discord-btn:hover { background: linear-gradient(180deg, #33251a, #22180e); border-color: var(--az-gold-lo); }
 @media (max-width: 700px) {
   header .row { flex-wrap: nowrap !important; gap: 6px !important; }
   header .stamp, header a.discord-chip { padding: 5px 10px; font-size: var(--fs-xs); white-space: nowrap; }
-  .az .tabpick { background: linear-gradient(180deg, #241a10, #18110b); color: #f6e3b4; border: 1px solid #a77b2c; box-shadow: 0 0 0 1px rgba(244,210,122,.08) inset; }
+  .az .tabpick { background: linear-gradient(180deg, var(--az-s3), var(--az-s1)); color: var(--az-text-hi); border: 1px solid var(--az-bronze); box-shadow: 0 0 0 1px rgba(244,210,122,.08) inset; }
   #allTable th:nth-child(2), #allTable td:nth-child(2), #allTable th:nth-child(5), #allTable td:nth-child(5),
   #allTable th:nth-child(7), #allTable td:nth-child(7), #allTable th:nth-child(8), #allTable td:nth-child(8) { display: none; }
   .home .hero { text-align: left; }
@@ -504,14 +540,14 @@ details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(
           <h2 id="ench-h">Enchanting costs</h2>
           <span class="hint" id="enchCount"></span>
         </div>
-        <p class="hint" style="margin:0">Look up any enchant, rod, wand, oil or relic and see what it costs to make from the auction house right now. Rods count the cheaper of buying the metal rod or having a blacksmith make it from bars. Handy for pricing an enchant you're asked for, or checking a tip.</p>
+        <p class="hint m0">Look up any enchant, rod, wand, oil or relic and see what it costs to make from the auction house right now. Rods count the cheaper of buying the metal rod or having a blacksmith make it from bars. Handy for pricing an enchant you're asked for, or checking a tip.</p>
         <div class="table-tools">
           <select id="enchSlot" aria-label="Slot"><option value="">Everything</option></select>
           <input type="search" id="enchQ" placeholder="Search enchants or materials, e.g. crusader, agility, bracer" aria-label="Search enchants">
           <select id="enchSort" aria-label="Sort"><option value="name">A to Z</option><option value="cost">Cheapest first</option><option value="costd">Dearest first</option><option value="skill">By skill</option></select>
         </div>
         <ul class="list" id="enchList"></ul>
-        <button type="button" id="enchMore" hidden style="margin-top:10px">Show all</button>
+        <button class="mt10" type="button" id="enchMore" hidden>Show all</button>
         <p class="fine">Costs use the cheapest listing on the AH for each material and vendor prices for vendor items, updated about every hour. The enchanter also needs the right rod (Runed Copper to Runed Arcanite), which isn't used up. Recipes from Blizzard's game data for Forever.</p>
       </section>
 
@@ -520,7 +556,7 @@ details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(
           <h2 id="sim-h">DPS sim</h2>
           <a class="hint" href="https://mythicsim.com/wow-forever/sim" target="_blank" rel="noopener">Open full screen ↗</a>
         </div>
-        <p class="hint" style="margin:0">MythicSim's WoW Forever simulator, which runs its own engine (a port of the wowsims Forever sim). Sim your own character to compare gear, talents and trinkets.</p>
+        <p class="hint m0">MythicSim's WoW Forever simulator, which runs its own engine (a port of the wowsims Forever sim). Sim your own character to compare gear, talents and trinkets.</p>
         <details>
           <summary>How to sim your character</summary>
           <ol class="homelist">
@@ -530,7 +566,7 @@ details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(
           </ol>
           <p class="fine">Retail /simc strings don't work for Forever; it has to be the /msim string.</p>
         </details>
-        <div class="simframe"><iframe src="https://mythicsim.com/wow-forever/sim" title="MythicSim WoW Forever simulator" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <div class="simframe"><div class="simload" id="simLoad"><span class="simspin" aria-hidden="true"></span><span>Loading MythicSim… If it doesn't appear, <a href="https://mythicsim.com/wow-forever/sim" target="_blank" rel="noopener">open it in a new tab</a>.</span></div><iframe onload="document.getElementById('simLoad').hidden=true" src="https://mythicsim.com/wow-forever/sim" title="MythicSim WoW Forever simulator" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
         <p class="fine">If the sim doesn't appear here, use <a href="https://mythicsim.com/wow-forever/sim" target="_blank" rel="noopener">Open full screen</a>. On a phone it opens in its own tab, since it needs the room.</p>
       </section>
 
@@ -658,12 +694,12 @@ details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(
           <button id="lvCopy" type="button">Copy route</button>
         </div>
         <p class="hint" id="lvHint">Picks the cheapest recipe for every skill point at today's prices, allowing for yellow and green recipes not always giving a point.</p>
-        <div class="row" style="align-items:flex-end">
+        <div class="row items-end">
           <div class="lvform">
-            <div class="field" style="grid-column:1/-1"><label for="lvProf">Profession</label><select id="lvProf"><optgroup label="Crafting"><option value="A">Alchemy</option><option value="B">Blacksmithing</option><option value="N">Enchanting</option><option value="E">Engineering</option><option value="L">Leatherworking</option><option value="T">Tailoring</option></optgroup><optgroup label="Secondary"><option value="C">Cooking</option><option value="F">First Aid</option><option value="X">Fishing</option></optgroup><optgroup label="Gathering"><option value="H">Herbalism</option><option value="M">Mining</option><option value="S">Skinning</option></optgroup></select></div>
+            <div class="field span-all"><label for="lvProf">Profession</label><select id="lvProf"><optgroup label="Crafting"><option value="A">Alchemy</option><option value="B">Blacksmithing</option><option value="N">Enchanting</option><option value="E">Engineering</option><option value="L">Leatherworking</option><option value="T">Tailoring</option></optgroup><optgroup label="Secondary"><option value="C">Cooking</option><option value="F">First Aid</option><option value="X">Fishing</option></optgroup><optgroup label="Gathering"><option value="H">Herbalism</option><option value="M">Mining</option><option value="S">Skinning</option></optgroup></select></div>
             <div class="field"><label for="lvFrom">From skill</label><input id="lvFrom" type="number" min="1" max="299" value="225"></div>
             <div class="field"><label for="lvTo">To skill</label><input id="lvTo" type="number" min="2" max="300" value="300"></div>
-            <div class="field" id="lvSpecBox" style="grid-column:1/-1" hidden><label for="lvSpec">Specialization</label><select id="lvSpec"></select><small id="lvSpecNote"></small></div>
+            <div class="field span-all" id="lvSpecBox" hidden><label for="lvSpec">Specialization</label><select id="lvSpec"></select><small id="lvSpecNote"></small></div>
           </div>
         </div>
         <div class="filters" id="lvFilters">
@@ -686,14 +722,14 @@ details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(
       <section class="panel" aria-labelledby="plan-h" data-tab="today">
         <div class="panel-head">
           <h2 id="plan-h">Today's plan</h2>
-          <div class="row"><select id="planProf" aria-label="Professions to plan" style="width:auto"><option value="all">All my professions</option></select><button id="copy" type="button">Copy plan</button></div>
+          <div class="row"><select class="w-auto" id="planProf" aria-label="Professions to plan"><option value="all">All my professions</option></select><button id="copy" type="button">Copy plan</button></div>
         </div>
         <p class="fine" id="planNote" hidden></p>
         <label class="fine" style="display:block;margin:2px 0 8px" title="Alchemy and First Aid always plan every recipe"><input type="checkbox" id="planAll"> Also plan recipes from patterns, plans, schematics and drops (tick if you've collected yours)</label>
-        <div class="row" style="align-items:flex-end">
+        <div class="row items-end">
           <div class="field" style="width:130px"><label for="goldHave">Gold I have</label><input id="goldHave" type="number" min="0" step="1" placeholder="e.g. 150"></div>
-          <div class="field" style="width:130px"><label for="goldPct">Spend up to</label><select id="goldPct"><option value="25">25% of it</option><option value="50" selected>50% of it</option><option value="75">75% of it</option><option value="100">All of it</option></select></div>
-          <p class="fine" style="flex:1 1 220px;margin:0">The plan won't spend more than this on mats, and no single recipe takes more than a third of it, so one pricey craft can't eat your gold. Leave blank for no limit.</p>
+          <div class="field" style="width:130px"><label for="goldPct">Spend up to</label><select id="goldPct"><option value="25">25% of it</option><option value="50" selected>50% of it</option><option value="75">75% of it</option><option value="100">All of it</option><option value="0">No limit</option></select></div>
+          <p class="fine" id="goldNote" style="flex:1 1 220px;margin:0">The plan won't spend more than this on mats, and no single recipe takes more than a third of it, so one pricey craft can't eat your gold.</p>
         </div>
         <div id="txCard"></div>
         <div id="summary"></div>
@@ -719,11 +755,11 @@ details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(
       <section class="panel" aria-labelledby="fav-h" data-tab="rep">
         <div class="panel-head">
           <h2 id="fav-h">Merchant's Favor</h2>
-          <div class="row"><label for="favHave" class="hint" style="font-weight:600">Favor I have</label><input id="favHave" type="number" min="0" value="0" style="width:90px"></div>
+          <div class="row"><label for="favHave" class="hint fw6">Favor I have</label><input id="favHave" type="number" min="0" value="0" style="width:90px"></div>
         </div>
-        <p class="hint" style="margin:0">Favor only comes from Waylaid Crates: loot one (or buy one on the AH), use it to see what it wants, fill it with one bundle in a single stack, then hand it in to Dokimi just outside the Crossroads. Reputation comes from Craftsman's Writs instead.</p>
+        <p class="hint m0">Favor only comes from Waylaid Crates: loot one (or buy one on the AH), use it to see what it wants, fill it with one bundle in a single stack, then hand it in to Dokimi just outside the Crossroads. Reputation comes from Craftsman's Writs instead.</p>
         <div class="group">
-          <div class="row" style="justify-content:space-between;align-items:center"><span class="eyebrow">Best recipes to spend it on</span><select id="favProf" aria-label="Profession" style="width:auto"></select></div>
+          <div class="row" style="justify-content:space-between;align-items:center"><span class="eyebrow">Best recipes to spend it on</span><select class="w-auto" id="favProf" aria-label="Profession"></select></div>
           <ul class="list" id="favSpend"></ul>
           <details id="favMoreBox"><summary class="hint" id="favMoreSum">Show every Favor recipe</summary><ul class="list" id="favMore"></ul></details>
           <p class="fine" id="favNote"></p>
@@ -746,10 +782,10 @@ details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(
           <h2 id="writ-h">Craftsman's Writs</h2>
           <span class="hint" id="writToday"></span>
         </div>
-        <p class="hint" style="margin:0">The cheapest Craftsman's Writs to deliver for Durotar Supply and Logistics reputation, ranked by gold per 100 rep after the Coin Pouch.</p>
+        <p class="hint m0">The cheapest Craftsman's Writs to deliver for Durotar Supply and Logistics reputation, ranked by gold per 100 rep after the Coin Pouch.</p>
         <details class="howto"><summary>How writs work</summary><p class="hint" style="margin:6px 0 0">Writs are how you gain Durotar Supply and Logistics reputation. They drop from any mob (better from chests and dungeons) and sell on the AH. Right-click a Sealed Writ to turn it into a random order, then deliver the item to the customer (the map now marks where, even before you have the item). Since the 8 December hotfixes each order is a one-time quest: Journeyman gives 175 reputation, Expert 225 (level 20+) and Artisan 300 (level 35+). The gold comes in a Coin Pouch with a random amount: up to 1g, 2g 50s or 6g. Pouches have paid about 70% of the top amount on average, so that's what's counted here. You don't need the profession to deliver one, just the item, so any profession's writ works. Ranked by net cost (writ + item, less an average pouch) per 100 reputation.</p></details>
-        <p class="fine" style="margin:0"><b>Two big one-off quests:</b> after the Shipping Label, <b>You're Hired!</b> asks for 3 more stocked Waylaid Crates (3,000 rep, 25 Favor and a Sealed Journeyman Writ), then <b>Special Deliveries</b> asks for 3 Craftsman's Writs (4,000 rep, 30 Favor and your pick of a Sealed Journeyman, Expert or Artisan Writ). Do those first: they're worth more than 20 writs.</p>
-        <div class="row" style="align-items:flex-end">
+        <p class="fine m0"><b>Two big one-off quests:</b> after the Shipping Label, <b>You're Hired!</b> asks for 3 more stocked Waylaid Crates (3,000 rep, 25 Favor and a Sealed Journeyman Writ), then <b>Special Deliveries</b> asks for 3 Craftsman's Writs (4,000 rep, 30 Favor and your pick of a Sealed Journeyman, Expert or Artisan Writ). Do those first: they're worth more than 20 writs.</p>
+        <div class="row items-end">
           <div class="field" style="width:150px"><label for="repStanding">Your standing</label><select id="repStanding"><option value="0">Neutral</option><option value="3000">Friendly</option><option value="9000">Honored</option><option value="21000">Revered</option></select></div>
           <div class="field" style="width:150px"><label for="repBar">Points on the bar</label><input id="repBar" type="number" min="0" value="0"></div>
           <div class="field" style="width:170px"><label for="writProf">Writs to show</label><select id="writProf"><option value="all">All professions</option><option value="Alchemy">Alchemy</option><option value="Blacksmithing">Blacksmithing</option><option value="Engineering">Engineering</option><option value="Leatherworking">Leatherworking</option><option value="Tailoring">Tailoring</option></select></div>
@@ -771,7 +807,7 @@ details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(
           <h2 id="fpick-h">What to farm today</h2>
           <button type="button" id="fpickGo">Work it out</button>
         </div>
-        <p class="hint" style="margin:0" id="fpickLede">Checks every farm for your class and level against today's auction house prices and your 7-day history, then picks the best one, says which farms are paying more or less than usual, and adds the best herb and mining runs and what to sell or hold.</p>
+        <p class="hint m0" id="fpickLede">Checks every farm for your class and level against today's auction house prices and your 7-day history, then picks the best one, says which farms are paying more or less than usual, and adds the best herb and mining runs and what to sell or hold.</p>
         <div class="note">Farming results depend on your layer and the time of day. Busy layers and peak hours mean more competition for mobs and nodes, so your gold per hour may vary.</div>
         <div id="fpick"></div>
       </section>
@@ -781,7 +817,7 @@ details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(
           <h2 id="cfarm-h">Farms for your class</h2>
           <span class="hint" id="cfarmHint"></span>
         </div>
-        <p class="hint" style="margin:0">Solo dungeon runs and open-world farms players have timed in Forever, for the class in Settings. Gold an hour is the source's coin and vendor part plus the AH drops at today's prices, so farms that pay in materials move up and down with the market.</p>
+        <p class="hint m0">Solo dungeon runs and open-world farms players have timed in Forever, for the class in Settings. Gold an hour is the source's coin and vendor part plus the AH drops at today's prices, so farms that pay in materials move up and down with the market.</p>
         <ul class="list" id="cfarms"></ul>
         <p class="fine">Dungeons are limited to 5 entries an hour (since 20 Nov). Sources: <a href="https://wowforever.vi.ki/best-solo-dungeon-gold-farms" target="_blank" rel="noopener">vi.ki solo dungeon table</a>, <a href="https://wowbis.app/guides/wow-forever-gold-farming/" target="_blank" rel="noopener">wowbis.app</a>, <a href="https://conquestcapped.com/guides/wow-forever/solo-dungeon-farming/" target="_blank" rel="noopener">ConquestCapped solo dungeon guides</a>, <a href="https://foreverstacks.com/blog/wow-forever-dungeon-gold-farming/" target="_blank" rel="noopener">ForeverStacks</a> and Blizzard's hotfix notes.</p>
       </section>
@@ -791,7 +827,7 @@ details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(
           <h2 id="spots-h">Mage farming spots</h2>
           <label class="hint" style="display:flex;gap:6px;align-items:center;font-weight:500"><input type="checkbox" id="spotsNear" checked> Near my level</label>
         </div>
-        <p class="hint" style="margin:0">AoE pulls and single-target money mobs for a mage, by level, with today's drop prices. Updated 22 Dec. Forever's AoE is weaker than Classic: Improved Blizzard only slows 40% (50% with Permafrost), Frost Nova breaks on Blizzard damage (13 Nov), Revelation crits only one Blizzard wave (25 Nov) and AoE damage per tick is capped. You get 5 dungeon entries an hour in total, across all dungeons, not 5 per dungeon. Blizzard has now closed both big mage dungeon farms: Krol'dok's ogre pull (ogres given a ranged attack, mid-December) and Shaper's Terrace (Lashers given Poison Bolt and other mobs ranged attacks, 22 Dec). Blackmaw Hold's non-elites no longer drop elite loot. Pull smaller packs than Classic guides suggest. Skinning adds a lot at the dungeon farms.</p>
+        <p class="hint m0">AoE pulls and single-target money mobs for a mage, by level, with today's drop prices. Updated 22 Dec. Forever's AoE is weaker than Classic: Improved Blizzard only slows 40% (50% with Permafrost), Frost Nova breaks on Blizzard damage (13 Nov), Revelation crits only one Blizzard wave (25 Nov) and AoE damage per tick is capped. You get 5 dungeon entries an hour in total, across all dungeons, not 5 per dungeon. Blizzard has now closed both big mage dungeon farms: Krol'dok's ogre pull (ogres given a ranged attack, mid-December) and Shaper's Terrace (Lashers given Poison Bolt and other mobs ranged attacks, 22 Dec). Blackmaw Hold's non-elites no longer drop elite loot. Pull smaller packs than Classic guides suggest. Skinning adds a lot at the dungeon farms.</p>
         <ul class="list" id="spots"></ul>
       </section>
 
@@ -820,20 +856,20 @@ details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(
         </div>
         <p class="histmsg" id="histMsg"></p>
         <div class="row" id="ghRange" hidden style="margin-bottom:10px">
-          <label for="ghDays" class="hint" style="margin:0">Show history for</label>
-          <select id="ghDays" style="width:auto"><option value="0" selected>All time</option><option value="90">Last 90 days</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option></select>
-          <span class="hint" style="margin:0">Hourly prices for the last week, one price per day before that</span>
+          <label for="ghDays" class="hint m0">Show history for</label>
+          <select class="w-auto" id="ghDays"><option value="0" selected>All time</option><option value="90">Last 90 days</option><option value="30">Last 30 days</option><option value="7">Last 7 days</option></select>
+          <span class="hint m0">Hourly prices for the last week, one price per day before that</span>
         </div>
         <div class="group watch">
           <div class="row" style="justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px">
             <span class="eyebrow">My watchlist</span>
-            <span class="hint" style="margin:0">Saved in this browser. Tap a card to see its full chart below.</span>
+            <span class="hint m0">Saved in this browser. Tap a card to see its full chart below.</span>
           </div>
           <div class="row" style="flex-wrap:wrap;gap:8px">
             <div class="suggest-wrap"><input type="search" id="wAdd" placeholder="Add an item, e.g. Flask of Supreme Power" aria-label="Item to add to your watchlist" autocomplete="off"><ul class="suggest" id="wSuggest" role="listbox" hidden></ul></div>
             <button type="button" id="wAddBtn">Add</button>
             <button type="button" class="mini" id="wFlasks">Add all flasks</button>
-            <select id="wGroup" aria-label="Add a group of items" style="width:auto"><option value="">Add a group…</option><option value="flasks">Raid flasks</option><option value="cloth">Cloth, bolts and Mooncloth</option><option value="ore">Ore and bars</option><option value="leather">Leather and hides</option><option value="ench">Enchanting mats</option><option value="herbs">Top herbs</option><option value="elem">Elementals and essences</option></select>
+            <select class="w-auto" id="wGroup" aria-label="Add a group of items"><option value="">Add a group…</option><option value="flasks">Raid flasks</option><option value="cloth">Cloth, bolts and Mooncloth</option><option value="ore">Ore and bars</option><option value="leather">Leather and hides</option><option value="ench">Enchanting mats</option><option value="herbs">Top herbs</option><option value="elem">Elementals and essences</option></select>
           </div>
           <ul class="watchgrid" id="watchList"></ul>
         </div>
@@ -849,7 +885,7 @@ details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(
           <summary id="scanSum">Saved scans</summary>
           <ul class="list" id="scanList"></ul>
         </details>
-        <div class="row" id="histExportRow" hidden style="margin-top:10px"><button type="button" id="histExport">Download my history</button><span class="hint" id="histExportMsg"></span></div>
+        <div class="row mt10" id="histExportRow" hidden><button type="button" id="histExport">Download my history</button><span class="hint" id="histExportMsg"></span></div>
       </section>
 
       <section class="panel" aria-labelledby="all-h" data-tab="recipes">
@@ -857,7 +893,7 @@ details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(
           <h2 id="all-h">All recipes</h2>
           <span class="hint" id="count"></span>
         </div>
-        <p class="hint" style="margin:0" id="allLede"></p>
+        <p class="hint m0" id="allLede"></p>
         <div class="table-tools">
           <select id="allProf" aria-label="Profession"><option value="A">Alchemy</option><option value="F">First Aid</option></select>
           <select id="allView" aria-label="Show"><option value="table">Profit and costs</option><option value="guide">Where to get them</option></select>
@@ -887,7 +923,7 @@ details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(
           <h2 id="rbuy-h">Recipes to buy</h2>
           <button id="rCopy" type="button">Copy Auctionator list</button>
         </div>
-        <p class="hint" style="margin:0">Recipes, patterns, plans, schematics, formulas and camp blueprints worth grabbing, for every profession: ones that would be profitable to craft with your professions (even if your skill isn't there yet), ones that make leveling cheaper, and ones listed well under their usual price that anyone could buy and relist. "Worth up to" is the most it's worth to you: profit over your payback number of crafts, or what it saves you leveling. "Usually" needs a few days of price history; scan lists 6 and 17 to help fill it in.</p>
+        <p class="hint m0">Recipes, patterns, plans, schematics, formulas and camp blueprints worth grabbing, for every profession: ones that would be profitable to craft with your professions (even if your skill isn't there yet), ones that make leveling cheaper, and ones listed well under their usual price that anyone could buy and relist. "Worth up to" is the most it's worth to you: profit over your payback number of crafts, or what it saves you leveling. "Usually" needs a few days of price history; scan lists 6 and 17 to help fill it in.</p>
         <ul class="list" id="rbuy"></ul>
         <details id="rMoreBox" hidden><summary class="hint">Show the rest</summary><ul class="list" id="rMore"></ul></details>
       </section>
@@ -897,9 +933,9 @@ details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(
           <h2 id="t05-h">Tier 0.5: Sorcerer's Regalia</h2>
           <span class="hint" id="t05Count"></span>
         </div>
-        <p class="hint" id="t05Other" hidden style="margin:0">Every class upgrades its Tier 0 dungeon set to Tier 0.5 through the same 29-step questline from Mokvar in Orgrimmar (Valley of Wisdom). The step-by-step tracker here is set up for Mage; the BiS tab (pre-raid list) marks which of your slots use Tier 0.5.</p>
+        <p class="hint m0" id="t05Other" hidden>Every class upgrades its Tier 0 dungeon set to Tier 0.5 through the same 29-step questline from Mokvar in Orgrimmar (Valley of Wisdom). The step-by-step tracker here is set up for Mage; the BiS tab (pre-raid list) marks which of your slots use Tier 0.5.</p>
         <div id="t05Mage">
-        <p class="hint" style="margin:0">Upgrade your Magister's (Tier 0) pieces through a 29-step questline from Mokvar in Orgrimmar (Valley of Wisdom). You trade them in four batches, so you can start with just the bracers. Set each piece below, tick steps as you go, and the shopping list prices what's left from your scans.</p>
+        <p class="hint m0">Upgrade your Magister's (Tier 0) pieces through a 29-step questline from Mokvar in Orgrimmar (Valley of Wisdom). You trade them in four batches, so you can start with just the bracers. Set each piece below, tick steps as you go, and the shopping list prices what's left from your scans.</p>
         <div id="t05Pieces"></div>
         <div class="group">
           <span class="eyebrow">Questline</span>
@@ -917,10 +953,10 @@ details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(
       <section class="panel" aria-labelledby="gear-h" data-tab="gear">
         <div class="panel-head">
           <h2 id="gear-h">Best in slot</h2>
-          <div class="row"><select id="gearView" aria-label="Which list" style="width:auto"><option value="pre">Pre-raid</option><option value="raid">Phase 1 raid</option></select><select id="gearClass" aria-label="Class" style="width:auto"></select><select id="gearSpec2" aria-label="Spec" style="width:auto"></select><select id="gearSpec" hidden><option value="Frost">Frost</option><option value="Fire">Fire</option><option value="Arcane">Arcane</option></select></div>
+          <div class="row"><select class="w-auto" id="gearView" aria-label="Which list"><option value="pre">Pre-raid</option><option value="raid">Phase 1 raid</option></select><select class="w-auto" id="gearClass" aria-label="Class"></select><select class="w-auto" id="gearSpec2" aria-label="Spec"></select><select id="gearSpec" hidden><option value="Frost">Frost</option><option value="Fire">Fire</option><option value="Arcane">Arcane</option></select></div>
         </div>
-        <p class="hint" style="margin:0" id="gearLedeOther" hidden></p>
-        <p class="hint" style="margin:0" id="gearLede">Level 60 gear to aim for before your first raids (Barrow Deeps, Hyjal Summit and Onyxia's Lair, open since 9 Dec), with a backup for each slot and other good options. Six slots are Tier 0.5 (Sorcerer's), because the 6-piece bonus beats the single best pieces. Tick what you have. Anything tradeable shows today's AH price, so you can grab BoE pieces when they're cheap.</p>
+        <p class="hint m0" id="gearLedeOther" hidden></p>
+        <p class="hint m0" id="gearLede">Level 60 gear to aim for before your first raids (Barrow Deeps, Hyjal Summit and Onyxia's Lair, open since 9 Dec), with a backup for each slot and other good options. Six slots are Tier 0.5 (Sorcerer's), because the 6-piece bonus beats the single best pieces. Tick what you have. Anything tradeable shows today's AH price, so you can grab BoE pieces when they're cheap.</p>
         <div id="gearSummary"></div>
         <ul class="list" id="gear"></ul>
         <input type="hidden" id="gearHave" value="">
@@ -951,14 +987,14 @@ details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(
         <div class="panel-head">
           <h2 id="raid-h">Raid consumables</h2>
           <div class="row">
-            <select id="raidClass" aria-label="Class" style="width:auto"></select><select id="raidSpec" aria-label="Spec" style="width:auto"></select>
-            <label for="raidNights" class="hint" style="font-weight:600">Raid nights</label><input id="raidNights" type="number" min="1" max="10" value="1" style="width:70px">
+            <select class="w-auto" id="raidClass" aria-label="Class"></select><select class="w-auto" id="raidSpec" aria-label="Spec"></select>
+            <label for="raidNights" class="hint fw6">Raid nights</label><input id="raidNights" type="number" min="1" max="10" value="1" style="width:70px">
             <button type="button" class="mini" id="raidBudget">Swap all to cheaper</button>
             <button type="button" class="mini" id="raidCopy">Copy shopping list</button>
             <button type="button" class="mini" id="raidReset">Raid's over: reset</button>
           </div>
         </div>
-        <p class="hint" style="margin:0" id="raidLede">An Arcane mage's bag for a 3-hour raid night. Tick what's packed, or type how many you have. Owned counts from Syndicator fill in by themselves. Each missing item is priced at the cheaper of the AH or crafting it yourself.</p>
+        <p class="hint m0" id="raidLede">An Arcane mage's bag for a 3-hour raid night. Tick what's packed, or type how many you have. Owned counts from Syndicator fill in by themselves. Each missing item is priced at the cheaper of the AH or crafting it yourself.</p>
         <div id="raidSummary"></div>
         <div id="raidTiming"></div>
         <ul class="list" id="raidList"></ul>
@@ -970,7 +1006,7 @@ details.howto > summary { cursor: pointer; color: var(--accent); font-size: var(
             <input type="number" id="raidAddPer" min="1" value="1" aria-label="How many per raid night" style="width:90px">
             <button type="button" id="raidAddBtn">Add to bag</button>
           </div>
-          <p class="fine" style="margin:0">Adds it to this class and spec's bag, priced live like the rest. The number is how many you use per raid night. Anything you add or remove is saved in this browser only.</p>
+          <p class="fine m0">Adds it to this class and spec's bag, priced live like the rest. The number is how many you use per raid night. Anything you add or remove is saved in this browser only.</p>
           <input type="hidden" id="raidCustom" value="{}">
           <input type="hidden" id="raidHidden" value="{}">
           <input type="hidden" id="raidSwap" value="{}">
@@ -3733,8 +3769,33 @@ function followProf() {
 // the watchlist's one-tap button: the thing your profession buys or sells most
 const WATCH_FOR = { Alchemy: ["flasks", "Add all flasks"], Herbalism: ["herbs", "Add top herbs"], Tailoring: ["cloth", "Add cloth and bolts"], Leatherworking: ["leather", "Add leather and hides"],
   Skinning: ["leather", "Add leather and hides"], Blacksmithing: ["ore", "Add ore and bars"], Mining: ["ore", "Add ore and bars"], Engineering: ["ore", "Add ore and bars"], Enchanting: ["ench", "Add enchanting mats"] };
+// Long intro paragraphs keep their first sentence; the rest folds behind "How this works".
+// Works for text the page rewrites too: when a paragraph changes, its fold is rebuilt.
+function foldIntros() {
+  document.querySelectorAll("section.panel p.hint, section.panel p.fine, section.panel p.lede").forEach(p => {
+    if (p.closest("details, li, .stat, label, .note") || p.dataset.nofold !== undefined) return;
+    const nx = p.nextElementSibling;
+    if (p.dataset.short !== undefined && p.innerHTML === p.dataset.short) { if (nx && nx.classList.contains("fold")) nx.hidden = p.hidden; return; }
+    if (p.hidden) { if (nx && nx.classList.contains("fold")) nx.remove(); return; }
+    const old = p.nextElementSibling; if (old && old.classList.contains("fold")) old.remove();
+    const html = p.innerHTML, words = p.textContent.trim().split(/\s+/).length;
+    if (words < 40) { delete p.dataset.short; return; }
+    // first sentence end outside any tag, at least 60 characters in
+    let cut = -1, inTag = false;
+    for (let i = 0; i < html.length - 2; i++) {
+      const ch = html[i]; if (ch === "<") inTag = true; else if (ch === ">") inTag = false;
+      else if (!inTag && i > 60 && ".!?".includes(ch) && html[i + 1] === " " && /[A-Z(“"]/.test(html[i + 2])) { cut = i + 1; break; }
+    }
+    if (cut < 0 || html.length - cut < 40) { delete p.dataset.short; return; }
+    p.innerHTML = html.slice(0, cut); p.dataset.short = p.innerHTML;
+    const d = document.createElement("details"); d.className = "howto fold";
+    d.innerHTML = `<summary>How this works</summary><p class="${p.className}" style="margin:6px 0 0">${html.slice(cut).trim()}</p>`;
+    p.after(d);
+  });
+}
 function run() {
   try { followProf(); } catch (e) {}
+  setTimeout(() => { try { foldIntros(); } catch (e) {} }, 0);
   syncProfs();
   try { renderEnchants(); } catch (e) { console.error(e); }
   renderTx();
@@ -3857,8 +3918,11 @@ function run() {
   // best gold per hour first: a 60-second gear craft has to earn far more than a 3-second potion
   const profitable = [...mine, ...otherRows].filter(r => !r.locked && r.known && r.profit !== null && r.profit >= minp).sort((a, b) => b.profit / craftSecs(b) - a.profit / craftSecs(a));
   let timeLeft = budget;
-  const goldHave = parseFloat($("goldHave").value);
-  const cashCap = isNaN(goldHave) ? Infinity : goldHave * 10000 * (+$("goldPct").value || 50) / 100;
+  // no gold entered: plan for a modest 200g rather than every mat on the AH; "No limit" is a deliberate choice
+  const DEFAULT_GOLD = 200, goldRaw = parseFloat($("goldHave").value), noLimit = $("goldPct").value === "0";
+  const goldHave = isNaN(goldRaw) ? DEFAULT_GOLD : goldRaw;
+  const cashCap = noLimit ? Infinity : goldHave * 10000 * (+$("goldPct").value || 50) / 100;
+  $("goldNote").textContent = noLimit ? "No limit: the plan buys whatever is profitable, however much it costs." : isNaN(goldRaw) ? `No gold entered, so this plans as if you have ${DEFAULT_GOLD}g. Put in what you have for a plan sized to you.` : "The plan won't spend more than this on mats, and no single recipe takes more than a third of it, so one pricey craft can't eat your gold.";
   let cashLeft = cashCap, cashTrim = 0;
   const picked = [], extra = [], usedMats = {};
   const cdUsed = new Set();
@@ -4206,6 +4270,7 @@ function setMode(m) {
   if (changed) queuePrefs();
 }
 function setTab(t, keepScroll) {
+  setTimeout(() => { try { foldIntros(); } catch (e) {} }, 0);
   tab = t; store("tab", t);
   document.querySelectorAll("[data-tab]").forEach(el => { el.hidden = el.dataset.tab !== t; });
   if (t === "today" && typeof lastResults !== "undefined") run();
