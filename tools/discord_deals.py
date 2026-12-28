@@ -120,6 +120,47 @@ def craft_costs(prices):
     return out
 
 
+def load_rates():
+    """Units sold a day per item over the last 7 days, from data/sales.json (tools/sales.py). Empty if too new."""
+    try:
+        d = json.load(open("data/sales.json"))
+    except (OSError, ValueError):
+        return {}
+    days = sorted(d.get("days", {}))[-7:]
+    hours = sum(d.get("hours", {}).get(x, 0) for x in days)
+    if hours < 48: return {}
+    tot = {}
+    for x in days:
+        for n, v in d["days"][x].items(): tot[n] = tot.get(n, 0) + v[0]
+    return {n: u / hours * 24 for n, u in tot.items()}
+
+
+RATES = load_rates()
+
+
+def rate(name):
+    """None when sales aren't known yet; otherwise units a day (0 if none seen in a week)."""
+    return RATES.get(name, 0.0) if RATES else None
+
+
+def speed(name):
+    """Score weight: fast sellers count more, slow ones less, unknown in between."""
+    r = rate(name)
+    return 0.6 if r is None else max(0.25, min(1.5, r / 20))
+
+
+def slow(name, floor=2):
+    r = rate(name)
+    return r is not None and r < floor
+
+
+def sells(name):
+    r = rate(name)
+    if r is None: return ""
+    v = round(r, -1) if r >= 100 else round(r) if r >= 10 else round(r, 1)
+    return f" · ~{v:,g}/day sold" if r >= 1 else " · under 1 sold a day"
+
+
 def find(now, stats, keep, gear):
     dips, highs, sold, shifts, flips, gearb = [], [], [], [], [], []
     for name, st in stats.items():
@@ -135,6 +176,7 @@ def find(now, stats, keep, gear):
         if m7 < MIN_MEDIAN or st["q7"] < MIN_MED_QTY: continue
         # sold out: normally well stocked, now one or none
         if st["q7"] >= 15 and qty <= 1:
+            if slow(name, 1): continue
             sold.append({"name": name, "price": price, "m7": m7, "qty": qty, "q7": st["q7"], "score": m7 * min(st["q7"], 20)})
             continue
         if not price: continue
@@ -145,19 +187,20 @@ def find(now, stats, keep, gear):
             continue
         if r7 <= 0.8 and (m1 is None or price <= m1 * 0.85) and r7 >= 0.2:
             save = m7 - price
-            dips.append({"name": name, "price": price, "m7": m7, "save": save, "qty": qty, "score": save * min(qty, 10)})
-        elif 1.35 <= r7 <= 5:
-            highs.append({"name": name, "price": price, "m7": m7, "qty": qty, "score": (price - m7) * min(st["q7"], 10)})
+            if not slow(name):  # a bargain you can't resell isn't much of a deal
+                dips.append({"name": name, "price": price, "m7": m7, "save": save, "qty": qty, "score": save * min(qty, 10) * speed(name)})
+        elif 1.35 <= r7 <= 5 and not slow(name):  # "list yours" only helps if it actually sells
+            highs.append({"name": name, "price": price, "m7": m7, "qty": qty, "score": (price - m7) * min(st["q7"], 10) * speed(name)})
     # craft flips: profit now well above what this craft usually makes
     costs = craft_costs(now)
     for item, (cost, pname, trainer, spec) in costs.items():
         st, cur = stats.get(item), now.get(item)
-        if not st or not cur or not cur[0] or st["q7"] < 3: continue
+        if not st or not cur or not cur[0] or st["q7"] < 3 or slow(item, 3): continue
         profit = cur[0] * (1 - CUT) - cost
         usual = st["m7"] * (1 - CUT) - cost
         if profit >= 20000 and profit >= cost * 0.3 and profit >= max(usual, 0) * 1.5 + 5000 and cur[0] <= st["m7"] * 2.5:
             flips.append({"name": item, "price": cur[0], "cost": cost, "profit": profit, "usual": usual, "prof": pname,
-                          "trainer": trainer, "spec": spec, "score": profit * 5})
+                          "trainer": trainer, "spec": spec, "score": profit * 5 * speed(item)})
     for lst in (dips, highs, sold, shifts, flips, gearb): lst.sort(key=lambda x: -x["score"])
     return dips, highs, sold, shifts, flips, gearb
 
@@ -185,12 +228,12 @@ def build(at, dips, highs, sold, shifts, flips, gearb, state):
     embeds, posted, big = [], [], []
     def em(title, color, lines, desc=None):
         if lines: embeds.append({"title": title, "color": color, "description": ((desc + "\n") if desc else "") + "\n".join(lines)[:3900]})
-    em("🔥 Fresh dips: buy", 0x4CC27F, [f"{link(x['name'])} {money(x['price'])} · {pct(x['price'], x['m7'])} vs usual {money(x['m7'])} · saves {money(x['save'])} each · {x['qty']} listed" for x in dips],
+    em("🔥 Fresh dips: buy", 0x4CC27F, [f"{link(x['name'])} {money(x['price'])} · {pct(x['price'], x['m7'])} vs usual {money(x['m7'])} · saves {money(x['save'])} each · {x['qty']} listed{sells(x['name'])}" for x in dips],
        "Cheap against both its week and its last day, so it's a fresh drop, not a slide.")
-    em("💰 Selling high: list yours", 0xE6B84A, [f"{link(x['name'])} {money(x['price'])} · {pct(x['price'], x['m7'])} vs usual {money(x['m7'])}" for x in highs])
+    em("💰 Selling high: list yours", 0xE6B84A, [f"{link(x['name'])} {money(x['price'])} · {pct(x['price'], x['m7'])} vs usual {money(x['m7'])}{sells(x['name'])}" for x in highs], "Only items that sell at least twice a day, so yours won't sit.")
     em("🛒 Sold out", 0x5B8DEF, [f"{link(x['name'])} {'none listed' if not x['qty'] else 'only 1 listed'} (usually about {round(x['q7'])}) · usual price {money(x['m7'])}" for x in sold],
        "Anyone holding these can name their price for a while.")
-    em("⚗️ Craft flips", 0xB07CE8, [f"{link(x['name'])} sells {money(x['price'])}, mats {money(x['cost'])} → **{money(x['profit'])} profit** after the cut (usually {money(x['usual'])}) · {x['prof']}{' · trainer recipe' if x['trainer'] else ''}{' · ' + x['spec'] + ' only' if x['spec'] else ''}" for x in flips])
+    em("⚗️ Craft flips", 0xB07CE8, [f"{link(x['name'])} sells {money(x['price'])}, mats {money(x['cost'])} → **{money(x['profit'])} profit** after the cut (usually {money(x['usual'])}) · {x['prof']}{' · trainer recipe' if x['trainer'] else ''}{' · ' + x['spec'] + ' only' if x['spec'] else ''}{sells(x['name'])}" for x in flips])
     em("🛡️ Gear bargains", 0x9AA5B1, [f"{link(x['name'])} {money(x['price'])} · {pct(x['price'], x['m7'])} vs usual {money(x['m7'])}{' · ' + x['info'] if x['info'] else ''}" for x in gearb], "Bind on Equip, so you can wear it or resell it.")
     em("📊 Market shifts", 0x7A8794, [f"{link(x['name'])} {'down' if x['m1'] < x['m7'] else 'up'} to about {money(x['m1'])} over the last day (week was {money(x['m7'])})" for x in shifts],
        "Whole markets that moved. These won't show as deals until they settle.")

@@ -1430,11 +1430,11 @@ function money(c) {
   const neg = c < 0; const [g, s, cc] = split(c);
   let h = "";
   if (g) h += `<span class="g">${g.toLocaleString()}<i class="u">g</i></span> `;
-  if ((g || s) && g < 100) h += `<span class="s">${s}<i class="u">s</i></span> `;
+  if ((g || s) && g < 100 && !(g && !s)) h += `<span class="s">${s}<i class="u">s</i></span> `;
   if (!g) h += `<span class="c">${cc}<i class="u">c</i></span>`;
   return `<span class="money${neg ? " neg" : ""}">${neg ? "−" : ""}${h.trim()}</span>`;
 }
-function moneyText(c) { c = roundCoins(c); const neg = c < 0; const [g, s, cc] = split(c); return (neg ? "-" : "") + [g ? g.toLocaleString() + "g" : "", (g || s) && g < 100 ? s + "s" : "", !g ? cc + "c" : ""].filter(Boolean).join(" "); }
+function moneyText(c) { c = roundCoins(c); const neg = c < 0; const [g, s, cc] = split(c); return (neg ? "-" : "") + [g ? g.toLocaleString() + "g" : "", (g || s) && g < 100 && !(g && !s) ? s + "s" : "", !g ? cc + "c" : ""].filter(Boolean).join(" "); }
 const esc = (s) => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 const fmtTime = (s) => s < 60 ? `${Math.round(s)} sec` : s < 3600 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} hr ${Math.round((s % 3600) / 60)} min`;
 const profLabel = (r) => r.other ? r.prof : r.prof === "F" ? "First Aid" : "Alchemy";
@@ -3126,7 +3126,7 @@ function renderRaid(results) {
   hn.hidden = !hidN; hn.innerHTML = hidN ? `${hidN} item${hidN > 1 ? "s" : ""} removed from this bag: ${(raidHiddenMap()[raidKey()]).map(esc).join(", ")}. <button type="button" class="mini" id="raidUnhide">Put them back</button>` : "";
   $("raidList").innerHTML = rows.map(x => `<li${x.missing ? "" : ' class="dim"'}><span class="left">
       <label style="display:flex;gap:8px;align-items:center;font-weight:600"><input type="checkbox" data-rpack="${esc(x.item)}"${x.missing ? "" : " checked"}> ${esc(x.item)} ${x.core ? "" : '<span class="pill muted">optional</span>'}</label>
-      <span class="tag">${esc(x.slot)} · ${esc(x.note)}</span>
+      <span class="tag">${esc(x.slot)} · ${esc(x.note)}${salesText(x.item, true) ? ` · sells ${esc(salesText(x.item, true))}` : ""}</span>
       ${timTag(x)}
       ${x.cheaper ? `<span class="tag"><span class="pill ${x.cheaper.kind === "same" ? "good" : "muted"}">${x.cheaper.kind === "same" ? "Same buff, cheaper" : "Budget option"}</span> ${esc(x.cheaper.item)} at ${moneyText(Math.round(x.cheaper.unit))} each${x.unit !== null ? `, saves ${moneyText(Math.round((x.unit - x.cheaper.unit) * x.need))} for ${x.need}` : ""}. <button type="button" class="mini" data-rswap="${esc(x.orig)}" data-to="${esc(x.cheaper.item)}">Swap</button></span>` : ""}
       ${x.swapped ? `<span class="tag"><button type="button" class="mini" data-rswap="${esc(x.orig)}" data-to="">Swap back to ${esc(x.orig)}</button></span>` : ""}
@@ -3916,7 +3916,10 @@ function run() {
   const mine = results.filter(r => planWhich === "all" ? (r.prof !== "A" || profSkill("Alchemy") > 0) : r.prof === planWhich).map(deflate);
   otherRows.splice(0, otherRows.length, ...otherRows.map(deflate));
   // best gold per hour first: a 60-second gear craft has to earn far more than a 3-second potion
-  const profitable = [...mine, ...otherRows].filter(r => !r.locked && r.known && r.profit !== null && r.profit >= minp).sort((a, b) => b.profit / craftSecs(b) - a.profit / craftSecs(a));
+  // ...and things that actually sell: under 5 a day, a craft's score shrinks with its sales (cooldowns exempt)
+  const speed = (r) => { if (r.cooldown) return 1; const sr = salesRate(r.product); return sr && !sr.early ? Math.min(1, sr.perDay / 5) : 1; };
+  const profitable = [...mine, ...otherRows].filter(r => !r.locked && r.known && r.profit !== null && r.profit >= minp).sort((a, b) => b.profit / craftSecs(b) * speed(b) - a.profit / craftSecs(a) * speed(a));
+  let slowSkipped = 0;
   let timeLeft = budget;
   // no gold entered: plan for a modest 200g rather than every mat on the AH; "No limit" is a deliberate choice
   const DEFAULT_GOLD = 200, goldRaw = parseFloat($("goldHave").value), noLimit = $("goldPct").value === "0";
@@ -3938,6 +3941,13 @@ function run() {
     if (!r.cooldown && listed !== null) {
       const m = Math.max(5, Math.floor(listed / 2 / r.yld));
       if (m < cap) { cap = m; why = `Capped at about half of the ${listed} listed, so you don't crash the price`; }
+    }
+    // no more than about a fifth of a day's sales, so they sell in a day or two; skip what barely sells
+    const sr = r.cooldown ? null : salesRate(r.product);
+    if (sr && !sr.early) {
+      if (sr.perDay < 1) { slowSkipped++; continue; }
+      const m = Math.max(1, Math.floor(sr.perDay / 5 / r.yld));
+      if (m < cap) { cap = m; why = `Capped at about a fifth of the ${salesText(r.product, true)} that sell, so yours go in a day or two`; }
     }
     for (const [mat, q] of Object.entries(r.mats)) {
       const c = costOf(mat);
@@ -4032,7 +4042,8 @@ function run() {
       <div class="stat"><span class="k">Per hour</span><span class="v">${money(totTime ? totProfit * 3600 / totTime : 0)}</span><span class="sub">while crafting</span></div>
     </div>
     <div class="timebar" role="img" aria-label="${Math.round(used)}% of your crafting time used"><span style="width:${used}%"></span></div>
-    ${cashTrim ? `<p class="fine">${cashTrim} more profitable recipe${cashTrim > 1 ? "s" : ""} left out because one craft costs more than your budget allows.</p>` : ""}` : "";
+    ${cashTrim ? `<p class="fine">${cashTrim} more profitable recipe${cashTrim > 1 ? "s" : ""} left out because one craft costs more than your budget allows.</p>` : ""}
+    ${slowSkipped ? `<p class="fine">${slowSkipped} profitable recipe${slowSkipped > 1 ? "s" : ""} left out because they sell less than once a day.</p>` : ""}` : "";
 
   neededToday = new Set(Object.keys(shop));
   lastTotals = picked.length ? { profit: Math.round(totProfit), spend: Math.round(totSpend), crafts: totCrafts, top: picked.slice(0, 5).map(x => x.r.name) } : null;
