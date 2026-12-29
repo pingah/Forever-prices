@@ -33,16 +33,16 @@
 10000,"70 Pound Mightfish",0,"",5
 10000,"85 Pound Mightfish",0,"",2
 4799,"9 Pound Lobster",0,"",9
-58599,"9-60 Battery Pack",0,"",96
+58598,"9-60 Battery Pack",0,"",91
 303900,"92 Pound Mightfish",0,"",1
 100,"A Chewed Bone",0,"",2
 400,"A Head Rag",0,"",3
 389997,"A Jubling's Tiny Home",0,"",3
 19996,"A Little Somethin'",0,"",16
-350,"A Parrot Skeleton",0,"",5
-500,"A Pretty Rock",0,"",103
+350,"A Parrot Skeleton",0,"",4
+500,"A Pretty Rock",0,"",96
 24,"A Thoroughly Read Copy of ""Nat Pagle's Extreme' Anglin.""",0,"",15
-400,"A Wooden Leg",0,"",1
+350,"A Wooden Leg",0,"",2
 25097,"Abandoned Leggings",0,"",5
 10600,"Abjurer's Bands",0,"",25
 10200,"Abjurer's Boots",0,"",37
@@ -64,8 +64,8 @@
 1080,"Aboriginal Rod",0,"",38
 800,"Aboriginal Sash",0,"",48
 720,"Aboriginal Vest",0,"",20
-4063,"Accurate Scope",0,"",50
-5,"Accurate Slugs",0,"",31776
+4063,"Accurate Scope",0,"",57
+5,"Accurate Slugs",0,"",35211
 8099,"Accursed Legguards",0,"",2
 149999,"Ace of Beasts",0,"",18
 239800,"Ace of Elementals",0,"",31
@@ -77,7 +77,7 @@
 6099,"Acolyte's Shoes",0,"",2
 8080,"Acrobatic Staff",0,"",84
 55555,"Admiral's Hat",0,"",28
-7665,"Advanced Target Dummy",0,"",123
+7665,"Advanced Target Dummy",0,"",155
 40000,"Adventurer's Bandana",0,"",18
 29999,"Adventurer's Belt",0,"",44
 30000,"Adventurer's Boots",0,"",27
@@ -115,14 +115,14 @@
 13097,"Alabaster Plate Pauldrons",0,"",17
 13366,"Alabaster Plate Vambraces",0,"",21
 27996,"Alabaster Shield",0,"",24
-14906,"Alchemy Laboratory",0,"",374
+14906,"Alchemy Laboratory",0,"",241
 4650000,"Alcor's Sunrazor",0,"",5
-233,"Alterac Swiss",0,"",5991
+230,"Alterac Swiss",0,"",5818
 7500,"Amber Hoop",0,"",36
 3980,"Amethyst Band",0,"",68
 8099,"Amy's Blanket",0,"",14
-380,"An Exotic Cookbook",0,"",13
-24176,"Anarchist's Workbench",0,"",136
+380,"An Exotic Cookbook",0,"",10
+24175,"Anarchist's Workbench",0,"",135
 48,"Ancestral Belt",0,"",7
 1069,"Ancestral Boots",0,"",12
 1777,"Ancestral Bracers",0,"",17
@@ -148,11 +148,11 @@
 5081,"Ancient Vambraces",0,"",9
 1077132,"Ancient Verdict",0,"",29
 10099,"Ancona Chicken",0,"",18
-1899,"Ankh",0,"",148
+1898,"Ankh",0,"",106
 249500,"Ankh of Life",0,"",8
 4449999,"Ankle Slicers",0,"",2
 149999,"Annealed Blade",0,"",5
-55,"Anti-Venom",0,"",3628
+55,"Anti-Venom",0,"",3484
 9898,"Antipodean Rod",0,"",21
 4498,"Antiquated Cloak",0,"",3
 4849,"Anvil",0,"",43
@@ -160,9 +160,9 @@
 10000,"Apprentice's Pants",0,"",3
 9305,"Apprentice's Robe",0,"",5
 330,"Apprentice's Shirt",0,"",4
-600,"Aquadynamic Fish Attractor",0,"",1367
-4999,"Aquadynamic Fish Lens",0,"",6
-1399,"Aquamarine",0,"",328
+549,"Aquadynamic Fish Attractor",0,"",1585
+4999,"Aquadynamic Fish Lens",0,"",2
+1379,"Aquamarine",0,"",344
 10200,"Aquamarine Ring",0,"",71
 19999,"Arachnidian Armor",0,"",15
 10298,"Arachnidian Bracelets",0,"",12
@@ -177,28 +177,28 @@
 18500,"Arachnidian Robes",0,"",24
 59000,"Arcane Armor",0,"",21
 18578,"Arcane Bands",0,"",37
-129997,"Arcane Bomb",0,"",104
+129997,"Arcane Bomb",0,"",105
 18100,"Arcane Boots",0,"",22
 14000,"Arcane Cloak",0,"",14
 18593,"Arcane Cover",0,"",22
-101588,"Arcane Crystal",0,"",378
-3794,"Arcane Elixir",0,"",2593
-202995,"Arcane Forge",0,"",37
-2000,"Arcane Fragment",0,"",6
+101382,"Arcane Crystal",0,"",431
+3797,"Arcane Elixir",0,"",2206
+202095,"Arcane Forge",0,"",35
+2200,"Arcane Fragment",0,"",2
 18839,"Arcane Gloves",0,"",42
 18116,"Arcane Leggings",0,"",14
 18599,"Arcane Pads",0,"",40
-997,"Arcane Powder",0,"",302
+997,"Arcane Powder",0,"",248
 30000,"Arcane Robe",0,"",21
-10073,"Arcane Salvager",0,"",155
+10073,"Arcane Salvager",0,"",128
 18400,"Arcane Sash",0,"",12
 29999,"Arcane Star",0,"",27
 1000,"Arcane Wine",0,"",195
-245584,"Arcanite Bar",0,"",280
+247004,"Arcanite Bar",0,"",162
 2848888,"Arcanite Dragonling",0,"",4
 5999999,"Arcanite Reaper",0,"",2
 813998,"Arcanite Rod",0,"",30
-144100,"Arcanite Skeleton Key",0,"",27
+144100,"Arcanite Skeleton Key",0,"",25
 17456,"Archaic Defender",0,"",15
 1900,"Archer's Belt",0,"",72
 2899,"Archer's Boots",0,"",40
@@ -224,8 +224,8 @@
 111400,"Argent Boots",0,"",6
 1306400,"Argent Shoulders",0,"",1
 94800,"Aristocratic Cuffs",0,"",12
-1250,"Arthas' Tears",0,"",6827
-494,"Ashwood Seed",0,"",183
+1339,"Arthas' Tears",0,"",5387
+494,"Ashwood Seed",0,"",181
 669500,"Assassin's Blade",0,"",11
 100000,"Assassination Blade",0,"",50
 63000,"Assault Band",0,"",21
@@ -249,8 +249,8 @@
 59900,"Axe of Rin'ji",0,"",11
 500000,"Axe of the Deep Woods",0,"",26
 114996,"Axe of the Enforcer",0,"",4
-11799,"Azerothian Diamond",0,"",184
-3567,"Azerothium Bar",0,"",450
+11778,"Azerothian Diamond",0,"",157
+3590,"Azerothium Bar",0,"",512
 3389894,"Azerothium Legplates",0,"",2
 8967,"Azora's Will",0,"",13
 2298,"Azure Gustwoven Belt",0,"",79
@@ -292,9 +292,9 @@
 2098,"Azure Windraveled Strap",0,"",63
 4000,"Azuredeep Shards",0,"",18
 49300,"Backbreaker",0,"",62
-65,"Bad Rock",0,"",94
+65,"Bad Rock",0,"",76
 2249,"Bael'dun Tankard",0,"",14
-1423,"Baked Salmon",0,"",3318
+1129,"Baked Salmon",0,"",4983
 69999,"Balanced Knives",0,"",5
 5070,"Balanced Long Bow",0,"",4
 7000,"Balanced Throwing Dagger",0,"",4
@@ -347,7 +347,7 @@
 398,"Barbaric Linen Vest",0,"",19
 380,"Barbaric Loincloth",0,"",69
 2600,"Barbaric Shoulders",0,"",231
-500,"Barbecued Buzzard Wing",0,"",79
+499,"Barbecued Buzzard Wing",0,"",280
 1215,"Barbed Club",0,"",86
 32230,"Barbed Thorn Necklace",0,"",1
 1099,"Bard's Belt",0,"",64
@@ -360,17 +360,17 @@
 1100,"Bard's Tunic",0,"",43
 16600,"Basalt Necklace",0,"",24
 2386,"Basalt Ring",0,"",44
-86,"Basic Campfire Kit",0,"",2588
+84,"Basic Campfire Kit",0,"",2067
 45000,"Basilisk Bone",0,"",24
-9785,"Basilisk Brain",0,"",564
-1013,"Basilisk Heart",0,"",4
+10087,"Basilisk Brain",0,"",355
+1013,"Basilisk Heart",0,"",5
 252100,"Basilisk Hide Pants",0,"",15
 300,"Basilisk Scale",0,"",12
 21499,"Basilisk Sinew Belt",0,"",3
 1994,"Basilisk Venom",0,"",8
 1960,"Bastard Sword",0,"",55
-889,"Bat Ear",0,"",53
-1798,"Bat Hachee",0,"",1277
+889,"Bat Ear",0,"",54
+1798,"Bat Hachee",0,"",1116
 583,"Bat Heart",0,"",13
 699,"Battered Buckler",0,"",20
 1800,"Battered Leather Belt",0,"",13
@@ -406,7 +406,7 @@
 2688,"Battlesmasher",0,"",44
 3000,"Battleworn Hammer",0,"",3
 9000,"Batwing Bindings",0,"",1
-377,"Bauxite",0,"",854
+379,"Bauxite",0,"",674
 10000,"Bayne's Bite",0,"",1
 210000,"Beacon of Hope",0,"",2
 300,"Beaded Britches",0,"",60
@@ -421,13 +421,13 @@
 490,"Beaded Wraps",0,"",21
 100,"Bean Soup",0,"",52
 3040,"Bear Bracers",0,"",2
-1799,"Bear Brisket",0,"",373
-1905,"Bear Bruscitti",0,"",1021
+1800,"Bear Brisket",0,"",264
+1905,"Bear Bruscitti",0,"",1367
 51426,"Bear Buckler",0,"",16
-503,"Bear Flank",0,"",38
-495,"Bear Gall Bladder",0,"",71
-898,"Bear Jaw",0,"",36
-16,"Bear Meat",0,"",1117
+502,"Bear Flank",0,"",47
+495,"Bear Gall Bladder",0,"",58
+898,"Bear Jaw",0,"",33
+16,"Bear Meat",0,"",846
 8810,"Bearded Axe",0,"",4
 25500,"Bearded Boneaxe",0,"",4
 1600,"Bearhide Vicegrips",0,"",11
@@ -452,12 +452,12 @@
 76899,"Berserker's Wraps",0,"",6
 150000,"Big Bag of Enchantment",0,"",10
 15050,"Big Basher's Belt",0,"",4
-645,"Big Bear Meat",0,"",1446
-844,"Big Bear Steak",0,"",475
+547,"Big Bear Meat",0,"",1489
+843,"Big Bear Steak",0,"",520
 26000,"Big Black Mace",0,"",67
-500,"Big Bronze Bomb",0,"",301
+500,"Big Bronze Bomb",0,"",159
 3999,"Big Bronze Knife",0,"",48
-1738,"Big Iron Bomb",0,"",740
+1736,"Big Iron Bomb",0,"",763
 104900,"Big Iron Fishing Pole",0,"",34
 96200,"Big Stick",0,"",2
 10275,"Big Voodoo Cloak",0,"",46
@@ -471,17 +471,17 @@
 2200,"BKP 2700 ""Enforcer""",0,"",1
 5600,"BKP 42 ""Ultra""",0,"",1
 59799,"Black Bear Hide Vest",0,"",6
-2,"Black Diamond",0,"",6440
-4789,"Black Dragonscale",0,"",802
+5,"Black Diamond",0,"",6405
+4789,"Black Dragonscale",0,"",936
 400000,"Black Dragonscale Breastplate",0,"",6
 1040000,"Black Dragonscale Helm",0,"",21
 588982,"Black Dragonscale Leggings",0,"",6
 449977,"Black Dragonscale Shoulders",0,"",26
 24090,"Black Duskwood Staff",0,"",16
-893,"Black Dye",0,"",88
+893,"Black Dye",0,"",30
 3700,"Black Husk Shield",0,"",3
 6500,"Black Kingsnake",0,"",14
-61300,"Black Lotus",0,"",539
+61698,"Black Lotus",0,"",317
 14549,"Black Mageweave Boots",0,"",8
 4199,"Black Mageweave Gloves",0,"",196
 28200,"Black Mageweave Headband",0,"",5
@@ -493,14 +493,14 @@
 50000,"Black Metal Greatsword",0,"",6
 12500,"Black Metal War Axe",0,"",4
 230000,"Black Ogre Kickers",0,"",3
-1138,"Black Pearl",0,"",412
+1137,"Black Pearl",0,"",388
 16700,"Black Rose",0,"",11
 7111,"Black Silk Pack",0,"",178
 12995,"Black Swashbuckler's Shirt",0,"",18
 11099,"Black Velvet Robes",0,"",25
-1000,"Black Vitriol",0,"",166
+1000,"Black Vitriol",0,"",137
 8300,"Black Whelp Cloak",0,"",18
-402,"Black Whelp Scale",0,"",229
+402,"Black Whelp Scale",0,"",272
 14000,"Black Whelp Tunic",0,"",23
 23500,"Black Widow Band",0,"",1
 18499,"Blackbone Wand",0,"",3
@@ -518,10 +518,10 @@
 20000,"Blackforge Leggings",0,"",22
 10396,"Blackforge Pauldrons",0,"",6
 245000,"Blackmaw Bindings",0,"",10
-4400,"Blackmaw Pouch",0,"",1359
+4493,"Blackmaw Pouch",0,"",1252
 94000,"Blackmetal Cape",0,"",16
 49995,"Blackmoss Robes",0,"",11
-1895,"Blackmouth Oil",0,"",1734
+1890,"Blackmouth Oil",0,"",1547
 20000,"Blackrock Boots",0,"",1
 30000,"Blackrock Champion's Axe",0,"",3
 10000,"Blackrock Gauntlets",0,"",3
@@ -535,14 +535,14 @@
 239000,"Blade of the Basilisk",0,"",3
 40000,"Blade of the Titans",0,"",7
 65999,"Blanchard's Stout",0,"",9
-529,"Blank Parchment",0,"",45
-5048,"Blasted Boar Lung",0,"",1537
+529,"Blank Parchment",0,"",8
+5047,"Blasted Boar Lung",0,"",1505
 74000,"Blasthorn Bow",0,"",65
 25099,"Blazing Emblem",0,"",35
 261221,"Blazing Rapier",0,"",6
 674,"Blazing Wand",0,"",54
-33,"Bleach",0,"",842
-1444,"Blended Bean Brew",0,"",199
+33,"Bleach",0,"",526
+1399,"Blended Bean Brew",0,"",61
 9000,"Blessed Claymore",0,"",3
 1600000,"Blessed Moonwell Water",0,"",8
 165000,"Blessed Plate Belt",0,"",13
@@ -555,16 +555,16 @@
 149000,"Blessed Plate Pauldrons",0,"",21
 32000,"Blesswind Hammer",0,"",59
 67300,"Blight",0,"",23
-125,"Blinding Powder",0,"",78
-2739,"Blindweed",0,"",11542
+124,"Blinding Powder",0,"",3164
+2749,"Blindweed",0,"",9936
 309999,"Blisterbane Wrap",0,"",1
 37100,"Blisterpaw Bones",0,"",1
 3408,"Blocking Targe",0,"",8
-28693,"Blood of the Mountain",0,"",383
+28000,"Blood of the Mountain",0,"",335
 24999,"Blood Ring",0,"",26
-122,"Blood Sausage",0,"",95
-25,"Blood Shard",0,"",2899
-1900,"Bloodbelly Fish",0,"",593
+122,"Blood Sausage",0,"",60
+25,"Blood Shard",0,"",2579
+1900,"Bloodbelly Fish",0,"",451
 10200,"Bloodforged Belt",0,"",36
 4780,"Bloodforged Bindings",0,"",36
 24003,"Bloodforged Chestpiece",0,"",14
@@ -612,18 +612,18 @@
 10200,"Bloodwoven Pants",0,"",24
 11999,"Bloodwoven Rod",0,"",21
 12900,"Bloodwoven Wraps",0,"",10
-48,"Bloody Bear Paw",0,"",48
+48,"Bloody Bear Paw",0,"",47
 199,"Bloody Leather Boot",0,"",2
 24,"Bloody Tuft of Fur",0,"",2
 79998,"Bludgeon of the Grinning Dog",0,"",2
 780,"Bludgeoning Cudgel",0,"",3
 53099,"Bludstone Hammer",0,"",7
-716,"Blue Dragonscale",0,"",819
+709,"Blue Dragonscale",0,"",716
 195067,"Blue Dragonscale Breastplate",0,"",1
 1157566,"Blue Dragonscale Helm",0,"",5
 298099,"Blue Dragonscale Leggings",0,"",14
 186019,"Blue Dragonscale Shoulders",0,"",5
-69,"Blue Dye",0,"",728
+69,"Blue Dye",0,"",309
 1000,"Blue Firework",0,"",5
 31097,"Blue Glittering Axe",0,"",36
 898,"Blue Leather Bag",0,"",87
@@ -631,11 +631,11 @@
 895,"Blue Linen Shirt",0,"",53
 300,"Blue Linen Vest",0,"",85
 3800,"Blue Overalls",0,"",66
-4299,"Blue Pearl",0,"",1586
-794,"Blue Power Crystal",0,"",4809
-79,"Blue Ribboned Wrapping Paper",0,"",225
-104,"Blue Ribboned Wrapping Paper",0,"",58
-119791,"Blue Sapphire",0,"",245
+4296,"Blue Pearl",0,"",1644
+748,"Blue Power Crystal",0,"",5009
+104,"Blue Ribboned Wrapping Paper",0,"",20
+79,"Blue Ribboned Wrapping Paper",0,"",224
+119690,"Blue Sapphire",0,"",239
 19600,"Blue Suede Belt",0,"",15
 18400,"Blue Suede Bracers",0,"",93
 11887,"Blue Suede Gloves",0,"",138
@@ -674,18 +674,18 @@
 458,"Blunt Claymore",0,"",1
 7277,"Blunting Mace",0,"",2
 31400,"Blush Ember Ring",0,"",22
-17,"Boar Intestines",0,"",545
-289,"Boar Ribs",0,"",985
-2388,"Bogling Root",0,"",184
-42,"Boiled Clams",0,"",498
+18,"Boar Intestines",0,"",533
+284,"Boar Ribs",0,"",1072
+2340,"Bogling Root",0,"",191
+42,"Boiled Clams",0,"",389
 55000,"Bold Dirk",0,"",6
 20000,"Bold Yellow Shirt",0,"",5
-53,"Bolt of Linen Cloth",0,"",3816
-2168,"Bolt of Mageweave",0,"",1656
-2840,"Bolt of Runecloth",0,"",932
-890,"Bolt of Silk Cloth",0,"",157
-699,"Bolt of Woolen Cloth",0,"",1518
-4,"Bone Dust",0,"",133
+53,"Bolt of Linen Cloth",0,"",4104
+2100,"Bolt of Mageweave",0,"",2069
+2834,"Bolt of Runecloth",0,"",1687
+899,"Bolt of Silk Cloth",0,"",643
+734,"Bolt of Woolen Cloth",0,"",573
+4,"Bone Dust",0,"",117
 409996,"Bonebrace Hauberk",0,"",3
 12240,"Bonecaster's Belt",0,"",34
 12000,"Bonecaster's Bindings",0,"",24
@@ -718,8 +718,8 @@
 159999,"Boots of Avoidance",0,"",8
 4500000,"Boots of Conviction",0,"",1
 4800,"Boots of the Enchanter",0,"",28
-199,"Bottle of Dalaran Noir",0,"",2391
-22599,"Bottled Screams",0,"",357
+199,"Bottle of Dalaran Noir",0,"",2092
+21062,"Bottled Screams",0,"",569
 99,"Bottom Half of Advanced Armorsmithing: Volume I",0,"",61
 1,"Bottom Half of Advanced Armorsmithing: Volume II",0,"",49
 43,"Bottom Half of Advanced Armorsmithing: Volume III",0,"",55
@@ -749,9 +749,9 @@
 6096,"Brawler's Boots",0,"",8
 1000,"Brawler's Harness",0,"",7
 543,"Brawler's Pants",0,"",3
-998,"Breath of Wind",0,"",661
+997,"Breath of Wind",0,"",612
 100000,"Briar Tredders",0,"",2
-49,"Briarthorn",0,"",7675
+43,"Briarthorn",0,"",9432
 6799,"Brigade Boots",0,"",45
 4399,"Brigade Bracers",0,"",20
 10000,"Brigade Breastplate",0,"",18
@@ -765,12 +765,12 @@
 6500,"Brigandine Belt",0,"",1
 13000,"Brigandine Leggings",0,"",1
 2599,"Bright Armor",0,"",12
-224,"Bright Baubles",0,"",342
+223,"Bright Baubles",0,"",644
 988,"Bright Belt",0,"",33
 845,"Bright Boots",0,"",25
 849,"Bright Bracers",0,"",12
 739,"Bright Cloak",0,"",23
-217,"Bright Eyeball",0,"",30
+217,"Bright Eyeball",0,"",44
 800,"Bright Gloves",0,"",16
 2000,"Bright Mantle",0,"",28
 1997,"Bright Pants",0,"",31
@@ -782,12 +782,12 @@
 12000,"Brightcloth Gloves",0,"",48
 19000,"Brightcloth Pants",0,"",18
 12800,"Brightcloth Robe",0,"",37
-8100,"Brilliant Chromatic Scale",0,"",96
-548,"Brilliant Scale",0,"",81
-46,"Brilliant Smallfish",0,"",584
+8100,"Brilliant Chromatic Scale",0,"",89
+548,"Brilliant Scale",0,"",83
+62,"Brilliant Smallfish",0,"",837
 2900,"Brimstone Belt",0,"",9
-1806,"Briny Seafood Stew",0,"",1647
-10,"Bristle Whisker Catfish",0,"",801
+1805,"Briny Seafood Stew",0,"",1740
+14,"Bristle Whisker Catfish",0,"",957
 11099,"Bristlebark Amice",0,"",7
 4300,"Bristlebark Belt",0,"",12
 3900,"Bristlebark Bindings",0,"",2
@@ -798,7 +798,7 @@
 1850,"Bristlebark Buckler",0,"",12
 1074,"Bristlebark Cape",0,"",33
 2090,"Bristlebark Gloves",0,"",14
-733,"Bristly Whisker",0,"",47
+733,"Bristly Whisker",0,"",45
 200,"Brittle Dragon Bone",0,"",3
 88,"Brittle Molting",0,"",6
 969,"Broad Axe",0,"",38
@@ -813,36 +813,35 @@
 300,"Brocade Shoes",0,"",5
 300,"Brocade Shoulderpads",0,"",14
 350,"Brocade Vest",0,"",3
-105,"Broken Antler",0,"",54
+105,"Broken Antler",0,"",52
 100,"Broken Arrow",0,"",18
-118,"Broken Basilisk Teeth",0,"",42
-200,"Broken Bat Fang",0,"",2
+118,"Broken Basilisk Teeth",0,"",41
+200,"Broken Bat Fang",0,"",1
 269,"Broken Binding Bracer",0,"",5
 80000,"Broken Blade of Heroes",0,"",3
 70,"Broken Bloodstained Bow",0,"",6
-12,"Broken Boar Tusk",0,"",19
-24,"Broken Dragonmaw Shinbone",0,"",116
-75,"Broken Electro-lantern",0,"",20
-6,"Broken Fang",0,"",6
-7499,"Broken I.W.I.N. Button",0,"",7
+19,"Broken Dragonmaw Shinbone",0,"",138
+75,"Broken Electro-lantern",0,"",9
+6,"Broken Fang",0,"",5
+7499,"Broken I.W.I.N. Button",0,"",6
 100,"Broken Lock",0,"",9
 100,"Broken Obsidian Club",0,"",5
-11,"Broken Scorpid Leg",0,"",1
-500,"Broken Silithid Chitin",0,"",22
-89,"Broken Spear",0,"",26
+11,"Broken Scorpid Leg",0,"",2
+500,"Broken Silithid Chitin",0,"",19
+89,"Broken Spear",0,"",28
 70000,"Broken Tooth's Flayed Hide",0,"",2
 360,"Broken Weapon",0,"",29
 500000,"Broken Wine Bottle",0,"",4
-101,"Broken Wishbone",0,"",13
+101,"Broken Wishbone",0,"",12
 2295,"Bronze Axe",0,"",38
-384,"Bronze Bar",0,"",8498
+385,"Bronze Bar",0,"",7371
 12578,"Bronze Battle Axe",0,"",18
 24599,"Bronze Dory",0,"",4
-1098,"Bronze Framework",0,"",170
+1098,"Bronze Framework",0,"",155
 9900,"Bronze Greatsword",0,"",24
 1998,"Bronze Mace",0,"",74
 1239,"Bronze Shortsword",0,"",45
-441,"Bronze Tube",0,"",1320
+442,"Bronze Tube",0,"",1188
 1630,"Bronze Warhammer",0,"",107
 7500,"Brown Ground Squirrel Whistle",0,"",3
 1270,"Brown Leather Satchel",0,"",66
@@ -852,7 +851,7 @@
 95,"Brown Linen Vest",0,"",53
 5966,"Brown Snake",0,"",13
 2699,"Bruiser Club",0,"",3
-42,"Bruiseweed",0,"",3813
+48,"Bruiseweed",0,"",2323
 5600,"Brutal War Axe",0,"",46
 75000,"Brutehammer",0,"",18
 4800,"Brutish Armguards",0,"",26
@@ -864,8 +863,8 @@
 16600,"Brutish Legguards",0,"",25
 20000,"Brutish Shield",0,"",9
 7000,"Brutish Shoulders",0,"",25
-450,"Bubbling Green Ichor",0,"",9
-66,"Bubbling Water",0,"",248
+450,"Bubbling Green Ichor",0,"",11
+67,"Bubbling Water",0,"",175
 525,"Buccaneer's Boots",0,"",41
 438,"Buccaneer's Bracers",0,"",49
 418,"Buccaneer's Cape",0,"",88
@@ -879,12 +878,12 @@
 9996,"Buckled Harness",0,"",5
 3000,"Buckskin Cape",0,"",7
 1500,"Budding Leaf Belt",0,"",2
-79,"Bug Eye",0,"",5
+79,"Bug Eye",0,"",2
 1569,"Bulky Bludgeon",0,"",7
 17999,"Bulky Maul",0,"",7
 22500,"Bullova",0,"",1
-1599,"Burning Charm",0,"",43
-577,"Burning Pitch",0,"",72
+1599,"Burning Charm",0,"",199
+577,"Burning Pitch",0,"",68
 2988,"Burning Robes",0,"",3
 74400,"Burning War Axe",0,"",18
 2050,"Burnished Boots",0,"",28
@@ -907,7 +906,7 @@
 798,"Burnt Leather Vest",0,"",35
 200,"Buzzard Beak",0,"",15
 71,"Buzzard Talon",0,"",34
-334,"Buzzard Wing",0,"",198
+340,"Buzzard Wing",0,"",188
 10200,"Cabalist Belt",0,"",40
 10250,"Cabalist Boots",0,"",19
 4400,"Cabalist Bracers",0,"",26
@@ -917,7 +916,7 @@
 10289,"Cabalist Helm",0,"",26
 10499,"Cabalist Leggings",0,"",29
 10300,"Cabalist Spaulders",0,"",27
-200,"Cactus Apple Surprise",0,"",49
+200,"Cactus Apple Surprise",0,"",57
 85,"Cadet Belt",0,"",2
 275,"Cadet Boots",0,"",2
 119,"Cadet Bracers",0,"",7
@@ -926,7 +925,7 @@
 855,"Cadet Shield",0,"",55
 870,"Cadet Vest",0,"",26
 1998,"Cadet's Bow",0,"",11
-650,"Calcified Smoothie",0,"",489
+650,"Calcified Smoothie",0,"",454
 45,"Calico Belt",0,"",4
 200,"Calico Bracers",0,"",5
 75,"Calico Cloak",0,"",8
@@ -936,9 +935,9 @@
 177,"Calico Tunic",0,"",27
 18990,"Callous Axe",0,"",2
 180000,"Calm Air Band",0,"",3
-450,"Camp Chair",0,"",483
-498,"Camp Tent",0,"",227
-10,"Candy Cane",0,"",1120
+450,"Camp Chair",0,"",560
+499,"Camp Tent",0,"",407
+9,"Candy Cane",0,"",1132
 90,"Canvas Belt",0,"",7
 199,"Canvas Bracers",0,"",11
 1250,"Canvas Cloak",0,"",6
@@ -962,8 +961,8 @@
 8000,"Carefully Folded Note",0,"",4
 4900,"Carnelian Loop",0,"",54
 200,"Carpenter's Mallet",0,"",5
-300,"Carrion Surprise",0,"",184
-493,"Carved Centaur Totem",0,"",8649
+300,"Carrion Surprise",0,"",185
+492,"Carved Centaur Totem",0,"",8536
 400,"Carved Ivory Bone",0,"",2
 909,"Carving Knife",0,"",83
 53590,"Cassandra's Grace",0,"",20
@@ -976,9 +975,9 @@
 17498,"Cat Carrier (Silver Tabby)",0,"",34
 15298,"Cat Carrier (White Kitten)",0,"",18
 100,"Cat Figurine",0,"",1
-2500,"Catseye Draught",0,"",39
+2499,"Catseye Draught",0,"",169
 5045,"Catseye Ultra Goggles",0,"",63
-9073,"Caustic Smog Potion",0,"",30
+9073,"Caustic Smog Potion",0,"",5
 4574,"Cavalier Two-hander",0,"",45
 149900,"Caverndeep Trudgers",0,"",3
 1096,"Cedar Walking Stick",0,"",11
@@ -1003,7 +1002,7 @@
 2200,"Ceremonial Leather Gloves",0,"",31
 890,"Ceremonial Leather Harness",0,"",5
 1060,"Ceremonial Leather Loincloth",0,"",28
-28632,"Cerulean Dye",0,"",315
+28630,"Cerulean Dye",0,"",366
 3890,"Cerulean Ring",0,"",44
 19899,"Cerulean Talisman",0,"",22
 4700,"Chainmail Armor",0,"",7
@@ -1041,12 +1040,12 @@
 2000,"Charger's Handwraps",0,"",17
 690,"Charger's Pants",0,"",34
 1000,"Charger's Shield",0,"",7
-5,"Charred Wolf Meat",0,"",561
+5,"Charred Wolf Meat",0,"",416
 2000,"Cheap Beer",0,"",29
 147,"Cheap Blunderbuss",0,"",9
 10000,"Cheetah Hide Grips",0,"",5
 121,"Chef's Knife",0,"",2
-188,"Cherry Grog",0,"",35
+188,"Cherry Grog",0,"",32
 26598,"Chesterfall Musket",0,"",18
 7265,"Chief Brigadier Armor",0,"",15
 4959,"Chief Brigadier Boots",0,"",6
@@ -1067,18 +1066,18 @@
 10800,"Chieftain's Headdress",0,"",37
 12222,"Chieftain's Leggings",0,"",20
 10300,"Chieftain's Shoulders",0,"",20
-1378,"Chillwind E'ko",0,"",275
+1378,"Chillwind E'ko",0,"",270
 22500,"Chimaera Hide Legs",0,"",2
-888,"Chimera Leather",0,"",892
+927,"Chimera Leather",0,"",619
 16900,"Chimeric Boots",0,"",38
 26000,"Chimeric Leggings",0,"",16
 32255,"Chimeric Vest",0,"",33
-18,"Chipped Bear Tooth",0,"",12
-45,"Chipped Boar Tusk",0,"",19
+18,"Chipped Bear Tooth",0,"",11
+45,"Chipped Boar Tusk",0,"",4
 100,"Chipped Cirrusfly Stinger",0,"",5
 7,"Chipped Claw",0,"",9
-350,"Chipped Gorilla Tooth",0,"",36
-100,"Chipped Ogre Teeth",0,"",21
+350,"Chipped Gorilla Tooth",0,"",37
+100,"Chipped Ogre Teeth",0,"",28
 522,"Chipped Quarterstaff",0,"",6
 799918,"Chromatic Cloak",0,"",4
 24995,"Chromatic Robe",0,"",1
@@ -1093,7 +1092,7 @@
 11000,"Chromite Legplates",0,"",19
 9900,"Chromite Pauldrons",0,"",7
 11290,"Chromite Shield",0,"",6
-240,"Chunk of Boar Meat",0,"",9928
+225,"Chunk of Boar Meat",0,"",8913
 32075,"Cindercloth Boots",0,"",38
 42568,"Cindercloth Cloak",0,"",22
 20519,"Cindercloth Gloves",0,"",11
@@ -1102,20 +1101,20 @@
 42000,"Cindercloth Robe",0,"",46
 68968,"Cindercloth Vest",0,"",5
 3000,"Circlet of the Order",0,"",4
-979,"Citrine",0,"",81
+10500,"Citrine",0,"",141
 153387,"City Guard's Tarnished Blade",0,"",5
 65000,"Clack's Claw",0,"",1
 310,"Clam Chowder",0,"",24
-997,"Clam Linguine",0,"",3262
-79,"Clam Meat",0,"",2293
-1199,"Clamlette Surprise",0,"",303
+997,"Clam Linguine",0,"",3272
+80,"Clam Meat",0,"",2219
+1000,"Clamlette Surprise",0,"",534
 48000,"Claw of the Shadowmancer",0,"",35
 10000,"Clay Ring",0,"",30
 4890,"Claymore",0,"",6
-90,"Clean Fishbones",0,"",25
+90,"Clean Fishbones",0,"",27
 9898,"Cleaver",0,"",5
-9649,"Cleric's Elixir",0,"",121
-402,"Clever Poultice",0,"",36
+9648,"Cleric's Elixir",0,"",98
+402,"Clever Poultice",0,"",46
 78302,"Cliff Jumpers",0,"",2
 1499997,"Cloak of Earth and Sky",0,"",3
 123300,"Cloak of Fire",0,"",5
@@ -1160,16 +1159,16 @@
 12038,"Clout Mace",0,"",10
 1544,"Club",0,"",31
 303900,"Clutchlord's Grips",0,"",1
-400,"Coal",0,"",1836
-146,"Coarse Blasting Powder",0,"",368
-76,"Coarse Dynamite",0,"",277
-608,"Coarse Gorilla Hair",0,"",578
-400,"Coarse Grinding Stone",0,"",1716
-228,"Coarse Sharpening Stone",0,"",762
+440,"Coal",0,"",1129
+140,"Coarse Blasting Powder",0,"",606
+76,"Coarse Dynamite",0,"",255
+608,"Coarse Gorilla Hair",0,"",576
+400,"Coarse Grinding Stone",0,"",595
+227,"Coarse Sharpening Stone",0,"",771
 10100,"Coarse Snuff",0,"",5
-129,"Coarse Stone",0,"",4559
-10,"Coarse Thread",0,"",3681
-177,"Coarse Weightstone",0,"",191
+128,"Coarse Stone",0,"",4283
+11,"Coarse Thread",0,"",2521
+175,"Coarse Weightstone",0,"",207
 145099,"Cobalt Crusher",0,"",10
 4898,"Cobalt Ring",0,"",47
 5598,"Cockroach",0,"",15
@@ -1200,12 +1199,12 @@
 498,"Common Gray Shirt",0,"",21
 635,"Common White Shirt",0,"",2
 200,"Commoner's Sword",0,"",9
-86,"Commonplace Herb Seeds",0,"",342
-79997,"Compact Critter Carrier",0,"",21
+86,"Commonplace Herb Seeds",0,"",372
+79997,"Compact Critter Carrier",0,"",18
 7500,"Compact Harvest Reaper Kit",0,"",58
 385,"Compact Shotgun",0,"",68
 259897,"Compound Gloves",0,"",7
-2980,"Condensed Mana Fragment",0,"",48
+2980,"Condensed Mana Fragment",0,"",42
 1794,"Conjurer's Bracers",0,"",48
 3530,"Conjurer's Breeches",0,"",48
 1890,"Conjurer's Cinch",0,"",61
@@ -1219,11 +1218,11 @@
 3783,"Conjurer's Vest",0,"",33
 26000,"Conk Hammer",0,"",24
 39999,"Construct's Grips",0,"",30
-1496,"Cooked Crab Claw",0,"",571
-300,"Cooked Glossy Mightfish",0,"",1883
-1950,"Cookie's Feast",0,"",33
+1496,"Cooked Crab Claw",0,"",525
+300,"Cooked Glossy Mightfish",0,"",1504
+1980,"Cookie's Feast",0,"",23
 1400,"Copper Axe",0,"",5
-300,"Copper Bar",0,"",7409
+339,"Copper Bar",0,"",4728
 7030,"Copper Battle Axe",0,"",19
 100,"Copper Bracers",0,"",16
 475,"Copper Chain Belt",0,"",280
@@ -1233,14 +1232,14 @@
 4899,"Copper Claymore",0,"",39
 5000,"Copper Dagger",0,"",14
 1200,"Copper Mace",0,"",3
-1267,"Copper Modulator",0,"",480
-279,"Copper Ore",0,"",8202
+1260,"Copper Modulator",0,"",446
+295,"Copper Ore",0,"",4239
 1570,"Copper Rod",0,"",10
 1100,"Copper Shortsword",0,"",13
-477,"Copper Tube",0,"",398
+450,"Copper Tube",0,"",546
 7000,"Coral Band",0,"",26
 24097,"Cord of Elements",0,"",103
-535,"Core of Earth",0,"",1125
+534,"Core of Earth",0,"",1259
 30523,"Corpse Harvester",0,"",35
 199998,"Corpseshroud",0,"",5
 12500,"Corroded Handguards",0,"",22
@@ -1258,12 +1257,12 @@
 18200,"Councillor's Tunic",0,"",69
 16000,"Cow King's Hide",0,"",18
 30000,"Cowl of Necromancy",0,"",3
-1894,"Coyote Meat",0,"",167
-1895,"Coyote Steak",0,"",1461
-400,"Crab Cake",0,"",648
+1894,"Coyote Meat",0,"",181
+1894,"Coyote Steak",0,"",1355
+400,"Crab Cake",0,"",476
 28,"Cracked Bill",0,"",15
 2500,"Cracked Buckler",0,"",10
-570,"Cracked Crab Pincer",0,"",5
+570,"Cracked Crab Pincer",0,"",6
 15,"Cracked Egg Shells",0,"",2
 1000,"Cracked Leather Belt",0,"",30
 1000,"Cracked Leather Boots",0,"",61
@@ -1276,9 +1275,9 @@
 220,"Cracked Silithid Shell",0,"",22
 519,"Cracked Sledge",0,"",23
 80,"Cracked Windstone",0,"",46
-4,"Crafted Heavy Shot",0,"",36584
-1,"Crafted Light Shot",0,"",31786
-5,"Crafted Solid Shot",0,"",10029
+4,"Crafted Heavy Shot",0,"",38234
+1,"Crafted Light Shot",0,"",28786
+4,"Crafted Solid Shot",0,"",11078
 5552,"Craftsman's Monocle",0,"",46
 15,"Craftsman's Writ: Advanced Target Dummy",0,"",24
 100,"Craftsman's Writ: Arcanite Skeleton Key",0,"",91
@@ -1432,14 +1431,14 @@
 60,"Craftsman's Writ: Wizardweave Turban",0,"",83
 150,"Crag Boar Rib",0,"",895
 10000,"Cranial Thumper",0,"",5
-1000,"Crawler Claw",0,"",137
-319,"Crawler Meat",0,"",712
+400,"Crawler Claw",0,"",210
+300,"Crawler Meat",0,"",647
 25999,"Crescent Edge",0,"",26
 8800,"Crested Buckler",0,"",10
 41900,"Crested Heater Shield",0,"",3
 347300,"Crested Scepter",0,"",1
-3499,"Cresting Charm",0,"",348
-50,"Crimson Lotus",0,"",17
+3499,"Cresting Charm",0,"",661
+50,"Crimson Lotus",0,"",16
 2220,"Crimson Silk Belt",0,"",6
 2680,"Crimson Silk Cloak",0,"",38
 9900,"Crimson Silk Gloves",0,"",17
@@ -1448,10 +1447,10 @@
 2900,"Crimson Silk Shoulders",0,"",17
 2046,"Crimson Silk Vest",0,"",146
 6499,"Crimson Snake",0,"",19
-51,"Crisp Spider Meat",0,"",1646
-3,"Crisp Spring Water",0,"",94
-600,"Crispy Bat Wing",0,"",122
-138,"Crispy Lizard Tail",0,"",554
+50,"Crisp Spider Meat",0,"",1894
+3,"Crisp Spring Water",0,"",115
+599,"Crispy Bat Wing",0,"",162
+138,"Crispy Lizard Tail",0,"",592
 1050,"Crochet Belt",0,"",8
 2400,"Crochet Boots",0,"",4
 1600,"Crochet Bracers",0,"",9
@@ -1460,9 +1459,9 @@
 229899,"Crochet Hat",0,"",15
 3000,"Crochet Shoulderpads",0,"",4
 2310,"Crochet Vest",0,"",6
-439,"Crocolisk Gumbo",0,"",428
-97,"Crocolisk Meat",0,"",947
-440,"Crocolisk Steak",0,"",758
+439,"Crocolisk Gumbo",0,"",365
+76,"Crocolisk Meat",0,"",965
+440,"Crocolisk Steak",0,"",324
 90000,"Crooked Staff",0,"",2
 3897,"Cross Dagger",0,"",49
 399,"Cross-stitched Belt",0,"",5
@@ -1480,7 +1479,7 @@
 124,"Crude Scope",0,"",59
 997,"Crude Throwing Axe",0,"",16
 700,"Crumpled Note",0,"",10
-100197,"Crunchy Frog",0,"",11
+100197,"Crunchy Frog",0,"",18
 12589,"Crusader Bow",0,"",49
 12099,"Crusader's Armguards",0,"",26
 19778,"Crusader's Armor",0,"",26
@@ -1493,19 +1492,19 @@
 1260,"Crusader's Mace",0,"",25
 14000,"Crusader's Pauldrons",0,"",17
 19900,"Crusader's Shield",0,"",17
-1507,"Crusaders' Square Postbox Key",0,"",11
+1507,"Crusaders' Square Postbox Key",0,"",13
 12090,"Crushing Maul",0,"",10
 33333,"Crushridge Bindings",0,"",8
 100,"Crusted Bandages",0,"",4
 25000,"Cryptbone Staff",0,"",5
-3759,"Crystal Basilisk Spine",0,"",671
+3697,"Crystal Basilisk Spine",0,"",798
 30041,"Crystal Starfire Medallion",0,"",4
 48099,"Crystal Sword",0,"",91
-444,"Crystal Vial",0,"",28941
-4600,"Crystallized Mana Shard",0,"",35
+444,"Crystal Vial",0,"",12860
+4600,"Crystallized Mana Shard",0,"",29
 150,"Crystallized Note",0,"",7
 298,"Crystallized Note",0,"",4
-761,"Crystallized Shard",0,"",25
+700,"Crystallized Shard",0,"",22
 40000,"Crystalpine Stinger",0,"",3
 1955,"Cudgel",0,"",24
 399,"Cuergo's Gold",0,"",9
@@ -1515,21 +1514,21 @@
 16300,"Cuirboulli Bracers",0,"",1
 143484,"Cuirboulli Gloves",0,"",1
 18803,"Cultist's Cuffs",0,"",2
-100,"Cured Ham Steak",0,"",395
-1199,"Cured Heavy Hide",0,"",370
+100,"Cured Ham Steak",0,"",376
+1236,"Cured Heavy Hide",0,"",272
 4200,"Cured Leather Bracers",0,"",1
 4700,"Cured Leather Gloves",0,"",1
 19800,"Cured Leather Pants",0,"",4
-295,"Cured Light Hide",0,"",1322
-2447,"Cured Medium Hide",0,"",421
-62000,"Cured Rugged Hide",0,"",781
-1247,"Cured Thick Hide",0,"",1333
-450,"Curiously Tasty Omelet",0,"",128
+250,"Cured Light Hide",0,"",843
+2430,"Cured Medium Hide",0,"",752
+63598,"Cured Rugged Hide",0,"",715
+1275,"Cured Thick Hide",0,"",847
+448,"Curiously Tasty Omelet",0,"",265
 30000,"Curve-bladed Ripper",0,"",23
 376,"Curved Basilisk Claw",0,"",70
 793,"Curved Dagger",0,"",161
-606,"Curved Raptor Talon",0,"",39
-655,"Curved Yellow Bill",0,"",19
+606,"Curved Raptor Talon",0,"",31
+655,"Curved Yellow Bill",0,"",18
 4090,"Cutlass",0,"",13
 2000,"Cutthroat's Armguards",0,"",28
 3740,"Cutthroat's Belt",0,"",23
@@ -1542,7 +1541,7 @@
 4000,"Cutthroat's Pants",0,"",21
 4000,"Cutthroat's Vest",0,"",18
 10000,"Dacian Falx",0,"",1
-19,"Dalaran Sharp",0,"",166
+13,"Dalaran Sharp",0,"",160
 257,"Dalaran Wizard's Robe",0,"",24
 16699,"Dalewind Trousers",0,"",11
 100,"Damaged Elemental Bracer",0,"",6
@@ -1552,15 +1551,15 @@
 35579,"Dark Espadon",0,"",37
 69940,"Dark Green Wedding Hanbok",0,"",5
 339995,"Dark Hooded Cape",0,"",2
-297,"Dark Iron Ale Mug",0,"",325
+297,"Dark Iron Ale Mug",0,"",330
 12500,"Dark Iron Baby Booties",0,"",4
-49728,"Dark Iron Bar",0,"",834
-20000,"Dark Iron Bomb",0,"",36
+49728,"Dark Iron Bar",0,"",805
+20000,"Dark Iron Bomb",0,"",43
 4000000,"Dark Iron Brazier",0,"",3
 3500,"Dark Iron Leather",0,"",12
-5205,"Dark Iron Ore",0,"",4061
+4769,"Dark Iron Ore",0,"",4188
 1600000,"Dark Iron Pulverizer",0,"",3
-109,"Dark Iron Residue",0,"",11574
+103,"Dark Iron Residue",0,"",11510
 505050,"Dark Iron Rifle",0,"",1
 19000,"Dark Keeper Key",0,"",35
 850,"Dark Leather Belt",0,"",98
@@ -1571,10 +1570,10 @@
 4000,"Dark Leather Tunic",0,"",120
 70099,"Dark Phantom Cape",0,"",8
 4098,"Dark Purple Berries",0,"",10
-27500,"Dark Rune",0,"",800
+24399,"Dark Rune",0,"",887
 2800,"Dark Silk Shirt",0,"",32
 129900,"Dark Whelpling",0,"",15
-1000,"Darkclaw Lobster",0,"",2872
+1000,"Darkclaw Lobster",0,"",2877
 10390,"Darkmist Armor",0,"",25
 6800,"Darkmist Bands",0,"",12
 4500,"Darkmist Boots",0,"",12
@@ -1588,15 +1587,15 @@
 4545,"Darkmist Wizard Hat",0,"",23
 10386,"Darkmist Wraps",0,"",24
 219999,"Darkmoon Flower",0,"",7
-443,"Darkmoon Special Reserve",0,"",44
+443,"Darkmoon Special Reserve",0,"",46
 68899,"Darkmoon Storage Box",0,"",7
 459900,"Darkrune Breastplate",0,"",4
 274999,"Darkrune Gauntlets",0,"",7
 309999,"Darkrune Helm",0,"",6
-458,"Darkshore Grouper",0,"",264
+458,"Darkshore Grouper",0,"",261
 7700,"Darksteel Bastard Sword",0,"",3
 34799,"Darkweave Breeches",0,"",17
-22,"Darnassian Bleu",0,"",227
+22,"Darnassian Bleu",0,"",233
 1829000,"Dawn Armor",0,"",25
 409999,"Dawn Treaders",0,"",6
 448999,"Dazzling Longsword",0,"",8
@@ -1604,37 +1603,37 @@
 5795,"Deadly Blunderbuss",0,"",212
 9595,"Deadly Bronze Poniard",0,"",8
 7864,"Deadly Kris",0,"",81
-8599,"Deadly Scope",0,"",17
+9398,"Deadly Scope",0,"",11
 99999,"Deadman Cleaver",0,"",6
 70100,"Deadman Club",0,"",1
 18044,"Deadwood Sledge",0,"",12
 310200,"Deanship Claymore",0,"",6
 2000,"Death Bindings",0,"",46
 30000,"Death Howl's Guise",0,"",1
-5799,"Death Lotus",0,"",1267
+5498,"Death Lotus",0,"",1323
 75000,"Death Striker",0,"",17
 289997,"Death's Head Vestment",0,"",5
 57095,"Deathblow",0,"",5
 220000,"Deathcrawler's Chest",0,"",4
 149998,"Deathmaw's Guise",0,"",5
-99,"Deathweed",0,"",1556
+98,"Deathweed",0,"",1352
 2486,"Decapitating Sword",0,"",56
 8600,"Decaying Flesh Belt",0,"",4
 139,"Deckhand's Shirt",0,"",22
-2188,"Decoded Twilight Text",0,"",26
-3510,"Decoded Twilight Text",0,"",19
-5892,"Decoded Twilight Text",0,"",29
+2188,"Decoded Twilight Text",0,"",27
+3510,"Decoded Twilight Text",0,"",17
+5892,"Decoded Twilight Text",0,"",31
 3900,"Decoded Twilight Text",0,"",17
-800,"Decoded Twilight Text",0,"",5
-3200,"Decoded Twilight Text",0,"",8
+3200,"Decoded Twilight Text",0,"",9
+800,"Decoded Twilight Text",0,"",2
 800,"Decoded Twilight Text",0,"",3
-100,"Decomposed Boot",0,"",36
+100,"Decomposed Boot",0,"",35
 189800,"Deed to Thandol Span",0,"",1
 109998,"Deep Flora Bindings",0,"",1
-243,"Deep Fried Plantains",0,"",417
+225,"Deep Fried Plantains",0,"",429
 31100,"Deepdive Helmet",0,"",11
 71993,"Deepfury Bracers",0,"",19
-268,"Deeprock Salt",0,"",1419
+274,"Deeprock Salt",0,"",819
 3500,"Deepwood Bracers",0,"",17
 1900,"Defender Boots",0,"",29
 899,"Defender Bracers",0,"",31
@@ -1652,11 +1651,11 @@
 10000,"Defias Rapier",0,"",5
 7000,"Deflecting Tower",0,"",9
 1800,"Deft Stiletto",0,"",21
-270097,"Delicate Arcanite Converter",0,"",6
-75,"Delicate Feather",0,"",14
-628,"Delicate Insect Wing",0,"",101
-328,"Delicate Ribcage",0,"",22
-50,"Delicious Cave Mold",0,"",65
+279999,"Delicate Arcanite Converter",0,"",47
+75,"Delicate Feather",0,"",13
+628,"Delicate Insect Wing",0,"",107
+328,"Delicate Ribcage",0,"",23
+50,"Delicious Cave Mold",0,"",73
 34000,"Demon Band",0,"",9
 75000,"Demon Blade",0,"",44
 949999,"Demon Forged Breastplate",0,"",11
@@ -1668,20 +1667,20 @@
 6400000,"Demonheart Leggings",0,"",9
 3200000,"Demonheart Spaulders",0,"",10
 45098,"Demonic Bone Ring",0,"",23
-4900,"Demonic Figurine",0,"",13
-24000,"Demonsage",0,"",3671
+4900,"Demonic Figurine",0,"",12
+23591,"Demonsage",0,"",3209
 54050,"Demonslayer",0,"",8
 72400,"Demonstrike Emblem",0,"",3
 89999,"Den Champion's Binding",0,"",2
 2800,"Denmother's Hide",0,"",4
-1693,"Dense Blasting Powder",0,"",1175
-2819,"Dense Dynamite",0,"",127
-3800,"Dense Grinding Stone",0,"",1496
-1164,"Dense Sharpening Stone",0,"",1507
+1800,"Dense Blasting Powder",0,"",1051
+2819,"Dense Dynamite",0,"",141
+3695,"Dense Grinding Stone",0,"",1180
+1175,"Dense Sharpening Stone",0,"",1954
 30000,"Dense Shortbow",0,"",5
-782,"Dense Stone",0,"",6850
+800,"Dense Stone",0,"",4750
 99800,"Dense Triangle Mace",0,"",3
-1149,"Dense Weightstone",0,"",3117
+1135,"Dense Weightstone",0,"",4486
 4220,"Dented Buckler",0,"",29
 2460000,"Depleted Thorium Sabatons",0,"",2
 4000,"Depleted Windstone",0,"",18
@@ -1699,21 +1698,21 @@
 10448,"Desert Ring",0,"",56
 20000,"Desperado Cape",0,"",1
 5779800,"Destiny",0,"",12
-839,"Deviate Fish",0,"",884
-60,"Deviate Scale",0,"",3247
+800,"Deviate Fish",0,"",893
+59,"Deviate Scale",0,"",3246
 36222,"Deviate Scale Belt",0,"",30
 2855,"Deviate Scale Cloak",0,"",109
 6644,"Deviate Scale Gloves",0,"",7
 116098,"Devilsaur Gauntlets",0,"",59
-7499,"Devilsaur Leather",0,"",1426
+7049,"Devilsaur Leather",0,"",1267
 243999,"Devilsaur Leggings",0,"",45
 21599,"Devout Belt",0,"",68
 21900,"Devout Bracers",0,"",142
 23098,"Devout Gloves",0,"",152
 50198,"Diamond Hammer",0,"",18
 25928,"Diamond-Tip Bludgeon",0,"",51
-239,"Dig Rat",0,"",288
-100,"Dig Rat Stew",0,"",64
+239,"Dig Rat",0,"",277
+100,"Dig Rat Stew",0,"",56
 370000,"Digmaster 5000",0,"",7
 47095,"Dimensional Blade",0,"",70
 124999,"Dimensional Ripper - Everlook",0,"",23
@@ -1723,7 +1722,7 @@
 310000,"Direwing Legguards",0,"",14
 900,"Dirk",0,"",66
 335,"Dirty Blunderbuss",0,"",7
-300,"Dirty Kodo Scale",0,"",4
+300,"Dirty Kodo Scale",0,"",3
 1399,"Dirty Leather Belt",0,"",29
 2435,"Dirty Leather Boots",0,"",28
 3209,"Dirty Leather Bracers",0,"",32
@@ -1739,12 +1738,12 @@
 100,"Disciple's Sash",0,"",4
 550,"Disciple's Stein",0,"",25
 330,"Disciple's Vest",0,"",32
-58,"Discolored Fang",0,"",55
-333,"Discolored Healing Potion",0,"",294
+58,"Discolored Fang",0,"",54
+333,"Discolored Healing Potion",0,"",284
 1190,"Discombobulator Ray",0,"",131
 180098,"Disgusting Oozeling",0,"",31
 52249,"Dissolved Locket",0,"",1
-16940,"Distilled Firewater",0,"",1726
+15999,"Distilled Firewater",0,"",1590
 99999,"Divine Warblade",0,"",7
 31663,"Diviner Long Staff",0,"",31
 2098,"Dokebi Boots",0,"",15
@@ -1775,8 +1774,8 @@
 674,"Double-Stitched Woolen Shoulders",0,"",103
 2,"Draco-Incarcinatrix 900",0,"",7
 48411,"Dragon Finger",0,"",116
-6969,"Dragonbreath Chili",0,"",2140
-4053,"Dragonfire Potion",0,"",278
+6652,"Dragonbreath Chili",0,"",2180
+3853,"Dragonfire Potion",0,"",301
 9089,"Dragonmaw Battle Shroud",0,"",2
 2400,"Dragonmaw Chain Boots",0,"",1
 18700,"Dragonscale Band",0,"",37
@@ -1786,40 +1785,39 @@
 29000,"Drakesfire Epaulets",0,"",22
 305900,"Drakewing Bands",0,"",2
 1550,"Dran's Ripple Delivery",0,"",3
-585,"Draught of Detect Demon",0,"",188
-180,"Draught of Detect Lesser Invisibility",0,"",111
-300,"Draught of Detect Undead",0,"",416
-849,"Draught of Dream Vision",0,"",114
-1698,"Draught of Greater Water Breathing",0,"",116
-4500,"Draught of Water Breathing",0,"",95
-2399,"Draught of Water Walking",0,"",6019
+570,"Draught of Detect Demon",0,"",222
+180,"Draught of Detect Lesser Invisibility",0,"",104
+300,"Draught of Detect Undead",0,"",398
+749,"Draught of Dream Vision",0,"",117
+1698,"Draught of Greater Water Breathing",0,"",107
+4500,"Draught of Water Breathing",0,"",61
+2399,"Draught of Water Walking",0,"",4018
 25900,"Dreadblade",0,"",43
 21797,"Dreadmist Belt",0,"",124
 21740,"Dreadmist Bracers",0,"",89
 21500,"Dreadmist Wraps",0,"",94
 35000,"Dreadscorn's Spaulders",0,"",1
 85500,"Dreadwhisper's Touch",0,"",1
-2788,"Dream Dust",0,"",1944
+2787,"Dream Dust",0,"",2797
 5100000,"Dream's Divide",0,"",5
 23950,"Dreambough Wand",0,"",22
 3069,"Dreamer's Belt",0,"",8
-4250,"Dreamfoil",0,"",7115
-272,"Dreamless Sleep Potion",0,"",102
+4430,"Dreamfoil",0,"",3627
+272,"Dreamless Sleep Potion",0,"",100
 77777,"Dreamsinger Legguards",0,"",6
 59995,"Dreamslayer",0,"",7
 35000,"Dreamwalker Armor",0,"",8
 31085,"Dreamweave Circlet",0,"",36
 15995,"Dreamweave Gloves",0,"",53
 25892,"Dreamweave Vest",0,"",70
-34,"Dried Bat Blood",0,"",8
-226,"Dried King Bolete",0,"",807
-890,"Dried Scorpid Carapace",0,"",22
+34,"Dried Bat Blood",0,"",6
+224,"Dried King Bolete",0,"",577
+890,"Dried Scorpid Carapace",0,"",21
 50000,"Driftwood Club",0,"",5
 583,"Dripping Spider Mandible",0,"",109
 1150000,"Drums of Glory",0,"",5
 1100,"Dry Hardened Barnacle",0,"",32
-220,"Dry Pork Ribs",0,"",264
-100,"Dry Scorpid Eye",0,"",1
+219,"Dry Pork Ribs",0,"",273
 40000,"Dull Blade",0,"",2
 366,"Dull Elemental Bracer",0,"",10
 92,"Dull Kodo Tooth",0,"",5
@@ -1853,13 +1851,13 @@
 3999,"Dusky Leather Armor",0,"",46
 3925,"Dusky Leather Leggings",0,"",52
 7599,"Dust Bowl",0,"",2
-29,"Dust of Decay",0,"",2553
-169,"Dust of Deterioration",0,"",1616
+29,"Dust of Decay",0,"",2267
+165,"Dust of Deterioration",0,"",2096
 490000,"Dwarven Hand Cannon",0,"",18
 740,"Dwarven Hatchet",0,"",108
 4408,"Dwarven Magestaff",0,"",85
-25,"Dwarven Mild",0,"",196
-420,"Eagle Eye",0,"",13
+24,"Dwarven Mild",0,"",204
+420,"Eagle Eye",0,"",6
 15587,"Eagle Owl",0,"",26
 3500000,"Eaglehorn Long Bow",0,"",1
 26398,"Earthborn Kilt",0,"",12
@@ -1879,7 +1877,7 @@
 27000,"Earthenweave Leggings",0,"",13
 29000,"Earthenweave Mantle",0,"",7
 22900,"Earthenweave Vest",0,"",28
-25,"Earthroot",0,"",5517
+26,"Earthroot",0,"",4421
 13970,"Ebon Scimitar",0,"",61
 30268,"Ebon Shiv",0,"",72
 25940,"Ebonclaw Reaver",0,"",74
@@ -1897,7 +1895,7 @@
 31075,"Edge of Winter",0,"",15
 1373,"Edged Bastard Sword",0,"",78
 99500,"Edgemaster's Handguards",0,"",12
-488,"Egg Nog",0,"",301
+488,"Egg Nog",0,"",298
 899,"Eggscilloscope Prototype",0,"",6
 19700,"Eidolon Cloak",0,"",11
 22900,"Eidolon Talisman",0,"",25
@@ -1918,7 +1916,7 @@
 2685,"Elder's Pants",0,"",42
 3300,"Elder's Robe",0,"",47
 1560,"Elder's Sash",0,"",27
-1066,"Elders' Square Postbox Key",0,"",27
+1064,"Elders' Square Postbox Key",0,"",30
 2490000,"Elderwild Pants",0,"",3
 1609999,"Elderwild Waistcord",0,"",3
 18000,"Elegant Belt",0,"",36
@@ -1932,58 +1930,58 @@
 29969,"Elegant Robes",0,"",22
 29999,"Elegant Scepter",0,"",21
 30000,"Elegant Tunic",0,"",17
-1740,"Elegant Writing Tool",0,"",24
-15975,"Elemental Air",0,"",648
-17097,"Elemental Earth",0,"",2464
-1600,"Elemental Fire",0,"",1586
-150000,"Elemental Flux",0,"",3
+1740,"Elegant Writing Tool",0,"",27
+15170,"Elemental Air",0,"",695
+16996,"Elemental Earth",0,"",2395
+1702,"Elemental Fire",0,"",1055
 3005000,"Elemental Mage Staff",0,"",5
 19999,"Elemental Raiment",0,"",20
-48959,"Elemental Sharpening Stone",0,"",468
-716,"Elemental Water",0,"",589
+48959,"Elemental Sharpening Stone",0,"",592
+699,"Elemental Water",0,"",648
 3707771,"Elementals Deck",0,"",9
 50000,"Elite Shoulders",0,"",5
-798,"Elixir of Agility",0,"",826
-13046,"Elixir of Brute Force",0,"",192
-16990,"Elixir of Cunning",0,"",169
-875,"Elixir of Defense",0,"",2898
-10999,"Elixir of Ferocity",0,"",174
-894,"Elixir of Fire Power",0,"",1448
-2269,"Elixir of Fortitude",0,"",965
-1099,"Elixir of Giant Growth",0,"",304
-1971,"Elixir of Greater Agility",0,"",1529
-1664,"Elixir of Greater Defense",0,"",872
-4954,"Elixir of Greater Fortitude",0,"",823
-4037,"Elixir of Greater Intellect",0,"",450
-6969,"Elixir of Greater Spirit",0,"",511
-6461,"Elixir of Greater Strength",0,"",2676
-5489,"Elixir of Holy Power",0,"",1029
-1094,"Elixir of Intellect",0,"",179
-1040,"Elixir of Lesser Agility",0,"",724
-845,"Elixir of Lesser Defense",0,"",1801
-769,"Elixir of Lesser Fortitude",0,"",422
-1045,"Elixir of Lesser Intellect",0,"",268
-536,"Elixir of Lesser Spirit",0,"",1653
-850,"Elixir of Minor Agility",0,"",967
-6,"Elixir of Minor Defense",0,"",4594
-199,"Elixir of Minor Force",0,"",3837
-63,"Elixir of Minor Fortitude",0,"",1697
-284,"Elixir of Minor Spirit",0,"",972
-149,"Elixir of Minor Strength",0,"",2359
-9400,"Elixir of Nature Power",0,"",1511
-393,"Elixir of Ogre Strength",0,"",1771
-17300,"Elixir of Sages",0,"",96
-7105,"Elixir of Shadow Power",0,"",1185
-1188,"Elixir of Spirit",0,"",445
-1473,"Elixir of Strength",0,"",1647
-12474,"Elixir of the Grizzly",0,"",259
-4900,"Elixir of the Mongoose",0,"",2065
-15900,"Elixir of the Owl",0,"",1332
-7548,"Elixir of the Phalanx",0,"",1902
-8644,"Elixir of the Sages",0,"",1124
-14900,"Elixir of the Whale",0,"",103
-14394,"Elixir of Wicked Regeneration",0,"",784
-99,"Elixir of Wisdom",0,"",609
+898,"Elixir of Agility",0,"",589
+13046,"Elixir of Brute Force",0,"",240
+16990,"Elixir of Cunning",0,"",204
+875,"Elixir of Defense",0,"",2218
+10999,"Elixir of Ferocity",0,"",94
+875,"Elixir of Fire Power",0,"",1692
+2268,"Elixir of Fortitude",0,"",1311
+4729,"Elixir of Frost Power",0,"",14
+1099,"Elixir of Giant Growth",0,"",226
+2077,"Elixir of Greater Agility",0,"",1552
+1664,"Elixir of Greater Defense",0,"",959
+4940,"Elixir of Greater Fortitude",0,"",849
+4042,"Elixir of Greater Intellect",0,"",519
+6969,"Elixir of Greater Spirit",0,"",527
+6377,"Elixir of Greater Strength",0,"",2517
+5490,"Elixir of Holy Power",0,"",911
+1093,"Elixir of Intellect",0,"",140
+1039,"Elixir of Lesser Agility",0,"",697
+816,"Elixir of Lesser Defense",0,"",1676
+768,"Elixir of Lesser Fortitude",0,"",443
+1045,"Elixir of Lesser Intellect",0,"",266
+536,"Elixir of Lesser Spirit",0,"",1534
+899,"Elixir of Minor Agility",0,"",761
+5,"Elixir of Minor Defense",0,"",4519
+199,"Elixir of Minor Force",0,"",3853
+45,"Elixir of Minor Fortitude",0,"",1621
+284,"Elixir of Minor Spirit",0,"",1025
+86,"Elixir of Minor Strength",0,"",2548
+9400,"Elixir of Nature Power",0,"",1102
+393,"Elixir of Ogre Strength",0,"",1715
+17300,"Elixir of Sages",0,"",135
+7092,"Elixir of Shadow Power",0,"",2147
+1188,"Elixir of Spirit",0,"",438
+1473,"Elixir of Strength",0,"",1628
+12474,"Elixir of the Grizzly",0,"",487
+5172,"Elixir of the Mongoose",0,"",1271
+15900,"Elixir of the Owl",0,"",1070
+7550,"Elixir of the Phalanx",0,"",1112
+8543,"Elixir of the Sages",0,"",1070
+14699,"Elixir of the Whale",0,"",266
+14393,"Elixir of Wicked Regeneration",0,"",857
+99,"Elixir of Wisdom",0,"",521
 282866,"Elunar Longstaff",0,"",4
 19400,"Elunarian Belt",0,"",18
 33098,"Elunarian Boots",0,"",17
@@ -2049,28 +2047,28 @@
 26377,"Emerald Shield",0,"",27
 18100,"Emerald Vambraces",0,"",48
 1740,"Empty Barrel",0,"",19
-2200,"Empty Dew Gland",0,"",91
+2200,"Empty Dew Gland",0,"",87
 169,"Empty Hip Flask",0,"",13
 3000,"Empty Sea Snail Shell",0,"",1
-850,"Empty Venom Sac",0,"",30
-8,"Empty Vial",0,"",1520
+850,"Empty Venom Sac",0,"",27
+15,"Empty Vial",0,"",22229
 2500,"Empty Wallet",0,"",7
 5533,"Enamelled Broadsword",0,"",17
 275580,"Enchanted Battlehammer",0,"",8
 10099,"Enchanted Kodo Bracers",0,"",8
-14144,"Enchanted Leather",0,"",709
-250,"Enchanted Lute",0,"",131
+14136,"Enchanted Leather",0,"",730
+285,"Enchanted Lute",0,"",105
 17899,"Enchanted Mageweave Pouch",0,"",159
 59998,"Enchanted Runecloth Bag",0,"",10
 1287,"Enchanted Sea Kelp",0,"",14
-12499,"Enchanted Thorium Bar",0,"",873
+12490,"Enchanted Thorium Bar",0,"",800
 1499,"Enchanted Thorium Platemail",0,"",17
 49,"Enchanted Thorium Platemail",0,"",24
 7585,"Enchanted Thorium Platemail",0,"",5
-133,"Enchanted Water",0,"",931
+133,"Enchanted Water",0,"",926
 4775,"Enchanter's Cowl",0,"",38
 256999,"Enchantresses' Spire",0,"",8
-2299,"Encrypted Twilight Text",0,"",836
+2298,"Encrypted Twilight Text",0,"",798
 2053,"Enduring Belt",0,"",7
 4197,"Enduring Boots",0,"",8
 2700,"Enduring Bracers",0,"",5
@@ -2083,7 +2081,7 @@
 8500,"Enduring Pauldrons",0,"",9
 7600,"Enduring Shield",0,"",8
 19900,"Energy Cloak",0,"",3
-2543,"Engineer's Ink",0,"",80
+2543,"Engineer's Ink",0,"",40
 3300,"Engineering Gloves",0,"",1
 22098,"Engraved Boots",0,"",79
 18067,"Engraved Bracers",0,"",55
@@ -2096,17 +2094,17 @@
 18700,"Engraved Pauldrons",0,"",53
 29500,"Engraved Wall",0,"",20
 10999,"Enormous Ogre Belt",0,"",12
-1397,"Enriched Manna Biscuit",0,"",331
+1349,"Enriched Manna Biscuit",0,"",270
 1090000,"Escape Plan",0,"",8
 17599,"Espadon",0,"",6
-58,"Essence of Agony",0,"",353
-3799,"Essence of Air",0,"",894
-5349,"Essence of Anarchy",0,"",376
-10500,"Essence of Earth",0,"",580
-18675,"Essence of Fire",0,"",824
-34,"Essence of Pain",0,"",1013
-7097,"Essence of Undeath",0,"",477
-29696,"Essence of Water",0,"",665
+60,"Essence of Agony",0,"",194
+3500,"Essence of Air",0,"",896
+5349,"Essence of Anarchy",0,"",394
+11564,"Essence of Earth",0,"",399
+17800,"Essence of Fire",0,"",647
+34,"Essence of Pain",0,"",548
+7200,"Essence of Undeath",0,"",456
+29588,"Essence of Water",0,"",724
 30587,"Eternal Bindings",0,"",27
 31100,"Eternal Boots",0,"",7
 112500,"Eternal Chestguard",0,"",2
@@ -2119,7 +2117,7 @@
 2209999,"Eternity Pauldrons",0,"",5
 2369999,"Evergreen Shield",0,"",13
 400,"Evermurky",0,"",18
-2700,"Evil Bat Eye",0,"",958
+2699,"Evil Bat Eye",0,"",1039
 199998,"Evocator's Blade",0,"",12
 8999,"Evoroot",0,"",11
 19500,"Exalted Armsplints",0,"",20
@@ -2137,13 +2135,13 @@
 172000,"Executioner's Cleaver",0,"",4
 1094,"Executioner's Key",0,"",33
 37000,"Executioner's Sword",0,"",10
-95555,"Expert Campfire Kit",0,"",2
+95554,"Expert Campfire Kit",0,"",40
 11398,"Expert Cookbook",0,"",100
 9649,"Expert First Aid - Under Wraps",0,"",82
 11293,"Expert Fishing - The Bass and You",0,"",46
 2509996,"Expert Goldminer's Helmet",0,"",2
-30,"Exploding Shot",0,"",18626
-1990,"Explosive Sheep",0,"",192
+30,"Exploding Shot",0,"",19498
+1990,"Explosive Sheep",0,"",207
 6409,"Explosive Shotgun",0,"",52
 14749,"Exquisite Flamberge",0,"",52
 100,"Extinguished Torch",0,"",2
@@ -2152,45 +2150,46 @@
 157000,"Eyegouger",0,"",10
 979898,"EZ and SAF Field Transporter: Mt. Hyjal",0,"",7
 13797,"EZ-Thro Bronze Mortar",0,"",62
-80000,"EZ-Thro Dark Bomb",0,"",24
-2600,"Ez-Thro Dynamite",0,"",47
-2500,"Ez-Thro Dynamite II",0,"",774
+7549,"EZ-Thro Copper Bomb XL",0,"",2
+80000,"EZ-Thro Dark Bomb",0,"",29
+2600,"Ez-Thro Dynamite",0,"",56
+2400,"Ez-Thro Dynamite II",0,"",745
 240000,"EZ-Thro Field Transporter: Gadgetzan",0,"",34
-1196,"EZ-Thro Fireproof Fuse",0,"",396
-4798,"EZ-Thro Grenade",0,"",816
+1197,"EZ-Thro Fireproof Fuse",0,"",257
+4798,"EZ-Thro Grenade",0,"",818
 209999,"EZ-Thro Mana Bomb",0,"",13
-47446,"EZ-Thro Shell",0,"",12
-54098,"EZ-Thro Thorium Grenade",0,"",159
-3999,"EZ-Thro Tru-Trigger",0,"",113
+47446,"EZ-Thro Shell",0,"",57
+54098,"EZ-Thro Thorium Grenade",0,"",116
+3999,"EZ-Thro Tru-Trigger",0,"",112
 7421,"EZ-Thro Wrap",0,"",26
 3898,"Ezra Grimm's Advertisement",0,"",6
-100,"Ezra Grimm's Postbox Key",0,"",3
+99,"Ezra Grimm's Postbox Key",0,"",6
 120030,"Face Smasher",0,"",14
-71,"Faction Banner",0,"",1211
+71,"Faction Banner",0,"",1141
 1,"Faded Photograph",0,"",31
-798,"Fadeleaf",0,"",7328
+725,"Fadeleaf",0,"",5602
 5011,"Falcon's Hook",0,"",28
-8000,"False Documents",0,"",12
+7800,"False Documents",0,"",12
 29598,"Farmer's Broom",0,"",21
 220,"Farmer's Shovel",0,"",40
-60,"Feathered Arrow",0,"",10639
+70,"Feathered Arrow",0,"",8712
 83999,"Feathered Breastplate",0,"",44
 13015,"Feathered Cape",0,"",1
 54300,"Feathered Headdress",0,"",1
 79790,"Feathermoon Headdress",0,"",14
-1205,"Feathery Wing",0,"",65
+1205,"Feathery Wing",0,"",59
 150,"Feeble Shortbow",0,"",16
 57,"Feeble Sword",0,"",19
 123798,"Feet of the Lynx",0,"",21
 1507575,"Fel Cape",0,"",19
-200000,"Fel Crystal",0,"",92
+229300,"Fel Crystal",0,"",68
 465900,"Fel Elemental Rod",0,"",12
-11280,"Fel Hide",0,"",667
-3899,"Fel Leather",0,"",2364
+11399,"Fel Hide",0,"",602
+3947,"Fel Leather",0,"",2371
 4,"Fel Tainted Journal",0,"",16
-1640,"Fel-Tainted Flesh",0,"",248
+1600,"Fel-Tainted Flesh",0,"",241
 144697,"Felblood Soul Bag",0,"",48
-7871,"Felcloth",0,"",1029
+7873,"Felcloth",0,"",924
 303131,"Felcloth Bag",0,"",6
 60000,"Felcloth Boots",0,"",20
 496300,"Felcloth Gloves",0,"",33
@@ -2212,9 +2211,9 @@
 1099,"Feral Leggings",0,"",54
 499,"Feral Shoes",0,"",61
 7449,"Feral Shoulder Pads",0,"",8
-2495,"Fermenter",0,"",600
-30000,"Festival Lane Postbox Key",0,"",11
-1096,"Field Guide",0,"",60
+1959,"Fermenter",0,"",832
+29900,"Festival Lane Postbox Key",0,"",16
+1199,"Field Guide",0,"",13
 10000,"Field Plate Armor",0,"",29
 5695,"Field Plate Boots",0,"",37
 4396,"Field Plate Gauntlets",0,"",29
@@ -2226,14 +2225,14 @@
 4300,"Field Plate Vambraces",0,"",34
 109900,"Field Repair Bot 74A",0,"",152
 74900,"Fierce Mauler",0,"",32
-240,"Fiery Gland",0,"",34
+240,"Fiery Gland",0,"",31
 139899,"Fiery Plate Gauntlets",0,"",4
 1584900,"Fiery War Axe",0,"",24
 120000,"Fight Club",0,"",6
 3446,"Fighter Broadsword",0,"",73
-17,"Filet of Redgill",0,"",8256
-197,"Fillet of Frenzy",0,"",24
-149,"Fine Aged Cheddar",0,"",366
+17,"Filet of Redgill",0,"",6897
+197,"Fillet of Frenzy",0,"",4
+149,"Fine Aged Cheddar",0,"",365
 409,"Fine Leather Belt",0,"",236
 400,"Fine Leather Boots",0,"",113
 750,"Fine Leather Cloak",0,"",35
@@ -2243,64 +2242,64 @@
 9704,"Fine Light Crossbow",0,"",5
 9300,"Fine Longbow",0,"",12
 10565,"Fine Longsword",0,"",13
-125,"Fine Loose Hair",0,"",27
+125,"Fine Loose Hair",0,"",25
 6248,"Fine Pointed Dagger",0,"",11
 101,"Fine Sand",0,"",14
 5998,"Fine Scimitar",0,"",10
 6488,"Fine Shortbow",0,"",25
-90,"Fine Thread",0,"",6614
+90,"Fine Thread",0,"",6029
 11033,"Fire Goggles",0,"",11
-250,"Fire Oil",0,"",4513
-6998,"Fire Protection Potion",0,"",4
+248,"Fire Oil",0,"",4104
+6997,"Fire Protection Potion",0,"",114
 308,"Fire Wand",0,"",30
 6500,"Firebane Cloak",0,"",9
 16969,"Firebird Leggings",0,"",8
-1149,"Firebloom",0,"",2540
-175,"Firefin Snapper",0,"",4207
+1950,"Firebloom",0,"",1931
+164,"Firefin Snapper",0,"",5206
 13099,"Fireflare Handwraps",0,"",7
 33998,"Firemane Leggings",0,"",4
 6400,"Fireproof Orb",0,"",5
 3200,"Firestarter",0,"",34
-216,"First Aid Kit",0,"",521
+224,"First Aid Kit",0,"",297
 240099,"First Mate Hat",0,"",4
-300,"Fish Bowl",0,"",933
-11,"Fish Oil",0,"",7700
+295,"Fish Bowl",0,"",2197
+11,"Fish Oil",0,"",7462
 400,"Fisherman Knife",0,"",12
-9000,"Fishing Hut",0,"",256
+9000,"Fishing Hut",0,"",215
 30,"Fishing Pole",0,"",23
-994,"Fishing Rack",0,"",297
+994,"Fishing Rack",0,"",334
 32400,"Fishscale Hauberk",0,"",3
-31,"Fissure Plant",0,"",72
-60,"Fist-sized Spinneret",0,"",55
+30,"Fissure Plant",0,"",71
+60,"Fist-sized Spinneret",0,"",42
 137900,"Five of Beasts",0,"",24
 436000,"Five of Elementals",0,"",39
 17500,"Five of Portals",0,"",30
 309999,"Five of Warlords",0,"",44
-1346,"Flagon of Dwarven Honeymead",0,"",47
+1346,"Flagon of Dwarven Honeymead",0,"",46
 19900,"Flamberge",0,"",2
 16465,"Flame Deflector",0,"",10
 22076,"Flame Seared Signet",0,"",6
 39999,"Flaming Incinerator",0,"",6
 297,"Flanged Mace",0,"",20
-1351,"Flank au Poivre",0,"",6122
-5590,"Flash Bomb",0,"",261
-12,"Flash Pellet",0,"",400
-34,"Flash Powder",0,"",3310
-518,"Flask of Big Mojo",0,"",383
-130000,"Flask of Chromatic Resistance",0,"",89
-172585,"Flask of Distilled Wisdom",0,"",648
-249,"Flask of Mojo",0,"",678
-362036,"Flask of Natural Accuracy",0,"",108
-489673,"Flask of Natural Aggression",0,"",194
-340000,"Flask of Natural Precision",0,"",77
+1351,"Flank au Poivre",0,"",3826
+5590,"Flash Bomb",0,"",134
+12,"Flash Pellet",0,"",375
+34,"Flash Powder",0,"",3032
+509,"Flask of Big Mojo",0,"",445
+107177,"Flask of Chromatic Resistance",0,"",113
+171111,"Flask of Distilled Wisdom",0,"",658
+249,"Flask of Mojo",0,"",851
+362036,"Flask of Natural Accuracy",0,"",133
+489667,"Flask of Natural Aggression",0,"",133
+372485,"Flask of Natural Precision",0,"",73
 421087,"Flask of Natural Swiftness",0,"",19
-4802,"Flask of Oil",0,"",299
-69899,"Flask of Petrification",0,"",63
-189,"Flask of Stormwind Tawny",0,"",359
-166879,"Flask of Supreme Power",0,"",372
-161853,"Flask of the Titans",0,"",457
+1100,"Flask of Oil",0,"",421
+69800,"Flask of Petrification",0,"",62
+189,"Flask of Stormwind Tawny",0,"",352
+166865,"Flask of Supreme Power",0,"",381
+161384,"Flask of the Titans",0,"",421
 199999,"Flawless Draenethyst Sphere",0,"",8
-168,"Flecked Raptor Scale",0,"",42
+168,"Flecked Raptor Scale",0,"",45
 4400,"Flesh Carver",0,"",7
 998,"Flesh Eating Worm",0,"",667
 27000,"Flesheater's Scales",0,"",1
@@ -2320,10 +2319,10 @@
 8000,"Folded Handkerchief",0,"",2
 44785,"Footpad's Shirt",0,"",4
 3600000,"Force Reactive Disk",0,"",1
-4545,"Forceful Heavy Armor Kit",0,"",418
-1890,"Forceful Medium Armor Kit",0,"",289
-65458,"Forceful Rugged Armor Kit",0,"",323
-7590,"Forceful Thick Armor Kit",0,"",264
+4444,"Forceful Heavy Armor Kit",0,"",287
+1890,"Forceful Medium Armor Kit",0,"",48
+64801,"Forceful Rugged Armor Kit",0,"",350
+7588,"Forceful Thick Armor Kit",0,"",158
 8000,"Foreman's Enforcers",0,"",19
 1574,"Forest Buckler",0,"",9
 685,"Forest Cloak",0,"",18
@@ -2336,13 +2335,13 @@
 1200,"Forest Leather Gloves",0,"",18
 6500,"Forest Leather Mantle",0,"",15
 2195,"Forest Leather Pants",0,"",23
-1,"Forest Mushroom Cap",0,"",220
+1,"Forest Mushroom Cap",0,"",226
 6000,"Forest Pendant",0,"",58
-40,"Forest Spider Webbing",0,"",16
+40,"Forest Spider Webbing",0,"",17
 148094,"Forest Tracker Epaulets",0,"",7
 2020,"Forester's Axe",0,"",64
 17295,"Forgotten Wraps",0,"",26
-228,"Forked Tongue",0,"",134
+228,"Forked Tongue",0,"",128
 570,"Formal White Shirt",0,"",57
 10400,"Formidable Belt",0,"",17
 10299,"Formidable Bracers",0,"",29
@@ -2429,9 +2428,9 @@
 439900,"Four of Elementals",0,"",33
 17500,"Four of Portals",0,"",23
 199999,"Four of Warlords",0,"",33
-48,"Fractured Canine",0,"",33
+48,"Fractured Canine",0,"",31
 100,"Fractured Elemental Bracer",0,"",2
-179998,"Fractured Insignia",0,"",31
+179995,"Fractured Insignia",0,"",36
 40500,"Francisca",0,"",1
 1000,"Frayed Belt",0,"",33
 700,"Frayed Bracers",0,"",13
@@ -2440,27 +2439,27 @@
 59,"Frayed Pants",0,"",16
 475,"Frayed Robe",0,"",30
 900,"Frayed Shoes",0,"",19
-4154,"Free Action Potion",0,"",994
+4155,"Free Action Potion",0,"",758
 189999,"Freezing Band",0,"",20
 199999,"Freezing Shard",0,"",6
 50099,"Frenzied Striker",0,"",30
-1598,"Frenzy Potion",0,"",228
-2,"Fresh Gustberry Bread",0,"",125
-17,"Freshly Baked Bread",0,"",58
-12666,"Frilled Lichen",0,"",837
-74,"Frog Leg Stew",0,"",821
+1598,"Frenzy Potion",0,"",292
+2,"Fresh Gustberry Bread",0,"",115
+17,"Freshly Baked Bread",0,"",63
+13377,"Frilled Lichen",0,"",571
+74,"Frog Leg Stew",0,"",799
 3599,"Frost Leather Cloak",0,"",21
-2995,"Frost Oil",0,"",713
-2187,"Frost Protection Potion",0,"",110
+2996,"Frost Oil",0,"",514
+2186,"Frost Protection Potion",0,"",72
 999,"Frost Shock and You",0,"",71
 9499,"Frost Tiger Blade",0,"",17
 24899,"Frostbitten Staff",0,"",9
-33950,"Frostmaul E'ko",0,"",902
+33950,"Frostmaul E'ko",0,"",1007
 59898,"Frostreaver Crown",0,"",6
 22000,"Frostsaber Boots",0,"",35
-2596,"Frostsaber E'ko",0,"",557
+2597,"Frostsaber E'ko",0,"",449
 19000,"Frostsaber Gloves",0,"",32
-1100,"Frostsaber Leather",0,"",2568
+1237,"Frostsaber Leather",0,"",1586
 18900,"Frostsaber Leggings",0,"",22
 63992,"Frostsaber Tunic",0,"",5
 14475,"Frostweave Gloves",0,"",23
@@ -2474,7 +2473,7 @@
 12300,"Furen's Boots",0,"",27
 16735,"Furious Falchion",0,"",68
 70000,"Furlfeather Ring",0,"",1
-34195,"Fused Wiring",0,"",307
+32999,"Fused Wiring",0,"",337
 10299,"Gaea's Amice",0,"",30
 10200,"Gaea's Belt",0,"",47
 10300,"Gaea's Circlet",0,"",14
@@ -2486,8 +2485,8 @@
 12200,"Gaea's Scepter",0,"",19
 10243,"Gaea's Slippers",0,"",31
 12400,"Gaea's Tunic",0,"",11
-24,"Galestrider Jerky",0,"",293
-8,"Galeswept Forestshroom",0,"",177
+24,"Galestrider Jerky",0,"",312
+8,"Galeswept Forestshroom",0,"",142
 49000,"Gallant Flamberge",0,"",89
 10098,"Gargoyle's Bite",0,"",15
 4500,"Garneg's War Belt",0,"",3
@@ -2499,7 +2498,7 @@
 46989,"Gauntlets of the Sea",0,"",9
 21778,"Gauntlets of Valor",0,"",134
 25000,"Gazlowe's Charm",0,"",12
-195,"Gelatinous Goo",0,"",75
+195,"Gelatinous Goo",0,"",79
 5300,"Gem-studded Leather Belt",0,"",84
 1700,"Gemmed Copper Gauntlets",0,"",3
 8700,"Geolord's Mitts",0,"",7
@@ -2514,8 +2513,8 @@
 3199,"Geomancer's Spaulders",0,"",9
 4900,"Geomancer's Trousers",0,"",10
 5900,"Geomancer's Wraps",0,"",8
-4480,"Ghost Dye",0,"",1301
-2885,"Ghost Mushroom",0,"",4209
+4480,"Ghost Dye",0,"",1114
+2775,"Ghost Mushroom",0,"",4666
 499998,"Ghostfang's Steps",0,"",4
 6300,"Ghostly Bracers",0,"",9
 4500,"Ghostwalker Belt",0,"",13
@@ -2536,15 +2535,15 @@
 33088,"Ghostweave Pants",0,"",28
 58410,"Ghostweave Vest",0,"",20
 99799,"Ghoulfang",0,"",5
-375,"Giant Clam Meat",0,"",827
-795,"Giant Clam Scorcho",0,"",507
+419,"Giant Clam Meat",0,"",748
+795,"Giant Clam Scorcho",0,"",238
 8749,"Giant Club",0,"",51
-154,"Giant Egg",0,"",615
+150,"Giant Egg",0,"",836
 6400,"Giant Mace",0,"",9
 186868,"Giantslayer Bracers",0,"",1
-5747,"Gift of Arthas",0,"",335
+5746,"Gift of Arthas",0,"",381
 25900,"Gigantic War Axe",0,"",34
-275,"Gingerbread Cookie",0,"",2197
+273,"Gingerbread Cookie",0,"",1788
 931000,"Ginn-su Sword",0,"",9
 40000,"Girdle of Golem Strength",0,"",29
 379995,"Girdle of Insight",0,"",3
@@ -2567,7 +2566,7 @@
 3299,"Glimmering Shield",0,"",12
 23099,"Glinting Steel Dagger",0,"",7
 1200,"Glistening Frenzy Scale",0,"",2
-400,"Globe of Water",0,"",533
+400,"Globe of Water",0,"",451
 8966,"Gloom Reaper",0,"",58
 17000,"Gloom Wand",0,"",4
 228795,"Gloomshroud Armor",0,"",3
@@ -2591,7 +2590,7 @@
 2099000,"Glowing Brightwood Staff",0,"",11
 18000,"Glowing Green Talisman",0,"",6
 315000,"Glowing Magical Bracelets",0,"",1
-2558,"Glowing Scorpid Blood",0,"",1355
+2400,"Glowing Scorpid Blood",0,"",1892
 48510,"Glowstar Rod",0,"",94
 2337,"Glyphed Belt",0,"",26
 4000,"Glyphed Boots",0,"",14
@@ -2621,28 +2620,28 @@
 34887,"Gnomish Rocket Boots",0,"",28
 19997,"Gnomish Shrink Ray",0,"",15
 9899,"Gnomish Universal Remote",0,"",85
-100,"Goblin Deviled Clams",0,"",2682
+100,"Goblin Deviled Clams",0,"",2487
 30580,"Goblin Jumper Cables",0,"",10
 234900,"Goblin Jumper Cables XL",0,"",5
-1900,"Goblin Land Mine",0,"",20
+1900,"Goblin Land Mine",0,"",32
 1600,"Goblin Mail Leggings",0,"",6
 16500,"Goblin Mortar",0,"",20
 13865,"Goblin Nutcracker",0,"",58
 25000,"Goblin Power Shovel",0,"",5
 33990,"Goblin Rocket Boots",0,"",10
-1350,"Goblin Rocket Fuel",0,"",734
+1298,"Goblin Rocket Fuel",0,"",1547
 30000,"Goblin Rocket Helmet",0,"",7
-5957,"Goblin Sapper Charge",0,"",1027
+5950,"Goblin Sapper Charge",0,"",1353
 266666,"Goblin Screwdriver",0,"",6
-1510,"Gold Bar",0,"",1265
-1400,"Gold Ore",0,"",1032
-308,"Gold Power Core",0,"",2240
+1445,"Gold Bar",0,"",1269
+1400,"Gold Ore",0,"",957
+299,"Gold Power Core",0,"",1475
 1400,"Gold-capped Troll Tusk",0,"",3
 19900,"Golden Iron Destroyer",0,"",3
 869600,"Golden Mantle of the Dawn",0,"",25
-10600,"Golden Pearl",0,"",248
+10599,"Golden Pearl",0,"",225
 2799,"Golden Rod",0,"",245
-1860,"Golden Sansam",0,"",5667
+1655,"Golden Sansam",0,"",4251
 37499,"Golden Scale Boots",0,"",7
 1757,"Golden Scale Bracers",0,"",129
 17005,"Golden Scale Coif",0,"",4
@@ -2650,21 +2649,21 @@
 44595,"Golden Scale Gauntlets",0,"",13
 9096,"Golden Scale Leggings",0,"",43
 4599,"Golden Scale Shoulders",0,"",13
-1000,"Golden Skeleton Key",0,"",218
-51,"Goldenbark Apple",0,"",75
-398,"Goldthorn",0,"",6409
-1299,"Goldthorn Tea",0,"",4426
-5354,"Golem Heart",0,"",247
-594,"Golem Isospring",0,"",446
+1000,"Golden Skeleton Key",0,"",232
+51,"Goldenbark Apple",0,"",77
+356,"Goldthorn",0,"",6926
+1298,"Goldthorn Tea",0,"",4469
+5353,"Golem Heart",0,"",236
+594,"Golem Isospring",0,"",430
 40099,"Golem Shard Leggings",0,"",11
-345,"Gooey Spider Cake",0,"",427
-20,"Gooey Spider Leg",0,"",1160
-3500,"Gordok Chew Toy",0,"",9
+345,"Gooey Spider Cake",0,"",417
+11,"Gooey Spider Leg",0,"",1395
+3500,"Gordok Chew Toy",0,"",8
 56800,"Gordok Ogre Suit",0,"",25
 6300,"Gorefang's Runners",0,"",19
-1246,"Goretusk Liver",0,"",71
-770,"Goretusk Snout",0,"",47
-72,"Gorilla Fang",0,"",406
+1245,"Goretusk Liver",0,"",74
+770,"Goretusk Snout",0,"",27
+72,"Gorilla Fang",0,"",431
 10468,"Gossamer Belt",0,"",26
 5000,"Gossamer Boots",0,"",20
 4444,"Gossamer Bracers",0,"",29
@@ -2686,7 +2685,7 @@
 7500,"Gothic Sabatons",0,"",26
 14847,"Gothic Shield",0,"",15
 799,"Gouging Pick",0,"",17
-146,"Graccu's Homemade Meat Pie",0,"",80
+145,"Graccu's Homemade Meat Pie",0,"",91
 48797,"Gracious Cape",0,"",16
 18777,"Grand Armguards",0,"",32
 18400,"Grand Belt",0,"",40
@@ -2699,67 +2698,67 @@
 18759,"Grand Shoulders",0,"",18
 29900,"Granite Necklace",0,"",24
 29998,"Granite Ring",0,"",31
-144,"Grass Clippings",0,"",31
-919,"Grave Moss",0,"",7110
-335,"Gray Dye",0,"",68
+144,"Grass Clippings",0,"",26
+900,"Grave Moss",0,"",6286
+339,"Gray Dye",0,"",64
 2989,"Gray Fur Booties",0,"",4
 415,"Gray Leather Boots",0,"",167
 4497,"Gray Woolen Robe",0,"",24
 340,"Gray Woolen Shirt",0,"",14
 43500,"Great Axe",0,"",1
 14591,"Great Horned Owl",0,"",17
-349,"Great Rage Potion",0,"",590
+348,"Great Rage Potion",0,"",758
 6500,"Greater Adept's Robe",0,"",28
-11239,"Greater Arcane Elixir",0,"",2487
-9496,"Greater Arcane Protection Potion",0,"",232
-3776,"Greater Astral Essence",0,"",1288
-4249,"Greater Cleric's Elixir",0,"",772
-1600,"Greater Discolored Healing Potion",0,"",190
-32543,"Greater Eternal Essence",0,"",2490
+11097,"Greater Arcane Elixir",0,"",1875
+9495,"Greater Arcane Protection Potion",0,"",276
+3699,"Greater Astral Essence",0,"",1279
+4300,"Greater Cleric's Elixir",0,"",734
+1400,"Greater Discolored Healing Potion",0,"",135
+32540,"Greater Eternal Essence",0,"",1721
 133799,"Greater Eternal Wand",0,"",10
-8139,"Greater Fire Protection Potion",0,"",720
-6000,"Greater Frenzy Potion",0,"",398
-4000,"Greater Frost Protection Potion",0,"",211
-319,"Greater Healing Potion",0,"",709
-8364,"Greater Mageblood Elixir",0,"",3212
-480,"Greater Magic Essence",0,"",3927
+8135,"Greater Fire Protection Potion",0,"",658
+6000,"Greater Frenzy Potion",0,"",387
+3000,"Greater Frost Protection Potion",0,"",252
+373,"Greater Healing Potion",0,"",604
+8363,"Greater Mageblood Elixir",0,"",1744
+557,"Greater Magic Essence",0,"",3390
 225,"Greater Magic Wand",0,"",119
-240,"Greater Mana Potion",0,"",1691
+326,"Greater Mana Potion",0,"",765
 25998,"Greater Maul",0,"",61
-39,"Greater Mender's Potion",0,"",1932
-2153,"Greater Mystic Essence",0,"",1176
+39,"Greater Mender's Potion",0,"",1895
+2152,"Greater Mystic Essence",0,"",1148
 5099,"Greater Mystic Wand",0,"",109
-20000,"Greater Nature Protection Potion",0,"",258
-17990,"Greater Nether Essence",0,"",354
+19999,"Greater Nature Protection Potion",0,"",265
+17884,"Greater Nether Essence",0,"",1114
 11346,"Greater Scythe",0,"",43
-10019,"Greater Shadow Protection Potion",0,"",441
-1200,"Greater Spellblasting Potion",0,"",1137
-2980,"Greater Stoneshield Potion",0,"",833
-1000,"Greatfather's Winter Ale",0,"",14
+10019,"Greater Shadow Protection Potion",0,"",362
+1200,"Greater Spellblasting Potion",0,"",1071
+2984,"Greater Stoneshield Potion",0,"",618
+1000,"Greatfather's Winter Ale",0,"",13
 3980000,"Greaves of Glory",0,"",4
-499,"Green Dragonscale",0,"",495
+499,"Green Dragonscale",0,"",526
 69595,"Green Dragonscale Breastplate",0,"",6
 91097,"Green Dragonscale Gauntlets",0,"",14
 49969,"Green Dragonscale Leggings",0,"",3
-99,"Green Dye",0,"",598
+99,"Green Dye",0,"",546
 406,"Green Firework",0,"",58
-231,"Green Garden Tea",0,"",196
+231,"Green Garden Tea",0,"",178
 3200,"Green Helper Box",0,"",93
-396,"Green Hills of Stranglethorn - Page 1",0,"",195
-396,"Green Hills of Stranglethorn - Page 10",0,"",153
-517,"Green Hills of Stranglethorn - Page 11",0,"",300
-378,"Green Hills of Stranglethorn - Page 14",0,"",55
-375,"Green Hills of Stranglethorn - Page 16",0,"",130
-430,"Green Hills of Stranglethorn - Page 18",0,"",283
-376,"Green Hills of Stranglethorn - Page 20",0,"",80
-394,"Green Hills of Stranglethorn - Page 21",0,"",189
-375,"Green Hills of Stranglethorn - Page 24",0,"",63
-382,"Green Hills of Stranglethorn - Page 25",0,"",199
-377,"Green Hills of Stranglethorn - Page 26",0,"",74
-414,"Green Hills of Stranglethorn - Page 27",0,"",233
-384,"Green Hills of Stranglethorn - Page 4",0,"",51
-464,"Green Hills of Stranglethorn - Page 6",0,"",318
-375,"Green Hills of Stranglethorn - Page 8",0,"",119
+395,"Green Hills of Stranglethorn - Page 1",0,"",183
+400,"Green Hills of Stranglethorn - Page 10",0,"",135
+517,"Green Hills of Stranglethorn - Page 11",0,"",273
+378,"Green Hills of Stranglethorn - Page 14",0,"",45
+376,"Green Hills of Stranglethorn - Page 16",0,"",127
+430,"Green Hills of Stranglethorn - Page 18",0,"",249
+376,"Green Hills of Stranglethorn - Page 20",0,"",73
+390,"Green Hills of Stranglethorn - Page 21",0,"",171
+375,"Green Hills of Stranglethorn - Page 24",0,"",53
+383,"Green Hills of Stranglethorn - Page 25",0,"",182
+377,"Green Hills of Stranglethorn - Page 26",0,"",72
+414,"Green Hills of Stranglethorn - Page 27",0,"",193
+382,"Green Hills of Stranglethorn - Page 4",0,"",61
+464,"Green Hills of Stranglethorn - Page 6",0,"",288
+375,"Green Hills of Stranglethorn - Page 8",0,"",100
 4500,"Green Holiday Shirt",0,"",18
 6666,"Green Iron Boots",0,"",18
 1300,"Green Iron Bracers",0,"",316
@@ -2775,21 +2774,20 @@
 11900,"Green Lens",0,"",52
 700,"Green Linen Bracers",0,"",181
 140,"Green Linen Shirt",0,"",19
-989,"Green Power Crystal",0,"",2391
-79,"Green Ribboned Wrapping Paper",0,"",236
+987,"Green Power Crystal",0,"",3887
+79,"Green Ribboned Wrapping Paper",0,"",232
 5499,"Green Silk Armor",0,"",51
 7849,"Green Silk Pack",0,"",162
 2325,"Green Silken Shoulders",0,"",104
-100,"Green Tea Leaf",0,"",1
 2200,"Green Tinted Goggles",0,"",26
 10259,"Green Whelp Armor",0,"",78
 3844,"Green Whelp Bracers",0,"",23
-767,"Green Whelp Scale",0,"",118
+687,"Green Whelp Scale",0,"",95
 20097,"Green Winter Clothes",0,"",104
 2296,"Green Woolen Bag",0,"",76
 1050,"Green Woolen Vest",0,"",28
 2759999,"Greenhammer",0,"",10
-3370,"Greenhouse",0,"",59
+4500,"Greenhouse",0,"",47
 6900,"Greenstone Circle",0,"",93
 12400,"Greenstone Talisman",0,"",18
 807,"Greenweave Bracers",0,"",44
@@ -2803,12 +2801,12 @@
 789,"Greenweave Sash",0,"",56
 2023,"Greenweave Vest",0,"",49
 100,"Grilled King Crawler Legs",0,"",10
-338,"Grilled Squid",0,"",9065
-398,"Grim Guzzler Boar",0,"",124
+337,"Grilled Squid",0,"",8128
+398,"Grim Guzzler Boar",0,"",161
 97,"Grim Guzzler Key",0,"",20
 174999,"Grim Reaper",0,"",9
 129899,"Grimclaw",0,"",4
-39,"Grime-Encrusted Object",0,"",127
+39,"Grime-Encrusted Object",0,"",95
 200,"Grimesilt Outhouse Key",0,"",7
 3288888,"Grimstitch Boots",0,"",10
 2890000,"Grimstitch Gloves",0,"",7
@@ -2824,7 +2822,7 @@
 3400,"Grizzly Jerkin",0,"",96
 518,"Grizzly Pants",0,"",62
 188,"Grizzly Slippers",0,"",6
-4065,"Gromsblood",0,"",9912
+3999,"Gromsblood",0,"",7681
 28419,"Groundshaker's Bindings",0,"",6
 14899,"Grove Scoundrel's Pants",0,"",5
 6000,"Grove Scoundrel's Shirt",0,"",2
@@ -2868,7 +2866,7 @@
 1595,"Guardian Gloves",0,"",102
 3300,"Guardian Leather Bracers",0,"",36
 3998,"Guardian Pants",0,"",9
-41399,"Guardian Stone",0,"",366
+41300,"Guardian Stone",0,"",366
 399997,"Guardian's Emblem",0,"",7
 9990,"Guardsman Belt",0,"",5
 9900,"Guild Tabard",0,"",2
@@ -2881,7 +2879,7 @@
 700,"Gypsy Buckler",0,"",53
 499,"Gypsy Trousers",0,"",87
 2355,"Gypsy Tunic",0,"",49
-1044,"Gyrochronatom",0,"",878
+900,"Gyrochronatom",0,"",682
 455500,"Gyrofreeze Ice Reflector",0,"",4
 8990,"Gyromatic Micro-Adjustor",0,"",250
 6100,"Hacking Cleaver",0,"",33
@@ -2890,8 +2888,8 @@
 655,"Hand Axe",0,"",44
 7980000,"Hand of Edward the Odd",0,"",8
 25518,"Handcrafted Staff",0,"",9
-418,"Handful of Copper Bolts",0,"",1248
-125,"Handful of Dirt",0,"",20
+400,"Handful of Copper Bolts",0,"",1371
+125,"Handful of Dirt",0,"",17
 3980914,"Handguards of Conviction",0,"",8
 20000,"Hands of Darkness",0,"",6
 43,"Handstitched Leather Boots",0,"",39
@@ -2901,13 +2899,13 @@
 499,"Handstitched Leather Vest",0,"",174
 298,"Handstitched Linen Britches",0,"",68
 65599,"Hanzo Sword",0,"",16
-292,"Happy Fun Rock",0,"",112
+250,"Happy Fun Rock",0,"",101
 21199,"Harbinger Boots",0,"",7
 30000,"Hard Gold Boots",0,"",3
 19499,"Hard Gold Bracers",0,"",11
 65966,"Hard Gold Coif",0,"",2
 48000,"Hard Gold Leggings",0,"",7
-491,"Hard Spider Leg Tip",0,"",68
+491,"Hard Spider Leg Tip",0,"",76
 1100,"Hardened Cloak",0,"",8
 9989,"Hardened Iron Shortsword",0,"",11
 1100,"Hardened Leather Belt",0,"",5
@@ -2921,9 +2919,9 @@
 699500,"Harnessing Shadows",0,"",18
 20850,"Harpy Needler",0,"",23
 31000,"Harpyclaw Short Bow",0,"",19
-89,"Hatched Egg Sac",0,"",10
+89,"Hatched Egg Sac",0,"",6
 5998,"Hatchet",0,"",8
-7,"Haunch of Meat",0,"",129
+7,"Haunch of Meat",0,"",119
 14597,"Hawk Owl",0,"",24
 74500,"Hawkeye Bow",0,"",23
 17402,"Hawkeye's Bracers",0,"",15
@@ -2949,30 +2947,30 @@
 10279,"Headhunting Spear",0,"",16
 44999,"Headsplitter",0,"",10
 17681,"Headstriker Sword",0,"",82
-87,"Healing Potion",0,"",2160
+89,"Healing Potion",0,"",2057
 5500,"Heart of Alterac",0,"",8
-8400,"Heart of Fire",0,"",406
+6998,"Heart of Fire",0,"",543
 74999,"Heart of Smoldar",0,"",1
-400,"Heart of the Wild",0,"",4290
+398,"Heart of the Wild",0,"",4155
 8500,"Heart Ring",0,"",7
 3306298,"Heartseeker",0,"",3
 42525,"Heartseeking Crossbow",0,"",22
 32900,"Heaven's Light",0,"",12
-800,"Heavy Armor Kit",0,"",391
-406,"Heavy Blasting Powder",0,"",648
+800,"Heavy Armor Kit",0,"",401
+422,"Heavy Blasting Powder",0,"",358
 12500,"Heavy Bronze Mace",0,"",4
 7000,"Heavy Brown Bag",0,"",16
 5406,"Heavy Copper Broadsword",0,"",1
 5900,"Heavy Copper Maul",0,"",43
-499,"Heavy Crocolisk Stew",0,"",160
+499,"Heavy Crocolisk Stew",0,"",378
 9900,"Heavy Crossbow",0,"",3
-425,"Heavy Dynamite",0,"",928
+425,"Heavy Dynamite",0,"",694
 8590,"Heavy Flint Axe",0,"",5
-1000,"Heavy Grinding Stone",0,"",2245
+1000,"Heavy Grinding Stone",0,"",2010
 150,"Heavy Hammer",0,"",5
-888,"Heavy Hide",0,"",910
-4869,"Heavy Kodo Meat",0,"",56
-1100,"Heavy Kodo Stew",0,"",50
+889,"Heavy Hide",0,"",882
+4669,"Heavy Kodo Meat",0,"",73
+1099,"Heavy Kodo Stew",0,"",93
 11999,"Heavy Lamellar Boots",0,"",15
 13920,"Heavy Lamellar Chestpiece",0,"",22
 12300,"Heavy Lamellar Gauntlets",0,"",19
@@ -2982,12 +2980,12 @@
 12300,"Heavy Lamellar Pauldrons",0,"",36
 19890,"Heavy Lamellar Shield",0,"",23
 12200,"Heavy Lamellar Vambraces",0,"",16
-375,"Heavy Leather",0,"",4273
+280,"Heavy Leather",0,"",5217
 1596,"Heavy Leather Ammo Pouch",0,"",31
-1368,"Heavy Leather Ball",0,"",13
-20,"Heavy Linen Bandage",0,"",2078
+1300,"Heavy Leather Ball",0,"",94
+20,"Heavy Linen Bandage",0,"",2095
 275,"Heavy Linen Gloves",0,"",134
-600,"Heavy Mageweave Bandage",0,"",715
+599,"Heavy Mageweave Bandage",0,"",744
 130000,"Heavy Marauder Scimitar",0,"",13
 20900,"Heavy Mithril Axe",0,"",37
 10500,"Heavy Mithril Breastplate",0,"",36
@@ -2998,7 +2996,7 @@
 34600,"Heavy Notched Belt",0,"",4
 24700,"Heavy Pavise",0,"",1
 2298,"Heavy Quiver",0,"",207
-1095,"Heavy Runecloth Bandage",0,"",1945
+1098,"Heavy Runecloth Bandage",0,"",1458
 18999,"Heavy Scorpid Belt",0,"",105
 19061,"Heavy Scorpid Boots",0,"",5
 11995,"Heavy Scorpid Bracers",0,"",34
@@ -3006,21 +3004,21 @@
 37500,"Heavy Scorpid Helm",0,"",25
 580,"Heavy Scorpid Leg",0,"",21
 21900,"Heavy Scorpid Leggings",0,"",3
-2000,"Heavy Scorpid Scale",0,"",1522
+1850,"Heavy Scorpid Scale",0,"",2557
 62000,"Heavy Scorpid Shoulders",0,"",5
 17499,"Heavy Scorpid Vest",0,"",82
-370,"Heavy Sharpening Stone",0,"",902
+398,"Heavy Sharpening Stone",0,"",872
 664,"Heavy Shortbow",0,"",65
-1,"Heavy Shot",0,"",41687
+1,"Heavy Shot",0,"",40775
 2100,"Heavy Silithid Carapace",0,"",20
-400,"Heavy Silk Bandage",0,"",1720
-1748,"Heavy Silken Thread",0,"",1757
+399,"Heavy Silk Bandage",0,"",1660
+1746,"Heavy Silken Thread",0,"",1956
 9900,"Heavy Spiked Mace",0,"",9
-1832,"Heavy Stock",0,"",99
-300,"Heavy Stone",0,"",3622
-6968,"Heavy Thorium Bar",0,"",3411
+1832,"Heavy Stock",0,"",40
+338,"Heavy Stone",0,"",3472
+6959,"Heavy Thorium Bar",0,"",3429
 2290000,"Heavy Thorium Gauntlets",0,"",6
-5789,"Heavy Thorium Ore",0,"",1217
+5981,"Heavy Thorium Ore",0,"",849
 12400,"Heavy Throwing Dagger",0,"",4
 256700,"Heavy Timbermaw Belt",0,"",5
 897375,"Heavy Timbermaw Boots",0,"",2
@@ -3031,8 +3029,8 @@
 3999,"Heavy Weave Gloves",0,"",7
 7999,"Heavy Weave Pants",0,"",6
 9999,"Heavy Weave Shoes",0,"",7
-529,"Heavy Weightstone",0,"",131
-54,"Heavy Wool Bandage",0,"",1607
+481,"Heavy Weightstone",0,"",125
+57,"Heavy Wool Bandage",0,"",1530
 5500,"Heavy Woolen Cloak",0,"",84
 950,"Heavy Woolen Gloves",0,"",99
 4075,"Heavy Woolen Pants",0,"",11
@@ -3054,7 +3052,7 @@
 10200,"Heraldic Headpiece",0,"",18
 11289,"Heraldic Leggings",0,"",11
 11600,"Heraldic Spaulders",0,"",27
-199,"Herb Baked Egg",0,"",2457
+210,"Herb Baked Egg",0,"",2370
 1299,"Herb Pouch",0,"",169
 7030,"Herbalist's Gloves",0,"",169
 21110,"Hero's Band",0,"",36
@@ -3077,8 +3075,8 @@
 23399,"Heroic Pauldrons",0,"",16
 18500,"Heroic Skullcap",0,"",18
 204,"Hexed Pendant",0,"",30
-780,"Hi-Explosive Bomb",0,"",596
-3,"Hi-Impact Mithril Slugs",0,"",38119
+780,"Hi-Explosive Bomb",0,"",444
+2,"Hi-Impact Mithril Slugs",0,"",31286
 59998,"Hi-tech Supergun",0,"",7
 12800,"Hibernal Armor",0,"",8
 10393,"Hibernal Boots",0,"",15
@@ -3091,7 +3089,7 @@
 13000,"Hibernal Robe",0,"",14
 10399,"Hibernal Sash",0,"",24
 17499,"Hibernal Sphere",0,"",12
-330,"Hickory Pipe",0,"",8
+330,"Hickory Pipe",0,"",7
 28598,"Hide of Lupos",0,"",2
 14900,"Hide of Mongress",0,"",1
 1515150,"Hide of the Wild",0,"",32
@@ -3139,37 +3137,37 @@
 9986767,"Hippogryph Hatchling",0,"",2
 147700,"Hivethrasher's Claws",0,"",2
 28,"Hoarder's Foot",0,"",5
-8,"Holiday Cheesewheel",0,"",34
-5,"Holiday Spices",0,"",680
+8,"Holiday Cheesewheel",0,"",41
+5,"Holiday Spices",0,"",645
 80,"Holiday Spirits",0,"",119
 604,"Hollow Wing Bone",0,"",50
 39999,"Hollowfang Blade",0,"",1
 79200,"Holy Bologna: What the Light Won't Tell You",0,"",26
-709,"Holy Candle",0,"",536
+709,"Holy Candle",0,"",444
 20000,"Holy Diadem",0,"",1
-490,"Holy Protection Potion",0,"",354
+488,"Holy Protection Potion",0,"",426
 57300,"Holy Shroud",0,"",13
 96900,"Holy War Sword",0,"",4
-219,"Homemade Cherry Pie",0,"",512
+228,"Homemade Cherry Pie",0,"",354
 4445,"Honed Stiletto",0,"",63
 14999,"Hoof-Shaped Foot Pedal",0,"",60
 1390,"Hook Dagger",0,"",75
 500,"Hoop Earring",0,"",11
-8,"Hops",0,"",26
+8,"Hops",0,"",25
 25000,"Horizon Choker",0,"",5
 109998,"Horn of Antilos",0,"",2
-711,"Hornbeam Seed",0,"",398
-189,"Hot Lion Chops",0,"",471
-38,"Hot Spices",0,"",7560
-388,"Hot Wolf Ribs",0,"",327
+711,"Hornbeam Seed",0,"",341
+190,"Hot Lion Chops",0,"",446
+38,"Hot Spices",0,"",7355
+509,"Hot Wolf Ribs",0,"",271
 85299,"Hotshot Pilot's Gloves",0,"",12
 2000,"How to Make Friend",0,"",13
 689500,"Howling Blade",0,"",3
 37600,"Huge Brown Sack",0,"",3
-10895,"Huge Emerald",0,"",182
+12100,"Huge Emerald",0,"",135
 10500,"Huge Stone Club",0,"",9
 90000,"Huge Thorium Battleaxe",0,"",8
-1499,"Huge Venom Sac",0,"",377
+1499,"Huge Venom Sac",0,"",289
 699,"Hulking Bands",0,"",23
 897,"Hulking Belt",0,"",4
 1499,"Hulking Boots",0,"",4
@@ -3205,12 +3203,12 @@
 6700,"Huntsman's Leggings",0,"",36
 4789,"Huntsman's Shoulders",0,"",39
 463099,"Hurricane",0,"",11
-443,"Husk Fragment",0,"",82
+443,"Husk Fragment",0,"",74
 10000,"Husk of Naraxis",0,"",1
 99999,"Husk of the Husk",0,"",4
 99800,"Hydralick Armor",0,"",15
 15000,"Hyena Hide Helm",0,"",5
-133,"Hyjal Berries",0,"",737
+133,"Hyjal Berries",0,"",434
 4400000,"Hyper Deluxe Sniper Rifle Mk XVII",0,"",5
 600000,"Hyper-Radiant Flame Reflector",0,"",2
 59800,"Hyperion Armor",0,"",6
@@ -3222,19 +3220,19 @@
 30000,"Hyperion Pauldrons",0,"",10
 76200,"Hyperion Shield",0,"",7
 17570,"Hyperion Vambraces",0,"",66
-27,"Ice Cold Milk",0,"",1077
+26,"Ice Cold Milk",0,"",1139
 2000,"Ice Deflector",0,"",17
-1298,"Ice Thistle E'ko",0,"",287
-1644,"Icecap",0,"",5015
+1296,"Ice Thistle E'ko",0,"",313
+1549,"Icecap",0,"",5411
 689999,"Icemail Jerkin",0,"",10
-400,"Ichor of Undeath",0,"",2611
+399,"Ichor of Undeath",0,"",2491
 14999,"Icy Cloak",0,"",20
 38500,"Icy Tomb Spaulders",0,"",13
 1586968,"Idol of Swiftness",0,"",28
 59800,"Idol of the Moon",0,"",19
 1609900,"Idol of the Ursine Twins",0,"",13
 3300,"Igleggings",0,"",6
-3746,"Illusion Dust",0,"",9043
+3737,"Illusion Dust",0,"",6671
 29700,"Imbued Plate Armor",0,"",8
 18585,"Imbued Plate Gauntlets",0,"",46
 19850,"Imbued Plate Girdle",0,"",38
@@ -3245,7 +3243,7 @@
 19749,"Imbued Plate Vambraces",0,"",22
 9600,"Imbued Scaled Cuffs",0,"",7
 32278,"Imbued Shield",0,"",15
-5500,"Imbued Vial",0,"",313
+5500,"Imbued Vial",0,"",255
 22990,"Impenetrable Belt",0,"",29
 14199,"Impenetrable Bindings",0,"",21
 31000,"Impenetrable Breastplate",0,"",13
@@ -3256,7 +3254,7 @@
 19900,"Impenetrable Pauldrons",0,"",17
 19800,"Impenetrable Sabatons",0,"",17
 35900,"Impenetrable Wall",0,"",7
-9569,"Imperfect Draenethyst Fragment",0,"",153
+9089,"Imperfect Draenethyst Fragment",0,"",153
 4235,"Imperial Cloak",0,"",16
 4199,"Imperial Leather Belt",0,"",11
 9699,"Imperial Leather Boots",0,"",22
@@ -3292,8 +3290,8 @@
 9499,"Imposing Pants",0,"",39
 5889,"Imposing Shoulders",0,"",31
 11599,"Imposing Vest",0,"",21
-32,"Incendicite Ore",0,"",253
-7,"Incense Candle",0,"",268
+32,"Incendicite Ore",0,"",256
+7,"Incense Candle",0,"",210
 19700,"Indomitable Armguards",0,"",18
 18900,"Indomitable Belt",0,"",19
 31100,"Indomitable Boots",0,"",22
@@ -3303,7 +3301,7 @@
 31989,"Indomitable Headdress",0,"",12
 32598,"Indomitable Leggings",0,"",9
 30000,"Indomitable Vest",0,"",4
-175,"Indurium Ore",0,"",888
+175,"Indurium Ore",0,"",855
 1096,"Infantry Belt",0,"",2
 200,"Infantry Boots",0,"",4
 195,"Infantry Bracers",0,"",8
@@ -3312,7 +3310,7 @@
 390,"Infantry Leggings",0,"",42
 5600,"Infantry Shield",0,"",19
 500,"Infantry Tunic",0,"",33
-4498,"Infernal Stone",0,"",68
+4498,"Infernal Stone",0,"",42
 150000,"Inferno Gloves",0,"",18
 3800,"Infiltrator Armor",0,"",45
 2360,"Infiltrator Boots",0,"",37
@@ -3324,7 +3322,7 @@
 1800,"Infiltrator Gloves",0,"",53
 3198,"Infiltrator Pants",0,"",44
 2699,"Infiltrator Shoulders",0,"",47
-18175,"Inlaid Mithril Cylinder",0,"",289
+14999,"Inlaid Mithril Cylinder",0,"",248
 431099,"Innervating Band",0,"",18
 655,"Inscribed Buckler",0,"",23
 422,"Inscribed Cloak",0,"",51
@@ -3345,7 +3343,7 @@
 6698,"Insignia Gloves",0,"",8
 3624,"Insignia Leggings",0,"",11
 3000,"Insignia Mantle",0,"",8
-320,"Intact Basilisk Spine",0,"",81
+320,"Intact Basilisk Spine",0,"",83
 544,"Interlaced Belt",0,"",10
 648,"Interlaced Boots",0,"",10
 800,"Interlaced Bracers",0,"",2
@@ -3355,26 +3353,26 @@
 1700,"Interlaced Pants",0,"",11
 911,"Interlaced Shoulderpads",0,"",10
 1469,"Interlaced Vest",0,"",8
-300,"Intricate Bauble",0,"",10
-4581,"Invisibility Potion",0,"",453
+300,"Intricate Bauble",0,"",5
+4985,"Invisibility Potion",0,"",187
 9589,"Invoker's Mantle",0,"",38
 943999,"Invulnerable Mail",0,"",6
 11988,"Iridescent Hammer",0,"",31
-819,"Iridescent Pearl",0,"",447
+797,"Iridescent Pearl",0,"",430
 12050,"Iridescent Scale Leggings",0,"",8
 6700,"Iridium Chain",0,"",31
 4487,"Iridium Circle",0,"",58
-498,"Iron Bar",0,"",1745
-144,"Iron Buckle",0,"",485
-3599,"Iron Counterweight",0,"",104
-500,"Iron Grenade",0,"",923
-400,"Iron Ore",0,"",4450
-2608,"Iron Oven",0,"",1021
-4300,"Iron Shield Spike",0,"",20
-1300,"Iron Strut",0,"",323
+495,"Iron Bar",0,"",1619
+144,"Iron Buckle",0,"",385
+3599,"Iron Counterweight",0,"",76
+500,"Iron Grenade",0,"",1766
+449,"Iron Ore",0,"",1420
+2608,"Iron Oven",0,"",818
+4199,"Iron Shield Spike",0,"",117
+4597,"Iron Strut",0,"",295
 189099,"Iron-Wrought Cuffs",0,"",15
 49599,"Ironback Signet",0,"",2
-415,"Ironfeather",0,"",1960
+199,"Ironfeather",0,"",3537
 199999,"Ironfeather Breastplate",0,"",3
 580000,"Ironfeather Leggings",0,"",27
 72296,"Ironfeather Shoulders",0,"",25
@@ -3391,10 +3389,10 @@
 29300,"Ironhide Shield",0,"",7
 61000,"Ironpatch Blade",0,"",4
 20000,"Ironweaver",0,"",12
-7829,"Ironweb Spider Silk",0,"",789
+7887,"Ironweb Spider Silk",0,"",925
 2490000,"Ironwood Blade",0,"",4
 9999,"Ironwood Maul",0,"",14
-1397,"Ironwood Seed",0,"",64
+1397,"Ironwood Seed",0,"",30
 4248,"Ivory Band",0,"",32
 324,"Ivory Boar Tusk",0,"",38
 20500,"Ivory Wand",0,"",27
@@ -3409,7 +3407,7 @@
 1900,"Ivycloth Sash",0,"",67
 2500,"Ivycloth Tunic",0,"",33
 6069,"Jacinth Circle",0,"",43
-812,"Jade",0,"",757
+798,"Jade",0,"",781
 11900,"Jade Belt",0,"",13
 10500,"Jade Bracers",0,"",26
 22222,"Jade Breastplate",0,"",17
@@ -3429,10 +3427,10 @@
 11500,"Jadefire Gloves",0,"",29
 15000,"Jadefire Pants",0,"",22
 14200,"Jadefire Sabatons",0,"",16
-7,"Jagged Arrow",0,"",44372
+7,"Jagged Arrow",0,"",16130
 13490,"Jagged Axe",0,"",5
 9991,"Jagged Knives",0,"",8
-405,"Jagged Piece of Stone",0,"",147
+405,"Jagged Piece of Stone",0,"",139
 2368,"Jagged Star",0,"",48
 42547,"Jaina's Firestarter",0,"",10
 19900,"Jambiya",0,"",7
@@ -3447,13 +3445,13 @@
 7774,"Jazeraint Leggings",0,"",20
 5435,"Jazeraint Pauldrons",0,"",31
 8000,"Jazeraint Shield",0,"",24
-259,"Jet Black Feather",0,"",974
+259,"Jet Black Feather",0,"",1124
 9000,"Jet Chain",0,"",48
 4400,"Jet Loop",0,"",46
 4900,"Jewel-encrusted Sash",0,"",4
 1729999,"Jeweled Amulet of Cainwyn",0,"",18
 22990,"Jingling Bell",0,"",44
-4395,"Journeyman Campfire Kit",0,"",100
+4395,"Journeyman Campfire Kit",0,"",103
 15294,"Journeyman's Backpack",0,"",158
 518,"Journeyman's Belt",0,"",10
 19999,"Journeyman's Boots",0,"",4
@@ -3471,14 +3469,14 @@
 4300,"Jouster's Pauldrons",0,"",7
 5099,"Jouster's Visor",0,"",5
 24001,"Jouster's Wristguards",0,"",9
-500,"Jug of Badlands Bourbon",0,"",52
+500,"Jug of Badlands Bourbon",0,"",53
 45099,"Julie's Dagger",0,"",47
 6500,"Jungle Boa",0,"",11
 18600,"Jungle Necklace",0,"",56
-948,"Jungle Remedy",0,"",229
+948,"Jungle Remedy",0,"",248
 29998,"Jungle Ring",0,"",42
-699,"Jungle Stew",0,"",948
-698,"Junglevine Wine",0,"",66
+699,"Jungle Stew",0,"",750
+798,"Junglevine Wine",0,"",56
 33000,"Juno's Shadow",0,"",12
 4890000,"Justice Epaulets",0,"",1
 3250000,"Justice Gauntlets",0,"",3
@@ -3506,7 +3504,7 @@
 13900,"Keeper's Woolies",0,"",8
 11999,"Keeper's Wreath",0,"",13
 17000,"Keller's Girdle",0,"",38
-180,"Khadgar's Whisker",0,"",4173
+189,"Khadgar's Whisker",0,"",4455
 10388,"Khan's Belt",0,"",17
 5000,"Khan's Bindings",0,"",3
 14900,"Khan's Buckler",0,"",8
@@ -3519,8 +3517,8 @@
 10299,"Khan's Mantle",0,"",6
 25100,"Khoo's Point",0,"",17
 32000,"Killmaim",0,"",20
-1889,"King's Square Postbox Key",0,"",17
-139,"Kingsblood",0,"",10848
+1889,"King's Square Postbox Key",0,"",18
+167,"Kingsblood",0,"",7706
 3983,"Knight's Boots",0,"",50
 2424,"Knight's Bracers",0,"",47
 5999,"Knight's Breastplate",0,"",34
@@ -3538,7 +3536,7 @@
 3598,"Kobold Firestarter",0,"",10
 15000,"Kobold Mining Shovel",0,"",1
 265,"Kodo Hide Bag",0,"",13
-42,"Kodo Meat",0,"",229
+41,"Kodo Meat",0,"",245
 18,"Kolkar Booty Key",0,"",48
 10100,"Korg Bat",0,"",15
 9500,"Kovork's Rattle",0,"",3
@@ -3579,82 +3577,81 @@
 7500,"Laminated Scale Shoulderpads",0,"",6
 22884,"Lapidis Tankard of Tidesippe",0,"",54
 969,"Large Axe",0,"",14
-713,"Large Basilisk Tail",0,"",64
-1599,"Large Bat Fang",0,"",50
+713,"Large Basilisk Tail",0,"",63
+1599,"Large Bat Fang",0,"",49
 39999,"Large Bear Bone",0,"",40
-48,"Large Bear Tooth",0,"",17
+48,"Large Bear Tooth",0,"",16
 2500,"Large Blue Sack",0,"",34
-65,"Large Boar Tusk",0,"",27
+70,"Large Boar Tusk",0,"",25
 8000,"Large Bore Blunderbuss",0,"",17
-21874,"Large Brilliant Shard",0,"",834
+21150,"Large Brilliant Shard",0,"",1272
 2695,"Large Brown Sack",0,"",51
 990,"Large Club",0,"",50
 290,"Large Copper Bomb",0,"",116
-127,"Large Fang",0,"",1906
-83,"Large Flat Tooth",0,"",29
-7998,"Large Glimmering Shard",0,"",700
-2397,"Large Glowing Shard",0,"",415
+128,"Large Fang",0,"",1696
+83,"Large Flat Tooth",0,"",35
+7998,"Large Glimmering Shard",0,"",648
+2397,"Large Glowing Shard",0,"",405
 2499,"Large Green Sack",0,"",26
-399,"Large Hoof",0,"",15
+399,"Large Hoof",0,"",18
 6400,"Large Knapsack",0,"",264
-7099,"Large Opal",0,"",116
-9889,"Large Radiant Shard",0,"",2295
-1400,"Large Raw Mightfish",0,"",49
+7177,"Large Opal",0,"",103
+8982,"Large Radiant Shard",0,"",2630
 2900,"Large Red Sack",0,"",58
 9000,"Large Round Shield",0,"",14
 9500,"Large Rucksack",0,"",8
-1400,"Large Scorpid Claw",0,"",183
-2199,"Large Seaforium Charge",0,"",421
+1400,"Large Scorpid Claw",0,"",199
+2199,"Large Seaforium Charge",0,"",301
 70,"Large Slimy Bone",0,"",26
-937,"Large Trophy Paw",0,"",61
-185,"Large Venom Sac",0,"",259
+930,"Large Trophy Paw",0,"",60
+183,"Large Venom Sac",0,"",282
 3445,"Large War Club",0,"",17
 4534,"Large Wooden Shield",0,"",13
-5949,"Larval Acid",0,"",205
-1780,"Lasher Root",0,"",70
+5940,"Larval Acid",0,"",278
+1780,"Lasher Root",0,"",67
 12000,"Lavender Mageweave Shirt",0,"",16
 10000,"Lead Band",0,"",33
 375,"Lead Ore",0,"",11
-43,"Leaded Vial",0,"",8336
+44,"Leaded Vial",0,"",14516
 5088,"Leaden Mace",0,"",48
-497,"Lean Venison",0,"",241
-137,"Lean Wolf Flank",0,"",789
-424,"Lean Wolf Steak",0,"",2344
-125,"Leather Tourniquet",0,"",153
+497,"Lean Venison",0,"",251
+135,"Lean Wolf Flank",0,"",818
+424,"Lean Wolf Steak",0,"",1494
+118,"Leather Tourniquet",0,"",151
 20000,"Left-Handed Brass Knuckles",0,"",13
 40,"Leg Meat",0,"",50
 5900,"Legal Documents",0,"",5
 4850000,"Leggings of Conviction",0,"",5
 6128636,"Legguards of Glory",0,"",1
 154300,"Legguards of the Vault",0,"",2
-388567,"Legionite Bar",0,"",104
+388467,"Legionite Bar",0,"",93
 8811,"Legionnaire's Leggings",0,"",5
 4909998,"Legplates of Glory",0,"",7
 79599,"Lei of Lilies",0,"",20
-1069,"Lesser Arcane Elixir",0,"",1396
-1215,"Lesser Astral Essence",0,"",663
-75,"Lesser Bloodstone Ore",0,"",441
-1194,"Lesser Cleric's Elixir",0,"",67
-1720,"Lesser Discolored Healing Potion",0,"",520
+1169,"Lesser Arcane Elixir",0,"",1304
+1220,"Lesser Astral Essence",0,"",520
+75,"Lesser Bloodstone Ore",0,"",518
+1194,"Lesser Cleric's Elixir",0,"",119
+1720,"Lesser Discolored Healing Potion",0,"",500
 84,"Lesser Essence of the Four Winds",0,"",20
-11198,"Lesser Eternal Essence",0,"",773
+11150,"Lesser Eternal Essence",0,"",824
 29700,"Lesser Eternal Wand",0,"",27
-299,"Lesser Frenzy Potion",0,"",154
-25,"Lesser Healing Potion",0,"",626
-2000,"Lesser Invisibility Potion",0,"",1423
-845,"Lesser Mageblood Elixir",0,"",2110
-212,"Lesser Magic Essence",0,"",2746
+298,"Lesser Frenzy Potion",0,"",139
+23,"Lesser Healing Potion",0,"",443
+1980,"Lesser Invisibility Potion",0,"",1415
+839,"Lesser Mageblood Elixir",0,"",2233
+211,"Lesser Magic Essence",0,"",4216
 150,"Lesser Magic Wand",0,"",186
 3900,"Lesser Mana Oil",0,"",1306
-80,"Lesser Mana Potion",0,"",209
-396,"Lesser Mender's Potion",0,"",28
-950,"Lesser Moonstone",0,"",177
-744,"Lesser Mystic Essence",0,"",1332
+50,"Lesser Mana Potion",0,"",420
+396,"Lesser Mender's Potion",0,"",18
+807,"Lesser Moonstone",0,"",252
+747,"Lesser Mystic Essence",0,"",1177
 3999,"Lesser Mystic Wand",0,"",35
-6050,"Lesser Nether Essence",0,"",942
-226,"Lesser Spellblasting Potion",0,"",3319
-1500,"Lesser Stoneshield Potion",0,"",94
-231,"Lesser Troll's Blood Elixir",0,"",528
+6049,"Lesser Nether Essence",0,"",920
+226,"Lesser Spellblasting Potion",0,"",3333
+1500,"Lesser Stoneshield Potion",0,"",56
+231,"Lesser Troll's Blood Elixir",0,"",600
 1234,"Lesser Wizard Oil",0,"",231
 1900,"Lesser Wizard's Robe",0,"",51
 1000000,"Letter of Recommendation: Alchemy",0,"",4
@@ -3674,13 +3671,13 @@
 897,"Libram of Rumination",0,"",107
 22,"Libram of Tenacity",0,"",90
 622500,"Libram of Voracity",0,"",30
-5200,"Lich's Index Finger",0,"",101
-202,"Lifeless Skull",0,"",14
-360,"Lifeless Stone",0,"",347
+5100,"Lich's Index Finger",0,"",146
+202,"Lifeless Skull",0,"",10
+360,"Lifeless Stone",0,"",337
 104799,"Lifelike Mechanical Toad",0,"",17
-190,"Liferoot",0,"",3350
+170,"Liferoot",0,"",3055
 490000,"Lifestone",0,"",19
-15,"Light Armor Kit",0,"",611
+15,"Light Armor Kit",0,"",557
 1247,"Light Bow",0,"",22
 3900,"Light Chain Armor",0,"",15
 2600,"Light Chain Belt",0,"",12
@@ -3689,10 +3686,10 @@
 4099,"Light Chain Gloves",0,"",12
 1517,"Light Chain Leggings",0,"",10
 5200,"Light Crossbow",0,"",6
-154,"Light Feather",0,"",10916
-115,"Light Hide",0,"",2285
+196,"Light Feather",0,"",8365
+115,"Light Hide",0,"",2329
 376,"Light Hunting Bow",0,"",12
-68,"Light Leather",0,"",11164
+63,"Light Leather",0,"",11618
 500,"Light Leather Bracers",0,"",122
 600,"Light Leather Pants",0,"",61
 48,"Light Leather Quiver",0,"",47
@@ -3712,22 +3709,22 @@
 5496,"Light Plate Shoulderpads",0,"",3
 42,"Light Quiver",0,"",10
 3040,"Light Scimitar",0,"",14
-1,"Light Shot",0,"",32433
-2000,"Light Silithid Carapace",0,"",131
+1,"Light Shot",0,"",31923
+2000,"Light Silithid Carapace",0,"",127
 21548,"Lightforge Belt",0,"",114
 59300,"Lightforge Bracers",0,"",68
 37000,"Lightforge Gauntlets",0,"",141
-10,"Lightning Eel",0,"",1784
-363,"Lightning in a Bottle",0,"",204
+10,"Lightning Eel",0,"",1741
+360,"Lightning in a Bottle",0,"",226
 75000,"Lil Timmy's Peashooter",0,"",11
 130000,"Lil' Smoky",0,"",6
-8999,"Limited Invulnerability Potion",0,"",245
+8997,"Limited Invulnerability Potion",0,"",302
 194,"Linen Bag",0,"",260
-12,"Linen Bandage",0,"",1758
+10,"Linen Bandage",0,"",1873
 20,"Linen Belt",0,"",40
 890,"Linen Boots",0,"",55
 100,"Linen Cloak",0,"",66
-19,"Linen Cloth",0,"",8637
+20,"Linen Cloth",0,"",11554
 690,"Linen Reagent Bag",0,"",494
 399,"Linked Chain Belt",0,"",3
 315,"Linked Chain Boots",0,"",5
@@ -3737,15 +3734,15 @@
 700,"Linked Chain Pants",0,"",4
 1399,"Linked Chain Shoulderpads",0,"",17
 700,"Linked Chain Vest",0,"",6
-131,"Lion Meat",0,"",1302
+130,"Lion Meat",0,"",1272
 4200,"Lionfur Armor",0,"",2
 4799995,"Lionheart Helm",0,"",8
 23898,"Living Cowl",0,"",4
 2650000,"Living Crown",0,"",17
-64651,"Living Essence",0,"",335
+59496,"Living Essence",0,"",399
 334399,"Living Shoulders",0,"",13
-920,"Lobster Stew",0,"",1448
-600,"Lodestone",0,"",1436
+919,"Lobster Stew",0,"",2370
+600,"Lodestone",0,"",1287
 10200,"Lodestone Hoop",0,"",57
 8008,"Lodestone Necklace",0,"",57
 10900,"Lofty Armguards",0,"",11
@@ -3760,16 +3757,16 @@
 1790,"Long Bastard Sword",0,"",10
 3299,"Long Battle Bow",0,"",20
 598,"Long Bo Staff",0,"",23
-3897,"Long Elegant Feather",0,"",309
+3899,"Long Elegant Feather",0,"",288
 5564,"Long Redwood Bow",0,"",39
 2490,"Long Silken Cloak",0,"",52
 802,"Long Soft Tail",0,"",89
-303,"Long Tail Feather",0,"",584
-193,"Long Tail Hair",0,"",25
+303,"Long Tail Feather",0,"",619
+193,"Long Tail Hair",0,"",27
 1900,"Long-barreled Musket",0,"",12
-60,"Longjaw Mud Snapper",0,"",7999
+40,"Longjaw Mud Snapper",0,"",7457
 2700,"Longsword",0,"",3
-17898,"Loom",0,"",5
+17898,"Loom",0,"",53
 29000,"Looming Gavel",0,"",19
 84,"Loose Chain Belt",0,"",7
 84,"Loose Chain Boots",0,"",10
@@ -3794,10 +3791,10 @@
 18008,"Lost Chieftain's Greatsword",0,"",5
 8998,"Lovingly Crafted Boomstick",0,"",21
 4591,"Lower Map Fragment",0,"",198
-2900,"Lucky Charm",0,"",118
+3000,"Lucky Charm",0,"",98
 29599,"Lumbering Ogre Axe",0,"",2
 120,"Lumberjack Axe",0,"",6
-27074,"Luminous Residue",0,"",93
+27074,"Luminous Residue",0,"",107
 4300,"Lunar Belt",0,"",14
 4574,"Lunar Bindings",0,"",16
 6767,"Lunar Cloak",0,"",14
@@ -3822,15 +3819,15 @@
 2947,"Mace",0,"",7
 20000,"Magefist Gloves",0,"",14
 23200,"Mageflame Cloak",0,"",60
-1980,"Magenta Dye",0,"",961
-31,"Mageroyal",0,"",8490
+1960,"Magenta Dye",0,"",930
+28,"Mageroyal",0,"",9125
 6032,"Mageweave Bag",0,"",200
-400,"Mageweave Bandage",0,"",1460
-350,"Mageweave Cloth",0,"",15477
+400,"Mageweave Bandage",0,"",1299
+380,"Mageweave Cloth",0,"",11208
 49998,"Mageweave Reagent Bag",0,"",20
 8000,"Magic Candle",0,"",9
-22999,"Magic Dust",0,"",30
-1895,"Magic Resistance Potion",0,"",1484
+22998,"Magic Dust",0,"",32
+1894,"Magic Resistance Potion",0,"",1438
 5044,"Magician Staff",0,"",69
 109999,"Magician's Mantle",0,"",12
 28500,"Magiskull Cuffs",0,"",18
@@ -3858,21 +3855,21 @@
 4699,"Mail Combat Leggings",0,"",20
 3446,"Mail Combat Spaulders",0,"",14
 10000,"Main Gauche",0,"",1
-3010,"Major Discolored Healing Potion",0,"",1675
-10188,"Major Frenzy Potion",0,"",2514
-3288,"Major Healing Potion",0,"",1524
-11769,"Major Mana Potion",0,"",1876
+2701,"Major Discolored Healing Potion",0,"",1395
+10183,"Major Frenzy Potion",0,"",1949
+3440,"Major Healing Potion",0,"",875
+11533,"Major Mana Potion",0,"",1626
 8000,"Major Mender's Potion",0,"",248
 100000,"Major Recombobulator",0,"",8
-15990,"Major Rejuvenation Potion",0,"",152
-11089,"Major Spellblasting Potion",0,"",1947
-5498,"Maker's Spark",0,"",203
-15,"Malachite",0,"",1363
+18397,"Major Rejuvenation Potion",0,"",117
+11075,"Major Spellblasting Potion",0,"",1905
+5498,"Maker's Spark",0,"",199
+15,"Malachite",0,"",1201
 155582,"Malefic Bracers",0,"",9
-639800,"Malleable Essence of Nature",0,"",274
+639997,"Malleable Essence of Nature",0,"",264
 450,"Mana Fragment",0,"",19
-137,"Mana Potion",0,"",1020
-78,"Mana Well",0,"",1369
+160,"Mana Potion",0,"",814
+78,"Mana Well",0,"",1397
 4100000,"Manaflare Boots",0,"",4
 4500000,"Manaflare Gloves",0,"",3
 3508888,"Manaflare Mantle",0,"",5
@@ -3893,7 +3890,7 @@
 1913,"Manual: Superior Healing Potion",0,"",127
 4000,"Manual: Superior Poultice",0,"",30
 28999,"Manual: Surgical Tourniquet",0,"",35
-218,"Maple Seed",0,"",701
+218,"Maple Seed",0,"",409
 219998,"Mar Alom's Grip",0,"",5
 2800,"Marauder's Belt",0,"",17
 4970,"Marauder's Boots",0,"",8
@@ -3907,12 +3904,12 @@
 11189,"Marauder's Tunic",0,"",10
 11898,"Marble Circle",0,"",55
 11800,"Marble Necklace",0,"",66
-24491,"Marefoil",0,"",849
+24099,"Marefoil",0,"",1333
 295095,"Mark of Captivity",0,"",7
 175099,"Mark of Kern",0,"",1
 380000,"Mark of the Marsh",0,"",3
-250,"Mark of the Syndicate",0,"",54
-2928,"Market Row Postbox Key",0,"",14
+250,"Mark of the Syndicate",0,"",50
+2898,"Market Row Postbox Key",0,"",21
 131015,"Marksman Bands",0,"",10
 9700,"Marsh Chain",0,"",29
 4599,"Marsh Ring",0,"",79
@@ -3925,7 +3922,7 @@
 28000,"Massive Iron Axe",0,"",15
 64000,"Massive Longbow",0,"",4
 178563,"Master Engineer's Goggles",0,"",2
-23330,"Master Forge",0,"",128
+23330,"Master Forge",0,"",122
 29969,"Master's Belt",0,"",20
 31313,"Master's Boots",0,"",14
 29999,"Master's Bracers",0,"",33
@@ -3948,28 +3945,28 @@
 30000,"Masterwork Pauldrons",0,"",17
 109800,"Masterwork Shield",0,"",3
 699899,"Masterwork Stormhammer",0,"",2
-29998,"Masterwork Target Dummy",0,"",58
-7006,"Mastiff Jawbone",0,"",34
+29998,"Masterwork Target Dummy",0,"",49
+7006,"Mastiff Jawbone",0,"",29
 29999,"Mathystral Amulet",0,"",3
-4999,"Mathystral Amulet Fragment",0,"",105
+4999,"Mathystral Amulet Fragment",0,"",85
 66499,"Matriarch's Prowlers",0,"",3
 10000,"Meadow Ring",0,"",28
 180000,"Meat Cleaver",0,"",16
-500,"Meaty Bat Wing",0,"",892
+522,"Meaty Bat Wing",0,"",1069
 6599,"Mechanical Chicken",0,"",13
 74559,"Mechanical Dragonling",0,"",17
-3095,"Mechanical Repair Kit",0,"",48
+2795,"Mechanical Repair Kit",0,"",43
 3569,"Mechanical Squirrel Box",0,"",67
 102000,"Mechbuilder's Overalls",0,"",9
 1029,"Medallion of Faith",0,"",121
 28800,"Medallion of Grand Marshal Morris",0,"",8
 1480,"Medicine Staff",0,"",113
-869,"Medium Armor Kit",0,"",531
-2021,"Medium Hide",0,"",1104
-139,"Medium Leather",0,"",6611
+859,"Medium Armor Kit",0,"",540
+1978,"Medium Hide",0,"",1266
+153,"Medium Leather",0,"",3371
 1490,"Medium Quiver",0,"",37
-75,"Melon Juice",0,"",601
-7094,"Mender's Potion",0,"",297
+50,"Melon Juice",0,"",626
+7094,"Mender's Potion",0,"",319
 1100,"Merc Sword",0,"",94
 8158,"Mercenary Blade",0,"",39
 34000,"Merciless Axe",0,"",15
@@ -4000,7 +3997,7 @@
 76899,"Midnight Axe",0,"",5
 45000,"Midnight Mace",0,"",5
 550000,"Might of the Timbermaw",0,"",18
-1494,"Mightfish Steak",0,"",2637
+1492,"Mightfish Steak",0,"",2302
 18099,"Mighty Armsplints",0,"",45
 29999,"Mighty Boots",0,"",49
 9900,"Mighty Chain Pants",0,"",7
@@ -4010,31 +4007,31 @@
 29900,"Mighty Helmet",0,"",35
 7200,"Mighty Iron Hammer",0,"",18
 29900,"Mighty Leggings",0,"",17
-10000,"Mighty Rage Potion",0,"",553
+10554,"Mighty Rage Potion",0,"",598
 29999,"Mighty Spaulders",0,"",39
 30000,"Mighty Tunic",0,"",26
-4,"Mild Spices",0,"",10899
+3,"Mild Spices",0,"",12763
 1980,"Militant Shortsword",0,"",71
 2500,"Mindbender Loop",0,"",20
 192500,"Mindseye Circle",0,"",4
 210700,"Mindthrust Bracers",0,"",11
 490000,"Miner's Hat of the Deep",0,"",4
 22,"Mining Pick",0,"",24
-105,"Minor Arcane Elixir",0,"",6588
-411,"Minor Cleric's Elixir",0,"",866
-36,"Minor Discolored Healing Potion",0,"",79
+99,"Minor Arcane Elixir",0,"",5081
+411,"Minor Cleric's Elixir",0,"",567
+36,"Minor Discolored Healing Potion",0,"",66
 1111,"Minor Essence of the Four Winds",0,"",2
-219,"Minor Frenzy Potion",0,"",373
-5,"Minor Healing Potion",0,"",850
-230,"Minor Mageblood Elixir",0,"",1095
-395,"Minor Magic Resistance Potion",0,"",1205
+218,"Minor Frenzy Potion",0,"",348
+5,"Minor Healing Potion",0,"",855
+246,"Minor Mageblood Elixir",0,"",1020
+390,"Minor Magic Resistance Potion",0,"",1197
 755,"Minor Mana Oil",0,"",468
-17,"Minor Mana Potion",0,"",997
-45,"Minor Mender's Potion",0,"",62
+25,"Minor Mana Potion",0,"",751
+45,"Minor Mender's Potion",0,"",60
 4582,"Minor Recombobulator",0,"",48
-60,"Minor Rejuvenation Potion",0,"",1804
-218,"Minor Spellblasting Potion",0,"",891
-200,"Minor Troll's Blood Elixir",0,"",749
+59,"Minor Rejuvenation Potion",0,"",1564
+200,"Minor Spellblasting Potion",0,"",1403
+204,"Minor Troll's Blood Elixir",0,"",710
 600,"Minor Wizard Oil",0,"",424
 795,"Mishandled Recurve Bow",0,"",5
 10599,"Mistscape Armor",0,"",17
@@ -4048,42 +4045,42 @@
 4047,"Mistscape Sash",0,"",36
 4890,"Mistscape Wizard Hat",0,"",16
 70000,"Mistwalker Boots",0,"",2
-1161,"Mithril Bar",0,"",2294
+1140,"Mithril Bar",0,"",3358
 9567,"Mithril Blunderbuss",0,"",16
-2180,"Mithril Casing",0,"",377
+2200,"Mithril Casing",0,"",366
 59900,"Mithril Claymore",0,"",17
 10250,"Mithril Coif",0,"",126
-1498,"Mithril Frag Bomb",0,"",85
-11,"Mithril Gyro-Shot",0,"",24935
-122,"Mithril Head Trout",0,"",1093
+1498,"Mithril Frag Bomb",0,"",51
+10,"Mithril Gyro-Shot",0,"",29855
+120,"Mithril Head Trout",0,"",760
 16599,"Mithril Heavy-bore Rifle",0,"",22
 125553,"Mithril Mechanical Dragonling",0,"",9
-919,"Mithril Ore",0,"",2254
+919,"Mithril Ore",0,"",2412
 4989,"Mithril Plate Bracers",0,"",40
 8049,"Mithril Plate Pants",0,"",135
 14065,"Mithril Plate Shoulders",0,"",4
-18800,"Mithril Shield Spike",0,"",68
-350,"Mithril Spurs",0,"",1277
+18800,"Mithril Shield Spike",0,"",59
+348,"Mithril Spurs",0,"",1123
 33333,"Mithril Stiletto",0,"",7
-3064,"Mithril Tube",0,"",553
+2850,"Mithril Tube",0,"",531
 22500,"Mithril Warhammer",0,"",30
 1300,"Mixed Berries",0,"",12
 56099,"Mo'grosh Toothpick",0,"",2
 7400,"Moccasins of the White Hare",0,"",11
-25,"Moist Cornbread",0,"",118
+25,"Moist Cornbread",0,"",123
 1409,"Molasses Firewater",0,"",1
-19887,"Molten Foundry",0,"",178
+19887,"Molten Foundry",0,"",169
 333328,"Mongoose Boots",0,"",21
 16637,"Monk's Staff",0,"",40
 209800,"Monolithic Bow",0,"",3
-498,"Monster Omelet",0,"",1134
+498,"Monster Omelet",0,"",1209
 15630,"Monstrous War Axe",0,"",59
 24879,"Mood Ring",0,"",2
 27481,"Moon Cleaver",0,"",38
-100,"Moon Harvest Pumpkin",0,"",66
-320,"Moonberry Juice",0,"",670
+100,"Moon Harvest Pumpkin",0,"",78
+300,"Moonberry Juice",0,"",451
 10500,"Moonchaser's Headdress",0,"",3
-370998,"Mooncloth",0,"",208
+379999,"Mooncloth",0,"",212
 547898,"Mooncloth Bag",0,"",61
 2725500,"Mooncloth Circlet",0,"",4
 2799999,"Mooncloth Gloves",0,"",1
@@ -4097,23 +4094,23 @@
 10400,"Moonsight Rifle",0,"",35
 27500,"Moonsteel Broadsword",0,"",72
 61424,"Morlune's Bracer",0,"",7
-400,"Morning Glory Dew",0,"",2210
-1574,"Morrowgrain",0,"",1255
-1004,"Moss Agate",0,"",309
+342,"Morning Glory Dew",0,"",3301
+1574,"Morrowgrain",0,"",1300
+799,"Moss Agate",0,"",368
 24900,"Mossflayer Warlord's Girdle",0,"",3
-9,"Mote of Magic",0,"",496
-500,"Mountain Silversage",0,"",10222
+8,"Mote of Magic",0,"",509
+520,"Mountain Silversage",0,"",8148
 19900,"Mountainside Buckler",0,"",12
 2100000,"Mourning Handguards",0,"",4
-524,"Mrrggl Smrrthle",0,"",900
+500,"Mrrggl Smrrthle",0,"",761
 24999,"Mug O' Hurt",0,"",24
 27500,"Mugthol's Helm",0,"",23
-78,"Mulgore Spice Bread",0,"",34
+75,"Mulgore Spice Bread",0,"",35
 4000,"Municipal Proclamation",0,"",6
 69598,"Murkwater Gauntlets",0,"",10
-225,"Murloc Eye",0,"",279
-63,"Murloc Fin",0,"",416
-388,"Murloc Fin Soup",0,"",49
+217,"Murloc Eye",0,"",1304
+62,"Murloc Fin",0,"",365
+492,"Murloc Fin Soup",0,"",1
 12447,"Murloc Oracle's Dagger",0,"",1
 6900,"Murloc Scale Belt",0,"",16
 15100,"Murloc Scale Bracers",0,"",6
@@ -4121,7 +4118,7 @@
 2498,"Murloc Skin Bag",0,"",51
 9885,"Murphstar",0,"",44
 6630,"Musical Gustjumper",0,"",35
-25,"Mutton Chop",0,"",311
+25,"Mutton Chop",0,"",312
 10298,"Myrmidon's Bracers",0,"",14
 15700,"Myrmidon's Breastplate",0,"",8
 10200,"Myrmidon's Cape",0,"",25
@@ -4133,13 +4130,13 @@
 14800,"Myrmidon's Leggings",0,"",4
 13999,"Myrmidon's Pauldrons",0,"",15
 836572,"Myrmidon's Signet",0,"",14
-1900,"Mysterious Unhatched Egg",0,"",36
-378,"Mystery Meat",0,"",1236
-837,"Mystic Heavy Armor Kit",0,"",503
-2190,"Mystic Medium Armor Kit",0,"",264
-76996,"Mystic Rugged Armor Kit",0,"",293
+1900,"Mysterious Unhatched Egg",0,"",37
+359,"Mystery Meat",0,"",1415
+837,"Mystic Heavy Armor Kit",0,"",471
+2184,"Mystic Medium Armor Kit",0,"",223
+76996,"Mystic Rugged Armor Kit",0,"",282
 21100,"Mystic Sarong",0,"",3
-6259,"Mystic Thick Armor Kit",0,"",472
+6259,"Mystic Thick Armor Kit",0,"",465
 349,"Mystic's Belt",0,"",24
 450,"Mystic's Bracelets",0,"",33
 294,"Mystic's Cape",0,"",14
@@ -4161,7 +4158,7 @@
 18500,"Mystical Orb",0,"",49
 18090,"Mystical Robe",0,"",30
 3900,"Naga Maiden's Gown",0,"",7
-150,"Naga Scale",0,"",789
+149,"Naga Scale",0,"",821
 19900,"Naraxis' Fang",0,"",4
 2500,"Nat Pagle's Guide to Extreme Anglin'",0,"",9
 4800,"Native Bands",0,"",16
@@ -4174,7 +4171,7 @@
 72,"Native Sash",0,"",4
 490,"Native Vest",0,"",48
 75000,"Nature Guardian's Legguards",0,"",8
-300,"Nature Protection Potion",0,"",394
+300,"Nature Protection Potion",0,"",485
 310000,"Naturopathy Footpads",0,"",1
 59900,"Necklace of Calisea",0,"",24
 104200,"Necklace of Harmony",0,"",1
@@ -4186,13 +4183,13 @@
 1455,"Neophyte's Pants",0,"",1
 7899,"Neophyte's Robe",0,"",6
 400,"Neophyte's Shirt",0,"",7
-460000,"Nexus Crystal",0,"",318
+439999,"Nexus Crystal",0,"",289
 99400,"Night Reaver",0,"",14
 52700,"Night Watch Shortsword",0,"",6
 47748,"Nightbane Staff",0,"",7
 880000,"Nightblade",0,"",7
-27,"Nightcrawlers",0,"",627
-424,"Nightfin Soup",0,"",9777
+27,"Nightcrawlers",0,"",725
+421,"Nightfin Soup",0,"",8951
 10298,"Nightscape Boots",0,"",69
 13000,"Nightscape Cloak",0,"",4
 4067,"Nightscape Headband",0,"",118
@@ -4222,7 +4219,7 @@
 2999,"Nightwind Belt",0,"",8
 6000,"Nimar's Tribal Headdress",0,"",5
 680,"Nimble Leather Gloves",0,"",225
-4206,"No Slip SAF-T Padding",0,"",80
+4205,"No Slip SAF-T Padding",0,"",99
 2200,"Noble's Robe",0,"",3
 11370,"Nobles Brand",0,"",79
 7490,"Nocturnal Cap",0,"",38
@@ -4244,7 +4241,7 @@
 295,"Notched Shortsword",0,"",120
 2900,"Novice's Pants",0,"",4
 325,"Novice's Practice Wand",0,"",275
-999,"Nubless Pacifier",0,"",1
+999,"Nubless Pacifier",0,"",2
 8,"Nutritious Slime Sludge",0,"",6
 2065,"Oak Mallet",0,"",55
 1790,"Oaken War Staff",0,"",10
@@ -4257,15 +4254,15 @@
 2000,"Ogre Tooth Cleaner",0,"",6
 3500,"Ogremind Ring",0,"",21
 129900,"Ogron's Sash",0,"",18
-392,"Oil Covered Fish",0,"",128
-2685,"Oil of Immolation",0,"",637
-356,"Oil of Olaf",0,"",844
+392,"Oil Covered Fish",0,"",62
+2681,"Oil of Immolation",0,"",754
+355,"Oil of Olaf",0,"",839
 1252,"Oiled Blunderbuss",0,"",18
-791,"Oily Blackmouth",0,"",5126
-6,"Okra",0,"",44
+809,"Oily Blackmouth",0,"",5793
+6,"Okra",0,"",43
 3300,"Old Blunderbuss",0,"",1
 293,"Old Greatsword",0,"",12
-50,"Old Skull",0,"",99
+50,"Old Skull",0,"",95
 96,"Old Teamster's Skull",0,"",1
 2399,"Once Used Shoe",0,"",5
 10498,"Onyx Choker",0,"",50
@@ -4286,7 +4283,7 @@
 22098,"Opulent Robes",0,"",27
 37900,"Opulent Scepter",0,"",16
 20095,"Opulent Tunic",0,"",15
-900,"Orange Dye",0,"",16
+900,"Orange Dye",0,"",23
 1500,"Orange Mageweave Shirt",0,"",46
 11500,"Orange Martial Shirt",0,"",69
 235000,"Orb of Deception",0,"",32
@@ -4343,7 +4340,7 @@
 10299,"Overlord's Vambraces",0,"",17
 2500,"Owl Bracers",0,"",4
 7999,"Owl's Disk",0,"",1
-670,"Packet of Tharlendris Seeds",0,"",2115
+659,"Packet of Tharlendris Seeds",0,"",2120
 9900,"Padded Armor",0,"",1
 19000,"Padded Belt",0,"",1
 32,"Padded Lining",0,"",7
@@ -4365,9 +4362,9 @@
 5399,"Parrot Cage (Green Wing Macaw)",0,"",43
 499900,"Parrot Cage (Hyacinth Macaw)",0,"",5
 4900,"Parrot Cage (Senegal)",0,"",20
-43,"Partially Digested Meat",0,"",54
-32,"Patch of Bat Hair",0,"",21
-1800,"Patch of Fine Fur",0,"",226
+43,"Partially Digested Meat",0,"",62
+32,"Patch of Bat Hair",0,"",19
+1800,"Patch of Fine Fur",0,"",211
 130,"Patched Cloak",0,"",7
 144,"Patched Leather Belt",0,"",5
 180,"Patched Leather Boots",0,"",3
@@ -4742,8 +4739,8 @@
 3388887,"Pauldrons of Conviction",0,"",10
 3468888,"Pauldrons of Glory",0,"",5
 299897,"Pauldrons of the Stone Guardian",0,"",6
-300,"Peace Tea",0,"",396
-12,"Peacebloom",0,"",14370
+300,"Peace Tea",0,"",397
+10,"Peacebloom",0,"",14498
 2100,"Pearl-clasped Cloak",0,"",42
 8800,"Pearl-handled Dagger",0,"",74
 45,"Peeling the Onion",0,"",33
@@ -4758,7 +4755,7 @@
 19999,"Peerless Shoulders",0,"",13
 53,"Pellet Rifle",0,"",1
 25979,"Percussion Shotgun",0,"",46
-2400,"Perfect Deviate Scale",0,"",111
+3190,"Perfect Deviate Scale",0,"",48
 29900,"Peridot Circle",0,"",62
 900,"Perrine's Boots",0,"",2
 6499999,"Persuader",0,"",14
@@ -4795,8 +4792,8 @@
 5000,"Pillager's Leggings",0,"",7
 5569,"Pillager's Pauldrons",0,"",8
 5800,"Pillager's Shield",0,"",7
-135,"Pincer Bites",0,"",291
-1900,"Pink Dye",0,"",304
+150,"Pincer Bites",0,"",266
+1900,"Pink Dye",0,"",235
 6600,"Pink Mageweave Shirt",0,"",11
 100,"Pioneer Belt",0,"",8
 725,"Pioneer Boots",0,"",8
@@ -4806,15 +4803,15 @@
 450,"Pioneer Gloves",0,"",7
 735,"Pioneer Trousers",0,"",65
 2808,"Pioneer Tunic",0,"",47
-1167,"Pitchblende",0,"",1451
+1209,"Pitchblende",0,"",841
 59900,"Pitchfork",0,"",15
 3333,"Pitted Defias Shortsword",0,"",2
 5499,"Plague Doctor's Laboratory",0,"",143
 220000,"Plaguebat Fur Gloves",0,"",3
-1514,"Plaguebloom",0,"",2698
+1365,"Plaguebloom",0,"",4219
 5500,"Plagued Cockroach",0,"",16
 2235584,"Plaguehound Leggings",0,"",3
-686,"Plain Ol' Paletusk",0,"",748
+686,"Plain Ol' Paletusk",0,"",389
 19500,"Plain Robe",0,"",3
 80000,"Plains Ring",0,"",3
 19997,"Plans: Annihilator",0,"",23
@@ -4897,16 +4894,16 @@
 1900000,"Plans: Thorium Shield Spike",0,"",2
 24950,"Plans: Volcanic Hammer",0,"",13
 18800,"Plans: Whitesoul Helm",0,"",7
-318,"Plated Armorfish",0,"",408
+318,"Plated Armorfish",0,"",448
 50900,"Plated Fist of Hakoo",0,"",9
 34500,"Platemail Bracers",0,"",1
 22300,"Platemail Helm",0,"",2
-99,"Plucked Feather",0,"",4
-504,"Poached Sunscale Salmon",0,"",3442
-2450,"Pocket Lint",0,"",18
-316,"Pointy Crocolisk Tooth",0,"",141
+99,"Plucked Feather",0,"",3
+504,"Poached Sunscale Salmon",0,"",1812
+2450,"Pocket Lint",0,"",15
+316,"Pointy Crocolisk Tooth",0,"",151
 19000,"Poison-tipped Bone Spear",0,"",13
-180,"Poisoned Spider Fang",0,"",27
+185,"Poisoned Spider Fang",0,"",16
 19500,"Polished Jazeraint Armor",0,"",17
 11500,"Polished Scale Belt",0,"",1
 9500,"Polished Scale Boots",0,"",1
@@ -4915,7 +4912,7 @@
 5499,"Poniard",0,"",11
 3301,"Portable Bronze Mortar",0,"",45
 301085,"Portals Deck",0,"",7
-399,"Potent Anti-Venom",0,"",1442
+399,"Potent Anti-Venom",0,"",1315
 14000,"Potent Armor",0,"",18
 10800,"Potent Bands",0,"",38
 10279,"Potent Belt",0,"",42
@@ -4925,15 +4922,15 @@
 13000,"Potent Helmet",0,"",24
 13500,"Potent Pants",0,"",19
 10299,"Potent Shoulders",0,"",30
-4900,"Potion of Beast Slaying",0,"",5929
-8767,"Potion of Demon Slaying",0,"",1274
-8688,"Potion of Elemental Purging",0,"",433
-2170,"Potion of Predatory Senses",0,"",173
-8500,"Potion of Venomous Blood",0,"",8
-736,"Powerful Anti-Venom",0,"",1569
-7845,"Powerful Mojo",0,"",323
-9996,"Powerful Poultice",0,"",87
-21298,"Powerful Seaforium Charge",0,"",22
+4899,"Potion of Beast Slaying",0,"",6080
+8000,"Potion of Demon Slaying",0,"",1344
+8688,"Potion of Elemental Purging",0,"",553
+2170,"Potion of Predatory Senses",0,"",172
+8500,"Potion of Venomous Blood",0,"",7
+736,"Powerful Anti-Venom",0,"",1475
+7600,"Powerful Mojo",0,"",285
+9996,"Powerful Poultice",0,"",53
+21298,"Powerful Seaforium Charge",0,"",14
 98,"Practice Lock",0,"",47
 879,"Practice Sword",0,"",34
 11986,"Praetorian Boots",0,"",20
@@ -4949,12 +4946,12 @@
 6900,"Prairie Ring",0,"",29
 9599,"Prairie Wolf Pup Carrier",0,"",12
 695900,"Precisely Calibrated Boomstick",0,"",12
-18,"Precision Arrow",0,"",18878
+23,"Precision Arrow",0,"",15951
 3500,"Precision Bow",0,"",21
 380098,"Predaceous Band",0,"",7
 899999,"Predator's Shroud",0,"",2
-1324,"Prehistoric Pulled Raptor",0,"",2461
-315,"Preserved Holly",0,"",1453
+1324,"Prehistoric Pulled Raptor",0,"",2442
+300,"Preserved Holly",0,"",1371
 2583,"Pressed Felt Robe",0,"",17
 22785,"Pridelord Armor",0,"",9
 14000,"Pridelord Bands",0,"",25
@@ -4981,12 +4978,12 @@
 87145,"Prismatic Band",0,"",5
 1296,"Prismatic Basilisk Scale",0,"",9
 100000,"Prismatic Pendant",0,"",6
-144000,"Pristine Black Diamond",0,"",228
-252,"Pristine Hide",0,"",2245
+143515,"Pristine Black Diamond",0,"",207
+250,"Pristine Hide",0,"",1657
 129999,"Pristine Hide of the Beast",0,"",29
-189,"Pristine Leather",0,"",2567
+195,"Pristine Leather",0,"",2396
 900,"Pristine Raptor Skull",0,"",23
-22866,"Pristine Scale",0,"",760
+22850,"Pristine Scale",0,"",978
 959999,"Pristine Scorpid Leggings",0,"",22
 60000,"Prospector Axe",0,"",9
 484,"Prospector's Boots",0,"",9
@@ -5010,15 +5007,15 @@
 14995,"Protector Pads",0,"",14
 10900,"Protector Waistband",0,"",7
 98899,"Pugilist Bracers",0,"",9
-11099,"Pumice Chunk",0,"",14
-399,"Punctured Dew Gland",0,"",79
+11099,"Pumice Chunk",0,"",11
+399,"Punctured Dew Gland",0,"",63
 8,"Pungent Skycheddar",0,"",101
-2097,"Purple Dye",0,"",307
-437,"Purple Lotus",0,"",8330
+2097,"Purple Dye",0,"",299
+475,"Purple Lotus",0,"",5339
 49,"Purple Ribboned Wrapping Paper",0,"",711
 9900,"Putrid Wooden Hammer",0,"",3
 897800,"Pylon Poker",0,"",2
-4500,"Pyrite",0,"",1014
+4848,"Pyrite",0,"",789
 29899,"Pysan's Old Greatsword",0,"",4
 5990,"Quarter Staff",0,"",13
 9500,"Quartz Ring",0,"",39
@@ -5032,16 +5029,16 @@
 8498,"Rabbit Crate (Arctic)",0,"",21
 19997,"Rabbit Crate (Brown)",0,"",84
 9997,"Rabbit Crate (Snowshoe)",0,"",19
-50,"Rabbit's Foot",0,"",60
+50,"Rabbit's Foot",0,"",46
 39698,"Radiant Belt",0,"",116
 18500,"Radiant Boots",0,"",75
 22587,"Radiant Breastplate",0,"",25
 49599,"Radiant Circlet",0,"",49
 19299,"Radiant Gloves",0,"",15
 29900,"Radiant Leggings",0,"",47
-1600,"Rag Doll",0,"",6
+1600,"Rag Doll",0,"",1
 41000,"Rage Paw",0,"",1
-50,"Rage Potion",0,"",1259
+50,"Rage Potion",0,"",1404
 11099,"Rageclaw Belt",0,"",19
 13995,"Rageclaw Boots",0,"",24
 10300,"Rageclaw Bracers",0,"",36
@@ -5060,7 +5057,7 @@
 1500,"Ragged Leather Gloves",0,"",9
 350,"Ragged Leather Pants",0,"",13
 445,"Ragged Leather Vest",0,"",9
-700,"Raging Raptor Ribs",0,"",28
+700,"Raging Raptor Ribs",0,"",71
 870,"Raider Shortsword",0,"",79
 400,"Raider's Belt",0,"",103
 580,"Raider's Boots",0,"",56
@@ -5071,7 +5068,7 @@
 800,"Raider's Legguards",0,"",35
 2500,"Raider's Shield",0,"",37
 2500,"Raider's Shoulderpads",0,"",9
-99,"Rainbow Fin Albacore",0,"",1149
+98,"Rainbow Fin Albacore",0,"",1124
 1900,"Raincaller Boots",0,"",29
 5975,"Raincaller Cap",0,"",18
 1999,"Raincaller Cloak",0,"",50
@@ -5095,13 +5092,13 @@
 5000,"Ranger Shoulders",0,"",31
 8900,"Ranger Tunic",0,"",27
 4367,"Ranger Wristguards",0,"",39
-136,"Raptor Egg",0,"",1264
-310,"Raptor Flesh",0,"",2115
-203,"Raptor Hide",0,"",1644
+151,"Raptor Egg",0,"",779
+383,"Raptor Flesh",0,"",1323
+200,"Raptor Hide",0,"",1777
 9512,"Raptor Hide Belt",0,"",8
 4400,"Raptor Hide Harness",0,"",33
-87,"Raptor Punch",0,"",1764
-999,"Raptor Rouladen",0,"",524
+87,"Raptor Punch",0,"",1752
+999,"Raptor Rouladen",0,"",544
 1500,"Rathorian's Cape",0,"",1
 93000,"Ravaged Fishing Pole",0,"",12
 58900,"Ravaged Leather Leggings",0,"",1
@@ -5118,26 +5115,26 @@
 12300,"Ravasaur Scale Boots",0,"",24
 3098,"Raven's Claws",0,"",12
 30099,"Ravenwood Bow",0,"",4
-100,"Raw Black Truffle",0,"",300
-122,"Raw Brilliant Smallfish",0,"",1788
-25,"Raw Bristle Whisker Catfish",0,"",4681
-324,"Raw Glossy Mightfish",0,"",1255
-750,"Raw Greater Sagefish",0,"",2579
-75,"Raw Loch Frenzy",0,"",320
-17,"Raw Longjaw Mud Snapper",0,"",4261
-111,"Raw Mithril Head Trout",0,"",1815
-329,"Raw Nightfin Snapper",0,"",3731
-70,"Raw Plated Armorfish",0,"",2470
-48,"Raw Rainbow Fin Albacore",0,"",2806
-23,"Raw Redgill",0,"",2314
-4,"Raw Rockscale Cod",0,"",9228
-284,"Raw Sagefish",0,"",1171
-44,"Raw Slitherskin Mackerel",0,"",1764
-200,"Raw Spinefin Halibut",0,"",494
-79,"Raw Spotted Yellowtail",0,"",5066
-494,"Raw Sunscale Salmon",0,"",4339
-1240,"Raw Whitescale Salmon",0,"",3988
-209,"Raw Winter Squid",0,"",5011
+100,"Raw Black Truffle",0,"",327
+113,"Raw Brilliant Smallfish",0,"",1427
+25,"Raw Bristle Whisker Catfish",0,"",4937
+297,"Raw Glossy Mightfish",0,"",1538
+699,"Raw Greater Sagefish",0,"",2479
+75,"Raw Loch Frenzy",0,"",180
+16,"Raw Longjaw Mud Snapper",0,"",4329
+111,"Raw Mithril Head Trout",0,"",1214
+329,"Raw Nightfin Snapper",0,"",4223
+70,"Raw Plated Armorfish",0,"",2541
+50,"Raw Rainbow Fin Albacore",0,"",3097
+23,"Raw Redgill",0,"",2100
+5,"Raw Rockscale Cod",0,"",8198
+289,"Raw Sagefish",0,"",628
+54,"Raw Slitherskin Mackerel",0,"",1834
+200,"Raw Spinefin Halibut",0,"",514
+84,"Raw Spotted Yellowtail",0,"",3183
+493,"Raw Sunscale Salmon",0,"",3197
+1239,"Raw Whitescale Salmon",0,"",3917
+208,"Raw Winter Squid",0,"",5421
 400,"Rawhide Belt",0,"",6
 399,"Rawhide Boots",0,"",5
 200,"Rawhide Bracers",0,"",2
@@ -5146,13 +5143,13 @@
 580,"Rawhide Pants",0,"",9
 600,"Rawhide Shoulderpads",0,"",15
 600,"Rawhide Tunic",0,"",1
-11,"Razor Arrow",0,"",63120
+5,"Razor Arrow",0,"",43227
 51758,"Razor Axe",0,"",35
 12770,"Razor Blade",0,"",60
 20100,"Razor's Edge",0,"",7
-804,"Razor-sharp Beak",0,"",71
+804,"Razor-sharp Beak",0,"",59
 800,"Razorlash Root",0,"",2
-975,"Reagent Bot",0,"",117
+975,"Reagent Bot",0,"",77
 24994,"Recipe: Baked Salmon",0,"",57
 2154,"Recipe: Bat Hachee",0,"",49
 10598,"Recipe: Bear Bruscitti",0,"",69
@@ -5292,11 +5289,11 @@
 800,"Rectangular Shield",0,"",14
 9040,"Recurve Long Bow",0,"",10
 30,"Red Delicious Stormapple",0,"",174
-1500,"Red Dragonscale",0,"",647
+1500,"Red Dragonscale",0,"",582
 150000,"Red Dragonscale Breastplate",0,"",16
-66,"Red Dye",0,"",1557
-70,"Red Firework",0,"",361
-29,"Red Fireworks Rocket",0,"",77
+66,"Red Dye",0,"",1392
+70,"Red Firework",0,"",322
+29,"Red Fireworks Rocket",0,"",74
 7509,"Red Ground Squirrel Whistle",0,"",8
 20000,"Red Helper Box",0,"",70
 875,"Red Leather Bag",0,"",42
@@ -5310,24 +5307,24 @@
 8900,"Red Mageweave Pants",0,"",79
 17040,"Red Mageweave Shoulders",0,"",51
 6199,"Red Mageweave Vest",0,"",36
-1194,"Red Power Crystal",0,"",4140
-196,"Red Ribboned Wrapping Paper",0,"",19
+1190,"Red Power Crystal",0,"",4326
+196,"Red Ribboned Wrapping Paper",0,"",9
 1500,"Red Rose",0,"",139
 775,"Red Swashbuckler's Shirt",0,"",9
 185300,"Red Traditional Hanbok",0,"",2
 19900,"Red Whelp Gloves",0,"",38
-1294,"Red Whelp Scale",0,"",1037
+1525,"Red Whelp Scale",0,"",594
 40898,"Red Winter Clothes",0,"",88
-300,"Red Wolf Meat",0,"",2935
+344,"Red Wolf Meat",0,"",2872
 2288,"Red Woolen Bag",0,"",69
 5500,"Red Woolen Boots",0,"",59
-7,"Red-speckled Mushroom",0,"",84
+7,"Red-speckled Mushroom",0,"",87
 31000,"Redbeard Crest",0,"",7
 40000,"Redridge Machete",0,"",3
-111998,"Refined Deeprock Salt",0,"",441
+110597,"Refined Deeprock Salt",0,"",424
 2100,"Reflective Heater",0,"",11
 199999,"Reforged Blade of Heroes",0,"",2
-11,"Refreshing Spring Water",0,"",4946
+7,"Refreshing Spring Water",0,"",4436
 7000,"Regal Armor",0,"",21
 4434,"Regal Boots",0,"",46
 3300,"Regal Cloak",0,"",60
@@ -5359,7 +5356,7 @@
 195,"Reinforced Linen Cape",0,"",286
 101400,"Reinforced Targe",0,"",1
 9900,"Reinforced Woolen Shoulders",0,"",1
-4170,"Relic Coffer Key",0,"",691
+4169,"Relic Coffer Key",0,"",687
 3000,"Renegade Belt",0,"",56
 3535,"Renegade Boots",0,"",43
 2086,"Renegade Bracers",0,"",48
@@ -5370,6 +5367,7 @@
 5464,"Renegade Leggings",0,"",41
 4099,"Renegade Pauldrons",0,"",53
 5824,"Renegade Shield",0,"",32
+3599,"Repair Bot",0,"",5
 1950,"Resilient Bands",0,"",22
 1875,"Resilient Boots",0,"",23
 3090,"Resilient Cap",0,"",7
@@ -5416,7 +5414,7 @@
 13037,"Righteous Gloves",0,"",21
 14000,"Righteous Helmet",0,"",24
 14700,"Righteous Leggings",0,"",20
-26899,"Righteous Orb",0,"",656
+26250,"Righteous Orb",0,"",481
 12900,"Righteous Spaulders",0,"",21
 10200,"Righteous Waistguard",0,"",29
 600,"Rigid Belt",0,"",54
@@ -5437,7 +5435,7 @@
 18000,"Ringed Helm",0,"",1
 2000,"Ripped Note",0,"",11
 250,"Ripped Ogre Loincloth",0,"",21
-269,"Ripped Wing Webbing",0,"",93
+269,"Ripped Wing Webbing",0,"",106
 20500,"Risen Sentry's Links",0,"",15
 398,"Ritual Amice",0,"",7
 450,"Ritual Bands",0,"",35
@@ -5451,10 +5449,10 @@
 1200,"Ritual Stein",0,"",22
 1100,"Ritual Tunic",0,"",43
 72500,"River Pride Choker",0,"",16
-579,"Roast Raptor",0,"",536
-123,"Roasted Boar Meat",0,"",122
-84,"Roasted Kodo Meat",0,"",133
-237,"Roasted Quail",0,"",677
+578,"Roast Raptor",0,"",505
+123,"Roasted Boar Meat",0,"",121
+84,"Roasted Kodo Meat",0,"",137
+234,"Roasted Quail",0,"",721
 5800,"Robe of Apprenticeship",0,"",7
 124500,"Robe of the Magi",0,"",24
 349039,"Robe of Winter Night",0,"",29
@@ -5473,47 +5471,47 @@
 2599,"Robust Leggings",0,"",35
 3018,"Robust Shoulders",0,"",18
 2799,"Robust Tunic",0,"",9
-111,"Rock Chip",0,"",17
+111,"Rock Chip",0,"",13
 750000,"Rock Chipper",0,"",1
-2054,"Rock Garden",0,"",67
+2054,"Rock Garden",0,"",69
 15900,"Rock Hammer",0,"",7
 1778,"Rock Maul",0,"",9
 30000,"Rockhide Strongfish",0,"",8
-14,"Rockscale Cod",0,"",1957
-59,"Rockshard Pellets",0,"",32679
+12,"Rockscale Cod",0,"",1285
+50,"Rockshard Pellets",0,"",31878
 79999,"Rod of Molten Fire",0,"",28
-13969,"Rogue's Diary",0,"",18
-698,"Root Tea",0,"",255
+13969,"Rogue's Diary",0,"",17
+698,"Root Tea",0,"",789
 9900,"Rose Colored Goggles",0,"",106
-799,"Rosecap",0,"",665
+810,"Rosecap",0,"",655
 1100,"Rotheap Innards",0,"",14
 9095,"Rotmender's Garb",0,"",50
 79999,"Rotmender's Gloves",0,"",33
 11999,"Rotmender's Sash",0,"",33
-168,"Rotting Bear Carcass",0,"",36
+168,"Rotting Bear Carcass",0,"",33
 1,"Rough Arrow",0,"",35808
-17,"Rough Blasting Powder",0,"",2821
+19,"Rough Blasting Powder",0,"",2405
 299,"Rough Boomstick",0,"",67
 369,"Rough Bronze Boots",0,"",46
 650,"Rough Bronze Cuirass",0,"",117
 699,"Rough Bronze Leggings",0,"",361
 3508,"Rough Bronze Shoulders",0,"",246
-60,"Rough Copper Bomb",0,"",700
+60,"Rough Copper Bomb",0,"",536
 4950,"Rough Copper Chain Boots",0,"",15
 596,"Rough Copper Vest",0,"",28
-81,"Rough Crocolisk Scale",0,"",66
-30,"Rough Dynamite",0,"",669
-5,"Rough Grinding Stone",0,"",301
+81,"Rough Crocolisk Scale",0,"",74
+30,"Rough Dynamite",0,"",713
+5,"Rough Grinding Stone",0,"",261
 5700,"Rough Leather Belt",0,"",6
 7200,"Rough Leather Boots",0,"",5
 4400,"Rough Leather Bracers",0,"",7
 6700,"Rough Leather Gloves",0,"",5
 16700,"Rough Leather Pants",0,"",3
 6500,"Rough Leather Vest",0,"",1
-75,"Rough Sharpening Stone",0,"",1829
-9,"Rough Stone",0,"",6439
+60,"Rough Sharpening Stone",0,"",1973
+5,"Rough Stone",0,"",7313
 150,"Rough Vulture Feathers",0,"",1
-5,"Rough Weightstone",0,"",430
+4,"Rough Weightstone",0,"",389
 200,"Rough Wooden Staff",0,"",15
 1898,"Round Buckler",0,"",17
 55599,"Roused Nature Footwraps",0,"",3
@@ -5530,30 +5528,30 @@
 4300,"Royal Sash",0,"",25
 9000,"Royal Satyr Slicer",0,"",1
 12099,"Royal Scepter",0,"",21
-210,"Royal Tea",0,"",495
+225,"Royal Tea",0,"",475
 10299,"Royal Trousers",0,"",32
 8899,"Ruffian Belt",0,"",6
 13524,"Ruffled Chaplet",0,"",2
-100,"Ruffled Feather",0,"",4
-6900,"Rugged Armor Kit",0,"",513
-849,"Rugged Hide",0,"",3049
-1248,"Rugged Leather",0,"",7626
+100,"Ruffled Feather",0,"",5
+7000,"Rugged Armor Kit",0,"",328
+675,"Rugged Hide",0,"",2785
+1390,"Rugged Leather",0,"",4541
 714,"Rugged Leather Pants",0,"",54
 200,"Ruined Dragonhide",0,"",9
-21,"Ruined Leather Scraps",0,"",4023
-50,"Ruined Pelt",0,"",61
+23,"Ruined Leather Scraps",0,"",3653
+50,"Ruined Pelt",0,"",55
 45,"Ruined Tome",0,"",28
-6149,"Rumsey Rum Black Label",0,"",1519
-3996,"Rumsey Rum Dark",0,"",184
-122,"Rumsey Rum Light",0,"",336
-1,"Rune of Opening",0,"",150
-2097,"Rune of Portals",0,"",359
-909,"Rune of Teleportation",0,"",192
+6250,"Rumsey Rum Black Label",0,"",1806
+3895,"Rumsey Rum Dark",0,"",206
+121,"Rumsey Rum Light",0,"",312
+1,"Rune of Opening",0,"",168
+2000,"Rune of Portals",0,"",199
+909,"Rune of Teleportation",0,"",172
 25931,"Rune Sword",0,"",30
-4314,"Rune Thread",0,"",576
-477,"Runecloth",0,"",14226
+4313,"Rune Thread",0,"",1328
+499,"Runecloth",0,"",11855
 20099,"Runecloth Bag",0,"",153
-500,"Runecloth Bandage",0,"",156
+500,"Runecloth Bandage",0,"",176
 11869,"Runecloth Belt",0,"",202
 18500,"Runecloth Boots",0,"",83
 11989,"Runecloth Cloak",0,"",57
@@ -5584,8 +5582,8 @@
 20900,"Runic Leather Pants",0,"",8
 50041,"Runic Leather Shoulders",0,"",12
 992,"Runic Stave",0,"",42
-387,"Runn Tum Tuber",0,"",623
-517,"Runn Tum Tuber Surprise",0,"",47
+322,"Runn Tum Tuber",0,"",702
+518,"Runn Tum Tuber Surprise",0,"",33
 3000,"Russet Belt",0,"",1
 8910,"Russet Bracers",0,"",2
 14900,"Russet Hat",0,"",4
@@ -5606,23 +5604,23 @@
 299,"Rusty Warhammer",0,"",5
 299999,"Ruthless Shiv",0,"",5
 18999,"Saber Leggings",0,"",7
-787,"Sabertooth Fang",0,"",31
-920,"Sacred Candle",0,"",1289
+787,"Sabertooth Fang",0,"",33
+929,"Sacred Candle",0,"",1137
 179998,"Sacred Cloth Leggings",0,"",20
 15000,"Sacrificial Kris",0,"",80
 5700,"SAF-T Bell",0,"",75
-8250,"SAF-T Bomb",0,"",94
-7000,"SAF-T Bronze Bomb",0,"",188
-3421,"SAF-T Casing",0,"",20
-16500,"SAF-T Clever Dynamite",0,"",361
-2300,"SAF-T Copper Bomb",0,"",130
+8250,"SAF-T Bomb",0,"",92
+7000,"SAF-T Bronze Bomb",0,"",193
+3421,"SAF-T Casing",0,"",3
+16500,"SAF-T Clever Dynamite",0,"",311
+2300,"SAF-T Copper Bomb",0,"",111
 44000,"SAF-T Disposable Parachute",0,"",30
-225,"SAF-T Dynamite",0,"",111
+228,"SAF-T Dynamite",0,"",51
 188886,"SAF-T Emergency Ripper: Everlook",0,"",20
-6798,"SAF-T Jumbo Dynamite",0,"",149
-20000,"SAF-T Tabs",0,"",60
-9996,"SAF-T Tube",0,"",490
-646060,"SAF-T Ultra Precision Scope",0,"",11
+6798,"SAF-T Jumbo Dynamite",0,"",82
+20000,"SAF-T Tabs",0,"",59
+9996,"SAF-T Tube",0,"",488
+646059,"SAF-T Ultra Precision Scope",0,"",11
 1898,"Sage's Boots",0,"",47
 1999,"Sage's Bracers",0,"",32
 5000,"Sage's Circlet",0,"",37
@@ -5634,10 +5632,10 @@
 2300,"Sage's Robe",0,"",26
 1990,"Sage's Sash",0,"",44
 2599,"Sage's Stave",0,"",30
-1219,"Sage's Tea",0,"",7229
+1219,"Sage's Tea",0,"",7216
 4866767,"Sageblade",0,"",15
-400,"Sagefish Delight",0,"",614
-49,"Salt",0,"",2183
+400,"Sagefish Delight",0,"",519
+49,"Salt",0,"",3342
 19488,"Salt Shaker",0,"",28
 4099,"Saltstone Armsplints",0,"",8
 6995,"Saltstone Gauntlets",0,"",23
@@ -5650,8 +5648,8 @@
 11000,"Saltstone Surcoat",0,"",8
 29999,"Saltwater Shawl",0,"",1
 14499,"Sandals of the Insurgent",0,"",5
-1179,"Sandpaper",0,"",383
-4203,"Sandworm Meat",0,"",1943
+1049,"Sandpaper",0,"",953
+4199,"Sandworm Meat",0,"",2142
 2000,"Sanguine Armor",0,"",21
 700,"Sanguine Belt",0,"",23
 840,"Sanguine Cape",0,"",30
@@ -5669,14 +5667,14 @@
 2797,"Satyr's Rod",0,"",6
 39699,"Satyr's Touch",0,"",12
 10466,"Savage Axe",0,"",48
-566,"Savage Bear Claw",0,"",37
+578,"Savage Bear Claw",0,"",37
 4415,"Savannah Ring",0,"",24
-691,"Savory Deviate Delight",0,"",4068
-1293,"Savory Stag Sliders",0,"",949
-1297,"Savory Turtle Stew",0,"",3076
-1398,"Savory Whimsyfin Delight",0,"",565
+691,"Savory Deviate Delight",0,"",2717
+1293,"Savory Stag Sliders",0,"",874
+1295,"Savory Turtle Stew",0,"",2417
+1398,"Savory Whimsyfin Delight",0,"",503
 24950,"Scalding Staff",0,"",3
-49999,"Scale of Onyxia",0,"",74
+49999,"Scale of Onyxia",0,"",69
 1800,"Scaled Cloak",0,"",63
 2500,"Scaled Leather Belt",0,"",51
 2000,"Scaled Leather Boots",0,"",44
@@ -5692,7 +5690,7 @@
 500,"Scalemail Gloves",0,"",1
 4000,"Scalemail Vest",0,"",1
 350,"Scalping Tomahawk",0,"",66
-392,"Scarce Herb Seeds",0,"",1241
+389,"Scarce Herb Seeds",0,"",1258
 6000,"Scarecrow Trousers",0,"",1
 20072,"Scarlet Belt",0,"",129
 355000,"Scarlet Boots",0,"",5
@@ -5785,11 +5783,11 @@
 10581,"Scorpashi Skullcap",0,"",10
 10288,"Scorpashi Slippers",0,"",27
 4400,"Scorpashi Wristbands",0,"",17
-941,"Scorpid Scale",0,"",1503
-35,"Scorpid Stinger",0,"",1100
-27,"Scorpid Surprise",0,"",399
+942,"Scorpid Scale",0,"",1345
+30,"Scorpid Stinger",0,"",1149
+27,"Scorpid Surprise",0,"",293
 25000,"Scorpion Sting",0,"",15
-10050,"Scorpok Pincer",0,"",638
+10000,"Scorpok Pincer",0,"",562
 530000,"Scout Ranger's Boots",0,"",3
 19749,"Scout Ranger's Gloves",0,"",2
 4999,"Scout Ranger's Leggings",0,"",8
@@ -5803,53 +5801,53 @@
 1999,"Scouting Trousers",0,"",73
 4400,"Scouting Tunic",0,"",34
 200,"Scratching Stick",0,"",4
-568,"Scroll of Agility",0,"",87
-500,"Scroll of Agility II",0,"",125
-499,"Scroll of Agility III",0,"",542
-1505,"Scroll of Agility IV",0,"",427
-7595,"Scroll of Cat Familiar",0,"",420
-222,"Scroll of Cryoblast",0,"",444
-2400,"Scroll of Frog Familiar",0,"",305
-1480,"Scroll of Greater Cryoblast",0,"",310
-91,"Scroll of Imbue Accuracy",0,"",350
-77,"Scroll of Imbue Baleflame",0,"",88
-75,"Scroll of Imbue Balefrost",0,"",208
-75,"Scroll of Imbue Chillknife",0,"",86
-75,"Scroll of Imbue Flame",0,"",321
-969,"Scroll of Imbue Frost",0,"",162
-370,"Scroll of Imbue Greater Flame",0,"",943
-200,"Scroll of Imbue Greater Frost",0,"",750
-75,"Scroll of Imbue Iceknife",0,"",55
-79,"Scroll of Imbue Lesser Flame",0,"",191
-78,"Scroll of Imbue Manablade",0,"",142
-580,"Scroll of Imbue Precision",0,"",860
-75,"Scroll of Imbue Quickening",0,"",281
-85,"Scroll of Imbue Spark",0,"",117
-1205,"Scroll of Imbue Striking",0,"",363
-265,"Scroll of Intellect",0,"",117
-369,"Scroll of Intellect II",0,"",182
-861,"Scroll of Intellect III",0,"",84
-2179,"Scroll of Intellect IV",0,"",192
-49,"Scroll of Khadgar's Unlocking",0,"",482
-1844,"Scroll of Liminal Passage",0,"",2062
-39,"Scroll of Minor Evocation",0,"",261
-30,"Scroll of Protection",0,"",371
-298,"Scroll of Protection II",0,"",33
-163,"Scroll of Protection III",0,"",99
-199,"Scroll of Protection IV",0,"",487
-75,"Scroll of Rat Familiar",0,"",62
-24,"Scroll of Spirit",0,"",48
-300,"Scroll of Spirit II",0,"",67
-261,"Scroll of Spirit III",0,"",125
-321,"Scroll of Spirit IV",0,"",200
-296,"Scroll of Stamina",0,"",57
-739,"Scroll of Stamina II",0,"",129
-1598,"Scroll of Stamina III",0,"",181
-4000,"Scroll of Stamina IV",0,"",391
-268,"Scroll of Strength",0,"",74
-870,"Scroll of Strength II",0,"",143
-1616,"Scroll of Strength III",0,"",252
-2200,"Scroll of Strength IV",0,"",388
+465,"Scroll of Agility",0,"",122
+448,"Scroll of Agility II",0,"",160
+446,"Scroll of Agility III",0,"",511
+1500,"Scroll of Agility IV",0,"",396
+7518,"Scroll of Cat Familiar",0,"",439
+215,"Scroll of Cryoblast",0,"",473
+2398,"Scroll of Frog Familiar",0,"",307
+1379,"Scroll of Greater Cryoblast",0,"",370
+91,"Scroll of Imbue Accuracy",0,"",334
+77,"Scroll of Imbue Baleflame",0,"",82
+74,"Scroll of Imbue Balefrost",0,"",208
+74,"Scroll of Imbue Chillknife",0,"",82
+75,"Scroll of Imbue Flame",0,"",328
+998,"Scroll of Imbue Frost",0,"",145
+369,"Scroll of Imbue Greater Flame",0,"",985
+195,"Scroll of Imbue Greater Frost",0,"",735
+75,"Scroll of Imbue Iceknife",0,"",57
+78,"Scroll of Imbue Lesser Flame",0,"",175
+78,"Scroll of Imbue Manablade",0,"",149
+480,"Scroll of Imbue Precision",0,"",531
+75,"Scroll of Imbue Quickening",0,"",286
+84,"Scroll of Imbue Spark",0,"",126
+1205,"Scroll of Imbue Striking",0,"",366
+265,"Scroll of Intellect",0,"",103
+367,"Scroll of Intellect II",0,"",188
+850,"Scroll of Intellect III",0,"",102
+2150,"Scroll of Intellect IV",0,"",225
+49,"Scroll of Khadgar's Unlocking",0,"",448
+1741,"Scroll of Liminal Passage",0,"",2115
+38,"Scroll of Minor Evocation",0,"",251
+30,"Scroll of Protection",0,"",339
+297,"Scroll of Protection II",0,"",31
+165,"Scroll of Protection III",0,"",90
+199,"Scroll of Protection IV",0,"",409
+74,"Scroll of Rat Familiar",0,"",71
+10000,"Scroll of Spirit",0,"",22
+300,"Scroll of Spirit II",0,"",60
+255,"Scroll of Spirit III",0,"",135
+290,"Scroll of Spirit IV",0,"",252
+296,"Scroll of Stamina",0,"",83
+743,"Scroll of Stamina II",0,"",121
+1597,"Scroll of Stamina III",0,"",147
+3098,"Scroll of Stamina IV",0,"",392
+267,"Scroll of Strength",0,"",91
+850,"Scroll of Strength II",0,"",142
+1496,"Scroll of Strength III",0,"",230
+2498,"Scroll of Strength IV",0,"",346
 20,"Scroll: CHAP BALK WELLES",0,"",201
 19,"Scroll: CWAL",0,"",219
 488,"Scroll: DOST OREM",0,"",63
@@ -5868,19 +5866,19 @@
 1099,"Scroll: VOCE WELL",0,"",42
 1132,"Scroll: WUBBA WUBBA",0,"",31
 19900,"Scythe Axe",0,"",1
-119,"Sealed Artisan's Writ",0,"",21095
-165,"Sealed Expert's Writ",0,"",4543
-511,"Sealed Journeyman's Writ",0,"",1555
+100,"Sealed Artisan's Writ",0,"",20921
+124,"Sealed Expert's Writ",0,"",4671
+540,"Sealed Journeyman's Writ",0,"",1543
 9000,"Searing Blade",0,"",44
 24996,"Searing Golden Blade",0,"",18
 116,"Searing Gourd",0,"",1
 61969,"Searing Needle",0,"",9
-800,"Seasonal Fish Steaks",0,"",1801
-196,"Seasoned Wolf Kabob",0,"",50
-203,"Seaweed",0,"",29
+669,"Seasonal Fish Steaks",0,"",1753
+196,"Seasoned Wolf Kabob",0,"",162
+203,"Seaweed",0,"",30
 619,"Security DELTA Data Access Card",0,"",24
-5082,"Seed Hybridizer",0,"",122
-300,"Seeping Gizzard",0,"",65
+5082,"Seed Hybridizer",0,"",114
+300,"Seeping Gizzard",0,"",63
 400,"Seer's Belt",0,"",20
 1469,"Seer's Boots",0,"",59
 490,"Seer's Cape",0,"",26
@@ -5893,7 +5891,7 @@
 2400,"Seer's Robe",0,"",30
 11999,"Selenium Chain",0,"",57
 12077,"Selenium Loop",0,"",83
-6,"Senggin Root",0,"",1633
+6,"Senggin Root",0,"",1389
 3389,"Sentinel Boots",0,"",42
 2150,"Sentinel Bracers",0,"",54
 6600,"Sentinel Breastplate",0,"",40
@@ -5935,28 +5933,28 @@
 13869,"Serpentskin Spaulders",0,"",23
 18000,"Serrated Axes",0,"",6
 9588,"Serrated Knife",0,"",19
-6142,"Serrated Petal",0,"",24
+6142,"Serrated Petal",0,"",23
 12500,"Serrated Raptor Teeth",0,"",1
 179899,"Seven of Beasts",0,"",28
 380096,"Seven of Elementals",0,"",37
 26000,"Seven of Portals",0,"",26
 199500,"Seven of Warlords",0,"",49
-403,"Severed Bat Claw",0,"",16
+403,"Severed Bat Claw",0,"",15
 100,"Severed Pincer",0,"",3
-96,"Severed Talon",0,"",28
+96,"Severed Talon",0,"",32
 295,"Severing Axe",0,"",84
-19985,"Sewing Machine",0,"",428
-320,"Shabby Knot",0,"",8
+19985,"Sewing Machine",0,"",358
+320,"Shabby Knot",0,"",10
 18976,"Shadow Crescent Axe",0,"",5
 999,"Shadow Goggles",0,"",36
 17000,"Shadow Hood",0,"",9
-3357,"Shadow Oil",0,"",1768
-1747,"Shadow Protection Potion",0,"",566
-999,"Shadow Silk",0,"",2281
+3557,"Shadow Oil",0,"",1971
+1740,"Shadow Protection Potion",0,"",519
+1001,"Shadow Silk",0,"",210
 468,"Shadow Wand",0,"",78
 29298,"Shadow-Seer Orb",0,"",8
 988096,"Shadowblade",0,"",10
-250,"Shadowcat Hide",0,"",173
+249,"Shadowcat Hide",0,"",182
 21698,"Shadowcraft Belt",0,"",64
 25500,"Shadowcraft Bracers",0,"",195
 109990,"Shadowcraft Gloves",0,"",45
@@ -5969,26 +5967,26 @@
 569995,"Shadowfang",0,"",13
 100998,"Shadowforge Bushmaster",0,"",8
 239898,"Shadowforge Shield",0,"",5
-253,"Shadowgem",0,"",754
+292,"Shadowgem",0,"",649
 30000,"Shadowhide Mace",0,"",1
 40000,"Shadowhide Maul",0,"",4
 17500,"Shadowskin Gloves",0,"",26
 12514,"Shal'ma's Shawl",0,"",9
 649900,"Shaper's Robe",0,"",2
-12499,"Shardtooth E'ko",0,"",246
-1,"Sharp Arrow",0,"",70839
-102,"Sharp Canine",0,"",31
-53,"Sharp Claw",0,"",716
+12400,"Shardtooth E'ko",0,"",346
+1,"Sharp Arrow",0,"",53061
+102,"Sharp Canine",0,"",40
+48,"Sharp Claw",0,"",797
 7000,"Sharp Shortsword",0,"",5
 9457,"Sharp Throwing Axe",0,"",14
 4500,"Sharpened Cirrusfly Stinger",0,"",10
 325,"Sharpened Letter Opener",0,"",21
-10100,"Sharpening Wheel",0,"",15
+10100,"Sharpening Wheel",0,"",114
 48900,"Sharpshooter Harquebus",0,"",53
-202,"Shed Lizard Skin",0,"",40
+202,"Shed Lizard Skin",0,"",46
 13000,"Sheepshear Mantle",0,"",10
 35086,"Shell Launcher Shotgun",0,"",10
-800,"Shellfish",0,"",2510
+800,"Shellfish",0,"",2464
 27800,"Shield of Thorsen",0,"",17
 1720000,"Shifting Cloak",0,"",10
 500,"Shimmering Amice",0,"",19
@@ -6012,13 +6010,13 @@
 62000,"Shining Mithril Pants",0,"",11
 51996,"Shining Mithril Pauldrons",0,"",10
 24497,"Shining Silver Breastplate",0,"",26
-48,"Shiny Bauble",0,"",167
-1098,"Shiny Bracelet",0,"",14
-4501,"Shiny Dinglehopper",0,"",7
+48,"Shiny Bauble",0,"",177
+1098,"Shiny Bracelet",0,"",13
+4501,"Shiny Dinglehopper",0,"",5
 3973,"Shiny Dirk",0,"",21
-8,"Shiny Fish Scales",0,"",3265
-708,"Shiny Polished Stone",0,"",50
-15,"Shiny Red Apple",0,"",1344
+8,"Shiny Fish Scales",0,"",2732
+708,"Shiny Polished Stone",0,"",51
+20,"Shiny Red Apple",0,"",1088
 22,"Shiny Seashell",0,"",26
 1235,"Shiny War Axe",0,"",4
 2099,"Shiver Blade",0,"",3
@@ -6046,22 +6044,22 @@
 497,"Shredder Operating Manual - Page 8",0,"",78
 899,"Shredder Operating Manual - Page 9",0,"",89
 6600000,"Shroud of Stars",0,"",2
-3,"Sickly Looking Fish",0,"",278
+3,"Sickly Looking Fish",0,"",333
 20199,"Siege Bow",0,"",28
-1000,"Silithid Chitin",0,"",661
+1000,"Silithid Chitin",0,"",684
 12598,"Silithid Flesh Bindings",0,"",5
 50000,"Silithid Hauberk",0,"",3
 120,"Silithid Ichor",0,"",45
 8099,"Silithid Piercer",0,"",6
 9900,"Silithid Ripper",0,"",8
 49498,"Silithid Sinew Crossbow",0,"",8
-200,"Silk Bandage",0,"",2393
-180,"Silk Cloth",0,"",27039
+199,"Silk Bandage",0,"",2707
+188,"Silk Cloth",0,"",22056
 1585,"Silk Headband",0,"",13
 102088,"Silk Reagent Bag",0,"",7
 20999,"Silk Wizard Hat",0,"",4
 29500,"Silk-threaded Trousers",0,"",7
-449,"Silken Thread",0,"",2035
+448,"Silken Thread",0,"",3680
 3315,"Silksand Boots",0,"",4
 2112,"Silksand Bracers",0,"",13
 3100,"Silksand Cape",0,"",17
@@ -6073,14 +6071,14 @@
 6375,"Silksand Star",0,"",10
 5900,"Silksand Tunic",0,"",6
 6299,"Silksand Wraps",0,"",8
-749,"Silver Bar",0,"",1632
-26,"Silver Contact",0,"",1309
+799,"Silver Bar",0,"",1938
+24,"Silver Contact",0,"",1592
 150000,"Silver Dress Robes",0,"",2
 1249,"Silver Hand Training Hammer",0,"",33
 250000,"Silver Hook",0,"",4
-1129,"Silver Ore",0,"",2435
+1174,"Silver Ore",0,"",1426
 1225,"Silver Rod",0,"",408
-50,"Silver Skeleton Key",0,"",54
+50,"Silver Skeleton Key",0,"",64
 15000,"Silver-lined Belt",0,"",18
 30000,"Silver-linked Footguards",0,"",8
 8000,"Silver-plated Shotgun",0,"",33
@@ -6098,7 +6096,7 @@
 1900,"Silvered Bronze Gauntlets",0,"",230
 3200,"Silvered Bronze Leggings",0,"",19
 7000,"Silvered Bronze Shoulders",0,"",15
-10,"Silverleaf",0,"",14314
+10,"Silverleaf",0,"",14762
 309550,"Silvershell Leggings",0,"",10
 10600,"Simple Bands",0,"",7
 17496,"Simple Black Dress",0,"",3
@@ -6115,11 +6113,11 @@
 498,"Simple Kilt",0,"",15
 1360,"Simple Linen Boots",0,"",33
 29,"Simple Linen Pants",0,"",11
-28,"Simple Poultice",0,"",277
+28,"Simple Poultice",0,"",202
 350,"Simple Robe",0,"",32
 475,"Simple Shoes",0,"",3
 2266,"Simple Wildflowers",0,"",34
-39,"Simple Wood",0,"",1954
+38,"Simple Wood",0,"",1183
 600,"Sip of Lemonale",0,"",2
 29900,"Six Demon Bag",0,"",14
 199999,"Six of Beasts",0,"",48
@@ -6130,7 +6128,7 @@
 9400,"Skeletal Gauntlets",0,"",1
 43069,"Skeletal Shoulders",0,"",35
 179000,"Skibi's Pendant",0,"",11
-190,"Skin of Dwarven Stout",0,"",1338
+190,"Skin of Dwarven Stout",0,"",1290
 186200,"Skin-Flayed Footguards",0,"",2
 90,"Skinning Knife",0,"",49
 1,"Skonk's List",0,"",21
@@ -6148,7 +6146,7 @@
 1388,"Skyseer's Pants",0,"",1
 20000,"Skyseer's Slippers",0,"",1
 28000,"Skystriker Bow",0,"",10
-299,"Skywall Souffle",0,"",103
+299,"Skywall Souffle",0,"",93
 250000,"Slaghammer",0,"",3
 2899,"Slayer's Cape",0,"",43
 3700,"Slayer's Cuffs",0,"",1
@@ -6160,55 +6158,55 @@
 16969,"Slayer's Skullcap",0,"",11
 2698,"Slayer's Slippers",0,"",19
 10000,"Slayer's Surcoat",0,"",7
-1207,"Sleek Bat Pelt",0,"",34
+1207,"Sleek Bat Pelt",0,"",31
 10069,"Sleek Feathered Tunic",0,"",1
 3974,"Sleeveless T-Shirt",0,"",26
 18500,"Slime-Coated Gloves",0,"",3
 75999,"Slimescale Bracers",0,"",10
 5399,"Slimy Bone",0,"",8
-106,"Slimy Ichor",0,"",69
-300,"Slimy Murloc Scale",0,"",660
-279,"Slimy Smoothie",0,"",108
-70,"Slitherskin Mackerel",0,"",677
+106,"Slimy Ichor",0,"",75
+280,"Slimy Murloc Scale",0,"",645
+279,"Slimy Smoothie",0,"",43
+70,"Slitherskin Mackerel",0,"",605
 265000,"Sliverblade",0,"",8
 79999,"Sludge-Stained Band",0,"",1
-1800,"Slushberry Brandy",0,"",73
+1800,"Slushberry Brandy",0,"",113
 100,"Small Ammo Pouch",0,"",2
-780,"Small Bat Skull",0,"",13
+780,"Small Bat Skull",0,"",12
 250,"Small Black Pouch",0,"",117
 250,"Small Blue Pouch",0,"",49
-9000,"Small Brilliant Shard",0,"",588
-300,"Small Bronze Bomb",0,"",27
+8998,"Small Brilliant Shard",0,"",614
+300,"Small Bronze Bomb",0,"",6
 130,"Small Brown Pouch",0,"",41
 440,"Small Dagger",0,"",5
-210,"Small Egg",0,"",9473
-8774,"Small Flame Sac",0,"",650
-92,"Small Furry Paw",0,"",333
-394,"Small Glimmering Shard",0,"",1332
-869,"Small Glowing Shard",0,"",1331
+209,"Small Egg",0,"",8315
+8749,"Small Flame Sac",0,"",545
+91,"Small Furry Paw",0,"",388
+400,"Small Glimmering Shard",0,"",1253
+865,"Small Glowing Shard",0,"",1227
 9400,"Small Green Dagger",0,"",2
 249,"Small Green Pouch",0,"",65
 69,"Small Leather Ammo Pouch",0,"",31
 35,"Small Leather Collar",0,"",2
-221,"Small Lustrous Pearl",0,"",624
-10200,"Small Pocket Watch",0,"",5
+210,"Small Lustrous Pearl",0,"",639
+10200,"Small Pocket Watch",0,"",4
 1260,"Small Quiver",0,"",48
-10700,"Small Radiant Shard",0,"",1122
-117,"Small Raptor Tooth",0,"",106
+11000,"Small Radiant Shard",0,"",976
+117,"Small Raptor Tooth",0,"",109
 250,"Small Red Pouch",0,"",184
 584,"Small Round Shield",0,"",3
-780,"Small Scorpid Claw",0,"",30
+780,"Small Scorpid Claw",0,"",31
 150,"Small Seaforium Charge",0,"",39
 1000,"Small Shield",0,"",28
 199,"Small Shot Pouch",0,"",10
 2169,"Small Silk Pack",0,"",63
-3,"Small Spider Leg",0,"",2419
+3,"Small Spider Leg",0,"",2366
 498,"Small Throwing Knife",0,"",1
-98,"Small Venom Sac",0,"",394
+92,"Small Venom Sac",0,"",422
 28398,"Smashing Star",0,"",34
-69,"Smoked Bear Meat",0,"",630
-3696,"Smoked Desert Dumplings",0,"",1519
-466,"Smoked Sagefish",0,"",1207
+69,"Smoked Bear Meat",0,"",318
+3696,"Smoked Desert Dumplings",0,"",1059
+466,"Smoked Sagefish",0,"",1401
 5500,"Smoldering Gloves",0,"",4
 7900,"Smoldering Pants",0,"",11
 11089,"Smoldering Wand",0,"",16
@@ -6222,25 +6220,25 @@
 5200,"Smooth Leather Helmet",0,"",7
 5700,"Smooth Leather Pants",0,"",3
 4382,"Smooth Leather Shoulderpads",0,"",10
-13,"Smooth Pebble",0,"",38
-715,"Smooth Raptor Skin",0,"",61
-530,"Smooth Stone Chip",0,"",190
+13,"Smooth Pebble",0,"",36
+715,"Smooth Raptor Skin",0,"",58
+530,"Smooth Stone Chip",0,"",180
 7742,"Smoothbore Gun",0,"",57
 6969,"Snake Burst Firework",0,"",129
-44,"Snapped Spider Limb",0,"",30
-25,"Snapvine Watermelon",0,"",259
+44,"Snapped Spider Limb",0,"",28
+25,"Snapvine Watermelon",0,"",241
 28889,"Snarling Fang",0,"",7
 7070,"Snarlsnout Shooter",0,"",13
-1000,"Snickerfang Jowl",0,"",2177
+1206,"Snickerfang Jowl",0,"",2055
 11260,"Sniper Rifle",0,"",61
-17998,"Sniper Scope",0,"",274
-8,"Snowball",0,"",67994
+17981,"Sniper Scope",0,"",329
+9,"Snowball",0,"",58115
 10093,"Snowman Kit",0,"",102
 20000,"Snowmaster 9000",0,"",19
-100,"Soft Banana Bread",0,"",9
-749,"Soft Bushy Tail",0,"",454
-410,"Soft Frenzy Flesh",0,"",67
-602,"Soft Patch of Fur",0,"",55
+200,"Soft Banana Bread",0,"",4
+745,"Soft Bushy Tail",0,"",483
+409,"Soft Frenzy Flesh",0,"",69
+602,"Soft Patch of Fur",0,"",59
 450,"Soft-soled Linen Boots",0,"",150
 670,"Soldier's Armor",0,"",72
 599,"Soldier's Boots",0,"",44
@@ -6250,21 +6248,21 @@
 1800,"Soldier's Leggings",0,"",45
 830,"Soldier's Shield",0,"",51
 800,"Soldier's Wristguards",0,"",29
-625,"Solid Blasting Powder",0,"",586
+599,"Solid Blasting Powder",0,"",1094
 9998,"Solid Blunderbuss",0,"",8
-540,"Solid Dynamite",0,"",96
-1186,"Solid Grinding Stone",0,"",466
+550,"Solid Dynamite",0,"",25
+1175,"Solid Grinding Stone",0,"",446
 25059,"Solid Iron Maul",0,"",50
-440,"Solid Sharpening Stone",0,"",1066
-2,"Solid Shot",0,"",25452
-236,"Solid Stone",0,"",4107
-460,"Solid Weightstone",0,"",923
-22200,"Solidified Mana Shard",0,"",9
+409,"Solid Sharpening Stone",0,"",665
+2,"Solid Shot",0,"",13622
+215,"Solid Stone",0,"",6061
+449,"Solid Weightstone",0,"",788
+22200,"Solidified Mana Shard",0,"",8
 2000,"Solliden's Trousers",0,"",4
 9598,"Solstice Robe",0,"",6
 51400,"Solstice Staff",0,"",40
-152,"Soothing Spices",0,"",15515
-993,"Soothing Turtle Bisque",0,"",1160
+151,"Soothing Spices",0,"",11286
+993,"Soothing Turtle Bisque",0,"",1205
 1960,"Sorcerer Bracelets",0,"",46
 2708,"Sorcerer Cloak",0,"",77
 5898,"Sorcerer Drape",0,"",20
@@ -6276,12 +6274,12 @@
 2145,"Sorcerer Sash",0,"",43
 3144,"Sorcerer Slippers",0,"",37
 6300,"Sorcerer Sphere",0,"",31
-512,"Soul Dust",0,"",11544
+512,"Soul Dust",0,"",9397
 32233,"Soul Pouch",0,"",59
 109999,"Soulcatcher Halo",0,"",5
 54500,"Soulkeeper",0,"",15
 20000,"Southsea Lamp",0,"",14
-89,"Southshore Stout",0,"",22
+89,"Southshore Stout",0,"",24
 2700,"Sparkleshell Belt",0,"",16
 4400,"Sparkleshell Bracers",0,"",18
 9584,"Sparkleshell Breastplate",0,"",2
@@ -6293,12 +6291,12 @@
 6700,"Sparkleshell Sabatons",0,"",6
 7977,"Sparkleshell Shield",0,"",9
 14099,"Sparkleshell Shoulder Pads",0,"",10
-590,"Sparkly Necklace",0,"",20
+590,"Sparkly Necklace",0,"",18
 246900,"Spaulders of a Lost Age",0,"",1
 300099,"Spaulders of Containment",0,"",6
 129998,"Spaulders of the Unseen",0,"",9
 94300,"Spearfisher's Waders",0,"",10
-903,"Speckled Shell Fragment",0,"",340
+903,"Speckled Shell Fragment",0,"",349
 39900,"Spectral Necklace",0,"",27
 1499,"Spectral Spirits",0,"",63
 79999,"Speedsteel Rapier",0,"",22
@@ -6311,21 +6309,21 @@
 370,"Spellbinder Pants",0,"",27
 1000,"Spellbinder Robe",0,"",14
 1099,"Spellbinder Vest",0,"",35
-1099,"Spellblasting Potion",0,"",92
+1099,"Spellblasting Potion",0,"",106
 21500,"Spellforce Rod",0,"",3
 15000,"Spellpower Goggles Xtreme",0,"",44
 950000,"Spellshock Leggings",0,"",5
-1200,"Spiced Chili Crab",0,"",581
-134,"Spiced Wolf Meat",0,"",1916
-920,"Spicy Beefstick",0,"",135
-8567,"Spicy Smoothie",0,"",78
+1200,"Spiced Chili Crab",0,"",411
+100,"Spiced Wolf Meat",0,"",1902
+920,"Spicy Beefstick",0,"",38
+8000,"Spicy Smoothie",0,"",105
 2000,"Spider Belt",0,"",9
-23,"Spider Ichor",0,"",982
+18,"Spider Ichor",0,"",1032
 331,"Spider Palp",0,"",35
-1049,"Spider Sausage",0,"",2199
+1047,"Spider Sausage",0,"",2233
 5490,"Spider Silk Slippers",0,"",40
 176,"Spider Web Robe",0,"",18
-1469,"Spider's Silk",0,"",2437
+1599,"Spider's Silk",0,"",1406
 10489,"Spidersilk Boots",0,"",5
 1500,"Spiked Chain Belt",0,"",41
 3000,"Spiked Chain Breastplate",0,"",25
@@ -6339,10 +6337,10 @@
 600,"Spiked Club",0,"",94
 11493,"Spiked Dagger",0,"",10
 50000,"Spiked Wooden Plank",0,"",3
-205,"Spined Bat Wing",0,"",14
-11088,"Spinefin Halibut",0,"",83
+205,"Spined Bat Wing",0,"",13
+11000,"Spinefin Halibut",0,"",85
 1842,"Spinel Ring",0,"",56
-5963,"Spinning Wheel",0,"",111
+5963,"Spinning Wheel",0,"",88
 892800,"Spire of the Stoneshaper",0,"",5
 95000,"Spirewind Fetter",0,"",5
 1485,"Spirit Cloak",0,"",4
@@ -6358,13 +6356,13 @@
 100,"Splintered Tusk",0,"",26
 21199,"Splintering Battle Axe",0,"",3
 5025,"Splitting Hatchet",0,"",42
-699,"Spongy Morel",0,"",139
-115,"Spotted Yellowtail",0,"",7710
+500,"Spongy Morel",0,"",167
+114,"Spotted Yellowtail",0,"",6576
 580,"Sprite Darter Egg",0,"",83
-222,"Squashed Rabbit Carcass",0,"",142
+200,"Squashed Rabbit Carcass",0,"",147
 9999,"Squealer's Belt",0,"",1
 40099,"Squire's Shirt",0,"",2
-676,"Squishy Basilisk Eye",0,"",24
+676,"Squishy Basilisk Eye",0,"",32
 1927,"Stable Boots",0,"",16
 60080,"Staff of Conjuring",0,"",6
 121212,"Staff of Hale Magefire",0,"",24
@@ -6373,16 +6371,16 @@
 139600,"Staff of the Blessed Seer",0,"",12
 94200,"Staff of the Friar",0,"",11
 191500,"Staff of the Shade",0,"",5
-495,"Stag Meat",0,"",1465
+438,"Stag Meat",0,"",2095
 20000,"Stalking Pants",0,"",7
 35000,"Stalvan's Reaper",0,"",5
 5489993,"Stalwart Helm",0,"",6
 1230,"Standard Claymore",0,"",7
 49400,"Standard Issue Shield",0,"",8
-600,"Standard Scope",0,"",120
+600,"Standard Scope",0,"",119
 18594,"Star Belt",0,"",24
-5071,"Star Ruby",0,"",534
-4085,"Star Wood",0,"",66
+5070,"Star Ruby",0,"",493
+4082,"Star Wood",0,"",103
 11900,"Stardust Band",0,"",27
 28098,"Starfaller",0,"",13
 9000,"Starsight Tunic",0,"",15
@@ -6401,14 +6399,14 @@
 509089,"Stealthblade",0,"",5
 24750,"Stealthman 52",0,"",19
 40000,"Steam Tonk Controller",0,"",36
-1896,"Steaming Stag Steak",0,"",2705
-800,"Steamwheedle Fizzy Spirits",0,"",95
-118,"Steel Arrowhead",0,"",31
-1032,"Steel Bar",0,"",405
+1896,"Steaming Stag Steak",0,"",2457
+800,"Steamwheedle Fizzy Spirits",0,"",93
+118,"Steel Arrowhead",0,"",29
+1031,"Steel Bar",0,"",986
 21475,"Steel Breastplate",0,"",69
 4700,"Steel Plate Helm",0,"",99
 55000,"Steel Spear",0,"",2
-17400,"Steel Weapon Chain",0,"",133
+17400,"Steel Weapon Chain",0,"",104
 69790,"Steelarrow Crossbow",0,"",8
 57499,"Steelclaw Reaver",0,"",7
 106999,"Steelscale Crushfish",0,"",2
@@ -6417,8 +6415,8 @@
 30000,"Sterling Silver Gauntlet",0,"",1
 32900,"Sterling Silver Leggings",0,"",1
 20800,"Sterling Silver Shoulders",0,"",4
-87,"Sticky Ichor",0,"",11
-63,"Sticky Spider Webbing",0,"",12
+87,"Sticky Ichor",0,"",8
+63,"Sticky Spider Webbing",0,"",11
 1600,"Stiff Recurve Bow",0,"",1
 1999,"Stiletto",0,"",54
 302400,"Still Water Band",0,"",2
@@ -6449,8 +6447,8 @@
 56000,"Stonemason Trousers",0,"",4
 129900,"Stoneraven",0,"",33
 399900,"Stonerender Gauntlets",0,"",8
-170,"Stonescale Eel",0,"",6778
-187,"Stonescale Oil",0,"",6677
+139,"Stonescale Eel",0,"",8634
+184,"Stonescale Oil",0,"",7792
 399997,"Stoneshield Cloak",0,"",5
 242424,"Stonevault Bonebreaker",0,"",2
 204665,"Stonevault Shiv",0,"",12
@@ -6465,23 +6463,23 @@
 497490,"Stormshroud Gloves",0,"",5
 114996,"Stormshroud Pants",0,"",2
 200000,"Stormshroud Shoulders",0,"",5
-62,"Stormwind Brie",0,"",349
+61,"Stormwind Brie",0,"",343
 1956,"Stout Battlehammer",0,"",42
 11940,"Stout War Staff",0,"",17
-140,"Strange Dust",0,"",8918
-209,"Stranglekelp",0,"",6202
-398,"Stranglethorn Seed",0,"",1266
-255,"Stranglevine",0,"",3496
+151,"Strange Dust",0,"",8237
+214,"Stranglekelp",0,"",4293
+399,"Stranglethorn Seed",0,"",731
+371,"Stranglevine",0,"",2368
 569998,"Stratholme Militia Shoulderguard",0,"",16
 8999,"Strength of Will",0,"",3
 37499,"Stretched Footpads",0,"",5
-12,"Strider Meat",0,"",884
-99,"Strider Stew",0,"",784
-17,"Stringy Vulture Meat",0,"",2306
-84,"Stringy Wolf Meat",0,"",3674
-299,"Strong Anti-Venom",0,"",2699
+14,"Strider Meat",0,"",590
+98,"Strider Stew",0,"",1217
+17,"Stringy Vulture Meat",0,"",2003
+79,"Stringy Wolf Meat",0,"",3474
+299,"Strong Anti-Venom",0,"",2681
 999,"Strong Fishing Pole",0,"",30
-1789,"Strong Flux",0,"",541
+1789,"Strong Flux",0,"",423
 5000000,"Stronghold Gauntlets",0,"",5
 25000,"Studded Gloves",0,"",1
 21100,"Studded Hat",0,"",2
@@ -6494,16 +6492,16 @@
 1267,"Stylish Blue Shirt",0,"",14
 5500,"Stylish Green Shirt",0,"",7
 296,"Stylish Red Shirt",0,"",44
-1030,"Succulent Pork Ribs",0,"",44
+800,"Succulent Pork Ribs",0,"",313
 87568,"Suffused Bindings",0,"",8
-10874,"Sulfuric Acid",0,"",1079
+10873,"Sulfuric Acid",0,"",1147
 6000,"Summoner's Wand",0,"",22
 60000,"Sunblaze Coif",0,"",14
-1108,"Sungrass",0,"",8346
-2700,"Sunny Tea",0,"",1703
+1075,"Sungrass",0,"",7933
+2699,"Sunny Tea",0,"",1467
 10998,"Sunscale Belt",0,"",29
 17300,"Sunscale Chestguard",0,"",3
-1,"Sunscale Feather",0,"",1505
+1,"Sunscale Feather",0,"",1526
 10540,"Sunscale Gauntlets",0,"",12
 18700,"Sunscale Helmet",0,"",4
 18975,"Sunscale Legplates",0,"",6
@@ -6517,16 +6515,16 @@
 1999,"Superior Bracers",0,"",51
 3521,"Superior Buckler",0,"",18
 990,"Superior Cloak",0,"",76
-2800,"Superior Discolored Healing Potion",0,"",161
-9000,"Superior Frenzy Potion",0,"",94
+2800,"Superior Discolored Healing Potion",0,"",262
+9000,"Superior Frenzy Potion",0,"",123
 1999,"Superior Gloves",0,"",76
-300,"Superior Healing Potion",0,"",1149
+297,"Superior Healing Potion",0,"",1323
 2500,"Superior Leggings",0,"",39
-4299,"Superior Mana Potion",0,"",2598
+5023,"Superior Mana Potion",0,"",2187
 2250,"Superior Mender's Potion",0,"",198
-198,"Superior Poultice",0,"",320
+198,"Superior Poultice",0,"",233
 3194,"Superior Shoulders",0,"",31
-7422,"Superior Spellblasting Potion",0,"",1386
+7421,"Superior Spellblasting Potion",0,"",1804
 3800,"Superior Tunic",0,"",42
 18240,"Supple Scorpid Belt",0,"",95
 22500,"Supple Scorpid Boots",0,"",2
@@ -6546,7 +6544,7 @@
 49867,"Supreme Shoes",0,"",5
 50000,"Supreme Shoulders",0,"",9
 391300,"Supreme Smasher",0,"",7
-5507,"Surgical Tourniquet",0,"",304
+5507,"Surgical Tourniquet",0,"",281
 4500,"Surveyor's Gloves",0,"",4
 7788,"Sutarn's Ring",0,"",15
 18100,"Swamp Pendant",0,"",76
@@ -6566,17 +6564,17 @@
 11975,"Swashbuckler's Gloves",0,"",36
 18048,"Swashbuckler's Leggings",0,"",56
 12600,"Swashbuckler's Shoulderpads",0,"",46
-141,"Sweet Nectar",0,"",397
-698,"Sweetpaw Jam",0,"",162
+139,"Sweet Nectar",0,"",442
+698,"Sweetpaw Jam",0,"",167
 10900,"Swift Boots",0,"",16
-399,"Swiftfeather Arrow",0,"",50015
-905,"Swiftness Potion",0,"",2647
-446,"Swiftstrike Shot",0,"",21915
-4469,"Swiftstrike Steak",0,"",1365
-595,"Swiftthistle",0,"",5622
+399,"Swiftfeather Arrow",0,"",38680
+903,"Swiftness Potion",0,"",2464
+446,"Swiftstrike Shot",0,"",20713
+4467,"Swiftstrike Steak",0,"",1020
+612,"Swiftthistle",0,"",4649
 45000,"Swiftwind",0,"",25
-1310,"Swim Speed Potion",0,"",451
-2276,"Swollen Venom Sac",0,"",147
+1305,"Swim Speed Potion",0,"",336
+2274,"Swollen Venom Sac",0,"",199
 44020,"Sword of Corruption",0,"",7
 70000,"Sword of Decay",0,"",12
 696969,"Sword of Dismemberment",0,"",3
@@ -6584,8 +6582,8 @@
 30000,"Sword of the Magistrate",0,"",9
 5965,"Sword of the Night Sky",0,"",12
 1549999,"Sword of Zeal",0,"",15
-1099,"Symbol of Divinity",0,"",132
-192,"Symbol of Kings",0,"",3840
+1100,"Symbol of Divinity",0,"",44
+192,"Symbol of Kings",0,"",3308
 4798,"Symbolic Belt",0,"",12
 10500,"Symbolic Breastplate",0,"",9
 8600,"Symbolic Crest",0,"",8
@@ -6603,19 +6601,19 @@
 1,"Tale of I'lalai in Zandali",0,"",21
 10888,"Talisman of the Naga Lord",0,"",10
 27799,"Tanglewood Staff",0,"",14
-56,"Tangy Clam Meat",0,"",1064
+60,"Tangy Clam Meat",0,"",1001
 9900,"Tanned Leather Belt",0,"",10
 9399,"Tanned Leather Boots",0,"",6
 9999,"Tanned Leather Bracers",0,"",7
 1900,"Tanned Leather Gloves",0,"",9
 9948,"Tanned Leather Jerkin",0,"",7
 9998,"Tanned Leather Pants",0,"",5
-1395,"Tanning Rack",0,"",829
+1395,"Tanning Rack",0,"",819
 18795,"Tapered Greatsword",0,"",14
 1180000,"Taran Icebreaker",0,"",15
 50600,"Tarantula Silk Sash",0,"",1
 945,"Targe Shield",0,"",2
-7499,"Target Dummy",0,"",104
+7491,"Target Dummy",0,"",155
 2500,"Tarnished Bastard Sword",0,"",12
 1000,"Tarnished Chain Belt",0,"",54
 1000,"Tarnished Chain Boots",0,"",28
@@ -6623,9 +6621,9 @@
 2500,"Tarnished Chain Gloves",0,"",15
 2500,"Tarnished Chain Leggings",0,"",20
 1000,"Tarnished Chain Vest",0,"",24
-8000,"Tarnished Silver Necklace",0,"",49
-698,"Tasty Lion Steak",0,"",134
-672,"Tasty Raptor Bites",0,"",483
+14895,"Tarnished Silver Necklace",0,"",40
+977,"Tasty Lion Steak",0,"",99
+477,"Tasty Raptor Bites",0,"",388
 1204,"Tattered Cloth Belt",0,"",28
 1699,"Tattered Cloth Boots",0,"",53
 4409,"Tattered Cloth Bracers",0,"",47
@@ -6638,7 +6636,7 @@
 1600,"Taut Compound Bow",0,"",13
 6500,"Techbot CPU Shell",0,"",2
 79987000,"Teebu's Blazing Longsword",0,"",1
-33,"Tel'Abim Banana",0,"",219
+24,"Tel'Abim Banana",0,"",214
 10390,"Tellurium Band",0,"",77
 8600,"Tellurium Necklace",0,"",57
 11999,"Templar Boots",0,"",25
@@ -6650,16 +6648,16 @@
 18800,"Templar Legplates",0,"",45
 18023,"Templar Pauldrons",0,"",49
 24947,"Templar Shield",0,"",31
-1400,"Tender Crab Meat",0,"",840
-135,"Tender Crocolisk Meat",0,"",767
-211,"Tender Wolf Meat",0,"",1885
-2000,"Tender Wolf Steak",0,"",12
+1384,"Tender Crab Meat",0,"",932
+140,"Tender Crocolisk Meat",0,"",584
+300,"Tender Wolf Meat",0,"",1349
+698,"Tender Wolf Steak",0,"",664
 9849,"Thallium Choker",0,"",35
 2239,"Thallium Hoop",0,"",62
 35669,"Thaumaturgist Staff",0,"",38
 123970,"The 1 Ring",0,"",4
 3850,"The Arcanist's Cookbook",0,"",76
-7178,"The Big One",0,"",106
+7178,"The Big One",0,"",82
 25095,"The Black Knight",0,"",8
 189500,"The Butcher",0,"",13
 40799,"The Emerald Dream",0,"",52
@@ -6689,14 +6687,14 @@
 10000,"Thendal Watcher's Boots",0,"",4
 16000,"Thendal Watcher's Gloves",0,"",1
 2999,"Thendal Watcher's Leggings",0,"",5
-2499,"Thick Armor Kit",0,"",597
+3500,"Thick Armor Kit",0,"",547
 2200,"Thick Cloak",0,"",5
 9500,"Thick Cloth Bracers",0,"",1
 7500,"Thick Cloth Gloves",0,"",1
-812,"Thick Furry Mane",0,"",164
-583,"Thick Hide",0,"",758
-444,"Thick Kodo Hair",0,"",5
-497,"Thick Leather",0,"",13377
+812,"Thick Furry Mane",0,"",170
+645,"Thick Hide",0,"",400
+450,"Thick Kodo Hair",0,"",4
+480,"Thick Leather",0,"",12567
 7599,"Thick Leather Ammo Pouch",0,"",133
 2000,"Thick Leather Belt",0,"",4
 4000,"Thick Leather Boots",0,"",4
@@ -6706,9 +6704,9 @@
 2900,"Thick Leather Pants",0,"",7
 2949,"Thick Leather Shoulderpads",0,"",6
 3417,"Thick Leather Tunic",0,"",5
-210000,"Thick Logs",0,"",6
+210000,"Thick Logs",0,"",4
 10000,"Thick Murloc Armor",0,"",13
-500,"Thick Murloc Scale",0,"",463
+499,"Thick Murloc Scale",0,"",464
 3000,"Thick Scale Belt",0,"",12
 2599,"Thick Scale Bracelets",0,"",32
 4900,"Thick Scale Breastplate",0,"",18
@@ -6719,22 +6717,22 @@
 3198,"Thick Scale Sabatons",0,"",10
 5499,"Thick Scale Shield",0,"",12
 6100,"Thick Scale Shoulder Pads",0,"",19
-155,"Thick Scaly Tail",0,"",200
-67,"Thick Spider Hair",0,"",55
-747,"Thick Spider's Silk",0,"",1604
+155,"Thick Scaly Tail",0,"",222
+67,"Thick Spider Hair",0,"",46
+755,"Thick Spider's Silk",0,"",224
 9000,"Thick War Axe",0,"",34
-1000,"Thick Wolfhide",0,"",421
+1000,"Thick Wolfhide",0,"",453
 82278,"Thicket Bindings",0,"",9
-142,"Thin Black Claw",0,"",27
+142,"Thin Black Claw",0,"",24
 1499,"Thin Cloth Armor",0,"",19
 2499,"Thin Cloth Belt",0,"",19
 1501,"Thin Cloth Bracers",0,"",46
 2499,"Thin Cloth Gloves",0,"",18
 1000,"Thin Cloth Pants",0,"",40
 1500,"Thin Cloth Shoes",0,"",50
-216,"Thin Kodo Leather",0,"",1569
+199,"Thin Kodo Leather",0,"",1202
 46224,"Thinking Cap",0,"",3
-601,"Thistle Tea",0,"",6271
+600,"Thistle Tea",0,"",6812
 2500,"Thistlefur Bands",0,"",35
 2900,"Thistlefur Belt",0,"",32
 4154,"Thistlefur Branch",0,"",16
@@ -6748,29 +6746,29 @@
 2199,"Thistlefur Sandals",0,"",21
 39800,"Thorbia's Gauntlets",0,"",14
 203900,"Thorium Armor",0,"",2
-1630,"Thorium Bar",0,"",8659
+1600,"Thorium Bar",0,"",4808
 10699,"Thorium Belt",0,"",117
 18599,"Thorium Boots",0,"",27
 11900,"Thorium Bracers",0,"",98
-5400,"Thorium Grenade",0,"",938
-36,"Thorium Headed Arrow",0,"",232258
+5300,"Thorium Grenade",0,"",1044
+36,"Thorium Headed Arrow",0,"",247224
 18890,"Thorium Helm",0,"",27
 18900,"Thorium Leggings",0,"",135
-1312,"Thorium Ore",0,"",8352
+1474,"Thorium Ore",0,"",6534
 499999,"Thorium Poleaxe",0,"",32
 29700,"Thorium Rifle",0,"",8
-31,"Thorium Shells",0,"",253154
-50999,"Thorium Shield Spike",0,"",183
-14089,"Thorium Tube",0,"",992
-4500,"Thorium Widget",0,"",329
+31,"Thorium Shells",0,"",138170
+50999,"Thorium Shield Spike",0,"",176
+14089,"Thorium Tube",0,"",843
+4500,"Thorium Widget",0,"",405
 66060,"Thornstone Sledgehammer",0,"",12
-3200,"Thorny Vine",0,"",37
+3200,"Thorny Vine",0,"",36
 119994,"Thoughtcast Boots",0,"",1
 128888,"Three of Beasts",0,"",39
 330025,"Three of Elementals",0,"",24
 17500,"Three of Portals",0,"",46
 238998,"Three of Warlords",0,"",41
-80,"Threshadon Ambergris",0,"",17
+80,"Threshadon Ambergris",0,"",16
 375,"Threshadon Fang",0,"",7
 79900,"Thug Boots",0,"",2
 9500,"Thug Boots",0,"",6
@@ -6779,26 +6777,25 @@
 18652,"Thug Shirt",0,"",5
 499,"Thunder Ale",0,"",374
 1500,"Thunder Applejack",0,"",47
-225,"Thunder Lizard Tail",0,"",188
+246,"Thunder Lizard Tail",0,"",144
 95050,"Thunderbrow Ring",0,"",16
-1295,"Thundering Charm",0,"",799
+1284,"Thundering Charm",0,"",784
 4994,"Thunderstomp's Horn",0,"",6
 135000,"Thunderwood",0,"",16
-1700,"Tiger Meat",0,"",1037
+1998,"Tiger Meat",0,"",1527
 9820,"Tigerbane",0,"",30
-150,"Tigerseye",0,"",1008
+196,"Tigerseye",0,"",784
 88000,"Tigerstrike Mantle",0,"",14
 100,"Tigule's Strawberry Ice Cream",0,"",25
 900000,"Timbermaw Brawlers",0,"",12
 2294170,"Timbermaw Tunic",0,"",34
 148004,"Time-Forgotten Bindings",0,"",4
-327,"Tin Bar",0,"",2378
-290,"Tin Ore",0,"",4930
+330,"Tin Bar",0,"",1067
+274,"Tin Ore",0,"",2630
 74999,"Tiny Azure Whelpling",0,"",27
 10000000,"Tiny Bronze Whelpling",0,"",1
 249996,"Tiny Crimson Whelpling",0,"",9
 732890,"Tiny Emerald Whelpling",0,"",11
-100,"Tiny Fang",0,"",1
 3796,"Tomahawk",0,"",18
 200,"Tomb Dust",0,"",1
 11997,"Tome of Arcane Brilliance",0,"",111
@@ -6814,20 +6811,20 @@
 1,"Top Half of Advanced Armorsmithing: Volume II",0,"",15
 1999,"Top Half of Advanced Armorsmithing: Volume III",0,"",34
 10370,"Topaz Ring",0,"",42
-16087,"Torbernite",0,"",141
+17186,"Torbernite",0,"",145
 33870,"Torch of Austen",0,"",15
 2499999,"Torch of Light",0,"",14
 179999,"Tormented Cuffs",0,"",8
-179,"Torn Bear Pelt",0,"",488
-177,"Torn Furry Ear",0,"",76
+143,"Torn Bear Pelt",0,"",536
+177,"Torn Furry Ear",0,"",66
 9299,"Torn Note",0,"",8
 1197899,"Totem of the Storm",0,"",15
 1807600,"Totem of Urgency",0,"",2
 64000,"Touch of the Depths",0,"",13
 500,"Tough Cloak",0,"",5
-1700,"Tough Condor Meat",0,"",326
-2,"Tough Hunk of Bread",0,"",148
-10,"Tough Jerky",0,"",492
+1700,"Tough Condor Meat",0,"",324
+2,"Tough Hunk of Bread",0,"",173
+9,"Tough Jerky",0,"",470
 763,"Tough Leather Armor",0,"",7
 494,"Tough Leather Belt",0,"",4
 797,"Tough Leather Boots",0,"",9
@@ -6846,7 +6843,7 @@
 9392,"Toughened Leather Gloves",0,"",55
 1000,"Tower Shield",0,"",8
 14000,"Town Meeting Notice",0,"",3
-674,"Toxin Study",0,"",41
+674,"Toxin Study",0,"",31
 4690,"Tracker's Belt",0,"",29
 5840,"Tracker's Boots",0,"",23
 5199,"Tracker's Cloak",0,"",40
@@ -6863,7 +6860,7 @@
 8000,"Trapper's Boots",0,"",1
 10000,"Trapper's Pants",0,"",2
 8324,"Trapper's Shirt",0,"",12
-1969,"Trapper's Workbench",0,"",315
+1966,"Trapper's Workbench",0,"",331
 189998,"Traveler's Backpack",0,"",35
 18300,"Traveler's Belt",0,"",36
 18489,"Traveler's Boots",0,"",56
@@ -6876,7 +6873,7 @@
 18498,"Traveler's Spaulders",0,"",36
 4008888,"Treads of Conviction",0,"",1
 52067,"Tree Bark Jacket",0,"",9
-800,"Triage Tea",0,"",2929
+800,"Triage Tea",0,"",2109
 89,"Tribal Belt",0,"",8
 150,"Tribal Boots",0,"",8
 200,"Tribal Bracers",0,"",12
@@ -6884,7 +6881,7 @@
 80,"Tribal Cloak",0,"",14
 1000,"Tribal Gloves",0,"",20
 900,"Tribal Pants",0,"",29
-807,"Tribal Raptor Feathers",0,"",91
+807,"Tribal Raptor Feathers",0,"",94
 1800,"Tribal Vest",0,"",27
 73100,"Tribal Worg Helm",0,"",2
 4499,"Trickster's Bindings",0,"",8
@@ -6907,30 +6904,30 @@
 29999,"Triumphant Shoulder Pads",0,"",5
 34099,"Triumphant Skullcap",0,"",4
 104899,"Troll Protector",0,"",8
-71,"Troll Sweat",0,"",241
-1149,"Troll Tribal Necklace",0,"",1759
+71,"Troll Sweat",0,"",230
+640,"Troll Tribal Necklace",0,"",2200
 88087,"Troll's Bane Leggings",0,"",14
-533,"Troll's Blood Elixir",0,"",6633
+649,"Troll's Blood Elixir",0,"",6088
 20200,"Troll-hide Bag",0,"",40
 14200,"Trophy Raptor Skull",0,"",22
 95725,"Trouncing Boots",0,"",3
 7097,"Tru-Trigger Frag Bomb",0,"",2
 3200,"Truefaith Gloves",0,"",30
 8880,"Trueshot Bow",0,"",52
-2060,"Truesilver Bar",0,"",719
+1900,"Truesilver Bar",0,"",1162
 99098,"Truesilver Breastplate",0,"",7
 79900,"Truesilver Champion",0,"",5
 65000,"Truesilver Gauntlets",0,"",16
-1789,"Truesilver Ore",0,"",1228
+1741,"Truesilver Ore",0,"",1292
 3820,"Truesilver Rod",0,"",105
-2800,"Truesilver Skeleton Key",0,"",386
-63415,"Truesilver Transformer",0,"",75
+2755,"Truesilver Skeleton Key",0,"",371
+63415,"Truesilver Transformer",0,"",91
 8000,"Truncheon",0,"",1
-1131,"Tuft of Gorilla Hair",0,"",34
+1129,"Tuft of Gorilla Hair",0,"",45
 12299,"Tundra Necklace",0,"",21
 2700,"Tundra Ring",0,"",51
-287,"Turtle Meat",0,"",4023
-218,"Turtle Scale",0,"",4862
+320,"Turtle Meat",0,"",2387
+226,"Turtle Scale",0,"",4381
 10680,"Turtle Scale Bracers",0,"",31
 9096,"Turtle Scale Breastplate",0,"",29
 10498,"Turtle Scale Gloves",0,"",139
@@ -6940,7 +6937,7 @@
 15485,"Tuxedo Jacket",0,"",20
 7800,"Tuxedo Pants",0,"",75
 11000,"Tuxedo Shirt",0,"",18
-260,"Twice-Spiced Raptor Slice",0,"",146
+260,"Twice-Spiced Raptor Slice",0,"",114
 92099,"Twig of the World Tree",0,"",15
 4619,"Twilight Armor",0,"",18
 2900,"Twilight Belt",0,"",65
@@ -6989,29 +6986,29 @@
 20000,"Ukta's Conduit",0,"",2
 1256949,"Ultra-Flash Shadow Reflector",0,"",7
 247417,"Ultralight Goblin Glider",0,"",16
-41848,"Ultrasafe Rechargeable Battery",0,"",36
+41848,"Ultrasafe Rechargeable Battery",0,"",29
 276038,"Ultrasafe Transporter: Gadgetzan",0,"",21
 119980,"Umbral Crystal",0,"",18
 11998,"Umbral Wand",0,"",67
-200,"Un'Goro Soil",0,"",1756
+247,"Un'Goro Soil",0,"",668
 1,"Unadorned Seal of Ascension",0,"",36
 500,"Unbalanced Axe",0,"",14
 70000,"Unbreakable Golem Grips",0,"",1
 27500,"Unbridled Leggings",0,"",12
-380,"Uncommon Herb Seeds",0,"",314
+375,"Uncommon Herb Seeds",0,"",358
 9801,"Unconscious Dig Rat",0,"",5
-396,"Undamaged Hippogryph Feather",0,"",262
-5880,"Undeath Engine",0,"",253
+396,"Undamaged Hippogryph Feather",0,"",296
+5880,"Undeath Engine",0,"",277
 5500,"Undercity Cockroach",0,"",22
-280,"Undermine Clam Chowder",0,"",1251
+279,"Undermine Clam Chowder",0,"",1208
 1105000,"Underworld Band",0,"",15
 40000,"Unearthed Bands",0,"",10
 1899997,"Unearthed Barrier",0,"",2
 69999,"Unerring Purpose",0,"",5
 21200,"Unmovable Sabatons",0,"",1
-35555,"Unsanctified Grenade",0,"",451
-2797,"Unstable Trigger",0,"",559
-148,"Unusual Herb Seeds",0,"",313
+35555,"Unsanctified Grenade",0,"",413
+2798,"Unstable Trigger",0,"",220
+848,"Unusual Herb Seeds",0,"",70
 23000,"Unyielding Battle Signet",0,"",2
 3897,"Upper Map Fragment",0,"",154
 736968,"Uther's Strength",0,"",14
@@ -7036,7 +7033,7 @@
 27999,"Vanguard Shield",0,"",6
 11900,"Vanguard Vambraces",0,"",19
 450000,"Vendetta",0,"",3
-393,"Venomous Smoothie",0,"",261
+393,"Venomous Smoothie",0,"",221
 18598,"Venomshroud Armguards",0,"",13
 10800,"Venomshroud Belt",0,"",28
 11100,"Venomshroud Boots",0,"",31
@@ -7061,7 +7058,7 @@
 3842,"Veteran Leggings",0,"",38
 10000,"Veteran Shield",0,"",3
 20000,"Vial of Vile Liquid",0,"",9
-2948,"Vibrant Plume",0,"",880
+888,"Vibrant Plume",0,"",1554
 2399,"Vibrant Silk Cape",0,"",3
 120000,"Vibroblade",0,"",3
 5500,"Vicar's Robe",0,"",6
@@ -7075,9 +7072,9 @@
 89099,"Violet Sorcerer's Sandals",0,"",10
 109999,"Violet Sorcerer's Wraps",0,"",10
 8715,"Viridian Band",0,"",44
-1420,"Viridian Dye",0,"",1561
+1421,"Viridian Dye",0,"",1340
 110000,"Viscous Hammer",0,"",7
-745,"Vision Dust",0,"",9007
+699,"Vision Dust",0,"",8536
 2700,"Vital Boots",0,"",17
 3500,"Vital Bracelets",0,"",10
 2600,"Vital Cape",0,"",18
@@ -7089,7 +7086,7 @@
 1800,"Vital Sash",0,"",25
 2995,"Vital Shoulders",0,"",26
 9994,"Vital Tunic",0,"",7
-820,"Volatile Rum",0,"",764
+638,"Volatile Rum",0,"",706
 80000,"Volcanic Breastplate",0,"",22
 82599,"Volcanic Hammer",0,"",3
 27496,"Volcanic Leggings",0,"",14
@@ -7097,7 +7094,7 @@
 44000,"Volcanic Shoulders",0,"",4
 2600,"Voodoo Band",0,"",3
 25900,"Vorpal Dagger",0,"",63
-18999,"Vulture Gizzard",0,"",760
+17950,"Vulture Gizzard",0,"",649
 99,"Vulture Talon",0,"",24
 77900,"Wail of Death",0,"",3
 3600,"Walking Boots",0,"",2
@@ -7136,7 +7133,7 @@
 509,"War Torn Tunic",0,"",70
 100000,"Warbear Harness",0,"",37
 669932,"Warbear Helm",0,"",25
-4497,"Warbear Leather",0,"",1250
+4070,"Warbear Leather",0,"",1396
 123347,"Warbear Woolies",0,"",18
 4865,"Warbringer's Armsplints",0,"",11
 4500,"Warbringer's Belt",0,"",20
@@ -7205,7 +7202,7 @@
 41200,"Warstrike Legguards",0,"",6
 30000,"Warstrike Sabatons",0,"",3
 29998,"Warstrike Shoulder Pads",0,"",3
-1070,"Wastewander Water Pouch",0,"",730
+1070,"Wastewander Water Pouch",0,"",947
 1900,"Watcher's Boots",0,"",38
 11800,"Watcher's Cap",0,"",18
 800,"Watcher's Cape",0,"",54
@@ -7219,37 +7216,37 @@
 2439,"Watcher's Star",0,"",17
 30002,"Watchman Pauldrons",0,"",11
 103999,"Waterlogged Shoulderpads",0,"",11
-343,"Waylaid Crate: Apprentice Curiosities",0,"",342
-4000,"Waylaid Crate: Apprentice Fabrics",0,"",230
-2500,"Waylaid Crate: Apprentice Herbs",0,"",709
-1999,"Waylaid Crate: Apprentice Ingots",0,"",56
-25,"Waylaid Crate: Apprentice Ore",0,"",2619
-405,"Waylaid Crate: Apprentice Parts",0,"",571
-1859,"Waylaid Crate: Apprentice Textiles",0,"",223
-5,"Waylaid Crate: Artisan Curiosities",0,"",1503
-19500,"Waylaid Crate: Artisan Fabrics",0,"",131
-77,"Waylaid Crate: Artisan Ingots",0,"",2255
-3,"Waylaid Crate: Artisan Ore",0,"",1484
-10,"Waylaid Crate: Artisan Parts",0,"",4904
-99,"Waylaid Crate: Artisan Textiles",0,"",1591
-3,"Waylaid Crate: Earthly Artisan Herbs",0,"",2187
-4887,"Waylaid Crate: Earthly Expert Herbs",0,"",209
-24,"Waylaid Crate: Expert Curiosities",0,"",5113
-11799,"Waylaid Crate: Expert Fabrics",0,"",165
-100,"Waylaid Crate: Expert Ingots",0,"",910
-1,"Waylaid Crate: Expert Ore",0,"",2099
-3700,"Waylaid Crate: Expert Parts",0,"",304
-179,"Waylaid Crate: Expert Textiles",0,"",3052
-1,"Waylaid Crate: Flowering Artisan Herbs",0,"",4370
-2,"Waylaid Crate: Flowering Expert Herbs",0,"",2416
-8,"Waylaid Crate: Journeyman Curiosities",0,"",1041
-6065,"Waylaid Crate: Journeyman Fabrics",0,"",271
-5500,"Waylaid Crate: Journeyman Herbs",0,"",157
-6973,"Waylaid Crate: Journeyman Ingots",0,"",98
-3,"Waylaid Crate: Journeyman Ore",0,"",1121
-6789,"Waylaid Crate: Journeyman Parts",0,"",207
-1798,"Waylaid Crate: Journeyman Textiles",0,"",289
-109,"Weak Flux",0,"",193
+310,"Waylaid Crate: Apprentice Curiosities",0,"",356
+5000,"Waylaid Crate: Apprentice Fabrics",0,"",229
+2216,"Waylaid Crate: Apprentice Herbs",0,"",723
+1998,"Waylaid Crate: Apprentice Ingots",0,"",62
+23,"Waylaid Crate: Apprentice Ore",0,"",2498
+403,"Waylaid Crate: Apprentice Parts",0,"",579
+1675,"Waylaid Crate: Apprentice Textiles",0,"",271
+1,"Waylaid Crate: Artisan Curiosities",0,"",1559
+18896,"Waylaid Crate: Artisan Fabrics",0,"",139
+50,"Waylaid Crate: Artisan Ingots",0,"",2276
+1,"Waylaid Crate: Artisan Ore",0,"",1517
+77,"Waylaid Crate: Artisan Parts",0,"",4891
+91,"Waylaid Crate: Artisan Textiles",0,"",1491
+1,"Waylaid Crate: Earthly Artisan Herbs",0,"",2071
+3999,"Waylaid Crate: Earthly Expert Herbs",0,"",261
+21,"Waylaid Crate: Expert Curiosities",0,"",5171
+11800,"Waylaid Crate: Expert Fabrics",0,"",157
+90,"Waylaid Crate: Expert Ingots",0,"",851
+1,"Waylaid Crate: Expert Ore",0,"",2070
+3700,"Waylaid Crate: Expert Parts",0,"",278
+169,"Waylaid Crate: Expert Textiles",0,"",2939
+1,"Waylaid Crate: Flowering Artisan Herbs",0,"",3964
+1,"Waylaid Crate: Flowering Expert Herbs",0,"",2448
+8,"Waylaid Crate: Journeyman Curiosities",0,"",909
+6360,"Waylaid Crate: Journeyman Fabrics",0,"",228
+4799,"Waylaid Crate: Journeyman Herbs",0,"",193
+6572,"Waylaid Crate: Journeyman Ingots",0,"",352
+2,"Waylaid Crate: Journeyman Ore",0,"",1140
+6699,"Waylaid Crate: Journeyman Parts",0,"",209
+1898,"Waylaid Crate: Journeyman Textiles",0,"",334
+109,"Weak Flux",0,"",458
 17500,"Webbed Cloak",0,"",3
 4500,"Webbed Pants",0,"",6
 3200,"Webwing Cloak",0,"",13
@@ -7259,16 +7256,16 @@
 17499,"Well-Worn Pitchfork",0,"",8
 20000,"Whelpfire Wand",0,"",3
 6392,"Whetted Claymore",0,"",8
-2047,"Whimsyfin",0,"",1021
+2047,"Whimsyfin",0,"",785
 5999,"Whipwood Recurve Bow",0,"",54
-800,"Whirring Bronze Gizmo",0,"",777
+860,"Whirring Bronze Gizmo",0,"",629
 2998,"Whispering Vest",0,"",2
 7100,"White Bandit Mask",0,"",195
 943,"White Leather Bag",0,"",68
 3074,"White Leather Jerkin",0,"",24
 1000,"White Linen Robe",0,"",201
 100,"White Linen Shirt",0,"",24
-176,"White Spider Meat",0,"",2547
+234,"White Spider Meat",0,"",1975
 6700,"White Swashbuckler's Shirt",0,"",32
 7500,"White Traditional Hanbok",0,"",30
 10900,"White Wedding Dress",0,"",7
@@ -7286,7 +7283,7 @@
 4390,"Wicked Chain Shield",0,"",14
 9000,"Wicked Chain Shoulder Pads",0,"",7
 2000,"Wicked Chain Waistband",0,"",17
-604,"Wicked Claw",0,"",1435
+599,"Wicked Claw",0,"",1479
 18295,"Wicked Leather Belt",0,"",71
 19900,"Wicked Leather Boots",0,"",79
 11880,"Wicked Leather Bracers",0,"",4
@@ -7295,32 +7292,32 @@
 90097,"Wicked Leather Pants",0,"",27
 35000,"Wicked Leather Shoulders",0,"",7
 35500,"Wicked Mithril Blade",0,"",23
-1797,"Wicked Smoothie",0,"",2517
+1650,"Wicked Smoothie",0,"",2192
 5894,"Wicked Spiked Mace",0,"",6
 23000,"Wicked Throwing Dagger",0,"",3
 30988,"Widow Blade",0,"",42
 99999,"Widowmaker",0,"",12
-1273,"Wild Berries",0,"",710
-50,"Wild Hog Shank",0,"",218
-126650,"Wild Leather Armor Kit",0,"",158
+1273,"Wild Berries",0,"",669
+50,"Wild Hog Shank",0,"",191
+125950,"Wild Leather Armor Kit",0,"",191
 10294,"Wild Leather Boots",0,"",71
 10900,"Wild Leather Cloak",0,"",86
 8885,"Wild Leather Helmet",0,"",53
 11600,"Wild Leather Leggings",0,"",74
 10660,"Wild Leather Shoulders",0,"",90
 9099,"Wild Leather Vest",0,"",43
-70,"Wild Steelbloom",0,"",5021
-900,"Wild Thornroot",0,"",208
+67,"Wild Steelbloom",0,"",5264
+900,"Wild Thornroot",0,"",161
 21763,"Wildheart Belt",0,"",79
 21700,"Wildheart Bracers",0,"",77
 41393,"Wildheart Gloves",0,"",100
-1255,"Wildkin E'ko",0,"",82
+1555,"Wildkin E'ko",0,"",20
 3200000,"Wildstalker's Gauntlets",0,"",2
 3800000,"Wildstalker's Legguards",0,"",7
 3109999,"Wildstalker's Spaulders",0,"",6
 398999,"Wildthorn Mail",0,"",6
-64,"Wildvine",0,"",12402
-799,"Wildvine Potion",0,"",353
+54,"Wildvine",0,"",12583
+722,"Wildvine Potion",0,"",392
 600,"Willow Belt",0,"",54
 1241,"Willow Boots",0,"",43
 1040,"Willow Bracers",0,"",39
@@ -7345,16 +7342,16 @@
 459896,"Windforged Shortblade",0,"",6
 40200,"Windrunner Legguards",0,"",22
 99998,"Windserpent Scaled Cloak",0,"",9
-9904,"Windstone",0,"",12
+120,"Windstone",0,"",92
 90000,"Windweaver Staff",0,"",2
 50000,"Wing of the Whelpling",0,"",2
 13000,"Winged Helm",0,"",10
 12400,"Winter Boots",0,"",56
 52000,"Winter's Bite",0,"",10
-8299,"Winterfall E'ko",0,"",1540
-16500,"Winterfall Firewater",0,"",1558
+8344,"Winterfall E'ko",0,"",1407
+16065,"Winterfall Firewater",0,"",1637
 2000800,"Wintersaber Hide Lined Gloves",0,"",1
-2475,"Wintersbite",0,"",1258
+2498,"Wintersbite",0,"",1278
 259999,"Wisdom of the Timbermaw",0,"",34
 3278,"Wise Man's Belt",0,"",6
 350000,"Wisesight Wand",0,"",2
@@ -7392,15 +7389,15 @@
 1300,"Wooden Mallet",0,"",23
 984,"Wooden Maul",0,"",8
 450,"Wooden Shield",0,"",5
-199,"Wooden Stock",0,"",111
+206,"Wooden Stock",0,"",106
 650,"Woodworking Gloves",0,"",21
-28,"Wool Bandage",0,"",1690
-200,"Wool Cloth",0,"",14448
+28,"Wool Bandage",0,"",1758
+197,"Wool Cloth",0,"",11562
 500,"Woolen Bag",0,"",146
 1599,"Woolen Boots",0,"",35
 340,"Woolen Cape",0,"",386
 26506,"Woolen Reagent Bag",0,"",26
-91,"Woolen Tourniquet",0,"",47
+91,"Woolen Tourniquet",0,"",50
 1500,"Worg Carrier",0,"",12
 37500,"World Enlarger",0,"",4
 2900,"Worn Axe",0,"",3
@@ -7408,7 +7405,7 @@
 19999,"Worn Bludgeon",0,"",2
 90,"Worn Cloak",0,"",5
 1399,"Worn Dagger",0,"",24
-500,"Worn Dragonscale",0,"",864
+499,"Worn Dragonscale",0,"",881
 10000,"Worn Greatsword",0,"",9
 239,"Worn Hatchet",0,"",13
 3096,"Worn Heater Shield",0,"",10
@@ -7427,7 +7424,7 @@
 70,"Worn Mail Gloves",0,"",11
 93,"Worn Mail Pants",0,"",10
 150,"Worn Mail Vest",0,"",2
-10900,"Worn Running Shoes",0,"",14
+10900,"Worn Running Shoes",0,"",15
 5000,"Worn Shortbow",0,"",3
 7100,"Worn Wooden Buckler",0,"",2
 18099,"Worn Wooden Shield",0,"",2
@@ -7451,10 +7448,10 @@
 90000,"Wyrmslayer Spaulders",0,"",19
 10900,"Wyvern Tailspike",0,"",19
 1386033,"Xorothian Footwraps",0,"",3
-241,"Yellow Dye",0,"",1093
-749,"Yellow Power Crystal",0,"",3169
+200,"Yellow Dye",0,"",1078
+718,"Yellow Power Crystal",0,"",3237
 12600,"Yeti Hide Stompers",0,"",4
 450000,"Yorgen Bracers",0,"",3
 60000,"Zealot Blade",0,"",36
-99,"Zesty Clam Meat",0,"",1716
+98,"Zesty Clam Meat",0,"",2212
 9950,"Zircon Band",0,"",33
