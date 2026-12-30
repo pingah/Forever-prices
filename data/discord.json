@@ -1,1 +1,875 @@
-{"announce_at": "2026-12-29T07:16:01.950250+00:00", "deals_at": 1798596967, "deals_slot": "2026-12-30-12", "seen": {"dip:Blood of the Mountain": [1798319743, 13023], "dip:Cleric's Elixir": [1798233362, 6473], "dip:Cured Rugged Hide": [1798269346, 49980], "dip:Dimensional Ripper - Everlook": [1798528561, 124999], "dip:Dusky Belt": [1798406151, 4080], "dip:Elemental Air": [1798492564, 13000], "dip:Elixir of Brute Force": [1798233362, 10000], "dip:Elixir of Cunning": [1798319743, 12973], "dip:Elixir of Frost Power": [1798442160, 3499], "dip:Elixir of Wicked Regeneration": [1798233362, 8792], "dip:Elixir of the Owl": [1798182948, 12011], "dip:Elixir of the Sages": [1798096543, 4998], "dip:Elixir of the Whale": [1798182948, 10925], "dip:Essence of Undeath": [1798182948, 4600], "dip:Essence of Water": [1798096543, 24000], "dip:Fire Goggles": [1798233362, 9900], "dip:Fused Wiring": [1798269346, 23000], "dip:Gift of Arthas": [1798146943, 4396], "dip:Greater Frenzy Potion": [1798251358, 5500], "dip:Greater Frost Protection Potion": [1798251358, 3997], "dip:Greater Shadow Protection Potion": [1798182948, 7500], "dip:Parachute Cloak": [1798355746, 12000], "dip:Potion of Venomous Blood": [1798492564, 8500], "dip:Powerful Mojo": [1798406151, 6497], "dip:Refined Deeprock Salt": [1798269346, 88999], "dip:Righteous Orb": [1798010140, 24799], "dip:Spellpower Goggles Xtreme": [1798146943, 6200], "dip:Spinefin Halibut": [1798406151, 3999], "dip:Sulfuric Acid": [1798251358, 6995], "dip:The Big One": [1798164945, 4500], "dip:Ultrasafe Transporter: Gadgetzan": [1798269346, 142645], "flip:Black Dragonscale Breastplate": [1798182948, 869999], "flip:Black Dragonscale Leggings": [1798182948, 793458], "flip:Black Dragonscale Shoulders": [1798355746, 699417], "flip:Blessed Plate Helm": [1798146943, 560000], "flip:Blue Dragonscale Breastplate": [1798146943, 299900], "flip:Blue Dragonscale Leggings": [1798406151, 400000], "flip:Bottomless Bag": [1798442160, 6990000], "flip:Bottomless Reagent Bag": [1798269346, 2449999], "flip:Cloak of Earth and Sky": [1798251358, 2019999], "flip:Cloak of Warding": [1798528561, 666464], "flip:Darkrune Helm": [1798096543, 435596], "flip:Dimensional Transporter - Mt. Hyjal": [1798182948, 1157479], "flip:Enchanted Battlehammer": [1798442160, 299999], "flip:Evergreen Shield": [1798355746, 2800000], "flip:Fel Cape": [1798319743, 1900000], "flip:Felblood Soul Bag": [1798578129, 339843], "flip:Flask of Chromatic Resistance": [1798528561, 230095], "flip:Gloves of Spell Mastery": [1798060544, 4950000], "flip:Golden Mantle of the Dawn": [1798096543, 1549821], "flip:Grimstitch Boots": [1798510167, 3998888], "flip:Heavy Thorium Gauntlets": [1798096543, 3040000], "flip:Heavy Timbermaw Boots": [1798510167, 997375], "flip:Helm of the Great Chief": [1798424153, 349693], "flip:Idol of Swiftness": [1798596967, 2284400], "flip:Libram of Infusion": [1798269346, 2500000], "flip:Living Leggings": [1798406151, 968250], "flip:Mantle of the Timbermaw": [1798319743, 4399999], "flip:Martyr's Legplates": [1798164945, 7296942], "flip:Masterwork Stormhammer": [1798578129, 845000], "flip:Might of the Timbermaw": [1798233362, 750000], "flip:Mourning Handguards": [1798164945, 2359900], "flip:Outlaw's Collar": [1798337746, 5000000], "flip:Pauldrons of Conviction": [1798406151, 4588888], "flip:Red Dragonscale Breastplate": [1798146943, 304800], "flip:Robe of Winter Night": [1798078544, 399998], "flip:SAF-T Ultra Precision Scope": [1798510167, 649964], "flip:Spiritcaller Leggings": [1798355746, 5500300], "flip:Spiritcaller Spaulders": [1798492564, 4056100], "flip:Steadfast Libram": [1798319743, 2200000], "flip:Stormshroud Gloves": [1798233362, 999990], "flip:Stormshroud Pants": [1798010140, 249998], "flip:Thorium Poleaxe": [1798492564, 669993], "flip:Timbermaw Brawlers": [1798060544, 989949], "flip:Tooled Leather Pants": [1798078544, 219863], "flip:Torch of Light": [1798337746, 3450000], "flip:Totem of Urgency": [1798442160, 2200000], "flip:Tranquil Wristguards": [1798578129, 1158600], "flip:Ultrasafe Transporter: Gadgetzan": [1798528561, 276038], "flip:Venomspew Footpads": [1798060544, 1250000], "flip:Warbear Helm": [1798492564, 732278], "gear:Aristocratic Cuffs": [1798492564, 109911], "gear:Black Dragonscale Breastplate": [1798528561, 400000], "gear:Blessed Plate Pauldrons": [1798596967, 129000], "gear:Blisterbane Wrap": [1798146943, 166968], "gear:Blue Dragonscale Leggings": [1798182948, 179000], "gear:Bonebrace Hauberk": [1798146943, 290000], "gear:Darkrune Breastplate": [1798355746, 199999], "gear:Darkrune Helm": [1798251358, 259591], "gear:Direwing Legguards": [1798442160, 220000], "gear:Doomforged Straightedge": [1798442160, 144900], "gear:Eternal Chestguard": [1798510167, 92500], "gear:Exalted Shield": [1798269346, 50000], "gear:Frostsaber Tunic": [1798492564, 40000], "gear:Girdle of Insight": [1798010140, 300000], "gear:Greater Eternal Wand": [1798319743, 83800], "gear:Heavy Scorpid Shoulders": [1798492564, 63311], "gear:Heavy Timbermaw Belt": [1798578129, 160000], "gear:Heavy Timbermaw Boots": [1798406151, 352100], "gear:Lightforge Bracers": [1798406151, 40000], "gear:Marksman Bands": [1798233362, 110000], "gear:Mercurial Guard": [1798233362, 46600], "gear:Mongoose Boots": [1798578129, 233327], "gear:Mooncloth Leggings": [1798528561, 1257200], "gear:Plaguehound Leggings": [1798060544, 990000], "gear:Prismatic Band": [1798528561, 87145], "gear:Red Dragonscale Leggings": [1798078544, 580000], "gear:Royal Dangui": [1798319743, 99995], "gear:Runic Leather Armor": [1798424153, 62099], "gear:Runic Leather Shoulders": [1798442160, 50048], "gear:Searing Needle": [1798510167, 61969], "gear:Stoneshield Cloak": [1798078544, 220000], "gear:Stratholme Militia Shoulderguard": [1798164945, 500000], "gear:Swarmtender's Gloves": [1798233362, 79700], "gear:Wicked Leather Pants": [1798319743, 60500], "gear:Wildthorn Mail": [1798355746, 249999], "high:Arcane Crystal": [1798233362, 119900], "high:Azerothian Diamond": [1798596967, 24700], "high:Blood of the Mountain": [1798510167, 41953], "high:Brilliant Chromatic Scale": [1798251358, 12895], "high:Cerulean Dye": [1798146943, 25999], "high:Dark Iron Bar": [1798510167, 62217], "high:Dark Iron Bomb": [1798060544, 33000], "high:Deadly Scope": [1798337746, 11811], "high:Delicate Arcanite Converter": [1798406151, 799900], "high:Dimensional Ripper - Everlook": [1798406151, 249090], "high:EZ-Thro Shell": [1798319743, 49999], "high:Elemental Earth": [1798096543, 15630], "high:Elixir of Brute Force": [1798269346, 18598], "high:Elixir of Cunning": [1798078544, 28818], "high:Elixir of Sages": [1798424153, 29990], "high:Elixir of Wicked Regeneration": [1798319743, 24999], "high:Elixir of the Whale": [1798078544, 25095], "high:Essence of Earth": [1798337746, 17500], "high:Essence of Fire": [1798510167, 21494], "high:Fel Crystal": [1798442160, 274000], "high:Fel Hide": [1798060544, 22198], "high:Felcloth": [1798269346, 9200], "high:Fire Goggles": [1798010140, 57675], "high:Flask of Chromatic Resistance": [1798528561, 230095], "high:Flask of Natural Accuracy": [1798424153, 456969], "high:Flask of Petrification": [1798251358, 257600], "high:Frilled Lichen": [1798164945, 12298], "high:Fused Wiring": [1798528561, 39999], "high:Golden Pearl": [1798010140, 29055], "high:Greater Nature Protection Potion": [1798424153, 22798], "high:Guardian Stone": [1798096543, 53500], "high:Huge Emerald": [1798337746, 19000], "high:Inlaid Mithril Cylinder": [1798528561, 18177], "high:Ironweb Spider Silk": [1798060544, 15050], "high:Large Glimmering Shard": [1798060544, 17163], "high:Large Radiant Shard": [1798164945, 14900], "high:Legionite Bar": [1798442160, 477777], "high:Major Frenzy Potion": [1798337746, 12599], "high:Major Rejuvenation Potion": [1798424153, 27384], "high:Marefoil": [1798251358, 27470], "high:Parachute Cloak": [1798182948, 23899], "high:Powerful Poultice": [1798319743, 24900], "high:Pristine Scale": [1798078544, 28800], "high:SAF-T Tabs": [1798406151, 55490], "high:SAF-T Tube": [1798492564, 10909], "high:Scale of Onyxia": [1798164945, 99998], "high:Small Brilliant Shard": [1798492564, 14776], "high:Small Radiant Shard": [1798164945, 19495], "high:Spellpower Goggles Xtreme": [1798442160, 45588], "high:Sulfuric Acid": [1798146943, 14597], "high:Torbernite": [1798596967, 35039], "high:Ultrasafe Transporter: Gadgetzan": [1798510167, 276600], "shift:Azerothian Diamond": [1798164945, 11877], "shift:Blood of the Mountain": [1798578129, 19759], "shift:Caustic Smog Potion": [1798251358, 6770], "shift:Cured Rugged Hide": [1798146943, 49799], "shift:Dark Iron Bomb": [1798096543, 32799], "shift:Deadly Scope": [1798406151, 9998], "shift:Death Lotus": [1798010140, 6200], "shift:Dusky Belt": [1798442160, 4898], "shift:EZ-Thro Shell": [1798596967, 39914], "shift:Elemental Air": [1798078544, 17500], "shift:Elixir of Cunning": [1798233362, 10397], "shift:Essence of Fire": [1798528561, 18712], "shift:Fire Goggles": [1798319743, 13988], "shift:Flask of Petrification": [1798010140, 69900], "shift:Goblin Mortar": [1798355746, 29998], "shift:Guardian Stone": [1798078544, 43696], "shift:Inlaid Mithril Cylinder": [1798182948, 14242], "shift:Major Rejuvenation Potion": [1798096543, 13250], "shift:Powerful Poultice": [1798442160, 14500], "shift:Refined Deeprock Salt": [1798146943, 89999], "shift:SAF-T Tabs": [1798528561, 27000], "shift:Scale of Onyxia": [1798233362, 72598], "shift:Spellpower Goggles Xtreme": [1798337746, 15000], "shift:Spicy Smoothie": [1798337746, 9967], "shift:Spinefin Halibut": [1798510167, 4566], "shift:Thorium Tube": [1798251358, 10000], "shift:Truesilver Transformer": [1798146943, 64899], "sold:Deadly Scope": [1798233362, 7895], "sold:Dusky Belt": [1798164945, null], "sold:Elixir of Frost Power": [1798319743, null], "sold:Green Leather Armor": [1798060544, null], "sold:SAF-T Tabs": [1798319743, 17095], "sold:Superior Frenzy Potion": [1798510167, null], "sold:Thorium Tube": [1798164945, null], "high:Gnomish Cloaking Device": [1798578129, 137500], "high:Larval Acid": [1798578129, 19400], "high:Black Mageweave Boots": [1798578129, 20950], "high:Superior Frenzy Potion": [1798596967, 20095], "gear:Blessed Plate Leggings": [1798578129, 246969], "shift:Ultrasafe Transporter: Gadgetzan": [1798596967, 209898], "dip:Guardian Stone": [1798596967, 34009], "high:EZ-Thro Wrap": [1798596967, 34303], "flip:Wildstalker's Greaves": [1798596967, 4488888], "flip:Gyrofreeze Ice Reflector": [1798596967, 896131], "gear:Dark Iron Rifle": [1798596967, 455000], "gear:Red Dragonscale Breastplate": [1798596967, 126956], "shift:Gnomish Cloaking Device": [1798596967, 66598]}}
+{
+ "announce_at": "2026-12-30T07:16:05.675577+00:00",
+ "deals_at": 1798614965,
+ "deals_slot": "2026-12-30-17",
+ "seen": {
+  "dip:Black Dragonscale": [
+   1798614965,
+   4994
+  ],
+  "dip:Blood of the Mountain": [
+   1798319743,
+   13023
+  ],
+  "dip:Cleric's Elixir": [
+   1798233362,
+   6473
+  ],
+  "dip:Cured Rugged Hide": [
+   1798269346,
+   49980
+  ],
+  "dip:Dimensional Ripper - Everlook": [
+   1798528561,
+   124999
+  ],
+  "dip:Dusky Belt": [
+   1798406151,
+   4080
+  ],
+  "dip:Elemental Air": [
+   1798492564,
+   13000
+  ],
+  "dip:Elixir of Brute Force": [
+   1798233362,
+   10000
+  ],
+  "dip:Elixir of Cunning": [
+   1798319743,
+   12973
+  ],
+  "dip:Elixir of Frost Power": [
+   1798442160,
+   3499
+  ],
+  "dip:Elixir of Wicked Regeneration": [
+   1798614965,
+   8017
+  ],
+  "dip:Elixir of the Owl": [
+   1798182948,
+   12011
+  ],
+  "dip:Elixir of the Sages": [
+   1798614965,
+   4300
+  ],
+  "dip:Elixir of the Whale": [
+   1798182948,
+   10925
+  ],
+  "dip:Essence of Undeath": [
+   1798182948,
+   4600
+  ],
+  "dip:Essence of Water": [
+   1798096543,
+   24000
+  ],
+  "dip:Fire Goggles": [
+   1798233362,
+   9900
+  ],
+  "dip:Fused Wiring": [
+   1798269346,
+   23000
+  ],
+  "dip:Gift of Arthas": [
+   1798146943,
+   4396
+  ],
+  "dip:Greater Frenzy Potion": [
+   1798251358,
+   5500
+  ],
+  "dip:Greater Frost Protection Potion": [
+   1798251358,
+   3997
+  ],
+  "dip:Greater Shadow Protection Potion": [
+   1798182948,
+   7500
+  ],
+  "dip:Guardian Stone": [
+   1798596967,
+   34009
+  ],
+  "dip:Parachute Cloak": [
+   1798355746,
+   12000
+  ],
+  "dip:Potion of Venomous Blood": [
+   1798492564,
+   8500
+  ],
+  "dip:Powerful Mojo": [
+   1798406151,
+   6497
+  ],
+  "dip:Refined Deeprock Salt": [
+   1798269346,
+   88999
+  ],
+  "dip:SAF-T Tabs": [
+   1798614965,
+   10099
+  ],
+  "dip:Spellpower Goggles Xtreme": [
+   1798146943,
+   6200
+  ],
+  "dip:Spinefin Halibut": [
+   1798406151,
+   3999
+  ],
+  "dip:Sulfuric Acid": [
+   1798251358,
+   6995
+  ],
+  "dip:The Big One": [
+   1798164945,
+   4500
+  ],
+  "dip:Ultrasafe Transporter: Gadgetzan": [
+   1798269346,
+   142645
+  ],
+  "flip:Black Dragonscale Breastplate": [
+   1798182948,
+   869999
+  ],
+  "flip:Black Dragonscale Leggings": [
+   1798182948,
+   793458
+  ],
+  "flip:Black Dragonscale Shoulders": [
+   1798355746,
+   699417
+  ],
+  "flip:Blessed Plate Helm": [
+   1798146943,
+   560000
+  ],
+  "flip:Blue Dragonscale Breastplate": [
+   1798146943,
+   299900
+  ],
+  "flip:Blue Dragonscale Leggings": [
+   1798406151,
+   400000
+  ],
+  "flip:Bottomless Bag": [
+   1798442160,
+   6990000
+  ],
+  "flip:Bottomless Reagent Bag": [
+   1798269346,
+   2449999
+  ],
+  "flip:Chromatic Cloak": [
+   1798614965,
+   1159999
+  ],
+  "flip:Cloak of Earth and Sky": [
+   1798251358,
+   2019999
+  ],
+  "flip:Cloak of Warding": [
+   1798528561,
+   666464
+  ],
+  "flip:Darkrune Helm": [
+   1798096543,
+   435596
+  ],
+  "flip:Dimensional Transporter - Mt. Hyjal": [
+   1798182948,
+   1157479
+  ],
+  "flip:Earthen Silk Belt": [
+   1798614965,
+   187054
+  ],
+  "flip:Enchanted Battlehammer": [
+   1798442160,
+   299999
+  ],
+  "flip:Evergreen Shield": [
+   1798355746,
+   2800000
+  ],
+  "flip:Fel Cape": [
+   1798319743,
+   1900000
+  ],
+  "flip:Felblood Soul Bag": [
+   1798578129,
+   339843
+  ],
+  "flip:Flask of Chromatic Resistance": [
+   1798528561,
+   230095
+  ],
+  "flip:Gloves of Spell Mastery": [
+   1798060544,
+   4950000
+  ],
+  "flip:Golden Mantle of the Dawn": [
+   1798096543,
+   1549821
+  ],
+  "flip:Grimstitch Boots": [
+   1798510167,
+   3998888
+  ],
+  "flip:Gyrofreeze Ice Reflector": [
+   1798596967,
+   896131
+  ],
+  "flip:Heavy Thorium Gauntlets": [
+   1798096543,
+   3040000
+  ],
+  "flip:Heavy Timbermaw Boots": [
+   1798614965,
+   807375
+  ],
+  "flip:Helm of the Great Chief": [
+   1798424153,
+   349693
+  ],
+  "flip:Idol of Swiftness": [
+   1798596967,
+   2284400
+  ],
+  "flip:Libram of Infusion": [
+   1798269346,
+   2500000
+  ],
+  "flip:Living Leggings": [
+   1798406151,
+   968250
+  ],
+  "flip:Mantle of the Timbermaw": [
+   1798319743,
+   4399999
+  ],
+  "flip:Martyr's Legplates": [
+   1798164945,
+   7296942
+  ],
+  "flip:Masterwork Stormhammer": [
+   1798578129,
+   845000
+  ],
+  "flip:Might of the Timbermaw": [
+   1798233362,
+   750000
+  ],
+  "flip:Mourning Handguards": [
+   1798164945,
+   2359900
+  ],
+  "flip:Outlaw's Collar": [
+   1798337746,
+   5000000
+  ],
+  "flip:Pauldrons of Conviction": [
+   1798406151,
+   4588888
+  ],
+  "flip:Red Dragonscale Breastplate": [
+   1798146943,
+   304800
+  ],
+  "flip:Robe of Winter Night": [
+   1798078544,
+   399998
+  ],
+  "flip:SAF-T Ultra Precision Scope": [
+   1798510167,
+   649964
+  ],
+  "flip:Spiritcaller Leggings": [
+   1798355746,
+   5500300
+  ],
+  "flip:Spiritcaller Spaulders": [
+   1798492564,
+   4056100
+  ],
+  "flip:Steadfast Libram": [
+   1798319743,
+   2200000
+  ],
+  "flip:Stormshroud Gloves": [
+   1798233362,
+   999990
+  ],
+  "flip:Thorium Poleaxe": [
+   1798492564,
+   669993
+  ],
+  "flip:Timbermaw Brawlers": [
+   1798060544,
+   989949
+  ],
+  "flip:Tooled Leather Pants": [
+   1798078544,
+   219863
+  ],
+  "flip:Torch of Light": [
+   1798337746,
+   3450000
+  ],
+  "flip:Totem of Urgency": [
+   1798442160,
+   2200000
+  ],
+  "flip:Tranquil Wristguards": [
+   1798578129,
+   1158600
+  ],
+  "flip:Ultrasafe Transporter: Gadgetzan": [
+   1798528561,
+   276038
+  ],
+  "flip:Venomspew Footpads": [
+   1798060544,
+   1250000
+  ],
+  "flip:Warbear Helm": [
+   1798492564,
+   732278
+  ],
+  "flip:Wildstalker's Greaves": [
+   1798596967,
+   4488888
+  ],
+  "gear:Aristocratic Cuffs": [
+   1798492564,
+   109911
+  ],
+  "gear:Black Dragonscale Breastplate": [
+   1798528561,
+   400000
+  ],
+  "gear:Blessed Plate Leggings": [
+   1798578129,
+   246969
+  ],
+  "gear:Blessed Plate Pauldrons": [
+   1798596967,
+   129000
+  ],
+  "gear:Blisterbane Wrap": [
+   1798146943,
+   166968
+  ],
+  "gear:Blue Dragonscale Leggings": [
+   1798182948,
+   179000
+  ],
+  "gear:Bonebrace Hauberk": [
+   1798146943,
+   290000
+  ],
+  "gear:Dark Iron Rifle": [
+   1798596967,
+   455000
+  ],
+  "gear:Darkrune Breastplate": [
+   1798355746,
+   199999
+  ],
+  "gear:Darkrune Helm": [
+   1798251358,
+   259591
+  ],
+  "gear:Direwing Legguards": [
+   1798442160,
+   220000
+  ],
+  "gear:Doomforged Straightedge": [
+   1798442160,
+   144900
+  ],
+  "gear:Eternal Chestguard": [
+   1798614965,
+   60000
+  ],
+  "gear:Exalted Shield": [
+   1798614965,
+   100000
+  ],
+  "gear:Frostsaber Tunic": [
+   1798492564,
+   40000
+  ],
+  "gear:Garrett Family Crest": [
+   1798614965,
+   40000
+  ],
+  "gear:Greater Eternal Wand": [
+   1798319743,
+   83800
+  ],
+  "gear:Heavy Scorpid Shoulders": [
+   1798492564,
+   63311
+  ],
+  "gear:Heavy Timbermaw Belt": [
+   1798578129,
+   160000
+  ],
+  "gear:Heavy Timbermaw Boots": [
+   1798406151,
+   352100
+  ],
+  "gear:Lightforge Bracers": [
+   1798406151,
+   40000
+  ],
+  "gear:Marksman Bands": [
+   1798233362,
+   110000
+  ],
+  "gear:Mercurial Guard": [
+   1798233362,
+   46600
+  ],
+  "gear:Mongoose Boots": [
+   1798578129,
+   233327
+  ],
+  "gear:Mooncloth Leggings": [
+   1798528561,
+   1257200
+  ],
+  "gear:Plaguehound Leggings": [
+   1798060544,
+   990000
+  ],
+  "gear:Prismatic Band": [
+   1798528561,
+   87145
+  ],
+  "gear:Red Dragonscale Breastplate": [
+   1798596967,
+   126956
+  ],
+  "gear:Red Dragonscale Leggings": [
+   1798078544,
+   580000
+  ],
+  "gear:Royal Dangui": [
+   1798319743,
+   99995
+  ],
+  "gear:Runic Leather Armor": [
+   1798424153,
+   62099
+  ],
+  "gear:Runic Leather Shoulders": [
+   1798442160,
+   50048
+  ],
+  "gear:Searing Needle": [
+   1798510167,
+   61969
+  ],
+  "gear:Stoneshield Cloak": [
+   1798078544,
+   220000
+  ],
+  "gear:Stratholme Militia Shoulderguard": [
+   1798164945,
+   500000
+  ],
+  "gear:Swarmtender's Gloves": [
+   1798233362,
+   79700
+  ],
+  "gear:Wicked Leather Pants": [
+   1798319743,
+   60500
+  ],
+  "gear:Wildthorn Mail": [
+   1798355746,
+   249999
+  ],
+  "high:Arcane Crystal": [
+   1798233362,
+   119900
+  ],
+  "high:Azerothian Diamond": [
+   1798596967,
+   24700
+  ],
+  "high:Black Mageweave Boots": [
+   1798578129,
+   20950
+  ],
+  "high:Blood of the Mountain": [
+   1798510167,
+   41953
+  ],
+  "high:Brilliant Chromatic Scale": [
+   1798251358,
+   12895
+  ],
+  "high:Cerulean Dye": [
+   1798614965,
+   35000
+  ],
+  "high:Dark Iron Bar": [
+   1798510167,
+   62217
+  ],
+  "high:Dark Iron Bomb": [
+   1798060544,
+   33000
+  ],
+  "high:Deadly Scope": [
+   1798337746,
+   11811
+  ],
+  "high:Delicate Arcanite Converter": [
+   1798406151,
+   799900
+  ],
+  "high:Dimensional Ripper - Everlook": [
+   1798406151,
+   249090
+  ],
+  "high:EZ-Thro Shell": [
+   1798319743,
+   49999
+  ],
+  "high:EZ-Thro Wrap": [
+   1798596967,
+   34303
+  ],
+  "high:Elemental Earth": [
+   1798096543,
+   15630
+  ],
+  "high:Elixir of Brute Force": [
+   1798269346,
+   18598
+  ],
+  "high:Elixir of Cunning": [
+   1798078544,
+   28818
+  ],
+  "high:Elixir of Sages": [
+   1798424153,
+   29990
+  ],
+  "high:Elixir of Wicked Regeneration": [
+   1798319743,
+   24999
+  ],
+  "high:Elixir of the Whale": [
+   1798078544,
+   25095
+  ],
+  "high:Essence of Earth": [
+   1798337746,
+   17500
+  ],
+  "high:Essence of Fire": [
+   1798510167,
+   21494
+  ],
+  "high:Essence of Undeath": [
+   1798614965,
+   20989
+  ],
+  "high:Fel Crystal": [
+   1798442160,
+   274000
+  ],
+  "high:Fel Hide": [
+   1798060544,
+   22198
+  ],
+  "high:Felcloth": [
+   1798269346,
+   9200
+  ],
+  "high:Flask of Chromatic Resistance": [
+   1798528561,
+   230095
+  ],
+  "high:Flask of Natural Accuracy": [
+   1798424153,
+   456969
+  ],
+  "high:Flask of Petrification": [
+   1798251358,
+   257600
+  ],
+  "high:Frilled Lichen": [
+   1798164945,
+   12298
+  ],
+  "high:Fused Wiring": [
+   1798528561,
+   39999
+  ],
+  "high:Gnomish Cloaking Device": [
+   1798578129,
+   137500
+  ],
+  "high:Greater Nature Protection Potion": [
+   1798424153,
+   22798
+  ],
+  "high:Guardian Stone": [
+   1798096543,
+   53500
+  ],
+  "high:Huge Emerald": [
+   1798337746,
+   19000
+  ],
+  "high:Inlaid Mithril Cylinder": [
+   1798528561,
+   18177
+  ],
+  "high:Ironweb Spider Silk": [
+   1798060544,
+   15050
+  ],
+  "high:Large Glimmering Shard": [
+   1798060544,
+   17163
+  ],
+  "high:Large Radiant Shard": [
+   1798164945,
+   14900
+  ],
+  "high:Larval Acid": [
+   1798578129,
+   19400
+  ],
+  "high:Legionite Bar": [
+   1798442160,
+   477777
+  ],
+  "high:Major Frenzy Potion": [
+   1798337746,
+   12599
+  ],
+  "high:Major Rejuvenation Potion": [
+   1798614965,
+   33293
+  ],
+  "high:Marefoil": [
+   1798251358,
+   27470
+  ],
+  "high:Parachute Cloak": [
+   1798182948,
+   23899
+  ],
+  "high:Powerful Poultice": [
+   1798319743,
+   24900
+  ],
+  "high:Pristine Scale": [
+   1798078544,
+   28800
+  ],
+  "high:Righteous Orb": [
+   1798614965,
+   37478
+  ],
+  "high:SAF-T Tabs": [
+   1798406151,
+   55490
+  ],
+  "high:SAF-T Tube": [
+   1798492564,
+   10909
+  ],
+  "high:Scale of Onyxia": [
+   1798164945,
+   99998
+  ],
+  "high:Small Brilliant Shard": [
+   1798492564,
+   14776
+  ],
+  "high:Small Radiant Shard": [
+   1798164945,
+   19495
+  ],
+  "high:Spellpower Goggles Xtreme": [
+   1798442160,
+   45588
+  ],
+  "high:Sulfuric Acid": [
+   1798146943,
+   14597
+  ],
+  "high:Superior Frenzy Potion": [
+   1798596967,
+   20095
+  ],
+  "high:Torbernite": [
+   1798596967,
+   35039
+  ],
+  "high:Ultrasafe Transporter: Gadgetzan": [
+   1798510167,
+   276600
+  ],
+  "shift:Azerothian Diamond": [
+   1798164945,
+   11877
+  ],
+  "shift:Blood of the Mountain": [
+   1798578129,
+   19759
+  ],
+  "shift:Caustic Smog Potion": [
+   1798251358,
+   6770
+  ],
+  "shift:Cured Rugged Hide": [
+   1798146943,
+   49799
+  ],
+  "shift:Dark Iron Bomb": [
+   1798096543,
+   32799
+  ],
+  "shift:Deadly Scope": [
+   1798406151,
+   9998
+  ],
+  "shift:Dusky Belt": [
+   1798442160,
+   4898
+  ],
+  "shift:EZ-Thro Shell": [
+   1798614965,
+   35009
+  ],
+  "shift:Elemental Air": [
+   1798078544,
+   17500
+  ],
+  "shift:Elixir of Cunning": [
+   1798233362,
+   10397
+  ],
+  "shift:Essence of Fire": [
+   1798528561,
+   18712
+  ],
+  "shift:Fire Goggles": [
+   1798319743,
+   13988
+  ],
+  "shift:Gnomish Cloaking Device": [
+   1798596967,
+   66598
+  ],
+  "shift:Goblin Mortar": [
+   1798355746,
+   29998
+  ],
+  "shift:Guardian Stone": [
+   1798078544,
+   43696
+  ],
+  "shift:Inlaid Mithril Cylinder": [
+   1798182948,
+   14242
+  ],
+  "shift:Larval Acid": [
+   1798614965,
+   9698
+  ],
+  "shift:Major Rejuvenation Potion": [
+   1798096543,
+   13250
+  ],
+  "shift:Potion of Venomous Blood": [
+   1798614965,
+   8000
+  ],
+  "shift:Powerful Poultice": [
+   1798442160,
+   14500
+  ],
+  "shift:Refined Deeprock Salt": [
+   1798146943,
+   89999
+  ],
+  "shift:SAF-T Tabs": [
+   1798528561,
+   27000
+  ],
+  "shift:Scale of Onyxia": [
+   1798233362,
+   72598
+  ],
+  "shift:Spellpower Goggles Xtreme": [
+   1798337746,
+   15000
+  ],
+  "shift:Spicy Smoothie": [
+   1798337746,
+   9967
+  ],
+  "shift:Spinefin Halibut": [
+   1798510167,
+   4566
+  ],
+  "shift:Thorium Tube": [
+   1798251358,
+   10000
+  ],
+  "shift:Truesilver Transformer": [
+   1798146943,
+   64899
+  ],
+  "shift:Ultrasafe Transporter: Gadgetzan": [
+   1798596967,
+   209898
+  ],
+  "sold:Deadly Scope": [
+   1798233362,
+   7895
+  ],
+  "sold:Dusky Belt": [
+   1798164945,
+   null
+  ],
+  "sold:Elixir of Frost Power": [
+   1798319743,
+   null
+  ],
+  "sold:Green Leather Armor": [
+   1798060544,
+   null
+  ],
+  "sold:SAF-T Tabs": [
+   1798319743,
+   17095
+  ],
+  "sold:Superior Frenzy Potion": [
+   1798510167,
+   null
+  ],
+  "sold:Thorium Tube": [
+   1798164945,
+   null
+  ]
+ }
+}
